@@ -1,0 +1,461 @@
+import React, { useEffect, useMemo, useRef, useState } from 'react';
+import qrcode from 'qrcode-generator';
+import { Users, Wifi, WifiOff, Loader2, Copy, Share2, QrCode, Crown, Check, X, Play, RotateCcw, Home, Timer, LogOut, ChevronRight, Sparkles } from 'lucide-react';
+import { BASE, GAMES } from './shared.jsx';
+import { POSTER } from './art.jsx';
+import { COUNTRIES } from './world.js';
+import { Flag, Burst, useUI } from './ui.jsx';
+import { sfx, shuffle, buzz } from './core.js';
+
+/* ======================================================================
+   Salas online comunes. Todo viaja por «presence» de la capacidad room:
+   cada jugador publica su perfil y su respuesta; el anfitrión publica además
+   el estado de la partida (gs). Los eventos (emit) no se usan porque la
+   plataforma solo deja enviarlos a quien puede editar el artefacto.
+   ====================================================================== */
+export const ART_URL = 'https://claude.ai/artifact/Ds1fSsD19g3B2129sSbu6f';
+export const ONLINE_GAMES = ['g4', 'g8', 'g1', 'g2'];
+const EMOJIS = ['🦊', '🐼', '🐸', '🦁', '🐙', '🦄', '🐧', '🐯', '🐨', '🦉', '🐳', '🌵'];
+const COLORS = ['#f43f5e', '#f59e0b', '#10b981', '#0ea5e9', '#8b5cf6', '#ec4899', '#14b8a6', '#64748b'];
+const REACTS = ['👏', '😂', '😱', '🔥', '🤯', '😭'];
+const ROUNDS = [5, 10, 15], TIMES = [0, 10, 15, 20, 30];
+const ALPH = 'ABCDEFGHJKLMNPQRSTUVWXYZ';
+const REVEAL_MS = 9000, MAX_PLAYERS = 12;
+
+/* ---------- validación de todo lo que llega de otros jugadores ---------- */
+const S = (v, n) => typeof v === 'string' ? v.replace(/[\u0000-\u001f\u007f-\u009f​-‏‪-‮⁠-⁯<>]/g, '').slice(0, n) : '';
+const N = (v, lo, hi, d = 0) => typeof v === 'number' && isFinite(v) ? Math.min(hi, Math.max(lo, v)) : d;
+const PID = (v) => typeof v === 'string' && /^[a-z0-9]{6,16}$/.test(v) ? v : null;
+const ISO = (v) => typeof v === 'string' && /^[A-Z]{2}$/.test(v) ? v : null;
+const CODE = (v) => typeof v === 'string' && /^[A-Z]{4}$/.test(v) ? v : null;
+const cleanCode = (s) => s.toUpperCase().replace(/[^A-Z]/g, '').slice(0, 4);
+const newCode = () => Array.from({ length: 4 }, () => ALPH[Math.floor(Math.random() * ALPH.length)]).join('');
+function getPid() {
+  try { let p = localStorage.getItem('glh:pid'); if (!PID(p)) { p = (Math.random().toString(36).slice(2) + Math.random().toString(36).slice(2)).slice(0, 10); localStorage.setItem('glh:pid', p); } return p; }
+  catch (e) { return (Math.random().toString(36).slice(2) + '000000').slice(0, 10); }
+}
+function readPayload(q, withAnswer) {
+  if (!q || typeof q !== 'object') return null;
+  const o = Array.isArray(q.o) ? q.o.slice(0, 4).map(x => ({ t: S(x?.t, 220), f: ISO(x?.f) })) : [];
+  if (o.length < 2) return null;
+  return { id: S(q.id, 40), g: ONLINE_GAMES.includes(q.g) ? q.g : 'g4', p: S(q.p, 420), f: ISO(q.f), big: !!q.big, o, cat: S(q.cat, 30), ai: !!q.ai,
+    a: withAnswer ? N(q.a, 0, o.length - 1, -1) : -1, x: withAnswer ? S(q.x, 520) : '' };
+}
+function readGs(gs) {
+  if (!gs || typeof gs !== 'object') return null;
+  const ph = ['lobby', 'q', 'rev', 'end'].includes(gs.ph) ? gs.ph : 'lobby';
+  const sc = {}, nm = {}, res = {};
+  if (gs.sc && typeof gs.sc === 'object') Object.keys(gs.sc).slice(0, 24).forEach(k => { if (PID(k)) sc[k] = Math.round(N(gs.sc[k], 0, 1e6)); });
+  if (gs.nm && typeof gs.nm === 'object') Object.keys(gs.nm).slice(0, 24).forEach(k => { if (PID(k)) nm[k] = S(gs.nm[k], 16); });
+  if (gs.res && typeof gs.res === 'object') Object.keys(gs.res).slice(0, 24).forEach(k => { const r = gs.res[k]; if (PID(k) && r && typeof r === 'object') res[k] = { c: N(r.c, -1, 3, -1), ok: !!r.ok, p: Math.round(N(r.p, 0, 1000)) }; });
+  return { e: N(gs.e, 0, 1e14), g: ONLINE_GAMES.includes(gs.g) ? gs.g : 'g4', n: ROUNDS.includes(gs.n) ? gs.n : 10, tl: TIMES.includes(gs.tl) ? gs.tl : 20,
+    ph, r: Math.round(N(gs.r, 0, 30)), q: readPayload(gs.q, ph === 'rev'), sc, nm, res };
+}
+function readPlayer(p) {
+  const pr = p.presence || {}; const pid = PID(pr.pid); if (!pid || p.kind !== 'viewer') return null;
+  const ans = pr.ans && typeof pr.ans === 'object' ? { e: N(pr.ans.e, 0, 1e14), r: Math.round(N(pr.ans.r, -1, 30, -1)), c: Math.round(N(pr.ans.c, -1, 3, -1)), t: N(pr.ans.t, 0, 60000, 60000) } : null;
+  const rx = pr.rx && typeof pr.rx === 'object' && REACTS.includes(pr.rx.e) ? { e: pr.rx.e, n: Math.round(N(pr.rx.n, 0, 1e9)) } : null;
+  return { peer: p.peer, pid, me: p.isMe && p.sameTab, nm: S(pr.nm, 16) || 'Jugador', emo: EMOJIS.includes(pr.emo) ? pr.emo : '🙂', col: COLORS.includes(pr.col) ? pr.col : COLORS[7],
+    host: pr.host === true, hs: N(pr.hs, 0, 1e14, 1e14), gs: pr.host === true ? readGs(pr.gs) : null, ans, rx, at: p.updatedAt };
+}
+
+/* ---------- rondas: el anfitrión las construye y las reparte ---------- */
+function buildRound(g, r) {
+  let p = '', f = null, big = false, o = [], a = 0, x = r.x || '', cat = r.cat || '';
+  if (g === 'g4') { p = r.q; o = r.o.map(t => ({ t })); a = r.a; }
+  else if (g === 'g2') { p = r.q; o = r.o.map(([t, iso]) => ({ t, f: iso })); a = r.a; }
+  else if (g === 'g1') { p = `¿Cuál es la mentira sobre ${r.country}?`; f = r.iso; o = r.s.map(t => ({ t })); a = r.lie; cat = r.continent; }
+  else if (g === 'g8') {
+    p = '¿De qué país es esta bandera?'; f = r.c; big = true;
+    const same = shuffle(COUNTRIES.filter(c => c.c !== r.c && c.reg[0] === r.reg[0]));
+    const other = shuffle(COUNTRIES.filter(c => c.c !== r.c && c.reg[0] !== r.reg[0]));
+    const picks = same.slice(0, 3); while (picks.length < 3) picks.push(other[picks.length]);
+    o = [{ t: r.es }, ...picks.map(c => ({ t: c.es }))]; a = 0; x = `${r.es} · capital: ${r.cap}.`; cat = r.reg[0];
+  }
+  const order = shuffle(o.map((_, i) => i));
+  return { id: r.id, g, p, f, big, o: order.map(i => o[i]), a: order.indexOf(a), x, cat, ai: !!r.ai };
+}
+function makeDeck(g, n, st, set) {
+  const pool = BASE[g].concat(st.ai[g] || []);
+  const seen = new Set(st.seen?.[g] || []);
+  let fresh = shuffle(pool.filter(r => !seen.has(r.id)));
+  if (fresh.length < n) { fresh = fresh.concat(shuffle(pool.filter(r => seen.has(r.id))).slice(0, n - fresh.length)); }
+  const deck = fresh.slice(0, n);
+  const ids = deck.map(r => r.id);
+  set(s => { const prev = (s.seen?.[g] || []).filter(id => !ids.includes(id)); const all = prev.concat(ids); return { ...s, seen: { ...s.seen, [g]: all.length >= pool.length ? ids : all } }; });
+  return deck.map(r => buildRound(g, r));
+}
+const wire = (gs, deckQ) => ({ e: gs.e, g: gs.g, n: gs.n, tl: gs.tl, ph: gs.ph, r: gs.r, sc: gs.sc, nm: gs.nm, res: gs.ph === 'rev' ? gs.res : {},
+  q: deckQ ? (gs.ph === 'rev' ? deckQ : { ...deckQ, a: undefined, x: undefined }) : null });
+const speedPts = (t, tl) => Math.round(100 + 100 * Math.max(0, 1 - t / ((tl || 20) * 1000)));
+
+/* ---------- conexión ---------- */
+function useOnlineRoom(code, profile, pid) {
+  const [status, setStatus] = useState('idle');
+  const [peers, setPeers] = useState([]);
+  const [left, setLeft] = useState(null);
+  const ref = useRef(null); const mine = useRef({});
+  const [retry, setRetry] = useState(0);
+  useEffect(() => {
+    if (!code) { setStatus('idle'); return; }
+    let alive = true, unsub = null; setStatus('connecting');
+    const timer = setTimeout(() => { if (alive && !ref.current) setStatus('off'); }, 15000);
+    (async () => {
+      try {
+        const room = window.claude?.use ? await window.claude.use('room') : null;
+        if (!alive) return; if (!room) { setStatus('off'); return; }
+        const g = await room.join('gl-' + code.toLowerCase());
+        if (!alive) { g.leave().catch(() => { }); return; }
+        ref.current = g; setStatus('on');
+        unsub = g.onPeers(ch => { setPeers(ch.peers); if (ch.left.length) setLeft(ch.left); }, () => { if (alive) { ref.current = null; setStatus('lost'); } });
+        g.presence({ v: 1, pid, ...profile, ...mine.current }).catch(() => { });
+      } catch (e) { if (alive) setStatus(e?.code === 'not_permitted' || e?.code === 'not_granted' ? 'off' : 'lost'); }
+    })();
+    return () => { alive = false; clearTimeout(timer); unsub?.(); ref.current?.leave?.().catch?.(() => { }); ref.current = null; };
+  }, [code, retry]);
+  // al volver a la app, si la sala se perdió, reconectar
+  useEffect(() => {
+    const onVis = () => { if (document.visibilityState === 'visible' && code && (status === 'lost' || (ref.current && !ref.current.connected()))) setRetry(r => r + 1); };
+    document.addEventListener('visibilitychange', onVis); return () => document.removeEventListener('visibilitychange', onVis);
+  }, [code, status]);
+  const say = (patch) => { Object.assign(mine.current, patch); ref.current?.presence(patch).catch(() => { }); };
+  return { status, peers, say, left, reconnect: () => setRetry(r => r + 1) };
+}
+function useWakeLock(on) {
+  useEffect(() => {
+    if (!on || !navigator.wakeLock) return; let lock = null, alive = true;
+    const get = () => navigator.wakeLock.request('screen').then(l => { if (alive) lock = l; else l.release(); }).catch(() => { });
+    get(); const v = () => document.visibilityState === 'visible' && get();
+    document.addEventListener('visibilitychange', v);
+    return () => { alive = false; document.removeEventListener('visibilitychange', v); lock?.release?.().catch?.(() => { }); };
+  }, [on]);
+}
+
+/* ====================================================================== */
+export default function OnlineHub({ st, set, onExit, onTurns }) {
+  const { toast } = useUI();
+  const pid = useMemo(getPid, []);
+  const profile = { nm: S(st.me?.nm, 16), emo: EMOJIS.includes(st.me?.emo) ? st.me.emo : EMOJIS[0], col: COLORS.includes(st.me?.col) ? st.me.col : COLORS[0] };
+  const [code, setCode] = useState(null);
+  const [creator, setCreator] = useState(false);
+  const R = useOnlineRoom(code, profile, pid);
+
+  const players = useMemo(() => {
+    const m = new Map(); R.peers.map(readPlayer).filter(Boolean).forEach(p => { const o = m.get(p.pid); if (!o || p.me || p.at > o.at) m.set(p.pid, p); });
+    return [...m.values()].slice(0, MAX_PLAYERS);
+  }, [R.peers]);
+  const me = players.find(p => p.me);
+  // anfitrión: quien lo reclamó antes; si no hay, el de pid menor tras unos segundos
+  const hostP = players.filter(p => p.host).sort((a, b) => a.hs - b.hs || (a.pid < b.pid ? -1 : 1))[0] || null;
+  const amHost = !!(hostP && hostP.pid === pid);
+  const lastGs = useRef(null);
+  const remote = hostP?.gs || null;
+  if (remote && !amHost) lastGs.current = remote;
+
+  // reclamar o ceder el papel de anfitrión
+  useEffect(() => {
+    if (R.status !== 'on') return;
+    if (creator && !players.some(p => p.host && p.pid !== pid)) { R.say({ host: true, hs: Date.now() }); setCreator(false); }
+  }, [R.status, creator, players.length]);
+  useEffect(() => {
+    if (R.status !== 'on' || hostP || !me) return;
+    const t = setTimeout(() => { const lowest = players.map(p => p.pid).sort()[0]; if (lowest === pid) R.say({ host: true, hs: Date.now() }); }, 3500);
+    return () => clearTimeout(t);
+  }, [R.status, !!hostP, players.map(p => p.pid).join()]);
+  useEffect(() => { if (me?.host && hostP && hostP.pid !== pid) R.say({ host: false, gs: null }); }, [me?.host, hostP?.pid]);
+
+  // avisos de desconexión
+  const names = useRef({}); players.forEach(p => { names.current[p.peer] = p.nm; });
+  useEffect(() => { if (R.left) R.left.forEach(p => { const n = names.current[p.peer]; if (n && !(p.isMe && p.sameTab)) toast(`${n} se ha desconectado`); }); }, [R.left]);
+  // guardar la sala para volver si se recarga
+  useEffect(() => { try { if (code) localStorage.setItem('glh:room', JSON.stringify({ code, at: Date.now() })); } catch (e) { } }, [code]);
+
+  const leave = () => { try { localStorage.removeItem('glh:room'); } catch (e) { } setCode(null); };
+  if (!code) return <Entry st={st} set={set} onExit={onExit} onTurns={onTurns}
+    onCreate={() => { setCreator(true); setCode(newCode()); }} onJoin={(c) => setCode(c)} />;
+  if (R.status === 'off') return <Unavailable code={code} onBack={leave} onTurns={onTurns} />;
+  if (R.status !== 'on') return <Connecting code={code} status={R.status} onBack={leave} onRetry={R.reconnect} />;
+  return <Room key={code} st={st} set={set} code={code} pid={pid} R={R} players={players} me={me} hostP={hostP} amHost={amHost}
+    gs={amHost ? null : remote} lastGs={lastGs} onLeave={leave} />;
+}
+
+/* ---------- entrada: perfil + crear / unirse ---------- */
+function Entry({ st, set, onExit, onCreate, onJoin, onTurns }) {
+  const [nm, setNm] = useState(st.me?.nm || '');
+  const [emo, setEmo] = useState(st.me?.emo || EMOJIS[0]);
+  const [col, setCol] = useState(st.me?.col || COLORS[0]);
+  const hashCode = useMemo(() => { try { const m = (location.hash + location.search).match(/sala=([A-Za-z]{4})/); return m ? m[1].toUpperCase() : ''; } catch (e) { return ''; } }, []);
+  const saved = useMemo(() => { try { const r = JSON.parse(localStorage.getItem('glh:room') || 'null'); return r && CODE(r.code) && Date.now() - r.at < 3 * 3600e3 ? r.code : null; } catch (e) { return null; } }, []);
+  const [code, setCode] = useState(hashCode);
+  const save = () => set(s => ({ ...s, me: { nm: nm.trim().slice(0, 16), emo, col } }));
+  const ok = nm.trim().length > 0;
+  return <div className="max-w-3xl mx-auto animate-rise space-y-5">
+    <div className="relative overflow-clip rounded-[28px] bg-gradient-to-br from-emerald-500 via-cyan-600 to-indigo-700 text-white p-6 sm:p-8 shadow-2xl">
+      <div className="absolute -right-10 -top-10 h-56 w-56 rounded-full bg-white/10 blur-2xl" />
+      <button type="button" onClick={onExit} className="relative h-11 px-3 rounded-xl bg-white/15 hover:bg-white/25 text-sm font-bold flex items-center gap-1.5"><Home className="w-4 h-4" />Inicio</button>
+      <div className="relative mt-8">
+        <div className="text-xs font-bold uppercase tracking-[0.25em] text-white/70">Modo online</div>
+        <h1 className="font-display text-4xl sm:text-6xl font-extrabold tracking-tight leading-none mt-2">Cada uno en su móvil</h1>
+        <p className="mt-3 text-white/85 max-w-lg">Crea una sala, pásales el código o el QR y jugad a la vez: misma pregunta para todos, cuenta atrás compartida y marcador en directo.</p>
+      </div>
+    </div>
+    <div className="p-5 sm:p-6 rounded-3xl bg-white/80 dark:bg-white/5 border border-black/5 dark:border-white/10 shadow-sm">
+      <div className="text-xs font-bold uppercase tracking-[0.16em] opacity-60">Tu perfil</div>
+      <div className="mt-3 flex items-center gap-3">
+        <span className="h-14 w-14 shrink-0 grid place-items-center rounded-2xl text-3xl shadow-inner" style={{ background: col + '33', boxShadow: `inset 0 0 0 3px ${col}` }}>{emo}</span>
+        <input value={nm} onChange={e => setNm(e.target.value.slice(0, 16))} placeholder="Tu nombre" maxLength={16} className="flex-1 min-w-0 h-14 px-4 rounded-2xl bg-stone-100 dark:bg-white/10 outline-none focus:ring-2 ring-emerald-400 text-lg font-bold" />
+      </div>
+      <div className="mt-3 flex flex-wrap gap-1.5">{EMOJIS.map(e => <button type="button" key={e} onClick={() => setEmo(e)} aria-label={`Avatar ${e}`} className={`h-11 w-11 grid place-items-center rounded-xl text-2xl transition ${emo === e ? 'bg-emerald-500/20 ring-2 ring-emerald-500 scale-105' : 'bg-stone-100 dark:bg-white/5 hover:scale-105'}`}>{e}</button>)}</div>
+      <div className="mt-3 flex flex-wrap gap-2">{COLORS.map(c => <button type="button" key={c} onClick={() => setCol(c)} aria-label={`Color ${c}`} className={`h-11 w-11 rounded-full transition ${col === c ? 'ring-4 ring-offset-2 ring-offset-white dark:ring-offset-slate-900 scale-105' : ''}`} style={{ background: c, '--tw-ring-color': c }} />)}</div>
+    </div>
+    {saved && <button type="button" disabled={!ok} onClick={() => { save(); onJoin(saved); }} className="w-full p-4 rounded-2xl bg-amber-400/20 border-2 border-amber-400 font-bold flex items-center gap-3 disabled:opacity-40"><RotateCcw className="w-5 h-5" />Volver a la sala {saved}<ChevronRight className="ml-auto w-5 h-5" /></button>}
+    <div className="grid sm:grid-cols-2 gap-4">
+      <div className="p-5 rounded-3xl bg-white/80 dark:bg-white/5 border border-black/5 dark:border-white/10 shadow-sm flex flex-col">
+        <div className="font-display text-2xl font-extrabold">Crear sala</div>
+        <p className="text-sm opacity-70 mt-1">Serás el anfitrión: eliges juego, rondas y tiempo.</p>
+        <button type="button" disabled={!ok} onClick={() => { save(); onCreate(); }} className="mt-auto pt-0 h-14 mt-5 rounded-2xl bg-emerald-700 hover:bg-emerald-500 disabled:opacity-40 text-white font-bold text-lg">Crear sala</button>
+      </div>
+      <div className="p-5 rounded-3xl bg-white/80 dark:bg-white/5 border border-black/5 dark:border-white/10 shadow-sm">
+        <div className="font-display text-2xl font-extrabold">Unirme</div>
+        <input value={code} onChange={e => setCode(cleanCode(e.target.value))} placeholder="ABCD" inputMode="text" autoCapitalize="characters" className="mt-3 w-full h-14 px-4 rounded-2xl bg-stone-100 dark:bg-white/10 outline-none focus:ring-2 ring-emerald-400 font-mono text-2xl font-black tracking-[0.4em] text-center uppercase" />
+        <button type="button" disabled={!ok || code.length !== 4} onClick={() => { save(); onJoin(code); }} className="mt-3 w-full h-14 rounded-2xl bg-stone-900 dark:bg-white dark:text-stone-900 disabled:opacity-40 text-white font-bold text-lg">Entrar</button>
+      </div>
+    </div>
+    {!ok && <p className="text-sm text-center opacity-60">Escribe tu nombre para crear o unirte a una sala.</p>}
+    <p className="text-xs opacity-60 leading-relaxed text-center">¿Estáis todos en el mismo móvil? <button type="button" onClick={onTurns} className="underline font-semibold">Usa el modo por turnos</button>.</p>
+  </div>;
+}
+function Connecting({ code, status, onBack, onRetry }) {
+  return <div className="max-w-md mx-auto text-center py-16 animate-rise">
+    {status === 'lost' ? <WifiOff className="w-10 h-10 mx-auto text-amber-500" /> : <Loader2 className="w-10 h-10 mx-auto animate-spin text-emerald-500" />}
+    <div className="mt-4 font-display text-2xl font-extrabold">{status === 'lost' ? 'Se ha perdido la conexión' : `Entrando en la sala ${code}…`}</div>
+    <div className="mt-6 flex gap-2 justify-center">{status === 'lost' && <button type="button" onClick={onRetry} className="h-12 px-5 rounded-2xl bg-emerald-700 text-white font-bold">Reconectar</button>}
+      <button type="button" onClick={onBack} className="h-12 px-5 rounded-2xl glass font-bold">Salir</button></div>
+  </div>;
+}
+function Unavailable({ code, onBack, onTurns }) {
+  return <div className="max-w-lg mx-auto animate-rise">
+    <div className="rounded-[28px] p-6 sm:p-8 bg-amber-50 dark:bg-amber-500/10 border border-amber-300/60 text-center">
+      <WifiOff className="w-10 h-10 mx-auto text-amber-500" />
+      <h2 className="mt-3 font-display text-2xl font-extrabold">La sala online no está disponible aquí</h2>
+      <p className="mt-2 text-sm leading-relaxed opacity-80">Las salas solo funcionan con la página abierta dentro de Claude, con tu sesión iniciada y acceso a esta página. Si has descargado el archivo, o la abres con un enlace público, no se puede conectar.</p>
+      <div className="mt-5 grid gap-2">
+        <button type="button" onClick={onTurns} className="h-12 rounded-2xl bg-stone-900 dark:bg-white dark:text-stone-900 text-white font-bold">Jugar por turnos en este móvil</button>
+        <button type="button" onClick={onBack} className="h-12 rounded-2xl glass font-bold">Volver</button>
+      </div>
+    </div>
+  </div>;
+}
+
+/* ---------- la sala: lobby, preguntas, revelación y final ---------- */
+function Room({ st, set, code, pid, R, players, me, hostP, amHost, gs: remoteGs, lastGs, onLeave }) {
+  const { toast, confirm } = useUI();
+  // estado del anfitrión (solo si lo soy)
+  const [hgs, setHgs] = useState(() => lastGs.current ? { ...lastGs.current, q: null } : { e: 0, g: 'g4', n: 10, tl: 20, ph: 'lobby', r: 0, sc: {}, nm: {}, res: {} });
+  const deck = useRef([]);
+  const hgsRef = useRef(hgs); const playersRef = useRef(players); playersRef.current = players;
+  const publish = (next) => { hgsRef.current = next; setHgs(next); R.say({ gs: wire(next, deck.current[next.r]) }); };
+  // al convertirme en anfitrión, retomar desde el último estado conocido
+  const wasHost = useRef(false);
+  useEffect(() => {
+    if (amHost && !wasHost.current) {
+      wasHost.current = true; const base = lastGs.current;
+      if (base && (base.ph === 'q' || base.ph === 'rev')) { // continuar con preguntas nuevas desde esta ronda
+        deck.current = Array(base.r).fill(null).concat(makeDeck(base.g, base.n - base.r, st, set));
+        publish({ ...base, ph: 'q', e: Date.now(), res: {} });
+      } else publish(base ? { ...base, res: {} } : hgs);
+    }
+    if (!amHost) wasHost.current = false;
+  }, [amHost]);
+  const gs = amHost ? { ...hgs, q: deck.current[hgs.r] ? readPayload(deck.current[hgs.r], hgs.ph === 'rev') : null } : remoteGs;
+
+  // jugadores en la partida
+  const roster = players.map(p => ({ ...p, score: gs?.sc?.[p.pid] || 0 }));
+  const inRound = (p) => p.ans && gs && p.ans.e === gs.e && p.ans.r === gs.r;
+
+  /* --- lógica del anfitrión --- */
+  const start = (g = hgsRef.current.g, n = hgsRef.current.n, tl = hgsRef.current.tl) => {
+    deck.current = makeDeck(g, n, st, set);
+    const sc = {}, nm = {}; players.forEach(p => { sc[p.pid] = 0; nm[p.pid] = p.nm; });
+    publish({ e: Date.now(), g, n, tl, ph: 'q', r: 0, sc, nm, res: {} });
+  };
+  const reveal = () => {
+    { const cur = hgsRef.current;
+      if (cur.ph !== 'q') return; const q = deck.current[cur.r]; if (!q) return; const res = {}; const sc = { ...cur.sc }; const nm = { ...cur.nm };
+      playersRef.current.forEach(p => { nm[p.pid] = p.nm; if (sc[p.pid] === undefined) sc[p.pid] = 0;
+        const a = p.ans && p.ans.e === cur.e && p.ans.r === cur.r ? p.ans : null;
+        const ok = !!a && a.c === q.a; const pts = ok ? speedPts(a.t, cur.tl) : 0; sc[p.pid] += pts; res[p.pid] = { c: a ? a.c : -1, ok, p: pts }; });
+      publish({ ...cur, ph: 'rev', sc, nm, res }); }
+  };
+  const advance = () => {
+    const cur = hgsRef.current; if (cur.ph !== 'rev') return;
+    publish(cur.r + 1 >= cur.n ? { ...cur, ph: 'end', res: {} } : { ...cur, ph: 'q', r: cur.r + 1, res: {} });
+  };
+  useEffect(() => { // fin de tiempo o todos han respondido
+    if (!amHost || hgs.ph !== 'q' || !hgs.tl) return;
+    const t = setTimeout(reveal, hgs.tl * 1000 + 900);
+    return () => clearTimeout(t);
+  }, [amHost, hgs.ph, hgs.r, hgs.e]);
+  useEffect(() => {
+    if (!amHost || hgs.ph !== 'q') return;
+    const active = players.filter(p => hgs.sc[p.pid] !== undefined);
+    if (active.length && active.every(p => p.ans && p.ans.e === hgs.e && p.ans.r === hgs.r)) { const t = setTimeout(reveal, 600); return () => clearTimeout(t); }
+  }, [amHost, hgs.ph, hgs.r, players]);
+  useEffect(() => { if (!amHost || hgs.ph !== 'rev') return; const t = setTimeout(advance, REVEAL_MS); return () => clearTimeout(t); }, [amHost, hgs.ph, hgs.r]);
+
+  /* --- reloj local de la pregunta --- */
+  const [t0, setT0] = useState(0); const [now, setNow] = useState(Date.now());
+  const qKey = gs ? `${gs.e}:${gs.r}:${gs.ph}` : '';
+  useEffect(() => { if (gs?.ph === 'q') setT0(Date.now()); }, [qKey]);
+  useEffect(() => { if (gs?.ph !== 'q') return; const i = setInterval(() => setNow(Date.now()), 200); return () => clearInterval(i); }, [qKey]);
+  const elapsed = Math.max(0, now - t0); const left = gs ? (gs.tl ? Math.max(0, gs.tl - elapsed / 1000) : 999) : 0;
+  const myAns = me && inRound(me) ? me.ans : null;
+  const answer = (i) => { if (!gs || gs.ph !== 'q' || myAns || left <= 0) return; R.say({ ans: { e: gs.e, r: gs.r, c: i, t: Math.round(Date.now() - t0) } }); sfx('tick', st.sound); };
+
+  // sonido y vibración al revelar
+  const [burst, setBurst] = useState(0);
+  useEffect(() => { if (gs?.ph !== 'rev') return; const r = gs.res?.[pid]; if (!r) return;
+    if (r.ok) { sfx('great', st.sound); setBurst(b => b + 1); buzz(30) } else { sfx('bad', st.sound); buzz([40, 60, 40]) } }, [qKey]);
+  useEffect(() => { if (gs?.ph === 'end') sfx('end', st.sound); }, [gs?.ph === 'end' ? gs.e : 0]);
+  useWakeLock(gs?.ph === 'q' || gs?.ph === 'rev');
+
+  // reacciones
+  const rxSeen = useRef({}); const [floats, setFloats] = useState([]);
+  useEffect(() => { players.forEach(p => { if (!p.rx) return; const k = p.pid; if (rxSeen.current[k] === undefined) { rxSeen.current[k] = p.rx.n; return; }
+    if (p.rx.n !== rxSeen.current[k]) { rxSeen.current[k] = p.rx.n; const id = Math.random(); setFloats(f => [...f.slice(-12), { id, e: p.rx.e, x: 10 + Math.random() * 80, nm: p.nm }]); setTimeout(() => setFloats(f => f.filter(z => z.id !== id)), 2600); } }); }, [players]);
+  const rxN = useRef(0); const react = (e) => { rxN.current += 1; R.say({ rx: { e, n: Date.now() % 1e9 + rxN.current } }); };
+
+  const share = async () => {
+    const text = `¡Juega conmigo en Geo & Logic! Abre la página y entra con el código ${code}.`;
+    try { if (navigator.share) { await navigator.share({ title: 'Geo & Logic', text, url: ART_URL }); return; } } catch (e) { if (e?.name === 'AbortError') return; }
+    try { window.open('https://wa.me/?text=' + encodeURIComponent(text + ' ' + ART_URL), '_blank', 'noopener'); } catch (e) { }
+  };
+  const copy = () => { try { navigator.clipboard.writeText(code); toast('Código copiado', 'ok'); } catch (e) { toast('Código: ' + code); } };
+  const exit = async () => { if (gs && (gs.ph === 'q' || gs.ph === 'rev') && !(await confirm({ title: '¿Salir de la sala?', body: amHost ? 'Eres el anfitrión: otro jugador tomará el control.' : 'Si vuelves con el mismo código recuperas tus puntos.', ok: 'Salir' }))) return; R.say({ host: false, gs: null }); onLeave(); };
+
+  const meta = GAMES.find(g => g.id === (gs?.g || 'g4'));
+  return <div className="max-w-3xl mx-auto relative">
+    <Burst k={burst} />
+    <div className="pointer-events-none fixed inset-0 z-50 overflow-hidden">{floats.map(f => <div key={f.id} className="absolute bottom-24 text-4xl float-up" style={{ left: f.x + '%' }}>{f.e}<div className="text-[10px] font-bold text-center bg-black/50 text-white rounded px-1">{f.nm}</div></div>)}</div>
+    <div className="flex items-center gap-2 mb-3">
+      <button type="button" onClick={exit} aria-label="Salir de la sala" className="h-11 w-11 grid place-items-center rounded-xl glass"><LogOut className="w-5 h-5" /></button>
+      <div className="flex-1 min-w-0 h-11 px-4 rounded-xl glass flex items-center gap-2 text-sm font-bold"><Wifi className="w-4 h-4 text-emerald-500 shrink-0" /><span className="truncate">Sala {code}{gs && gs.ph !== 'lobby' ? ` · ${meta.title}` : ''}</span></div>
+      {gs && (gs.ph === 'q' || gs.ph === 'rev') && <div className="h-11 px-3 rounded-xl glass flex items-center font-bold text-sm tabular-nums">{gs.r + 1}/{gs.n}</div>}
+    </div>
+    {!gs ? <div className="py-20 text-center opacity-70"><Loader2 className="w-8 h-8 mx-auto animate-spin" /><div className="mt-3 font-semibold">Esperando al anfitrión…</div></div>
+      : gs.ph === 'lobby' ? <Lobby code={code} gs={gs} amHost={amHost} hostP={hostP} roster={roster} onSet={(p) => publish({ ...hgsRef.current, ...p })} onStart={() => start()} onShare={share} onCopy={copy} />
+      : gs.ph === 'end' ? <Podium gs={gs} roster={roster} pid={pid} amHost={amHost} onAgain={() => start(hgsRef.current.g, hgsRef.current.n, hgsRef.current.tl)} onLobby={() => publish({ ...hgsRef.current, ph: 'lobby', r: 0, res: {} })} />
+      : <Question gs={gs} roster={roster} me={me} myAns={myAns} left={left} answer={answer} amHost={amHost} pid={pid} onNext={advance} onReveal={reveal} />}
+    {gs && gs.ph !== 'lobby' && <div className="mt-4 flex justify-center gap-1.5">{REACTS.map(e => <button type="button" key={e} onClick={() => react(e)} aria-label={`Reaccionar ${e}`} className="h-11 w-11 grid place-items-center rounded-full glass text-xl active:scale-90 transition">{e}</button>)}</div>}
+  </div>;
+}
+
+function Avatar({ p, size = 40, dim }) {
+  return <span className={`grid place-items-center rounded-full shrink-0 ${dim ? 'opacity-40' : ''}`} style={{ width: size, height: size, fontSize: size * 0.55, background: p.col + '30', boxShadow: `inset 0 0 0 2px ${p.col}` }}>{p.emo}</span>;
+}
+function QR({ text }) {
+  const svg = useMemo(() => { try { const q = qrcode(0, 'M'); q.addData(text); q.make(); return q.createSvgTag({ cellSize: 4, margin: 2, scalable: true }); } catch (e) { return ''; } }, [text]);
+  return <div className="w-40 h-40 bg-white rounded-2xl p-2 shadow-inner [&>svg]:w-full [&>svg]:h-full" dangerouslySetInnerHTML={{ __html: svg }} />;
+}
+
+function Lobby({ code, gs, amHost, hostP, roster, onSet, onStart, onShare, onCopy }) {
+  const [showQR, setShowQR] = useState(false);
+  return <div className="space-y-4 animate-rise">
+    <div className="rounded-[28px] bg-gradient-to-br from-slate-900 via-indigo-950 to-black text-white p-6 sm:p-8 shadow-2xl text-center relative overflow-clip">
+      <div className="absolute inset-0 mesh-hero opacity-60" />
+      <div className="relative">
+        <div className="text-xs font-bold uppercase tracking-[0.25em] text-white/60">Código de la sala</div>
+        <button type="button" onClick={onCopy} className="mt-1 font-mono text-6xl sm:text-7xl font-black tracking-[0.25em] inline-flex items-center gap-3">{code}<Copy className="w-6 h-6 opacity-50" /></button>
+        <div className="mt-4 flex justify-center gap-2 flex-wrap">
+          <button type="button" onClick={onShare} className="h-12 px-5 rounded-2xl bg-emerald-500 hover:bg-emerald-400 font-bold flex items-center gap-2"><Share2 className="w-5 h-5" />Invitar (WhatsApp…)</button>
+          <button type="button" onClick={() => setShowQR(s => !s)} className="h-12 px-5 rounded-2xl bg-white/10 hover:bg-white/15 font-bold flex items-center gap-2"><QrCode className="w-5 h-5" />{showQR ? 'Ocultar QR' : 'QR'}</button>
+        </div>
+        {showQR && <div className="mt-4 flex flex-col items-center gap-2"><QR text={ART_URL} /><div className="text-xs text-white/60 max-w-xs">El QR abre la página; después entran con el código <b>{code}</b>.</div></div>}
+      </div>
+    </div>
+    <div className="p-5 rounded-3xl bg-white/80 dark:bg-white/5 border border-black/5 dark:border-white/10">
+      <div className="flex items-center justify-between"><div className="font-bold">Jugadores ({roster.length})</div><span className="text-xs opacity-60">máx. {MAX_PLAYERS}</span></div>
+      <div className="mt-3 grid grid-cols-2 sm:grid-cols-3 gap-2">{roster.map(p => <div key={p.pid} className="flex items-center gap-2 p-2 rounded-2xl bg-stone-100 dark:bg-white/5 animate-pop"><Avatar p={p} size={36} />
+        <span className="font-bold truncate flex-1">{p.nm}{p.me ? ' (tú)' : ''}</span>{hostP && hostP.pid === p.pid && <Crown className="w-4 h-4 text-amber-500 shrink-0" />}</div>)}</div>
+      {roster.length < 2 && <div className="mt-3 text-sm opacity-60 flex items-center gap-2"><Loader2 className="w-4 h-4 animate-spin" />Esperando a que entre alguien más…</div>}
+    </div>
+    <div className="p-5 rounded-3xl bg-white/80 dark:bg-white/5 border border-black/5 dark:border-white/10 space-y-4">
+      <div className="flex items-center justify-between"><div className="font-bold">Partida</div>{!amHost && <span className="text-xs opacity-60">La elige {hostP?.nm || 'el anfitrión'}</span>}</div>
+      <div className="grid grid-cols-2 gap-2">{ONLINE_GAMES.map(id => { const g = GAMES.find(x => x.id === id); const Icon = g.icon; const on = gs.g === id;
+        return <button type="button" key={id} disabled={!amHost} onClick={() => onSet({ g: id })} className={`relative overflow-clip min-h-[72px] p-3 rounded-2xl text-left text-white bg-gradient-to-br ${POSTER[id].bg} transition ${on ? 'ring-4 ring-offset-2 ring-emerald-400 ring-offset-white dark:ring-offset-slate-900' : 'opacity-60'} ${amHost ? 'hover:opacity-100' : ''}`}>
+          <Icon className="w-5 h-5" /><div className="font-display font-extrabold text-lg leading-tight mt-1">{g.title}</div></button>; })}</div>
+      <Pick label="Rondas" opts={ROUNDS} val={gs.n} on={amHost ? n => onSet({ n }) : null} />
+      <Pick label="Tiempo por pregunta (∞ = sin tiempo)" opts={TIMES} val={gs.tl} on={amHost ? tl => onSet({ tl }) : null} />
+      {amHost ? <button type="button" onClick={onStart} className="w-full h-14 rounded-2xl bg-stone-900 dark:bg-white dark:text-stone-900 text-white font-display text-xl font-extrabold flex items-center justify-center gap-2 hover:scale-[1.01] active:scale-[.99] transition"><Play className="w-5 h-5 fill-current" />Empezar</button>
+        : <div className="h-14 rounded-2xl bg-stone-100 dark:bg-white/5 grid place-items-center font-semibold opacity-70">Esperando a que {hostP?.nm || 'el anfitrión'} empiece…</div>}
+    </div>
+  </div>;
+}
+function Pick({ label, opts, val, on }) {
+  return <div><div className="text-xs font-bold uppercase tracking-[0.16em] opacity-60 mb-2">{label}</div>
+    <div className="flex gap-2">{opts.map(o => <button type="button" key={o} disabled={!on} onClick={() => on?.(o)} className={`flex-1 h-11 rounded-xl font-bold border transition ${val === o ? 'bg-emerald-700 border-emerald-600 text-white' : 'border-stone-300 dark:border-white/15 disabled:opacity-50'}`}>{o === 0 ? '∞' : o}</button>)}</div></div>;
+}
+
+const TILE = ['from-rose-500 to-red-600', 'from-sky-500 to-blue-600', 'from-amber-400 to-orange-500', 'from-emerald-500 to-green-600'];
+function Question({ gs, roster, me, myAns, left, answer, amHost, pid, onNext, onReveal }) {
+  const q = gs.q; if (!q) return <div className="py-16 text-center"><Loader2 className="w-8 h-8 mx-auto animate-spin" /></div>;
+  const rev = gs.ph === 'rev'; const meta = GAMES.find(g => g.id === q.g);
+  const answered = roster.filter(p => p.ans && p.ans.e === gs.e && p.ans.r === gs.r);
+  const frac = rev ? 0 : gs.tl ? left / gs.tl : 1;
+  const myRes = gs.res?.[pid];
+  const ranking = [...roster].sort((a, b) => b.score - a.score);
+  return <div className="animate-rise" key={gs.e + ':' + gs.r}>
+    <div className={`relative overflow-clip rounded-[28px] bg-gradient-to-br ${POSTER[q.g].bg} text-white p-5 sm:p-7 shadow-xl`}>
+      <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.18em] text-white/80"><span>{meta.title}</span>{q.cat && <span className="opacity-70">· {q.cat}</span>}{q.ai && <span className="ml-1 px-1.5 py-0.5 rounded bg-white/20 normal-case tracking-normal"><Sparkles className="inline w-3 h-3" /> IA</span>}
+        {!rev && <span className={`ml-auto h-10 w-10 grid place-items-center rounded-full font-display text-lg tabular-nums ${gs.tl && left < 4 ? 'bg-white text-rose-600 animate-pulse' : 'bg-black/20'}`}>{gs.tl ? Math.ceil(left) : '∞'}</span>}</div>
+      {q.f && <div className={`mt-4 ${q.big ? 'flex justify-center' : ''}`}><Flag iso={q.f} className={q.big ? '!h-32 sm:!h-44 shadow-2xl !rounded-lg' : 'h-10 shadow-lg'} /></div>}
+      <div className={`mt-4 font-display font-extrabold leading-tight ${q.p.length > 140 ? 'text-xl sm:text-2xl' : 'text-2xl sm:text-3xl'}`}>{q.p}</div>
+      <div className="mt-4 h-2 rounded-full bg-black/20 overflow-clip"><div className="h-full bg-white transition-[width] duration-200 ease-linear" style={{ width: `${frac * 100}%` }} /></div>
+    </div>
+    <div className={`mt-3 grid gap-2.5 ${q.o.length === 3 ? 'grid-cols-1' : 'grid-cols-1 sm:grid-cols-2'}`}>{q.o.map((o, i) => {
+      const picked = myAns?.c === i || (rev && myRes?.c === i); const correct = rev && q.a === i;
+      const who = rev ? roster.filter(p => gs.res?.[p.pid]?.c === i) : [];
+      return <button type="button" key={i} disabled={!!myAns || rev || left <= 0} onClick={() => answer(i)}
+        className={`relative min-h-[64px] px-4 py-3 rounded-2xl text-left font-bold text-white bg-gradient-to-br ${TILE[i]} shadow-md transition
+        ${rev ? (correct ? 'ring-4 ring-emerald-300 scale-[1.01]' : 'opacity-35') : myAns ? (picked ? 'ring-4 ring-white/90' : 'opacity-40') : 'hover:-translate-y-0.5 active:scale-[.98]'}`}>
+        <span className="flex items-center gap-3">{o.f && <Flag iso={o.f} className="h-7" />}<span className="flex-1 text-[17px] leading-snug">{o.t}</span>
+          {correct && <Check className="w-6 h-6 animate-pop" />}{rev && picked && !correct && <X className="w-6 h-6" />}</span>
+        {who.length > 0 && <span className="mt-2 flex -space-x-1.5">{who.map(p => <Avatar key={p.pid} p={p} size={26} />)}</span>}
+      </button>; })}</div>
+    {!rev && <div className="mt-3 flex items-center gap-2 text-sm min-h-[40px]">
+      <span className="opacity-70 font-semibold">{myAns ? '¡Respuesta enviada! ' : ''}Han respondido {answered.length}/{roster.length}</span>
+      <span className="flex -space-x-1.5">{answered.map(p => <Avatar key={p.pid} p={p} size={28} />)}</span>
+      {amHost && !gs.tl && <button type="button" onClick={onReveal} className="ml-auto h-11 px-4 rounded-xl bg-white text-stone-900 font-bold shadow">Revelar ya</button>}</div>}
+    {rev && <div className="mt-4 space-y-3 animate-rise">
+      <div className={`p-4 rounded-2xl flex items-center gap-3 ${myRes?.ok ? 'bg-emerald-500/15' : 'bg-rose-500/10'}`}>
+        <span className="text-3xl">{myRes?.ok ? '🎉' : myRes && myRes.c >= 0 ? '😬' : '⏰'}</span>
+        <div className="flex-1 text-sm"><b className="text-base">{myRes?.ok ? '¡Correcto!' : myRes && myRes.c >= 0 ? 'Fallaste' : 'Sin respuesta'}</b>{q.x && <div className="opacity-80 mt-0.5">{q.x}</div>}</div>
+        <div className="font-display text-2xl font-black tabular-nums">+{myRes?.p || 0}</div>
+      </div>
+      <div className="p-3 rounded-2xl bg-white/80 dark:bg-white/5 border border-black/5 dark:border-white/10 space-y-1.5">{ranking.slice(0, 8).map((p, k) => <div key={p.pid} className={`flex items-center gap-2 px-2 h-11 rounded-xl ${p.me ? 'bg-emerald-500/10' : ''}`}>
+        <span className="w-5 text-sm font-black opacity-60">{k + 1}</span><Avatar p={p} size={30} /><span className="flex-1 font-bold truncate">{p.nm}</span>
+        {gs.res?.[p.pid]?.p > 0 && <span className="text-xs font-bold text-emerald-700 dark:text-emerald-400">+{gs.res[p.pid].p}</span>}<span className="font-display font-extrabold tabular-nums w-14 text-right">{p.score}</span></div>)}</div>
+      {amHost ? <button type="button" onClick={onNext} className="w-full h-14 rounded-2xl bg-stone-900 dark:bg-white dark:text-stone-900 text-white font-bold text-lg flex items-center justify-center gap-2">{gs.r + 1 >= gs.n ? 'Ver el podio' : 'Siguiente'}<ChevronRight className="w-5 h-5" /></button>
+        : <div className="text-center text-sm opacity-60">La siguiente empieza en unos segundos…</div>}
+    </div>}
+  </div>;
+}
+
+function Podium({ gs, roster, pid, amHost, onAgain, onLobby }) {
+  const rows = Object.keys(gs.sc).map(k => { const p = roster.find(r => r.pid === k); return { pid: k, nm: p?.nm || gs.nm[k] || 'Jugador', emo: p?.emo || '👋', col: p?.col || COLORS[7], score: gs.sc[k], here: !!p }; }).sort((a, b) => b.score - a.score);
+  const top = [rows[1], rows[0], rows[2]];
+  return <div className="animate-rise">
+    <div className="rounded-[28px] bg-gradient-to-br from-amber-300 via-orange-500 to-rose-600 text-white p-6 sm:p-8 shadow-2xl text-center">
+      <div className="text-xs font-bold uppercase tracking-[0.25em] text-white/80">Fin de la partida</div>
+      <div className="font-display text-4xl font-extrabold mt-1">{rows[0] ? `¡${rows[0].pid === pid ? 'Has ganado' : 'Gana ' + rows[0].nm}!` : 'Partida terminada'}</div>
+      <div className="mt-6 flex items-end justify-center gap-2 sm:gap-4">{top.map((p, k) => p ? <div key={p.pid} className="flex flex-col items-center w-24 sm:w-28">
+        <Avatar p={p} size={k === 1 ? 64 : 48} /><div className="mt-1 font-bold truncate max-w-full text-sm">{p.nm}</div><div className="font-display font-black tabular-nums">{p.score}</div>
+        <div className={`mt-1 w-full rounded-t-xl bg-white/25 grid place-items-center font-display text-2xl font-black ${k === 1 ? 'h-24' : k === 0 ? 'h-16' : 'h-12'}`}>{k === 1 ? 1 : k === 0 ? 2 : 3}</div></div> : <div key={k} className="w-24 sm:w-28" />)}</div>
+    </div>
+    {rows.length > 3 && <div className="mt-3 p-3 rounded-2xl bg-white/80 dark:bg-white/5 border border-black/5 dark:border-white/10 space-y-1">{rows.slice(3).map((p, k) => <div key={p.pid} className="flex items-center gap-2 px-2 h-10"><span className="w-5 text-sm font-black opacity-60">{k + 4}</span><Avatar p={p} size={28} dim={!p.here} /><span className="flex-1 font-bold truncate">{p.nm}</span><span className="font-display font-extrabold tabular-nums">{p.score}</span></div>)}</div>}
+    {amHost ? <div className="mt-4 grid sm:grid-cols-2 gap-2">
+      <button type="button" onClick={onAgain} className="h-14 rounded-2xl bg-stone-900 dark:bg-white dark:text-stone-900 text-white font-bold text-lg flex items-center justify-center gap-2"><RotateCcw className="w-5 h-5" />Jugar otra vez</button>
+      <button type="button" onClick={onLobby} className="h-14 rounded-2xl glass font-bold text-lg">Cambiar de juego</button></div>
+      : <div className="mt-4 text-center text-sm opacity-60">El anfitrión decide si jugáis otra vez.</div>}
+  </div>;
+}

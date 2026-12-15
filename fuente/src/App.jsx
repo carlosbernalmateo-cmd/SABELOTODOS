@@ -1,0 +1,424 @@
+import React, { useEffect, useMemo, useRef, useState, useCallback } from 'react';
+import {
+  Trophy, Sun, Moon, Settings2, Users, User, Plus, Pencil, Trash2, Check, X, Zap, Sparkles, ChevronLeft, Medal, Crown,
+  RotateCcw, ArrowRight, Volume2, VolumeX, Play, Timer, Shuffle, Gauge, Target, Loader2, PlugZap, CircleCheck, CircleAlert
+} from 'lucide-react';
+import { CATS } from './data4.js';
+import { uid, fmt, PLAYER_COLORS, DEFAULT, load, save, sfx, setBuzz, AI_PROMPTS, normalizeAI, claudeGenerate, topicKey } from './core.js';
+import { Avatar, Modal, Burst, UIProvider, useUI, useClaude, Logo } from './ui.jsx';
+import { BASE, QCOUNT, GAMES, card, AIPanel } from './shared.jsx';
+import { POSTER, PosterArt, HeroCollage } from './art.jsx';
+import { AddPlayer, WhoPlays, useTeam } from './players.jsx';
+import { Scoreboard, Handoff, Results } from './Match.jsx';
+import { RoundG1, RoundG2, RoundG4, RoundG8, RoundG10, RoundG11 } from './Choice.jsx';
+import { RoundG7, MAP_REGIONS, inRegion } from './Mapa.jsx';
+import MurdokuGame from './Murdoku.jsx';
+import OnlineHub from './Online.jsx';
+import { RoundG3 } from './Ojimetro.jsx';
+import WordleGame from './Wordle.jsx';
+import SudokuGame from './Sudoku.jsx';
+import CalculoGame from './Calculo.jsx';
+import Portal from './Portal.jsx';
+import { countOpen } from './progress.js';
+import Game2048 from './Game2048.jsx';
+import MemoriaGame from './Memoria.jsx';
+import AhorcadoGame from './Ahorcado.jsx';
+import CronologiaGame from './Cronologia.jsx';
+import NonogramaGame from './Nonograma.jsx';
+import BuscaminasGame from './Buscaminas.jsx';
+import SopaGame from './Sopa.jsx';
+import FronterasGame from './Fronteras.jsx';
+import SolitarioGame from './Solitario.jsx';
+
+/* «Tú»: el perfil para jugar solo, que siempre existe */
+function withSolo(s) {
+  if (s.soloId && s.players.some(p => p.id === s.soloId)) return s;
+  const first = s.players[0];
+  if (first && (first.name === 'Jugador 1' || first.name === 'Tú')) return { ...s, soloId: first.id, players: s.players.map(p => p.id === first.id ? { ...p, name: 'Tú' } : p) };
+  const solo = { id: uid(), name: 'Tú', color: PLAYER_COLORS[0] };
+  return { ...s, soloId: solo.id, players: [solo, ...s.players] };
+}
+
+/* =================== AJUSTES y CLAUDE =================== */
+function ClaudeConnect({ claude }) {
+  const [state, setState] = useState('idle'); // idle | busy | ok | denied | error
+  const test = async () => {
+    if (!claude) return; setState('busy');
+    try { await claude('Responde únicamente con la palabra: conectado', { modelTier: 'quick', cache: false }); setState('ok'); }
+    catch (e) { setState(e?.code === 'not_granted' ? 'denied' : 'error'); }
+  };
+  if (claude === undefined) return <div className="flex items-center gap-3 p-4 rounded-2xl bg-stone-100 dark:bg-white/5"><Loader2 className="w-5 h-5 animate-spin" />Comprobando si Claude está disponible…</div>;
+  if (!claude) return <div className="p-4 rounded-2xl bg-amber-500/10 text-amber-900 dark:text-amber-200 space-y-2">
+    <div className="font-bold flex items-center gap-2"><CircleAlert className="w-5 h-5" />Claude no está disponible aquí</div>
+    <p>La conexión con Claude solo funciona cuando abres el juego <b>desde Claude</b> (el enlace del artefacto), con tu sesión iniciada. Si has abierto el archivo HTML descargado, Claude no puede conectarse: usa el enlace, o pon una clave de Gemini abajo.</p></div>;
+  return <div className="p-4 rounded-2xl bg-violet-500/10 space-y-3">
+    <div className="font-bold flex items-center gap-2 text-violet-800 dark:text-violet-200">{state === 'ok' ? <CircleCheck className="w-5 h-5 text-emerald-700 dark:text-emerald-400" /> : <PlugZap className="w-5 h-5" />}{state === 'ok' ? 'Conectado con Claude' : 'Claude disponible'}</div>
+    <ol className="list-decimal pl-5 space-y-1 text-stone-700 dark:text-slate-300">
+      <li>Pulsa <b>Conectar con Claude</b>.</li>
+      <li>Claude te mostrará un aviso para permitir que esta página lo use: pulsa <b>Permitir</b>.</li>
+      <li>Listo: en cada juego podrás <b>generar rondas nuevas</b> (también sobre un tema) y pulsar <b>Cuéntame más</b> tras cada respuesta.</li>
+    </ol>
+    <p className="text-xs text-stone-600 dark:text-slate-400">Cada uso gasta un poco de tu propio límite de Claude. Si dijiste «No permitir», recarga la página y vuelve a intentarlo.</p>
+    <button type="button" onClick={test} disabled={state === 'busy'} className="w-full h-11 rounded-2xl bg-violet-600 hover:bg-violet-500 text-white font-semibold flex items-center justify-center gap-2 disabled:opacity-70">
+      {state === 'busy' ? <><Loader2 className="w-4 h-4 animate-spin" />Esperando permiso…</> : state === 'ok' ? <><Check className="w-4 h-4" />Funciona: probar otra vez</> : <><PlugZap className="w-4 h-4" />Conectar con Claude</>}</button>
+    {state === 'denied' && <p className="text-sm text-rose-600">No se dio permiso. Recarga la página y pulsa «Permitir» cuando aparezca el aviso.</p>}
+    {state === 'error' && <p className="text-sm text-rose-600">No se pudo conectar ahora mismo. Inténtalo en un momento.</p>}
+  </div>;
+}
+function OfflineCopy() {
+  const { toast } = useUI();
+  const go = async () => {
+    try {
+      const r = await fetch(location.href.split('#')[0], { cache: 'no-store' }); if (!r.ok) throw new Error(String(r.status));
+      const t = await r.text(); if (!/<script/i.test(t) || t.length < 200000) throw new Error('inesperado');
+      const dl = await window.claude?.use?.('downloads'); if (!dl) throw new Error('sin descargas');
+      await dl.save({ filename: 'geo-logic-hub.html', data: t });
+      toast('Copia descargada. Ábrela en tu móvil u ordenador para jugar sin conexión.', 'ok');
+    } catch (e) { if (e && e.code === 'declined') return; toast('No se pudo descargar desde aquí. Prueba desde un ordenador o con el navegador.'); }
+  };
+  return <section className="space-y-2"><h3 className="font-display text-base font-bold">Jugar sin conexión</h3>
+    <button type="button" onClick={go} className="w-full min-h-11 px-4 py-2 rounded-2xl bg-stone-100 dark:bg-white/5 text-left font-semibold hover:bg-stone-200 dark:hover:bg-white/10">Descargar una copia de la página<span className="block text-xs font-normal text-stone-600 dark:text-slate-400">Todos los juegos funcionan sin internet. Las salas con amigos y la IA necesitan conexión; tus puntos se guardan en cada dispositivo.</span></button></section>;
+}
+function SettingsPanel({ st, set, claude }) {
+  const { confirm, toast } = useUI();
+  const [k, setK] = useState(st.apiKey || '');
+  const aiCount = Object.values(st.ai).reduce((a, x) => a + (x?.length || 0), 0);
+  const hiddenCount = Object.values(st.hidden || {}).reduce((a, x) => a + (x?.length || 0), 0);
+  return <div className="space-y-6 text-sm">
+    <section className="space-y-2"><h3 className="font-display text-base font-bold flex items-center gap-2"><Sparkles className="w-4 h-4 text-violet-500" />Conectar con Claude</h3><ClaudeConnect claude={claude} /></section>
+    <section className="space-y-2">
+      <h3 className="font-display text-base font-bold">Partida</h3>
+      <div className="flex items-center justify-between p-3 rounded-2xl bg-stone-100 dark:bg-white/5"><span>Preguntas por partida</span>
+        <div className="flex gap-1">{[5, 10, 20].map(n => <button type="button" key={n} onClick={() => set(s => ({ ...s, roundLen: n }))} className={`h-11 w-11 rounded-xl font-semibold ${st.roundLen === n ? 'bg-white dark:bg-white/15 shadow-sm' : 'text-stone-600 dark:text-slate-400'}`}>{n}</button>)}</div></div>
+      <label className="flex items-center justify-between p-3 rounded-2xl bg-stone-100 dark:bg-white/5 cursor-pointer"><span className="flex items-center gap-2">{st.sound ? <Volume2 className="w-4 h-4" /> : <VolumeX className="w-4 h-4" />}Efectos de sonido</span>
+        <input type="checkbox" className="w-4 h-4 accent-emerald-600" checked={st.sound} onChange={e => set(s => ({ ...s, sound: e.target.checked }))} /></label>
+      <label className="flex items-center justify-between p-3 rounded-2xl bg-stone-100 dark:bg-white/5 cursor-pointer min-h-11"><span>Rellenar preguntas solo con Claude<span className="block text-xs text-stone-600 dark:text-slate-400">Cuando te quedan pocas sin jugar, añade más en segundo plano (llevan etiqueta «IA»)</span></span>
+        <input type="checkbox" className="w-4 h-4 accent-emerald-600" checked={st.autoFill !== false} onChange={e => set(s => ({ ...s, autoFill: e.target.checked }))} /></label>
+      <label className="flex items-center justify-between p-3 rounded-2xl bg-stone-100 dark:bg-white/5 cursor-pointer min-h-11"><span>Vibración al fallar o acertar</span>
+        <input type="checkbox" className="w-4 h-4 accent-emerald-600" checked={st.vibrate !== false} onChange={e => set(s => ({ ...s, vibrate: e.target.checked }))} /></label>
+    </section>
+    <OfflineCopy />
+    <section className="space-y-2">
+      <h3 className="font-display text-base font-bold">Alternativa: Gemini <span className="font-normal text-stone-600 dark:text-slate-400">(solo con el archivo descargado)</span></h3>
+      <p className="text-xs leading-relaxed text-amber-700 dark:text-amber-300">La clave se guarda solo en este navegador y nunca se envía a otros jugadores de una sala. Aun así, no compartas un archivo descargado ni la pantalla con la clave puesta: bórrala antes.</p>
+      <div className="flex gap-2"><input type="password" value={k} onChange={e => setK(e.target.value)} placeholder="API Key de Gemini" autoComplete="off" className="flex-1 min-w-0 h-11 px-3.5 rounded-2xl bg-white dark:bg-white/5 border border-stone-300 dark:border-white/10 font-mono text-base sm:text-sm" />
+        <button type="button" onClick={() => { set(s => ({ ...s, apiKey: k.trim() })); toast(k.trim() ? 'Clave guardada.' : 'Clave borrada.', 'ok'); }} className="h-11 px-4 rounded-2xl bg-slate-900 text-white dark:bg-white dark:text-slate-900 font-semibold">Guardar</button></div>
+    </section>
+    <section className="space-y-2 pt-2 border-t border-stone-200 dark:border-white/10">
+      {hiddenCount > 0 && <button type="button" onClick={() => { set(s => ({ ...s, hidden: {} })); toast('Preguntas ocultadas recuperadas.', 'ok'); }} className="w-full min-h-11 px-4 py-2 rounded-2xl border border-stone-300 dark:border-white/10 text-left font-semibold">Recuperar {hiddenCount} {hiddenCount === 1 ? 'pregunta ocultada' : 'preguntas ocultadas'}<span className="block text-xs font-normal text-stone-600 dark:text-slate-400">Las que marcaste con «No mostrar más esta pregunta» volverán a salir.</span></button>}
+      {aiCount > 0 && <button type="button" onClick={async () => { if (await confirm({ title: 'Borrar rondas de IA', msg: `Se eliminarán las ${aiCount} rondas generadas con IA.`, ok: 'Borrar', danger: true })) set(s => ({ ...s, ai: {} })); }} className="w-full h-11 rounded-2xl border border-stone-300 dark:border-white/10">Borrar {aiCount} rondas generadas con IA</button>}
+      <button type="button" onClick={async () => { if (await confirm({ title: 'Reiniciar todo', msg: 'Se borrarán jugadores, puntuaciones, rondas de IA y ajustes de este navegador.', ok: 'Reiniciar', danger: true })) { set(s => withSolo({ ...DEFAULT(), players: [], theme: s.theme })); toast('Todo reiniciado.'); } }} className="w-full h-11 rounded-2xl text-rose-600 hover:bg-rose-500/10 font-medium">Reiniciar todo</button>
+    </section>
+  </div>;
+}
+
+
+/* ¿son dos rondas demasiado parecidas para salir en la misma partida? */
+const FOLD = t => String(t || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+const STOPW = new Set('cual quien donde como cuando cuantos cuantas cuanto cuanta que para entre este esta estos estas sobre desde hasta tiene tenia nombre llama llamado conocido conocida pais ciudad mayor primer primera primero ultimo ultima tras durante mundo siglo veces cuantas'.split(' '));
+const words = t => new Set(FOLD(t).match(/[a-z0-9]+/g)?.filter(w => w.length > 4 && !STOPW.has(w)) || []);
+const answerOf = (gid, r) => gid === 'g1' ? FOLD(r.iso || r.country) : gid === 'g2' ? FOLD(r.o?.[r.a]?.[1] || r.o?.[r.a]?.[0]) : gid === 'g4' ? FOLD(r.o?.[r.a]).replace(/^(el|la|los|las|en) /, '').trim() : '';
+function tooClose(gid, a, b) {
+  const x = answerOf(gid, a); if (x && x === answerOf(gid, b)) return true;
+  if (gid === 'g1') return false;
+  const wa = words(a.q), wb = words(b.q); let k = 0; for (const w of wa) if (wb.has(w)) k++;
+  return k >= 2 || (k >= 1 && Math.min(wa.size, wb.size) <= 2);
+}
+/* =================== PARTIDA (juegos 1-4) =================== */
+function poolFilter(gid, st) {
+  let all = BASE[gid].concat(st.ai[gid] || []);
+  const tp = st.topicOnly?.[gid]; if (tp) { const only = all.filter(r => topicKey(r.topic) === topicKey(tp)); if (only.length) all = only; }
+  const hid = st.hidden?.[gid]; if (hid?.length) all = all.filter(r => !hid.includes(r.id));
+  if (st.review?.[gid]) { const mm = st.missed?.[gid] || []; const only = all.filter(r => mm.includes(r.id)); if (only.length) all = only; }
+  if (gid === 'g7' || gid === 'g8' || gid === 'g10') all = all.filter(c => inRegion(c, st.mapRegion || 'Mundo'));
+  if (gid === 'g4') {
+    if (st.triviaCat && st.triviaCat !== 'Mixto') all = all.filter(r => r.cat === st.triviaCat);
+    if (st.triviaDiff && st.triviaDiff !== 'Todas') all = all.filter(r => r.d === st.triviaDiff);
+  }
+  return all;
+}
+const RULES = {
+  g1: ['Un país, tres afirmaciones muy concretas. Dos son ciertas. Una es mentira.', '150 pts por acierto y hasta 50 más si respondes rápido.'],
+  g2: ['Una ley, una tradición o un suceso real. ¿En qué país ocurre?', '100 pts por acierto (150 en dificultad alta) y hasta 50 más por rapidez.'],
+  g3: ['Nadie sabe el número. Tú tampoco. Arrastra la regla hasta donde te diga el ojo.', 'La regla es logarítmica: cuenta cuántas VECES fallas. Clavarla da 1.000 pts; fallar ×10, cero.'],
+  g4: ['Cuatro opciones y el reloj corriendo: 20 s (media) o 25 s (difícil).', '100 pts por acierto (150 en difícil) y hasta 50 más si respondes rápido.'],
+  g7: ['Te digo un país y tú lo tocas en el mapa. Haz zoom con los dedos o la rueda.', 'Acertar el país da 150 pts (+50 por rapidez). Si fallas, sumas hasta 100 según lo cerca que hayas tocado.'],
+  g8: ['Una bandera y cuatro países del mismo continente. ¿De quién es?', '100 pts por acierto y hasta 50 más si respondes rápido.'],
+  g10: ['Te digo un país y eliges su capital entre cuatro opciones.', '100 pts por acierto y hasta 50 más si respondes rápido.'],
+  g11: ['Dos elementos del mismo tema (montañas, países, animales, planetas…). Toca el que tenga el valor mayor.', '100 pts por acierto y hasta 50 más si respondes rápido.'],
+};
+function GameHero({ gid, compact }) {
+  const meta = GAMES.find(g => g.id === gid); const P = POSTER[gid]; const Icon = meta.icon;
+  return <div className={`relative overflow-clip rounded-[32px] bg-gradient-to-br ${P.bg} text-white shadow-2xl ${P.glow} ${compact ? 'p-6' : 'p-7 sm:p-10'} grain`}>
+    <PosterArt id={gid} className="absolute -right-4 -bottom-4 w-[40%] sm:w-[44%] max-w-[360px] opacity-95 pointer-events-none" />
+    <div className="relative max-w-[62%] sm:max-w-[54%]">
+      <span className="inline-flex items-center gap-1.5 px-3 h-8 rounded-full bg-white/20 backdrop-blur text-xs font-bold uppercase tracking-[0.16em]"><Icon className="w-3.5 h-3.5" />{meta.sub}</span>
+      <h2 className="font-display mt-3 text-4xl sm:text-6xl font-extrabold tracking-tight leading-[0.95] drop-shadow-sm">{meta.title}</h2>
+      {!compact && <p className="mt-3 text-base sm:text-lg text-white/90 leading-snug">{RULES[gid]?.[0] || meta.blurb}</p>}
+    </div>
+  </div>;
+}
+/* Rellena solo el banco con Claude: cuando quedan pocas rondas de IA sin jugar, pide más en segundo plano */
+const AI_CAP = 300, AI_LOW = 12;
+function useAutoFill(gid, st, set, claude, ready) {
+  const busy = useRef(false); const wait = useRef(0);
+  const { toast } = useUI();
+  const topic = st.topicOnly?.[gid] || '';
+  const ai = st.ai[gid] || []; const seen = st.seen[gid] || [];
+  const aiLeft = ai.filter(r => !seen.includes(r.id) && topicKey(r.topic) === topicKey(topic)).length;
+  useEffect(() => {
+    if (!ready || !claude || st.autoFill === false || !['g1', 'g2', 'g3', 'g4'].includes(gid)) return;
+    if (seen.length === 0 || aiLeft >= AI_LOW || ai.length >= AI_CAP || busy.current || Date.now() < wait.current) return;
+    busy.current = true;
+    (async () => {
+      try {
+        const all = BASE[gid].concat(ai);
+        const stem = r => gid === 'g1' ? r.country : r.q.slice(0, 50);
+        const avoid = all.map(stem).sort(() => Math.random() - 0.5).slice(0, 150).join(' | ');
+        const raw = await claudeGenerate(claude, AI_PROMPTS[gid](topic, avoid, st.triviaCat, st.triviaDiff));
+        const key = r => r.q.toLowerCase().replace(/[^a-z0-9áéíóúñü]/g, '');
+        const known = new Set(gid === 'g1' ? [] : all.map(key));
+        const rounds = normalizeAI(gid, raw).filter(r => gid === 'g1' || !known.has(key(r))).map(r => topic ? { ...r, topic, ...(gid === 'g3' ? { cat: topic.charAt(0).toUpperCase() + topic.slice(1) } : {}) } : r);
+        if (rounds.length) { set(x => ({ ...x, ai: { ...x.ai, [gid]: [...(x.ai[gid] || []), ...rounds] } })); toast(`Claude ha añadido ${rounds.length} preguntas nuevas.`, 'ok'); }
+        else wait.current = Date.now() + 30000;
+      } catch (e) {
+        wait.current = Date.now() + 60000;
+        if (e && /permiso/.test(e.message || '')) set(x => ({ ...x, autoFill: false }));
+      }
+      busy.current = false;
+    })();
+  }, [ready, claude, gid, seen.length, aiLeft, st.autoFill, topic]);
+}
+function GameShell({ gid, st, set, onExit, claude }) {
+  const meta = GAMES.find(g => g.id === gid); const P = POSTER[gid];
+  const { toast } = useUI();
+  const pool = poolFilter(gid, st);
+  const unseen = pool.filter(r => !(st.seen[gid] || []).includes(r.id)).length;
+  const timed = !!st.timed[gid];
+  const [daily, setDaily] = useState(false);
+  const roundLen = daily ? 5 : (st.roundLen || 10);
+  const used = useRef(new Set());
+  const inRound = useRef([]);
+  const T = useTeam(st, set);
+  const [phase, setPhase] = useState('intro');
+  useAutoFill(gid, st, set, claude, phase === 'intro' || phase === 'done');
+  useEffect(() => {
+    if (phase !== 'done') return;
+    const t = new Date().toLocaleDateString('sv-SE'); const y = new Date(Date.now() - 864e5).toLocaleDateString('sv-SE');
+    set(s => { const last = s.streak?.last; let n = s.streak?.n || 0; if (last !== t) n = last === y ? n + 1 : 1;
+      return { ...s, streak: { last: t, n, best: Math.max(n, s.streak?.best || 0) }, ...(daily ? { dailyDone: { ...(s.dailyDone || {}), [gid]: t } } : {}) }; });
+  }, [phase]);
+  const [team, setTeamIds] = useState([]); const [turn, setTurn] = useState(0);
+  const [q, setQ] = useState(null); const [n, setN] = useState(0);
+  const [scores, setScores] = useState({}); const [hits, setHits] = useState({});
+  const [answered, setAnswered] = useState(false); const [handoff, setHandoff] = useState(false);
+  const players = team.map(id => st.players.find(p => p.id === id)).filter(Boolean);
+  const player = players[turn % Math.max(1, players.length)] || st.players[0];
+  const multi = players.length > 1;
+
+  const today = () => new Date().toLocaleDateString('sv-SE');
+  const hash = (t) => { let h = 2166136261; for (let i = 0; i < t.length; i++) { h ^= t.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; };
+  const dailyList = () => BASE[gid].slice().sort((x, y) => hash(today() + gid + x.id) - hash(today() + gid + y.id)).slice(0, 5);
+  const tier = r => gid === 'g4' ? ({ 'Fácil': 0, 'Media': 1, 'Difícil': 2 }[r.d] ?? 1) : (r.difficulty === 'Alta' ? 2 : 1);
+  const draw = (prev, idx = 0, tot = 1, d = daily) => {
+    if (!pool.length) return null;
+    if (d) { const r = dailyList()[idx % 5]; return r; }
+    const review = !!st.review?.[gid];
+    const seen = new Set(st.seen[gid] || []);
+    let cand = review ? pool.filter(r => !used.current.has(r.id) && (!prev || r.id !== prev.id)) : pool.filter(r => !seen.has(r.id) && (!prev || r.id !== prev.id)); let newSeen = st.seen[gid] || [];
+    if (!cand.length && review) { used.current = new Set(); cand = pool.filter(r => !prev || r.id !== prev.id); if (!cand.length) cand = pool; }
+    else if (!cand.length) { const ids = new Set(pool.map(r => r.id)); newSeen = newSeen.filter(i => !ids.has(i)); cand = pool.filter(r => !prev || r.id !== prev.id); toast('¡Has visto todas las rondas! El mazo se baraja de nuevo.'); }
+    if (!review && ['g1', 'g2', 'g4'].includes(gid)) {
+      const p = tot > 1 ? idx / (tot - 1) : 0.5;
+      const want = gid === 'g4' ? (p < 0.5 ? 1 : 2) : (p < 0.5 ? 1 : 2);
+      const near = cand.filter(r => tier(r) === want); if (near.length) cand = near;
+    }
+    if ((gid === 'g3' || gid === 'g2') && !st.review?.[gid]) {
+      // Ojímetro y ¿Dónde ocurre?: primero se elige categoría (peso √n) para que ninguna acapare la partida
+      const by = {}; for (const c of cand) (by[c.cat] = by[c.cat] || []).push(c);
+      const ks = Object.keys(by); const w = ks.map(k => Math.sqrt(by[k].length)); let t = Math.random() * w.reduce((a, b) => a + b, 0);
+      let k = ks[ks.length - 1]; for (let i = 0; i < ks.length; i++) { t -= w[i]; if (t <= 0) { k = ks[i]; break; } }
+      if (prev && ks.length > 1 && k === prev.cat && Math.random() < 0.7) { const o = ks.filter(x => x !== prev.cat); k = o[Math.floor(Math.random() * o.length)]; }
+      cand = by[k];
+    }
+    // que no salgan dos preguntas parecidas en la misma partida (mismo tema o misma respuesta)
+    if (idx === 0) inRound.current = [];
+    if (inRound.current.length) { const ok = cand.filter(c => !inRound.current.some(o => tooClose(gid, c, o))); if (ok.length) cand = ok; }
+    const r = cand[Math.floor(Math.random() * cand.length)];
+    inRound.current.push(r);
+    used.current.add(r.id);
+    if (!review) set(s => ({ ...s, seen: { ...s.seen, [gid]: [...newSeen, r.id] } }));
+    return r;
+  };
+  const begin = (ids, d = false) => {
+    used.current = new Set(); setDaily(d);
+    const r = draw(q, 0, (d ? 5 : roundLen) * (ids.length > 1 ? ids.length : 1), d); if (!r) { toast('No hay preguntas con esos filtros.'); return; }
+    setTeamIds(ids); setTurn(0); setN(0); setScores({}); setHits({}); setQ(r); setAnswered(false); setHandoff(ids.length > 1); setPhase('play'); window.scrollTo({ top: 0 });
+  };
+  const start = () => { if (!T.ok) { toast('Elige al menos dos jugadores, o juega solo.'); return; } T.remember(); begin(T.ids); };
+  const startDaily = () => { if (!T.ok) { toast('Elige al menos dos jugadores, o juega solo.'); return; } T.remember(); begin(T.ids, true); };
+  const onResult = (ok, pts) => {
+    setAnswered(true);
+    if (q && gid !== 'g11') set(s => { const m = new Set(s.missed?.[gid] || []); if (ok) m.delete(q.id); else m.add(q.id); return { ...s, missed: { ...(s.missed || {}), [gid]: [...m] } }; });
+    setScores(s => ({ ...s, [player.id]: Math.max(0, (s[player.id] || 0) + pts) }));
+    if (ok) setHits(h => ({ ...h, [player.id]: (h[player.id] || 0) + 1 }));
+  };
+  const total = roundLen * (multi ? players.length : 1);
+  const onNext = () => {
+    if (n + 1 >= total) { setPhase('done'); window.scrollTo({ top: 0, behavior: 'smooth' }); return; }
+    setTurn(t => t + 1); setN(n + 1); setQ(draw(q, n + 1, total)); setAnswered(false); if (multi) setHandoff(true); window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+  const back = <button type="button" onClick={onExit} className="mb-4 h-11 pl-2 pr-4 inline-flex items-center gap-1 rounded-2xl glass font-semibold text-sm hover:scale-[1.02] active:scale-95 transition" aria-label="Volver al inicio"><ChevronLeft className="w-5 h-5" />Inicio</button>;
+
+  if (phase === 'intro') return <div className="max-w-3xl mx-auto animate-rise">{back}
+    <GameHero gid={gid} />
+    <div className={`${card} mt-4 p-6 sm:p-8 space-y-6`}>
+      <div className="grid grid-cols-3 gap-2 text-center">
+        {[[pool.length, 'en total'], [unseen, 'sin jugar'], [roundLen, T.mode === 'grupo' ? 'por jugador' : 'por partida']].map(([v, l]) => <div key={l} className="p-3 rounded-2xl bg-stone-100 dark:bg-white/5"><div className="font-display text-3xl font-extrabold tabular-nums">{v}</div><div className="text-xs text-stone-600 dark:text-slate-400">{l}</div></div>)}
+      </div>
+      <p className="text-sm text-stone-600 dark:text-slate-300 flex gap-2"><Target className="w-4 h-4 mt-0.5 shrink-0" />{RULES[gid][1]}</p>
+      {['g1', 'g2', 'g3', 'g4', 'g8', 'g10'].includes(gid) && <div className="grid sm:grid-cols-2 gap-2">
+        <button type="button" onClick={startDaily} className="h-14 px-4 rounded-2xl border border-amber-400/60 bg-amber-400/10 text-left font-semibold flex items-center gap-3 hover:bg-amber-400/20 active:scale-[.98] transition"><Sparkles className="w-5 h-5 text-amber-500 shrink-0" /><span className="leading-tight">Reto del día<span className="block text-xs font-normal opacity-70">{st.dailyDone?.[gid] === today() ? '¡Hecho hoy! Puedes repetirlo' : '5 rondas, las mismas para todos'}</span></span></button>
+        {(st.missed?.[gid] || []).length > 0 && <button type="button" onClick={() => set(x => ({ ...x, review: { ...(x.review || {}), [gid]: !x.review?.[gid] } }))} className={`h-14 px-4 rounded-2xl border text-left font-semibold flex items-center gap-3 active:scale-[.98] transition ${st.review?.[gid] ? 'border-violet-500 bg-violet-500/15' : 'border-stone-300 dark:border-white/15 hover:bg-stone-100 dark:hover:bg-white/5'}`}><RotateCcw className="w-5 h-5 text-violet-500 shrink-0" /><span className="leading-tight">{st.review?.[gid] ? 'Repasando fallos' : 'Repasar fallos'}<span className="block text-xs font-normal opacity-70">{(st.missed[gid] || []).length} para repasar · {st.review?.[gid] ? 'toca para volver a todas' : 'toca para activar'}</span></span></button>}
+      </div>}
+      {gid === 'g4' && <div className="space-y-3">
+        <div><div className="text-xs font-bold uppercase tracking-[0.16em] opacity-60 mb-2">Categoría</div>
+          <div className="flex flex-wrap gap-2">{['Mixto', ...CATS].map(c => <button type="button" key={c} onClick={() => set(s => ({ ...s, triviaCat: c }))} className={`h-11 px-4 rounded-xl text-sm font-semibold border transition ${st.triviaCat === c ? 'bg-violet-600 border-violet-600 text-white' : 'border-stone-300 dark:border-white/15 hover:border-violet-400'}`}>{c === 'Mixto' ? '🎲 Mixto' : c}</button>)}</div></div>
+        <div><div className="text-xs font-bold uppercase tracking-[0.16em] opacity-60 mb-2">Dificultad</div>
+          <div className="flex flex-wrap gap-2">{['Todas', 'Fácil', 'Media', 'Difícil'].map(c => <button type="button" key={c} onClick={() => set(s => ({ ...s, triviaDiff: c }))} className={`h-11 px-4 rounded-xl text-sm font-semibold border transition ${st.triviaDiff === c ? 'bg-slate-900 border-slate-900 text-white dark:bg-white dark:text-slate-900' : 'border-stone-300 dark:border-white/15'}`}>{c}</button>)}</div></div>
+      </div>}
+      {gid === 'g1' && <div><div className="text-xs font-bold uppercase tracking-[0.16em] opacity-60 mb-2">Dificultad</div>
+        <div className="flex flex-wrap gap-2">{[[false, 'Normal'], [true, 'Difícil · país oculto']].map(([v, l]) => <button type="button" key={l} aria-pressed={!!st.dosHard === v} onClick={() => set(s => ({ ...s, dosHard: v }))} className={`min-h-11 px-4 rounded-xl text-sm font-semibold border transition ${!!st.dosHard === v ? 'bg-slate-900 border-slate-900 text-white dark:bg-white dark:text-slate-900' : 'border-stone-300 dark:border-white/15'}`}>{l}</button>)}</div>
+        {st.dosHard && <p className="text-xs text-stone-600 dark:text-slate-400 mt-2">No verás el nombre ni la bandera: solo el continente. Tendrás que deducir el país a partir de las tres afirmaciones.</p>}</div>}
+      {gid === 'g8' && <div><div className="text-xs font-bold uppercase tracking-[0.16em] opacity-60 mb-2">Dificultad</div>
+        <div className="flex flex-wrap gap-2">{[[false, 'Normal'], [true, 'Difícil · banderas parecidas']].map(([v, l]) => <button type="button" key={l} onClick={() => set(s => ({ ...s, flagHard: v }))} className={`min-h-11 px-4 rounded-xl text-sm font-semibold border transition ${!!st.flagHard === v ? 'bg-slate-900 border-slate-900 text-white dark:bg-white dark:text-slate-900' : 'border-stone-300 dark:border-white/15'}`}>{l}</button>)}</div></div>}
+      {(gid === 'g7' || gid === 'g8' || gid === 'g10') && <div><div className="text-xs font-bold uppercase tracking-[0.16em] opacity-60 mb-2">Región</div>
+        <div className="flex flex-wrap gap-2">{Object.keys(MAP_REGIONS).map(c => <button type="button" key={c} onClick={() => set(s => ({ ...s, mapRegion: c }))} className={`h-11 px-4 rounded-xl text-sm font-semibold border transition ${(st.mapRegion || 'Mundo') === c ? 'bg-sky-600 border-sky-600 text-white' : 'border-stone-300 dark:border-white/15 hover:border-sky-400'}`}>{c === 'Mundo' ? '🌍 Todo el mundo' : c}</button>)}</div></div>}
+      <WhoPlays st={st} set={set} {...T} />
+      <div className="flex items-center justify-between gap-3 p-3.5 rounded-2xl bg-stone-100 dark:bg-white/5">
+        <span className="text-sm font-semibold">Preguntas {T.mode === 'grupo' ? 'por jugador' : ''}</span>
+        <div className="flex gap-1">{[5, 10, 20].map(v => <button type="button" key={v} onClick={() => set(s => ({ ...s, roundLen: v }))} className={`h-11 w-11 rounded-xl font-bold ${roundLen === v ? 'bg-white dark:bg-white/15 shadow-sm' : 'text-stone-600 dark:text-slate-400'}`}>{v}</button>)}</div>
+      </div>
+      <div className="p-3.5 rounded-2xl bg-stone-100 dark:bg-white/5">
+        <div className="text-sm font-semibold flex items-center gap-1.5 mb-2"><Timer className="w-4 h-4" />Tiempo</div>
+        <div className="grid grid-cols-2 gap-1 p-1 rounded-2xl bg-stone-200/70 dark:bg-white/10">{[[false, 'Sin tiempo'], [true, 'Con tiempo']].map(([v, l]) => <button type="button" key={l} onClick={() => set(s => ({ ...s, timed: { ...s.timed, [gid]: v } }))} className={`h-11 rounded-xl font-bold text-sm transition ${timed === v ? 'bg-white dark:bg-white/20 shadow-sm' : 'text-stone-600 dark:text-slate-400'}`}>{l}</button>)}</div>
+        <p className="text-xs mt-2 opacity-70">{timed ? (gid === 'g3' ? '30 s por pregunta; al acabar el tiempo se bloquea tu marca.' : gid === 'g4' ? 'Reloj corriendo: fallar o agotar el tiempo resta 50 pts.' : gid === 'g8' ? '15 s por bandera; fallar o agotar el tiempo resta 50 pts.' : '20 s por pregunta; fallar o agotar el tiempo resta 50 pts.') : 'Sin presión: piensa lo que quieras. Los puntos por rapidez se mantienen.'}</p>
+      </div>
+      <button type="button" onClick={start} className={`w-full h-16 rounded-2xl bg-gradient-to-r ${P.bg} text-white font-display font-extrabold text-xl flex items-center justify-center gap-2 shadow-xl ${P.glow} hover:brightness-110 active:scale-[.98] transition`}><Play className="w-6 h-6 fill-current" />¡A jugar!</button>
+      {st.topicOnly?.[gid] && <div className="flex items-center gap-2 p-3 rounded-2xl bg-violet-500/10 text-violet-800 dark:text-violet-200 text-sm font-semibold"><Sparkles className="w-4 h-4 shrink-0" /><span className="flex-1 min-w-0">Jugando solo con el tema «{st.topicOnly[gid]}»</span>
+        <button type="button" onClick={() => set(s => { const o = { ...(s.topicOnly || {}) }; delete o[gid]; return { ...s, topicOnly: o }; })} className="h-9 px-3 rounded-xl bg-white/70 dark:bg-white/10 font-bold shrink-0">Volver a todos</button></div>}
+      {!['g7', 'g8', 'g10', 'g11'].includes(gid) && <AIPanel gid={gid} st={st} set={set} claude={claude} />}
+    </div></div>;
+
+  if (phase === 'done') {
+    const extra = Object.fromEntries(players.map(p => [p.id, gid === 'g3' ? (multi ? `${p.name}: ${fmt(scores[p.id] || 0)} de ${fmt(roundLen * 1000)}` : `de ${fmt(roundLen * 1000)} pts posibles`) : (multi ? `${p.name}: ${hits[p.id] || 0}/${roundLen}` : `${hits[p.id] || 0} de ${roundLen} aciertos`)]));
+    return <div className="max-w-2xl mx-auto">{back}
+      <Results gid={gid} players={players} scores={scores} extra={extra} solo={!multi} onAgain={() => begin(team)} onChange={() => setPhase('intro')} onExit={onExit} /></div>;
+  }
+  if (!q) return null;
+  const last = n + 1 >= total;
+  const nextP = multi ? players[(turn + 1) % players.length] : null;
+  const nextLabel = last ? 'Ver resultados' : nextP ? `Turno de ${nextP.name}` : 'Siguiente';
+  const props = { key: q.id + '-' + n, r: q, idx: multi ? Math.floor(n / players.length) : n, total: roundLen, timed, sound: st.sound, onResult, onNext, nextLabel, claude };
+  const round = multi ? Math.floor(n / players.length) + 1 : n + 1;
+  return <div className={`${gid === 'g7' ? 'max-w-5xl' : gid === 'g3' ? 'max-w-3xl' : 'max-w-2xl'} mx-auto`}>
+    <div className="flex items-center gap-2 mb-3">
+      <button type="button" onClick={onExit} className="h-11 w-11 grid place-items-center rounded-2xl glass active:scale-95 transition" aria-label="Salir al inicio" title="Salir (la puntuación se borra)"><X className="w-5 h-5" /></button>
+      <div className="flex-1 min-w-0 flex items-center gap-2.5 h-11 px-3 rounded-2xl glass">
+        <span className="text-sm font-bold truncate">{meta.title}</span>
+        <span className="ml-auto text-xs font-bold tabular-nums text-stone-600 dark:text-slate-400">{multi ? `Ronda ${round}/${roundLen}` : `${round}/${roundLen}`}</span>
+      </div>
+      {!multi && <span className="h-11 px-3 grid place-items-center rounded-2xl glass text-sm font-extrabold tabular-nums">{fmt(scores[player.id] || 0)} pts</span>}
+    </div>
+    {multi && <Scoreboard players={players} scores={scores} current={player.id} gid={gid} />}
+    {gid !== 'g3' && !handoff && <div className="flex gap-1 mb-4">{Array.from({ length: roundLen }, (_, i) => { const r0 = round - 1; return <span key={i} className={`h-1.5 flex-1 rounded-full transition ${i < r0 || (i === r0 && answered) ? `bg-gradient-to-r ${P.bg}` : i === r0 ? 'bg-stone-400/50' : 'bg-stone-300/50 dark:bg-white/10'}`} />; })}</div>}
+    {handoff ? <Handoff player={player} gid={gid} onReady={() => setHandoff(false)} label={`Ronda ${round} de ${roundLen}`} /> : <>
+      {gid === 'g1' && <RoundG1 {...props} hard={!!st.dosHard} />}
+      {gid === 'g2' && <RoundG2 {...props} />}
+      {gid === 'g3' && <RoundG3 {...props} />}
+      {gid === 'g4' && <RoundG4 {...props} />}
+      {gid === 'g7' && <RoundG7 {...props} region={st.mapRegion || 'Mundo'} />}
+      {gid === 'g8' && <RoundG8 {...props} hard={!!st.flagHard} />}
+      {gid === 'g10' && <RoundG10 {...props} />}
+      {gid === 'g11' && <RoundG11 {...props} pool={BASE.g11} />}
+    </>}
+    {answered && !handoff && q && ['g1', 'g2', 'g3', 'g4'].includes(gid) && <button type="button" onClick={() => { set(x => ({ ...x, hidden: { ...(x.hidden || {}), [gid]: [...(x.hidden?.[gid] || []), q.id] } })); toast('Pregunta ocultada. Puedes recuperarlas en Ajustes.'); }} className="mt-3 mx-auto flex min-h-11 px-4 items-center rounded-xl text-sm font-semibold text-stone-700 dark:text-slate-300 underline decoration-dotted underline-offset-4 hover:text-rose-700">No mostrar más esta pregunta</button>}
+  </div>;
+}
+
+/* =================== INICIO =================== */
+function Dashboard({ st, open }) {
+  const hour = new Date().getHours(); const hello = hour < 6 ? 'Buenas noches' : hour < 14 ? 'Buenos días' : hour < 21 ? 'Buenas tardes' : 'Buenas noches';
+  const friends = useRef(null);
+  return <div className="space-y-8">
+    <Portal st={st} open={open} />
+
+    <section id="modo-fiesta" ref={friends} className="relative overflow-clip rounded-[32px] p-7 sm:p-10 bg-white/80 dark:bg-white/[0.04] border border-stone-200/80 dark:border-white/10 scroll-mt-28">
+      <div className="absolute -right-20 -top-20 w-72 h-72 rounded-full bg-gradient-to-br from-emerald-400/30 to-fuchsia-500/20 blur-3xl pointer-events-none" />
+      <p className="relative text-sm font-bold uppercase tracking-[0.2em] text-emerald-700 dark:text-emerald-400">Modo fiesta</p>
+      <h2 className="relative font-display text-3xl sm:text-4xl font-extrabold tracking-tight mt-1">Cómo jugar con amigos</h2>
+      <div className="relative mt-6 grid sm:grid-cols-3 gap-4">
+        {[['1', 'Elige un juego', 'Al empezar, toca «Con amigos» y marca quién juega. Puedes añadir nombres nuevos en el momento.'],
+          ['2', 'Pasaos el móvil', 'Antes de cada turno aparece una pantalla con el nombre de quien juega, para que nadie vea la pregunta del otro.'],
+          ['3', 'Gana quien más sume', 'Un marcador en vivo enseña quién va primero. Al final, podio y revancha. Al salir, todo vuelve a cero.']].map(([n, t, d]) =>
+          <div key={n} className="p-5 rounded-2xl bg-stone-100/80 dark:bg-white/5">
+            <span className="font-display text-4xl font-extrabold bg-gradient-to-br from-emerald-500 to-fuchsia-500 bg-clip-text text-transparent">{n}</span>
+            <div className="font-bold text-lg mt-1">{t}</div><p className="text-sm text-stone-600 dark:text-slate-400 mt-1">{d}</p></div>)}
+      </div>
+    </section>
+  </div>;
+}
+
+/* =================== APP =================== */
+function Shell() {
+  const [st, setSt] = useState(() => withSolo(load()));
+  const set = useCallback((f) => setSt(s => withSolo(f(s))), []);
+  const [view, setView] = useState(() => { try { return /sala=[A-Za-z]{4}/.test(location.hash + location.search) ? 'online' : 'home'; } catch (e) { return 'home'; } });
+  const [modal, setModal] = useState(null);
+  const claude = useClaude();
+  useEffect(() => setBuzz(st.vibrate), [st.vibrate]);
+  useEffect(() => save(st), [st]);
+  const [sysDark, setSysDark] = useState(() => window.matchMedia?.('(prefers-color-scheme: dark)').matches);
+  useEffect(() => { const m = window.matchMedia?.('(prefers-color-scheme: dark)'); if (!m) return; const h = e => setSysDark(e.matches); m.addEventListener?.('change', h); return () => m.removeEventListener?.('change', h); }, []);
+  const dark = st.theme ? st.theme === 'dark' : sysDark;
+  useEffect(() => { document.documentElement.classList.toggle('dark', !!dark); document.documentElement.style.colorScheme = dark ? 'dark' : 'light'; }, [dark]);
+  const go = (v) => { if (/^g\d+$/.test(v)) set(s => ({ ...s, recent: [v, ...(s.recent || []).filter(x => x !== v)].slice(0, 4), opens: countOpen(s.opens, v) })); setView(v); window.scrollTo({ top: 0, behavior: 'smooth' }); };
+  const inGame = GAMES.some(g => g.id === view);
+
+  return <div className="min-h-dvh text-stone-900 dark:text-slate-100 bg-[#f5f3ef] dark:bg-[#07071a] transition-colors duration-300">
+    <div className="fixed inset-0 pointer-events-none mesh-bg" />
+    <header className="sticky top-0 z-40 pt-3 px-3">
+      <div className={`mx-auto h-16 px-3 flex items-center gap-1.5 rounded-[22px] glass-strong shadow-lg shadow-black/[0.04] ${view === 'home' ? 'max-w-7xl' : 'max-w-6xl'}`}>
+        <button type="button" onClick={() => go('home')} className="flex items-center gap-2.5 mr-auto min-h-11 min-w-11" aria-label="Inicio">
+          <Logo /><span className="font-display text-lg font-extrabold tracking-tight hidden sm:block">Geo&nbsp;&amp;&nbsp;Logic</span></button>
+        <button type="button" onClick={() => set(s => ({ ...s, sound: !s.sound }))} className="h-11 w-11 grid place-items-center rounded-xl hover:bg-black/5 dark:hover:bg-white/10 transition" aria-label={st.sound ? 'Silenciar' : 'Activar sonido'} title={st.sound ? 'Silenciar' : 'Activar sonido'}>{st.sound ? <Volume2 className="w-5 h-5" /> : <VolumeX className="w-5 h-5" />}</button>
+        <button type="button" onClick={() => setModal('settings')} className="h-11 px-3 rounded-xl hover:bg-black/5 dark:hover:bg-white/10 transition relative flex items-center gap-1.5 text-sm font-bold" aria-label="Ajustes y Claude" title="Ajustes y Claude">
+          <Settings2 className="w-5 h-5" /><span className="hidden md:inline">Ajustes</span>{claude && <span className="absolute top-2 left-7 w-2 h-2 rounded-full bg-violet-500 ring-2 ring-white dark:ring-slate-900" />}</button>
+        <button type="button" onClick={() => set(s => ({ ...s, theme: dark ? 'light' : 'dark' }))} className="h-11 w-11 grid place-items-center rounded-xl hover:bg-black/5 dark:hover:bg-white/10 transition" aria-label="Cambiar tema" title="Cambiar tema">
+          {dark ? <Sun className="w-5 h-5" /> : <Moon className="w-5 h-5" />}</button>
+      </div>
+    </header>
+    <main className={`relative mx-auto px-4 pt-6 sm:pt-8 pb-14 ${view === 'home' ? 'max-w-7xl' : 'max-w-6xl'}`}>
+      {view === 'home' && <Dashboard st={st} open={go} />}
+      {['g1', 'g2', 'g3', 'g4', 'g7', 'g8', 'g10', 'g11'].includes(view) && <GameShell key={view} gid={view} st={st} set={set} onExit={() => go('home')} claude={claude} />}
+      {view === 'g5' && <WordleGame st={st} set={set} onExit={() => go('home')} claude={claude} />}
+      {view === 'g12' && <CalculoGame st={st} set={set} onExit={() => go('home')} />}
+      {view === 'g13' && <Game2048 st={st} set={set} onExit={() => go('home')} />}
+      {view === 'g14' && <MemoriaGame st={st} set={set} onExit={() => go('home')} />}
+      {view === 'g15' && <AhorcadoGame st={st} set={set} onExit={() => go('home')} />}
+      {view === 'g16' && <CronologiaGame st={st} set={set} onExit={() => go('home')} />}
+      {view === 'g17' && <NonogramaGame st={st} set={set} onExit={() => go('home')} />}
+      {view === 'g18' && <BuscaminasGame st={st} set={set} onExit={() => go('home')} />}
+      {view === 'g19' && <SopaGame st={st} set={set} onExit={() => go('home')} />}
+      {view === 'g20' && <FronterasGame st={st} set={set} onExit={() => go('home')} />}
+      {view === 'g21' && <SolitarioGame st={st} set={set} onExit={() => go('home')} />}
+      {view === 'g6' && <SudokuGame st={st} set={set} onExit={() => go('home')} />}
+      {view === 'g9' && <MurdokuGame st={st} set={set} onExit={() => go('home')} />}
+      {view === 'online' && <OnlineHub st={st} set={set} onExit={() => go('home')} onTurns={() => { go('home'); setTimeout(() => document.getElementById('modo-fiesta')?.scrollIntoView({ behavior: 'smooth' }), 300); }} />}
+    </main>
+    {!inGame && <footer className="relative max-w-6xl mx-auto px-4 pb-10 text-xs text-stone-600 dark:text-slate-400 flex flex-wrap gap-x-4 gap-y-1 justify-between">
+      <span>Geo &amp; Logic · las puntuaciones solo duran lo que dura la partida.</span><span>Contenido revisado a mano; si ves un error, avisa.</span></footer>}
+    <Modal open={modal === 'settings'} onClose={() => setModal(null)} title="Ajustes" icon={<span className="h-9 w-9 grid place-items-center rounded-xl bg-violet-500/10 text-violet-600"><Settings2 className="w-5 h-5" /></span>}><SettingsPanel st={st} set={set} claude={claude} /></Modal>
+  </div>;
+}
+export default function App() { return <UIProvider><Shell /></UIProvider>; }

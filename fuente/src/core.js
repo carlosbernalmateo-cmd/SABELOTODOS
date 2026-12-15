@@ -1,0 +1,153 @@
+// Utilidades, puntuación, persistencia, sonido e IA
+export const KEY = 'geo-logic-hub:v1';
+export const uid = () => Math.random().toString(36).slice(2, 10);
+export const shuffle = (a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+export const fmt = (n, d = 0) => Number(n).toLocaleString('es-ES', { maximumFractionDigits: d, minimumFractionDigits: 0 });
+export const decimals = (step) => { const s = String(step); return s.includes('.') ? s.split('.')[1].length : 0; };
+export const initials = (n) => n.trim().split(/\s+/).slice(0, 2).map(w => w[0]?.toUpperCase() || '').join('') || '?';
+export const PLAYER_COLORS = ['#10b981', '#6366f1', '#f59e0b', '#8b5cf6', '#06b6d4', '#f43f5e', '#84cc16', '#ec4899', '#14b8a6', '#f97316', '#3b82f6', '#a855f7'];
+
+export const RANKS = [
+  { min: 0, name: 'Novato', icon: '🌱' },
+  { min: 2500, name: 'Explorador', icon: '🧭' },
+  { min: 8000, name: 'Erudito', icon: '📚' },
+  { min: 20000, name: 'Gran Maestro', icon: '👑' },
+];
+export const rankOf = (pts) => [...RANKS].reverse().find(r => pts >= r.min);
+export const nextRank = (pts) => RANKS.find(r => r.min > pts);
+
+// Ojímetro (escala logarítmica): lo que cuenta es cuántas VECES te equivocas
+export function timesOff(guess, real) { return Math.max(guess / real, real / guess); }
+export function estimateScore(guess, real) {
+  if (!(guess > 0)) return 0;
+  const f = timesOff(guess, real);
+  if (f <= 1.05) return 1000;
+  return Math.max(0, Math.round(1000 * Math.pow(Math.max(0, 1 - Math.log10(f)), 1.5)));
+}
+// Wordle: puntos según el intento en que se acierta
+export const wordleScore = (n) => n ? 100 + (7 - n) * 100 : 0;
+// Sudoku: base por nivel + bonus por tiempo − penalización por errores
+export function sudokuScore(level, secs, errors) {
+  const base = 200 + level * 100, target = 240 + level * 60;
+  return Math.max(50, base + Math.max(0, Math.round((target - secs) / 2)) - errors * 100);
+}
+// Las puntuaciones ya no se guardan: solo viven durante cada partida.
+export function recordResult() {}
+export function recordGame() {}
+
+/* ---------- persistencia ---------- */
+export const DEFAULT = () => {
+  const p = { id: uid(), name: 'Jugador 1', color: PLAYER_COLORS[0], streak: 0 };
+  return { v: 2, players: [p], activeId: p.id, seen: {}, ai: {}, theme: null, apiKey: '', rotate: false, timed: {}, sound: true, roundLen: 10, triviaCat: 'Mixto', triviaDiff: 'Todas' };
+};
+export function load() {
+  try {
+    const s = JSON.parse(localStorage.getItem(KEY));
+    if (s && s.players?.length) { const d = DEFAULT(); const o = { ...d, ...s, ai: s.ai || {}, seen: s.seen || {}, timed: s.timed || {}, v: 3 }; delete o.stats; delete o.wordleDist; delete o.sudokuBest; return o; }
+  } catch (e) { }
+  return DEFAULT();
+}
+export function save(s) { try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) { } }
+export const emptyStat = () => ({ points: 0, games: 0, answered: 0, correct: 0, bestStreak: 0 });
+export function statOf(stats, pid, gid) {
+  const g = stats[pid] || {};
+  if (gid) return { ...emptyStat(), ...(g[gid] || {}) };
+  return Object.values(g).reduce((a, s) => ({ points: a.points + (s.points || 0), games: a.games + (s.games || 0), answered: a.answered + (s.answered || 0), correct: a.correct + (s.correct || 0), bestStreak: Math.max(a.bestStreak, s.bestStreak || 0) }), emptyStat());
+}
+
+/* ---------- vibración (se puede desactivar en Ajustes) ---------- */
+let buzzOn = true;
+export const setBuzz = on => { buzzOn = on !== false; };
+export const buzz = p => { if (!buzzOn) return; try { navigator.vibrate?.(p); } catch (e) { } };
+
+/* ---------- sonido (WebAudio, sin archivos) ---------- */
+let ac = null;
+export function sfx(kind, on) {
+  if (!on) return;
+  try {
+    ac = ac || new (window.AudioContext || window.webkitAudioContext)();
+    const t = ac.currentTime;
+    const tone = (f, s, d, type = 'sine', v = 0.06) => { const o = ac.createOscillator(), g = ac.createGain(); o.type = type; o.frequency.setValueAtTime(f, t + s); g.gain.setValueAtTime(0, t + s); g.gain.linearRampToValueAtTime(v, t + s + 0.01); g.gain.exponentialRampToValueAtTime(0.0001, t + s + d); o.connect(g).connect(ac.destination); o.start(t + s); o.stop(t + s + d + 0.02); };
+    if (kind === 'ok') { tone(660, 0, 0.12); tone(880, 0.08, 0.18); }
+    else if (kind === 'great') { tone(660, 0, 0.1); tone(880, 0.07, 0.1); tone(1175, 0.14, 0.25); }
+    else if (kind === 'bad') { tone(220, 0, 0.22, 'triangle', 0.07); tone(165, 0.1, 0.25, 'triangle', 0.06); }
+    else if (kind === 'tick') tone(1200, 0, 0.04, 'square', 0.015);
+    else if (kind === 'end') { [523, 659, 784, 1047].forEach((f, i) => tone(f, i * 0.09, 0.22)); }
+  } catch (e) { }
+}
+
+/* ---------- generación con IA ---------- */
+const COMMON = 'Escribe en español de España. Todo debe ser real, documentado y verificable: nada de leyendas urbanas ni datos dudosos; si dudas de un dato, no lo uses. Devuelve SOLO un array JSON válido, sin texto antes ni después.';
+export const AI_PROMPTS = {
+  g1: (topic, avoid, _c, _d, n = 15) => `Genera ${n} rondas NUEVAS del juego "Dos verdades y una mentira" de GEOGRAFÍA AVANZADA${topic ? ` centradas en: ${topic}` : ''}.
+Dificultad ALTA: nada de tópicos turísticos. Datos geopolíticos, geográficos, demográficos, históricos o legales muy concretos (enclaves, fronteras inesperadas, husos horarios anómalos, capitales, récords).
+Cada ronda: un país soberano, dos afirmaciones VERDADERAS y una FALSA muy verosímil que se pueda refutar con un dato concreto. Varía la posición de la falsa. La mentira NO debe ser descartable por sentido común (nada de capitales de otro país ni errores absurdos): debe parecer tan cierta como las otras, por ejemplo un dato real pero atribuido al país vecino, una cifra cercana pero incorrecta, una fecha o pertenencia a organización equivocada. Ninguna afirmación debe delatar cuál es la falsa por su longitud o su tono.
+Formato de cada objeto: {"country":"País en español","iso":"código ISO 3166-1 alfa-2","continent":"continente","s":["afirmación","afirmación","afirmación"],"lie":0|1|2,"x":"explicación de 2-3 frases que corrige la mentira"}
+${COMMON}
+No repitas estos países: ${avoid}`,
+  g2: (topic, avoid, _c, _d, n = 15) => `Genera ${n} rondas NUEVAS del juego "¿Dónde ocurre esto?"${topic ? ` centradas en: ${topic}` : ''}: leyes vigentes insólitas, tradiciones locales poco conocidas o sucesos históricos insólitos. Dificultad media-alta, países variados (no siempre EE. UU. o Japón). El enunciado NO debe nombrar el país correcto, ni su gentilicio, su capital, su moneda o su lengua, ni dar pistas obvias que delaten la respuesta. 4 opciones de países plausibles (vecinos o parecidos), una correcta.
+Formato: {"cat":"Ley vigente"|"Tradición"|"Suceso histórico","difficulty":"Media"|"Alta","q":"enunciado","o":[["País","ISO2"],["País","ISO2"],["País","ISO2"],["País","ISO2"]],"a":0-3,"x":"explicación de 2-3 frases con el contexto"}
+${COMMON}
+No repitas estos temas: ${avoid}`,
+  g3: (topic, avoid, _c, _d, n = 15) => `Genera ${n} retos NUEVOS de estimación numérica tipo "Ojímetro"${topic ? ` sobre: ${topic}` : ' sobre países y el mundo (geografía, demografía, animales, espacio, construcciones, cuerpo humano)'}. Cada reto es una pregunta cuya respuesta es UN número positivo real y estable (cuánto mide, cuánto pesa, cuántos hay, a qué distancia…), que casi nadie sabe de memoria pero se puede razonar. Nada de años ni fechas ni cifras negativas.
+Formato: {"cat":"categoría corta","q":"pregunta que empieza por ¿Cuánto/¿Cuántos/¿Qué…","u":"unidad","a":valor real (número positivo),"x":"explicación de 1-2 frases con el contexto"}
+${COMMON}
+No repitas: ${avoid}`,
+  g4: (topic, avoid, cat, diff, n = 15) => `Genera ${n} preguntas NUEVAS de trivia${topic ? ` sobre: ${topic}` : ''}${cat && cat !== 'Mixto' ? ` de la categoría ${cat}` : ' repartidas entre Geografía, Historia, Ciencia, Arte y cultura y Curiosidades'}${diff && diff !== 'Todas' ? ` de dificultad ${diff}` : ' con dificultad variada (Fácil, Media, Difícil)'}. Cuatro opciones plausibles, una correcta.
+Formato: {"cat":"Geografía"|"Historia"|"Ciencia"|"Arte y cultura"|"Curiosidades","d":"Fácil"|"Media"|"Difícil","q":"pregunta","o":["opción","opción","opción","opción"],"a":0-3,"x":"explicación de 1-2 frases"}
+${COMMON}
+No repitas: ${avoid}`,
+};
+const num = (v) => typeof v === 'number' && isFinite(v);
+export function validRound(gid, r) {
+  if (!r || typeof r !== 'object') return false;
+  const str = (v) => typeof v === 'string' && v.trim().length > 0;
+  if (gid === 'g1') return str(r.country) && Array.isArray(r.s) && r.s.length === 3 && r.s.every(str) && [0, 1, 2].includes(r.lie) && str(r.x);
+  if (gid === 'g2') return str(r.q) && Array.isArray(r.o) && r.o.length === 4 && r.o.every(o => Array.isArray(o) && str(o[0])) && [0, 1, 2, 3].includes(r.a) && str(r.x);
+  if (gid === 'g3') return str(r.q) && num(r.a) && r.a > 0 && str(r.x);
+  if (gid === 'g4') return str(r.q) && Array.isArray(r.o) && r.o.length === 4 && r.o.every(str) && [0, 1, 2, 3].includes(r.a) && str(r.x);
+  return false;
+}
+export function normalizeAI(gid, arr) {
+  if (!Array.isArray(arr)) { if (arr && Array.isArray(arr.rounds)) arr = arr.rounds; else throw new Error('La respuesta no era una lista de rondas.'); }
+  const fold = t => String(t).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  const leaks = r => { if (gid !== 'g2') return false; const a = fold(r.o[r.a][0]), q = fold(r.q); return q.includes(a) || (a.length >= 6 && q.includes(a.slice(0, 5))); };
+  const ok = arr.filter(r => validRound(gid, r) && !leaks(r)).map(r => {
+    const o = { ...r, id: `ai-${gid}-${uid()}`, ai: true };
+    if (gid === 'g1') { o.iso = String(r.iso || '').toUpperCase(); o.difficulty = 'Alta'; o.continent = r.continent || ''; }
+    if (gid === 'g2') { o.o = r.o.map(x => [x[0], String(x[1] || '').toUpperCase()]); o.difficulty = r.difficulty === 'Alta' ? 'Alta' : 'Media'; o.cat = r.cat || 'Suceso'; }
+    if (gid === 'g3') { o.cat = r.cat || 'Reto'; o.u = r.u || ''; }
+    if (gid === 'g4') { o.d = ['Fácil', 'Media', 'Difícil'].includes(r.d) ? r.d : 'Media'; o.cat = ['Geografía', 'Historia', 'Ciencia', 'Arte y cultura', 'Curiosidades'].includes(r.cat) ? r.cat : 'Curiosidades'; }
+    return o;
+  });
+  if (!ok.length) throw new Error('No llegó ninguna ronda con el formato esperado. Prueba otra vez.');
+  return ok;
+}
+function parseJSONText(text) {
+  try { return JSON.parse(text); } catch (e) { }
+  const m = text.match(/\[[\s\S]*\]/); if (m) return JSON.parse(m[0]);
+  throw new Error('La respuesta no era JSON válido.');
+}
+export async function claudeGenerate(sample, prompt) {
+  try {
+    if (typeof sample.json === 'function') return await sample.json(prompt, { modelTier: 'default' });
+    const r = await sample(prompt, { modelTier: 'default' }); return parseJSONText(r.text);
+  } catch (e) {
+    if (e && e.code === 'not_granted') throw new Error('No has dado permiso para que la página use Claude. Vuelve a pulsar el botón y acepta el aviso.');
+    if (e && e.code === 'rate_limited') throw new Error('Claude está recibiendo demasiadas peticiones ahora mismo. Espera un minuto y vuelve a probar.');
+    throw new Error((e && e.message) || 'No se pudo generar con Claude.');
+  }
+}
+export async function geminiGenerate(apiKey, prompt) {
+  const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`;
+  const body = { contents: [{ role: 'user', parts: [{ text: prompt }] }], generationConfig: { responseMimeType: 'application/json', temperature: 0.9 } };
+  let res;
+  try { res = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) }); }
+  catch (e) { throw new Error('No se pudo conectar con Gemini: la página publicada en Claude no puede llamar a servicios externos. Usa Claude, o abre el archivo HTML descargado.'); }
+  if (!res.ok) { let m = ''; try { m = (await res.json()).error?.message || ''; } catch (e) { } throw new Error(`Gemini respondió ${res.status}. ${m}`); }
+  const j = await res.json();
+  return parseJSONText(j.candidates?.[0]?.content?.parts?.map(p => p.text).join('') || '');
+}
+
+/* temas guardados: misma clave aunque cambien mayúsculas o tildes */
+export const topicKey = t => String(t || '').trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\s+/g, ' ');

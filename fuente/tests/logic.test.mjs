@@ -1,0 +1,128 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { estimateScore, timesOff } from '../src/core.js';
+import { currentStreak, dailyStatus, countOpen, triedCount, dayKey } from '../src/progress.js';
+import { generate, logicSolve, solveLine, runs } from '../src/Nonograma.jsx';
+import { neighbors, plant } from '../src/Buscaminas.jsx';
+import { slide, canMove } from '../src/Game2048.jsx';
+import { deal, tryMove, fits } from '../src/Solitario.jsx';
+
+/* ---- Ojímetro: valores esperados calculados a mano ---- */
+test('Ojímetro: acierto exacto y dentro del 5% da 1000', () => {
+  assert.equal(estimateScore(100, 100), 1000);
+  assert.equal(estimateScore(104, 100), 1000);
+  assert.equal(estimateScore(100, 104), 1000);
+  assert.ok(estimateScore(110, 100) < 1000, 'un 10% de error ya no es 1000');
+  // 1.1x: 1000*(1-log10 1.1)^1.5 = 1000*0.9586^1.5 ≈ 939
+  assert.equal(estimateScore(110, 100), 939);
+});
+test('Ojímetro: error de 10x o más da 0; adivinar 0 o negativo da 0', () => {
+  assert.equal(estimateScore(1000, 100), 0);
+  assert.equal(estimateScore(1, 1e6), 0);
+  assert.equal(estimateScore(0, 100), 0);
+  assert.equal(estimateScore(-5, 100), 0);
+});
+test('Ojímetro: simétrico (el doble y la mitad puntúan igual) y monótono', () => {
+  assert.equal(estimateScore(200, 100), estimateScore(50, 100));
+  // 2x: 1000*(1-log10 2)^1.5 = 1000*0.6990^1.5 ≈ 584
+  assert.equal(estimateScore(200, 100), 584);
+  assert.ok(estimateScore(120, 100) > estimateScore(200, 100));
+  assert.ok(estimateScore(200, 100) > estimateScore(500, 100));
+  assert.equal(timesOff(25, 100), 4);
+});
+
+/* ---- Progreso ---- */
+const D = new Date('2026-12-14T12:00:00');
+test('Racha: vigente hoy o ayer, caducada si hay hueco', () => {
+  assert.equal(currentStreak({ streak: { last: '2026-12-14', n: 4 } }, D), 4);
+  assert.equal(currentStreak({ streak: { last: '2026-12-13', n: 4 } }, D), 4);
+  assert.equal(currentStreak({ streak: { last: '2026-12-12', n: 4 } }, D), 0);
+  assert.equal(currentStreak({}, D), 0);
+});
+test('Retos del día: solo cuentan los de hoy', () => {
+  const s = dailyStatus({ dailyDone: { g4: '2026-12-14', g3: '2026-12-13' } }, D);
+  assert.deepEqual(s.map(x => x.done), [true, false, false, false]);
+});
+test('Aperturas: se cuentan y los juegos probados son distintos', () => {
+  let o = {}; for (const id of ['g1', 'g2', 'g3', 'g4', 'g5']) o = countOpen(o, id); o = countOpen(o, 'g1');
+  assert.equal(o.g1, 2); assert.equal(triedCount({ opens: o }), 5);
+});
+test('dayKey tiene formato AAAA-MM-DD', () => assert.match(dayKey(D), /^\d{4}-\d\d-\d\d$/));
+
+/* ---- Nonogramas ---- */
+test('runs() cuenta bloques', () => {
+  assert.deepEqual(runs([1, 1, 0, 1]), [2, 1]); assert.deepEqual(runs([0, 0]), [0]); assert.deepEqual(runs([1, 1, 1]), [3]);
+});
+test('solveLine deduce casillas seguras y detecta contradicciones', () => {
+  assert.deepEqual(solveLine([5], Array(5).fill(0)), [1, 1, 1, 1, 1]);
+  assert.deepEqual(solveLine([3], Array(5).fill(0)), [0, 0, 1, 0, 0]);
+  assert.equal(solveLine([3], [2, 2, 2, 0, 0]), null);
+});
+for (const n of [5, 8, 10]) test(`generate(${n}): solución coherente con las pistas y resoluble solo con lógica`, () => {
+  for (let k = 0; k < 6; k++) {
+    const p = generate(n);
+    assert.deepEqual(p.rows, p.sol.map(r => runs(r)));
+    assert.deepEqual(p.cols, p.sol[0].map((_, c) => runs(p.sol.map(r => r[c]))));
+    const g = logicSolve(p.rows, p.cols);
+    assert.ok(g, 'el puzle debe poder resolverse por lógica (no caer en el dibujo de reserva)');
+    g.forEach((row, i) => row.forEach((v, j) => assert.equal(v === 1, p.sol[i][j] === 1)));
+  }
+});
+
+/* ---- Buscaminas ---- */
+test('neighbors: esquina 3, borde 5, centro 8', () => {
+  assert.equal(neighbors(0, 9, 9).length, 3); assert.equal(neighbors(4, 9, 9).length, 5); assert.equal(neighbors(40, 9, 9).length, 8);
+});
+test('plant: primer toque y vecinos sin mina, nº exacto de minas, números correctos', () => {
+  for (let k = 0; k < 40; k++) {
+    const L = { c: 9, r: 9, m: 10 }, safe = (k * 7) % 81;
+    const num = plant(L, safe);
+    assert.equal(num.filter(v => v === -1).length, 10);
+    for (const i of [safe, ...neighbors(safe, 9, 9)]) assert.notEqual(num[i], -1);
+    num.forEach((v, i) => { if (v !== -1) assert.equal(v, neighbors(i, 9, 9).filter(j => num[j] === -1).length); });
+  }
+});
+
+/* ---- 2048 ---- */
+const T = (r, c, v, id) => ({ id, r, c, v });
+const board = ts => ts.map(t => `${t.r},${t.c}=${t.v}`).sort();
+test('2048: [2,2,2,2] a la izquierda da [4,4] y suma 8', () => {
+  const r = slide([T(0, 0, 2, 1), T(0, 1, 2, 2), T(0, 2, 2, 3), T(0, 3, 2, 4)], 0);
+  assert.deepEqual(board(r.tiles.filter(t => !t.gone)), ['0,0=4', '0,1=4']); assert.equal(r.gained, 8); assert.ok(r.moved);
+});
+test('2048: no funde dos veces en un movimiento ([4,2,2] -> [4,4])', () => {
+  const r = slide([T(0, 0, 4, 1), T(0, 1, 2, 2), T(0, 2, 2, 3)], 0);
+  assert.deepEqual(board(r.tiles.filter(t => !t.gone)), ['0,0=4', '0,1=4']);
+});
+test('2048: [2,2,4] da [4,4], no [8]', () => {
+  const r = slide([T(0, 0, 2, 1), T(0, 1, 2, 2), T(0, 2, 4, 3)], 0);
+  assert.deepEqual(board(r.tiles.filter(t => !t.gone)), ['0,0=4', '0,1=4']); assert.equal(r.gained, 4);
+});
+test('2048: sin cambios => moved=false; tablero lleno sin parejas => canMove=false', () => {
+  assert.equal(slide([T(0, 0, 2, 1), T(0, 1, 4, 2)], 0).moved, false);
+  const full = []; let id = 0; for (let r = 0; r < 4; r++) for (let c = 0; c < 4; c++) full.push(T(r, c, (r + c) % 2 ? 2 : 4, id++));
+  assert.equal(canMove(full), false);
+  full[0].v = full[1].v; assert.equal(canMove(full), true);
+});
+
+/* ---- Solitario ---- */
+test('deal: 52 cartas únicas, columnas 1..7, solo la última boca arriba, stock 24', () => {
+  for (let k = 0; k < 20; k++) {
+    const g = deal(); const all = [...g.stock, ...g.tab.flat()];
+    assert.equal(all.length, 52); assert.equal(new Set(all.map(c => c.id)).size, 52);
+    assert.equal(g.stock.length, 24);
+    g.tab.forEach((col, i) => { assert.equal(col.length, i + 1); col.forEach((c, j) => assert.equal(c.up, j === col.length - 1)); });
+  }
+});
+test('reglas: negra sobre roja y valor inmediato; solo el Rey a columna vacía', () => {
+  const rojoSiete = { s: 1, r: 7, up: true }, negraSeis = { s: 0, r: 6 }, rojaSeis = { s: 2, r: 6 };
+  assert.equal(fits(negraSeis, rojoSiete), true); assert.equal(fits(rojaSeis, rojoSiete), false);
+  assert.equal(fits({ s: 0, r: 13 }, undefined), true); assert.equal(fits({ s: 0, r: 12 }, undefined), false);
+});
+test('tryMove: el As va a su base y un movimiento ilegal devuelve null', () => {
+  const g = { stock: [], waste: [{ id: 1, s: 0, r: 1, up: true }], found: [[], [], [], []], tab: [[], [], [], [], [], [], []], moves: 0 };
+  const n = tryMove(g, { from: 'w' }, { to: 'f' });
+  assert.equal(n.found[0].length, 1); assert.equal(n.waste.length, 0); assert.equal(g.waste.length, 1, 'no muta el estado anterior');
+  const g2 = { ...g, waste: [{ id: 2, s: 0, r: 5, up: true }] };
+  assert.equal(tryMove(g2, { from: 'w' }, { to: 'f' }), null);
+});

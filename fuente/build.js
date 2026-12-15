@@ -1,0 +1,23 @@
+const fs=require('fs'),{execSync}=require('child_process');
+// control de calidad de los bancos: si falla, no se construye nada
+try{execSync('node --no-warnings check-banks.mjs',{stdio:'inherit'})}catch(e){console.error('\nBuild detenido: corrige los errores del banco.');process.exit(1)}
+// bancos de preguntas: se vuelcan como JSON (bloques <script type="application/json">) y se leen al usarlos
+const banks=JSON.parse(execSync('node --no-warnings -e "import(\'./src/banks.js\').then(m=>process.stdout.write(JSON.stringify(m.QBANK)))"',{maxBuffer:1<<28}).toString());
+const QCOUNT=Object.fromEntries(Object.entries(banks).map(([g,r])=>[g,r.length]));
+const lazyBanks={name:'lazy-banks',setup(b){b.onResolve({filter:/\/banks\.js$/},a=>({path:'lazy-banks',namespace:'lb'}));
+  b.onLoad({filter:/.*/,namespace:'lb'},()=>({loader:'js',contents:`const C={};export const QCOUNT=${JSON.stringify(QCOUNT)};export const QBANK={};
+for(const g of Object.keys(QCOUNT))Object.defineProperty(QBANK,g,{enumerable:true,get(){return C[g]||(C[g]=JSON.parse(document.getElementById('qb-'+g).textContent))}});`}))}};
+const bankTags=Object.entries(banks).map(([g,r])=>`<script type="application/json" id="qb-${g}">${JSON.stringify(r).replace(/</g,'\\u003c')}</script>`).join('');
+(async()=>{await require('esbuild').build({entryPoints:['src/main.jsx'],plugins:[lazyBanks],bundle:true,minify:!process.env.NOMIN,outfile:'dist/app.js',loader:{'.js':'jsx'},jsx:'automatic',define:{'process.env.NODE_ENV':'"production"'},external:['*.css']});
+execSync('npx tailwindcss -i src/styles.css -o dist/app.css --minify',{stdio:'pipe'});
+const flagsZ=require('zlib').deflateSync(Buffer.from(JSON.stringify(JSON.parse(fs.readFileSync('/home/claude/build/flags.json','utf8')))),{level:9}).toString('base64');
+const esc=s=>s.replace(/<\/script/gi,'<\\/script');
+const html=`<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#070b16"><meta name="description" content="Minijuegos de geografía, cultura y lógica con ranking y multijugador local."><title>Geo &amp; Logic Hub</title>
+<script>try{performance.mark('html-start')}catch(e){}</script>
+<script>try{var t=JSON.parse(localStorage.getItem('geo-logic-hub:v1')||'{}').theme;if(t?t==='dark':matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.classList.add('dark')}catch(e){}</script>
+<style>${fs.readFileSync('dist/app.css','utf8')}</style><script>try{performance.mark('css-done')}catch(e){}</script></head><body><div id="root"></div>
+${bankTags}
+<script>window.__FLAGSZ="${flagsZ}";</script>
+<script>${esc(fs.readFileSync('dist/app.js','utf8'))}</script></body></html>`;
+fs.writeFileSync('dist/geo-logic-hub.html',html);console.log('OK',(html.length/1048576).toFixed(2),'MB');
+})().catch(e=>{console.error(e);process.exit(1)});
