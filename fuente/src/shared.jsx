@@ -171,3 +171,12 @@ export function AIPanel({ gid, st, set, claude }) {
   </div>;
 }
 export const AiTag = () => <span className="text-[10px] font-bold px-1.5 py-0.5 rounded bg-violet-500/15 text-violet-600 dark:text-violet-400">IA</span>;
+
+/* Selector de opciones común a la partida online y a la offline (opciones: valor o [valor, etiqueta]) */
+export function Pick({ label, opts, val, on, wrap, tone = 'emerald' }) {
+  const act = tone === 'violet' ? 'bg-violet-600 border-violet-600' : 'bg-emerald-700 border-emerald-600';
+  return <div><div className="text-xs font-bold uppercase tracking-[0.16em] opacity-60 mb-2">{label}</div>
+    <div className={`flex gap-2 ${wrap ? 'flex-wrap' : ''}`}>{opts.map(o => { const [v, l] = Array.isArray(o) ? o : [o, o];
+      return <button type="button" key={String(v)} disabled={!on} aria-pressed={val === v} onClick={() => on?.(v)}
+        className={`${wrap ? 'px-4' : 'flex-1'} min-h-11 rounded-xl font-bold border transition ${val === v ? act + ' text-white' : 'border-stone-300 dark:border-white/15 hover:border-emerald-500'} ${!on ? 'opacity-60' : ''}`}>{l}</button>; })}</div></div>;
+}

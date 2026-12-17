@@ -1,7 +1,8 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import qrcode from 'qrcode-generator';
 import { Users, Wifi, WifiOff, Loader2, Copy, Share2, QrCode, Crown, Check, X, Play, RotateCcw, Home, Timer, LogOut, ChevronRight, Sparkles } from 'lucide-react';
-import { BASE, GAMES } from './shared.jsx';
+import { BASE, GAMES, Pick } from './shared.jsx';
+import { CATS } from './data4.js';
 import { POSTER } from './art.jsx';
 import { COUNTRIES } from './world.js';
 import { Flag, Burst, useUI } from './ui.jsx';
@@ -80,11 +81,14 @@ function buildRound(g, r) {
   return { id: r.id, g, p, f, big, o: order.map(i => o[i]), a: order.indexOf(a), x, cat, ai: !!r.ai };
 }
 function makeDeck(g, n, st, set) {
-  const pool = BASE[g].concat(st.ai[g] || []);
+  const all = BASE[g].concat(st.ai[g] || []);
+  let pool = all; // Trivia: categoría y dificultad que haya elegido el anfitrión
+  if (g === 'g4') { if (st.triviaCat && st.triviaCat !== 'Mixto') pool = pool.filter(r => r.cat === st.triviaCat); if (st.triviaDiff && st.triviaDiff !== 'Todas') pool = pool.filter(r => r.d === st.triviaDiff); }
   const seen = new Set(st.seen?.[g] || []);
   let fresh = shuffle(pool.filter(r => !seen.has(r.id)));
   if (fresh.length < n) { fresh = fresh.concat(shuffle(pool.filter(r => seen.has(r.id))).slice(0, n - fresh.length)); }
-  const deck = fresh.slice(0, n);
+  let deck = fresh.slice(0, n);
+  if (deck.length < n) { const have = new Set(deck.map(r => r.id)); deck = deck.concat(shuffle(all.filter(r => !have.has(r.id))).slice(0, n - deck.length)); } // pocas con ese filtro: se completa con otras
   const ids = deck.map(r => r.id);
   set(s => { const prev = (s.seen?.[g] || []).filter(id => !ids.includes(id)); const all = prev.concat(ids); return { ...s, seen: { ...s.seen, [g]: all.length >= pool.length ? ids : all } }; });
   return deck.map(r => buildRound(g, r));
@@ -373,7 +377,7 @@ function Room({ st, set, code, pid, R, players, me, hostP, amHost, gs: remoteGs,
       {gs && (gs.ph === 'q' || gs.ph === 'rev') && <div className="h-11 px-3 rounded-xl glass flex items-center font-bold text-sm tabular-nums">{gs.r + 1}/{gs.n}</div>}
     </div>
     {!gs ? <div className="py-20 text-center opacity-70"><Loader2 className="w-8 h-8 mx-auto animate-spin" /><div className="mt-3 font-semibold">Esperando al anfitrión…</div></div>
-      : gs.ph === 'lobby' ? <Lobby code={code} link={link} gs={gs} amHost={amHost} hostP={hostP} roster={roster} onSet={(p) => publish({ ...hgsRef.current, ...p })} onStart={() => start()} onShare={share} onCopy={copy} />
+      : gs.ph === 'lobby' ? <Lobby st={st} set={set} code={code} link={link} gs={gs} amHost={amHost} hostP={hostP} roster={roster} onSet={(p) => publish({ ...hgsRef.current, ...p })} onStart={() => start()} onShare={share} onCopy={copy} />
       : gs.ph === 'end' ? <Podium gs={gs} roster={roster} pid={pid} amHost={amHost} onAgain={() => start(hgsRef.current.g, hgsRef.current.n, hgsRef.current.tl)} onLobby={() => publish({ ...hgsRef.current, ph: 'lobby', r: 0, res: {} })} />
       : <Question gs={gs} roster={roster} me={me} myAns={myAns} left={left} answer={answer} amHost={amHost} pid={pid} onNext={advance} onReveal={reveal} />}
     {gs && gs.ph !== 'lobby' && <div className="mt-4 flex justify-center gap-1.5">{REACTS.map(e => <button type="button" key={e} onClick={() => react(e)} aria-label={`Reaccionar ${e}`} className="h-11 w-11 grid place-items-center rounded-full glass text-xl active:scale-90 transition">{e}</button>)}</div>}
@@ -388,7 +392,7 @@ function QR({ text }) {
   return <div className="w-40 h-40 bg-white rounded-2xl p-2 shadow-inner [&>svg]:w-full [&>svg]:h-full" dangerouslySetInnerHTML={{ __html: svg }} />;
 }
 
-function Lobby({ code, link, gs, amHost, hostP, roster, onSet, onStart, onShare, onCopy }) {
+function Lobby({ st, set, code, link, gs, amHost, hostP, roster, onSet, onStart, onShare, onCopy }) {
   const [showQR, setShowQR] = useState(false);
   return <div className="space-y-4 animate-rise">
     <div className="rounded-[28px] bg-gradient-to-br from-slate-900 via-indigo-950 to-black text-white p-6 sm:p-8 shadow-2xl text-center relative overflow-clip">
@@ -414,16 +418,17 @@ function Lobby({ code, link, gs, amHost, hostP, roster, onSet, onStart, onShare,
       <div className="grid grid-cols-2 gap-2">{ONLINE_GAMES.map(id => { const g = GAMES.find(x => x.id === id); const Icon = g.icon; const on = gs.g === id;
         return <button type="button" key={id} disabled={!amHost} onClick={() => onSet({ g: id })} className={`relative overflow-clip min-h-[72px] p-3 rounded-2xl text-left text-white bg-gradient-to-br ${POSTER[id].bg} transition ${on ? 'ring-4 ring-offset-2 ring-emerald-400 ring-offset-white dark:ring-offset-slate-900' : 'opacity-60'} ${amHost ? 'hover:opacity-100' : ''}`}>
           <Icon className="w-5 h-5" /><div className="font-display font-extrabold text-lg leading-tight mt-1">{g.title}</div></button>; })}</div>
-      <Pick label="Rondas" opts={ROUNDS} val={gs.n} on={amHost ? n => onSet({ n }) : null} />
-      <Pick label="Tiempo por pregunta (∞ = sin tiempo)" opts={TIMES} val={gs.tl} on={amHost ? tl => onSet({ tl }) : null} />
+      <Pick label="Preguntas" opts={ROUNDS} val={gs.n} on={amHost ? n => onSet({ n }) : null} />
+      <Pick label="Tiempo por pregunta" opts={TIMES.map(t => [t, t === 0 ? 'Sin tiempo' : `${t} s`])} val={gs.tl} on={amHost ? tl => onSet({ tl }) : null} />
+      {gs.g === 'g4' && (amHost ? <>
+        <Pick wrap label="Categoría" opts={['Mixto', ...CATS].map(c => [c, c === 'Mixto' ? '🎲 Mixto' : c])} val={st.triviaCat || 'Mixto'} on={c => set(x => ({ ...x, triviaCat: c }))} />
+        <Pick wrap label="Dificultad" opts={['Todas', 'Fácil', 'Media', 'Difícil']} val={st.triviaDiff || 'Todas'} on={c => set(x => ({ ...x, triviaDiff: c }))} />
+      </> : <p className="text-xs opacity-60">La categoría y la dificultad las elige el anfitrión.</p>)}
+      <p className="text-sm font-semibold opacity-80 text-center">{gs.n} preguntas · {gs.tl ? `${gs.tl} s por pregunta` : 'sin tiempo'}{gs.g === 'g4' && amHost ? ` · ${st.triviaCat && st.triviaCat !== 'Mixto' ? st.triviaCat : 'todas las categorías'}${st.triviaDiff && st.triviaDiff !== 'Todas' ? ' · ' + st.triviaDiff : ''}` : ''}</p>
       {amHost ? <button type="button" onClick={onStart} className="w-full h-14 rounded-2xl bg-stone-900 dark:bg-white dark:text-stone-900 text-white font-display text-xl font-extrabold flex items-center justify-center gap-2 hover:scale-[1.01] active:scale-[.99] transition"><Play className="w-5 h-5 fill-current" />Empezar</button>
         : <div className="h-14 rounded-2xl bg-stone-100 dark:bg-white/5 grid place-items-center font-semibold opacity-70">Esperando a que {hostP?.nm || 'el anfitrión'} empiece…</div>}
     </div>
   </div>;
-}
-function Pick({ label, opts, val, on }) {
-  return <div><div className="text-xs font-bold uppercase tracking-[0.16em] opacity-60 mb-2">{label}</div>
-    <div className="flex gap-2">{opts.map(o => <button type="button" key={o} disabled={!on} onClick={() => on?.(o)} className={`flex-1 h-11 rounded-xl font-bold border transition ${val === o ? 'bg-emerald-700 border-emerald-600 text-white' : 'border-stone-300 dark:border-white/15 disabled:opacity-50'}`}>{o === 0 ? '∞' : o}</button>)}</div></div>;
 }
 
 const TILE = ['from-rose-500 to-red-600', 'from-sky-500 to-blue-600', 'from-amber-400 to-orange-500', 'from-emerald-500 to-green-600'];

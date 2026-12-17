@@ -69,10 +69,10 @@ with sync_playwright() as p:
     check(all('Cris' in body(x) and 'Beto' in body(x) and 'Ana' in body(x) for x in (A, B, C)), 'los 3 se ven en la sala de espera')
     check(host_of(code) == uid(A), 'el anfitrión es quien creó la sala')
     check(C.locator('text=Empezar').count() == 0, 'C (no anfitrión) no puede empezar')
-    A.get_by_text('Rondas', exact=True).locator('xpath=..').get_by_role('button', name='5', exact=True).click()
-    A.get_by_text('Tiempo por pregunta', exact=False).locator('xpath=..').get_by_role('button', name='10', exact=True).click()
+    A.get_by_text('Preguntas', exact=True).locator('xpath=..').get_by_role('button', name='5', exact=True).click()
+    A.get_by_text('Tiempo por pregunta', exact=False).locator('xpath=..').get_by_role('button', name='10 s', exact=True).click()
     time.sleep(0.6); check(gs_of(code).get('n') == 5 and gs_of(code).get('tl') == 10, 'los ajustes del anfitrión se sincronizan (5 rondas, 10 s)')
-    check('5' in re.findall(r'\d+', body(C).split('RONDAS')[1][:20]) , 'C ve los ajustes')
+    check('5' in re.findall(r'\d+', body(C).split('PREGUNTAS')[1][:20]) , 'C ve los ajustes')
 
     print('2) sincronización de preguntas y temporizador (C con el reloj adelantado 30 s)')
     A.get_by_role('button', name='Empezar').click()

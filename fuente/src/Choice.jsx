@@ -40,8 +40,8 @@ function TimeBar({ frac, danger, className }) {
 const deepPromptFor = (qText, x) => `Eres un divulgador riguroso. En español de España y en 4 a 6 frases, amplía el contexto de esta pregunta de un juego de cultura general con datos interesantes y verificables. Si algún dato es discutido o ha podido cambiar, dilo claramente. No uses markdown.\n${qText}\nExplicación breve del juego: ${x}`;
 
 /* =========== JUEGO 1 · Dos verdades y una mentira — estilo «dossier» =========== */
-export function RoundG1({ r, timed, sound, onResult, onNext, nextLabel, claude, hard }) {
-  const limit = timed ? 20 : 0;
+export function RoundG1({ tlim, r, timed, sound, onResult, onNext, nextLabel, claude, hard }) {
+  const limit = tlim !== undefined ? tlim : timed ? 20 : 0;
   const c = useChoice({ r, n: 3, correct: r.lie, limit, timed, sound, onResult });
   const done = c.answer !== null; const frac = limit ? Math.max(0, 1 - c.elapsed / limit) : Math.max(0, 1 - c.elapsed / SPEED_WINDOW);
   const hide = hard && !done;
@@ -82,8 +82,8 @@ export function RoundG1({ r, timed, sound, onResult, onNext, nextLabel, claude, 
 }
 
 /* =========== JUEGO 2 · ¿Dónde ocurre esto? — estilo «recorte de periódico» =========== */
-export function RoundG2({ r, timed, sound, onResult, onNext, nextLabel, claude, idx }) {
-  const limit = timed ? 20 : 0;
+export function RoundG2({ tlim, r, timed, sound, onResult, onNext, nextLabel, claude, idx }) {
+  const limit = tlim !== undefined ? tlim : timed ? 20 : 0;
   const c = useChoice({ r, n: 4, correct: r.a, limit, timed, sound, onResult });
   const done = c.answer !== null; const frac = limit ? Math.max(0, 1 - c.elapsed / limit) : Math.max(0, 1 - c.elapsed / SPEED_WINDOW);
   const num = String(r.id).replace(/\D/g, '').slice(-3).padStart(3, '0');
@@ -121,10 +121,10 @@ const TILE = [
   { c: 'bg-amber-400 hover:brightness-105 text-amber-950', I: Circle },
   { c: 'bg-emerald-700 hover:brightness-110 text-white', I: Square },
 ];
-export function RoundG4({ r, timed, sound, onResult, onNext, nextLabel, claude }) {
-  const limit = TRIVIA_TIME[r.d] || 20;
+export function RoundG4({ tlim, r, timed, sound, onResult, onNext, nextLabel, claude }) {
+  const limit = tlim !== undefined ? tlim : TRIVIA_TIME[r.d] || 20;
   const c = useChoice({ r, n: 4, correct: r.a, limit, timed, sound, onResult });
-  const done = c.answer !== null; const left = Math.max(0, limit - c.elapsed); const frac = left / limit;
+  const done = c.answer !== null; const left = limit ? Math.max(0, limit - c.elapsed) : 0; const frac = limit ? left / limit : 1;
   const R = 26, C = 2 * Math.PI * R;
   useEffect(() => { if (!done && left <= 5 && left > 0 && Math.abs(left - Math.round(left)) < 0.06) sfx('tick', sound); });
   return <div className={`relative ${c.shake ? 'animate-shake' : ''}`}>
@@ -191,7 +191,7 @@ export const LOOKALIKES = [
   ['MR', 'PK', 'KM', 'DZ', 'TN', 'TR'], ['BF', 'TG', 'SO'], ['PA', 'CL', 'CZ'], ['PY', 'AM', 'NL'], ['UY', 'AR', 'GR', 'HN', 'NI', 'SV'],
   ['GB', 'AU', 'NZ'], ['SS', 'KE', 'AF', 'JO', 'PS'], ['LY', 'AE', 'KW', 'SD', 'OM'], ['MV', 'LB', 'LA'],
 ];
-export function RoundG8({ r, timed, sound, hard, onResult, onNext, nextLabel, claude }) {
+export function RoundG8({ tlim, r, timed, sound, hard, onResult, onNext, nextLabel, claude }) {
   const opts = useMemo(() => {
     if (hard) {
       const mates = new Set(); LOOKALIKES.forEach(g => { if (g.includes(r.c)) g.forEach(x => x !== r.c && mates.add(x)); });
@@ -207,7 +207,7 @@ export function RoundG8({ r, timed, sound, hard, onResult, onNext, nextLabel, cl
     const picks = same.slice(0, 3); while (picks.length < 3) picks.push(other[picks.length]);
     return [r, ...picks].map(c => ({ c: c.c, es: c.es }));
   }, [r.id, hard]);
-  const limit = timed ? 15 : 0;
+  const limit = tlim !== undefined ? tlim : timed ? 15 : 0;
   const c = useChoice({ r, n: 4, correct: 0, limit, timed, sound, onResult });
   const done = c.answer !== null; const frac = limit ? Math.max(0, 1 - c.elapsed / limit) : Math.max(0, 1 - c.elapsed / SPEED_WINDOW);
   return <div className={`relative ${c.shake ? 'animate-shake' : ''}`}>
@@ -236,7 +236,7 @@ export function RoundG8({ r, timed, sound, hard, onResult, onNext, nextLabel, cl
 }
 
 /* ---------- Capitales ---------- */
-export function RoundG10({ r, timed, sound, onResult, onNext, nextLabel, claude }) {
+export function RoundG10({ tlim, r, timed, sound, onResult, onNext, nextLabel, claude }) {
   const opts = useMemo(() => {
     const ok = c => c.c !== r.c && c.cap && c.cap !== r.cap;
     const same = shuffle(ALL_C.filter(c => ok(c) && c.reg[0] === r.reg[0]));
@@ -244,7 +244,7 @@ export function RoundG10({ r, timed, sound, onResult, onNext, nextLabel, claude 
     const picks = same.slice(0, 3); while (picks.length < 3) picks.push(other[picks.length]);
     return [r, ...picks].map(c => ({ c: c.c, es: c.cap }));
   }, [r.id]);
-  const limit = timed ? 15 : 0;
+  const limit = tlim !== undefined ? tlim : timed ? 15 : 0;
   const c = useChoice({ r, n: 4, correct: 0, limit, timed, sound, onResult });
   const done = c.answer !== null; const frac = limit ? Math.max(0, 1 - c.elapsed / limit) : 0;
   return <div className={`relative ${c.shake ? 'animate-shake' : ''}`}>
@@ -272,7 +272,7 @@ export function RoundG10({ r, timed, sound, onResult, onNext, nextLabel, claude 
 }
 
 /* ---------- Mayor o menor ---------- */
-export function RoundG11({ r, timed, sound, onResult, onNext, nextLabel, claude, pool }) {
+export function RoundG11({ tlim, r, timed, sound, onResult, onNext, nextLabel, claude, pool }) {
   const p = useMemo(() => {
     const ratio = o => Math.max(o.a, r.a) / Math.min(o.a, r.a);
     const all = pool.filter(o => o.id !== r.id && o.g === r.g && ratio(o) >= 1.3 && ratio(o) <= 100);
@@ -280,7 +280,7 @@ export function RoundG11({ r, timed, sound, onResult, onNext, nextLabel, claude,
     return c[Math.floor(Math.random() * c.length)] || pool.find(o => o.id !== r.id && o.g === r.g);
   }, [r.id]);
   const items = [r, p];
-  const limit = timed ? 15 : 0;
+  const limit = tlim !== undefined ? tlim : timed ? 15 : 0;
   const win = r.a > p.a ? 0 : 1;
   const c = useChoice({ r, n: 2, correct: win, limit, timed, sound, onResult });
   const done = c.answer !== null; const frac = limit ? Math.max(0, 1 - c.elapsed / limit) : 0;

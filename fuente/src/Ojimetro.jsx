@@ -119,7 +119,7 @@ function Ruler({ lv, setLv, minL, maxL, ppd, done, guessL, realL, realLabel, dra
 /* Ronda completa del Ojímetro */
 const REDUCED = () => typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
 const REACT = [[1000, 'flip', '¡CLAVADO!'], [800, 'hop', '¡Casi!'], [500, 'hop', 'Nada mal'], [250, 'shrug', 'Mmm…'], [0, 'faint', '¡Ouch!']];
-export function RoundG3({ r, idx, total, sound, onResult, onNext, nextLabel, claude, timed }) {
+export function RoundG3({ tlim, r, idx, total, sound, onResult, onNext, nextLabel, claude, timed }) {
   const L = Math.log10(r.a);
   const { minL, maxL, startL } = useMemo(() => {
     // como en Ojímetro: la regla siempre empieza en 1 y abarca de sobra el valor real
@@ -142,7 +142,7 @@ export function RoundG3({ r, idx, total, sound, onResult, onNext, nextLabel, cla
   const timers = useRef([]); const raf = useRef(0); const widthRef = useRef(600);
   useEffect(() => () => { timers.current.forEach(clearTimeout); cancelAnimationFrame(raf.current); }, [r.id]);
   const guess = nice(Math.pow(10, lv));
-  const limit = timed ? 30 : 0;
+  const limit = tlim !== undefined ? tlim : timed ? 30 : 0;
   useEffect(() => { if (result || !limit) return; const t0 = Date.now(); const t = setInterval(() => setSecs((Date.now() - t0) / 1000), 200); return () => clearInterval(t); }, [result, limit]);
   useEffect(() => { if (limit && !result && secs >= limit) lock(); });
 
