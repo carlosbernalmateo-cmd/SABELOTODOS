@@ -5,9 +5,9 @@
    Tus apps → Web → «Configuración del SDK». Mientras apiKey o databaseURL estén vacíos,
    el modo online aparece como «no configurado» y el resto de la web funciona igual. */
 export const FIREBASE_CONFIG = {
-  apiKey: '',
-  authDomain: '',
-  databaseURL: '', // p. ej. https://TU-PROYECTO-default-rtdb.europe-west1.firebasedatabase.app
-  projectId: '',
-  appId: '',
+  apiKey: 'AIzaSyCwnaUXBW2-KnDs7hvSmiwM4odf2R03p3E',
+  authDomain: 'juego-3faac.firebaseapp.com',
+  databaseURL: 'https://juego-3faac-default-rtdb.firebaseio.com', // p. ej. https://TU-PROYECTO-default-rtdb.europe-west1.firebasedatabase.app
+  projectId: 'juego-3faac',
+  appId: '1:576703551223:web:06b84f798449ed5c5025f2',
 };
