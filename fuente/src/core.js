@@ -78,23 +78,45 @@ export function sfx(kind, on) {
 
 /* ---------- generación con IA ---------- */
 const COMMON = 'Escribe en español de España. Todo debe ser real, documentado y verificable: nada de leyendas urbanas ni datos dudosos; si dudas de un dato, no lo uses. Devuelve SOLO un array JSON válido, sin texto antes ni después.';
+/* mismas reglas que aplica el verificador del banco (check-banks.mjs) */
+const RULES = `Reglas de calidad OBLIGATORIAS:
+- Enunciados CORTOS (máximo 18 palabras), directos, sin datos de relleno ni contexto que no ayude a responder.
+- Prohibido usar paréntesis (ni con la respuesta, ni con aclaraciones, ni con cifras). La respuesta correcta NUNCA aparece en el enunciado.
+- Las opciones son del mismo tipo y de longitud parecida, todas plausibles y ninguna repetida. Reparte la correcta entre posiciones distintas.
+- La explicación (x) tiene 1-2 frases y aporta el dato que confirma la respuesta.
+- Nada de opiniones, de «el mejor» ni de datos que cambian cada año, salvo que el enunciado fije el año.
+- Si no estás seguro de un dato, descarta esa pregunta y escribe otra.`;
+const EX = {
+  g1: '{"country":"Suecia","iso":"SE","continent":"Europa","s":["Adoptó el euro en 2002.","Tiene frontera terrestre con Noruega y Finlandia.","Es miembro de la OTAN desde 2024."],"lie":0,"x":"La mentira: adoptó el euro. Sigue con la corona sueca; rechazó el euro en un referéndum en 2003."}',
+  g2: '{"cat":"Suceso histórico","difficulty":"Alta","q":"En 1980 nació un sindicato independiente en los astilleros de Gdansk.","o":[["Polonia","PL"],["Chequia","CZ"],["Hungría","HU"],["Lituania","LT"]],"a":0,"x":"Fue Solidaridad, liderado por Lech Wałęsa."}',
+  g3: '{"cat":"Construcciones","q":"¿Cuántos metros mide el Burj Khalifa?","u":"m","a":828,"x":"Es el edificio más alto del mundo."}',
+  g4: '{"cat":"Historia","d":"Difícil","q":"¿Qué tratado de 1494 repartió el Atlántico entre España y Portugal?","o":["Tordesillas","Alcáçovas","Utrecht","Zaragoza"],"a":0,"x":"Trazó una línea al oeste de las islas de Cabo Verde."}',
+};
 export const AI_PROMPTS = {
   g1: (topic, avoid, _c, _d, n = 15) => `Genera ${n} rondas NUEVAS del juego "Dos verdades y una mentira" de GEOGRAFÍA AVANZADA${topic ? ` centradas en: ${topic}` : ''}.
 Dificultad ALTA: nada de tópicos turísticos. Datos geopolíticos, geográficos, demográficos, históricos o legales muy concretos (enclaves, fronteras inesperadas, husos horarios anómalos, capitales, récords).
 Cada ronda: un país soberano, dos afirmaciones VERDADERAS y una FALSA muy verosímil que se pueda refutar con un dato concreto. Varía la posición de la falsa. La mentira NO debe ser descartable por sentido común (nada de capitales de otro país ni errores absurdos): debe parecer tan cierta como las otras, por ejemplo un dato real pero atribuido al país vecino, una cifra cercana pero incorrecta, una fecha o pertenencia a organización equivocada. Ninguna afirmación debe delatar cuál es la falsa por su longitud o su tono.
 Formato de cada objeto: {"country":"País en español","iso":"código ISO 3166-1 alfa-2","continent":"continente","s":["afirmación","afirmación","afirmación"],"lie":0|1|2,"x":"explicación de 2-3 frases que corrige la mentira"}
+${RULES}
+Ejemplo del formato y del nivel (no lo copies): ${EX.g1}
 ${COMMON}
 No repitas estos países: ${avoid}`,
   g2: (topic, avoid, _c, _d, n = 15) => `Genera ${n} rondas NUEVAS del juego "¿Dónde ocurre esto?"${topic ? ` centradas en: ${topic}` : ''}: leyes vigentes insólitas, tradiciones locales poco conocidas o sucesos históricos insólitos. Dificultad media-alta, países variados (no siempre EE. UU. o Japón). El enunciado NO debe nombrar el país correcto, ni su gentilicio, su capital, su moneda o su lengua, ni dar pistas obvias que delaten la respuesta. 4 opciones de países plausibles (vecinos o parecidos), una correcta.
 Formato: {"cat":"Ley vigente"|"Tradición"|"Suceso histórico","difficulty":"Media"|"Alta","q":"enunciado","o":[["País","ISO2"],["País","ISO2"],["País","ISO2"],["País","ISO2"]],"a":0-3,"x":"explicación de 2-3 frases con el contexto"}
+${RULES}
+Ejemplo del formato y del nivel (no lo copies): ${EX.g2}
 ${COMMON}
 No repitas estos temas: ${avoid}`,
   g3: (topic, avoid, _c, _d, n = 15) => `Genera ${n} retos NUEVOS de estimación numérica tipo "Ojímetro"${topic ? ` sobre: ${topic}` : ' sobre países y el mundo (geografía, demografía, animales, espacio, construcciones, cuerpo humano)'}. Cada reto es una pregunta cuya respuesta es UN número positivo real y estable (cuánto mide, cuánto pesa, cuántos hay, a qué distancia…), que casi nadie sabe de memoria pero se puede razonar. Nada de años ni fechas ni cifras negativas.
 Formato: {"cat":"categoría corta","q":"pregunta que empieza por ¿Cuánto/¿Cuántos/¿Qué…","u":"unidad","a":valor real (número positivo),"x":"explicación de 1-2 frases con el contexto"}
+${RULES}
+Ejemplo del formato y del nivel (no lo copies): ${EX.g3}
 ${COMMON}
 No repitas: ${avoid}`,
   g4: (topic, avoid, cat, diff, n = 15) => `Genera ${n} preguntas NUEVAS de trivia${topic ? ` sobre: ${topic}` : ''}${cat && cat !== 'Mixto' ? ` de la categoría ${cat}` : ' repartidas entre Geografía, Historia, Ciencia, Arte y cultura y Curiosidades'}${diff && diff !== 'Todas' ? ` de dificultad ${diff}` : ' con dificultad variada (Fácil, Media, Difícil)'}. Cuatro opciones plausibles, una correcta.
 Formato: {"cat":"Geografía"|"Historia"|"Ciencia"|"Arte y cultura"|"Curiosidades","d":"Fácil"|"Media"|"Difícil","q":"pregunta","o":["opción","opción","opción","opción"],"a":0-3,"x":"explicación de 1-2 frases"}
+${RULES}
+Ejemplo del formato y del nivel (no lo copies): ${EX.g4}
 ${COMMON}
 No repitas: ${avoid}`,
 };
@@ -112,14 +134,26 @@ export function normalizeAI(gid, arr) {
   if (!Array.isArray(arr)) { if (arr && Array.isArray(arr.rounds)) arr = arr.rounds; else throw new Error('La respuesta no era una lista de rondas.'); }
   const fold = t => String(t).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
   const leaks = r => { if (gid !== 'g2') return false; const a = fold(r.o[r.a][0]), q = fold(r.q); return q.includes(a) || (a.length >= 6 && q.includes(a.slice(0, 5))); };
-  const ok = arr.filter(r => validRound(gid, r) && !leaks(r)).map(r => {
+  const hasParen = t => /[()]/.test(String(t));
+  const quality = r => {
+    if (gid === 'g1') { const f = r.s.map(fold); return !r.s.some(hasParen) && new Set(f).size === 3 && r.s.every(t => t.trim().split(/\s+/).length <= 30); }
+    if (hasParen(r.q) || r.q.trim().split(/\s+/).length > 26) return false;
+    if (gid === 'g4') { const o = r.o.map(fold); const c = o[r.a]; return new Set(o).size === 4 && !(c.length >= 4 && fold(r.q).includes(c)); }
+    if (gid === 'g2') return new Set(r.o.map(x => fold(x[0]))).size === 4;
+    return true;
+  };
+  const shuffleOpts = o => { const p = [0, 1, 2, 3]; for (let i = 3; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [p[i], p[j]] = [p[j], p[i]]; } const a = p.indexOf(o.a); o.o = p.map(i => o.o[i]); o.a = a; };
+  const valid = arr.filter(r => validRound(gid, r));
+  const ok = valid.filter(r => !leaks(r) && quality(r)).map(r => {
     const o = { ...r, id: `ai-${gid}-${uid()}`, ai: true };
     if (gid === 'g1') { o.iso = String(r.iso || '').toUpperCase(); o.difficulty = 'Alta'; o.continent = r.continent || ''; }
     if (gid === 'g2') { o.o = r.o.map(x => [x[0], String(x[1] || '').toUpperCase()]); o.difficulty = r.difficulty === 'Alta' ? 'Alta' : 'Media'; o.cat = r.cat || 'Suceso'; }
     if (gid === 'g3') { o.cat = r.cat || 'Reto'; o.u = r.u || ''; }
     if (gid === 'g4') { o.d = ['Fácil', 'Media', 'Difícil'].includes(r.d) ? r.d : 'Media'; o.cat = ['Geografía', 'Historia', 'Ciencia', 'Arte y cultura', 'Curiosidades'].includes(r.cat) ? r.cat : 'Curiosidades'; }
+    if (gid === 'g4' || gid === 'g2') shuffleOpts(o);
     return o;
   });
+  ok.rejected = arr.length - ok.length;
   if (!ok.length) throw new Error('No llegó ninguna ronda con el formato esperado. Prueba otra vez.');
   return ok;
 }
