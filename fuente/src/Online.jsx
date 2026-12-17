@@ -355,8 +355,8 @@ function Room({ st, set, code, pid, R, players, me, hostP, amHost, gs: remoteGs,
 
   const share = async () => {
     const link = NET.shareLink(code, ART_URL); const direct = link !== ART_URL;
-    const text = direct ? `¡Juega conmigo en Geo & Logic! Entra a la sala ${code} con este enlace:` : `¡Juega conmigo en Geo & Logic! Abre la página y entra con el código ${code}.`;
-    try { if (navigator.share) { await navigator.share({ title: 'Geo & Logic', text, url: link }); return; } } catch (e) { if (e?.name === 'AbortError') return; }
+    const text = direct ? `¡Juega conmigo en Sabelotodos! Entra a la sala ${code} con este enlace:` : `¡Juega conmigo en Sabelotodos! Abre la página y entra con el código ${code}.`;
+    try { if (navigator.share) { await navigator.share({ title: 'Sabelotodos', text, url: link }); return; } } catch (e) { if (e?.name === 'AbortError') return; }
     try { window.open('https://wa.me/?text=' + encodeURIComponent(text + ' ' + link), '_blank', 'noopener'); } catch (e) { }
   };
   const copy = () => { try { navigator.clipboard.writeText(code); toast('Código copiado', 'ok'); } catch (e) { toast('Código: ' + code); } };

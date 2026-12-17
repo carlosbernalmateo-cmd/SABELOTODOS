@@ -72,7 +72,7 @@ function OfflineCopy() {
       const r = await fetch(location.href.split('#')[0], { cache: 'no-store' }); if (!r.ok) throw new Error(String(r.status));
       const t = await r.text(); if (!/<script/i.test(t) || t.length < 200000) throw new Error('inesperado');
       const dl = await window.claude?.use?.('downloads'); if (!dl) throw new Error('sin descargas');
-      await dl.save({ filename: 'geo-logic-hub.html', data: t });
+      await dl.save({ filename: 'sabelotodos.html', data: t });
       toast('Copia descargada. Ábrela en tu móvil u ordenador para jugar sin conexión.', 'ok');
     } catch (e) { if (e && e.code === 'declined') return; toast('No se pudo descargar desde aquí. Prueba desde un ordenador o con el navegador.'); }
   };
@@ -390,7 +390,7 @@ function Shell() {
     <header className="sticky top-0 z-40 pt-3 px-3">
       <div className={`mx-auto h-16 px-3 flex items-center gap-1.5 rounded-[22px] glass-strong shadow-lg shadow-black/[0.04] ${view === 'home' ? 'max-w-7xl' : 'max-w-6xl'}`}>
         <button type="button" onClick={() => go('home')} className="flex items-center gap-2.5 mr-auto min-h-11 min-w-11" aria-label="Inicio">
-          <Logo /><span className="font-display text-lg font-extrabold tracking-tight hidden sm:block">Geo&nbsp;&amp;&nbsp;Logic</span></button>
+          <Logo /><span className="font-display text-xl font-black tracking-tight bg-gradient-to-r from-violet-500 via-fuchsia-500 to-amber-500 bg-clip-text text-transparent">Sabelotodos</span></button>
         <button type="button" onClick={() => set(s => ({ ...s, sound: !s.sound }))} className="h-11 w-11 grid place-items-center rounded-xl hover:bg-black/5 dark:hover:bg-white/10 transition" aria-label={st.sound ? 'Silenciar' : 'Activar sonido'} title={st.sound ? 'Silenciar' : 'Activar sonido'}>{st.sound ? <Volume2 className="w-5 h-5" /> : <VolumeX className="w-5 h-5" />}</button>
         <button type="button" onClick={() => setModal('settings')} className="h-11 px-3 rounded-xl hover:bg-black/5 dark:hover:bg-white/10 transition relative flex items-center gap-1.5 text-sm font-bold" aria-label="Ajustes y Claude" title="Ajustes y Claude">
           <Settings2 className="w-5 h-5" /><span className="hidden md:inline">Ajustes</span>{claude && <span className="absolute top-2 left-7 w-2 h-2 rounded-full bg-violet-500 ring-2 ring-white dark:ring-slate-900" />}</button>
@@ -417,7 +417,7 @@ function Shell() {
       {view === 'online' && <OnlineHub st={st} set={set} onExit={() => go('home')} onTurns={() => { go('home'); setTimeout(() => document.getElementById('modo-fiesta')?.scrollIntoView({ behavior: 'smooth' }), 300); }} />}
     </main>
     {!inGame && <footer className="relative max-w-6xl mx-auto px-4 pb-10 text-xs text-stone-600 dark:text-slate-400 flex flex-wrap gap-x-4 gap-y-1 justify-between">
-      <span>Geo &amp; Logic · las puntuaciones solo duran lo que dura la partida.</span><span>Contenido revisado a mano; si ves un error, avisa.</span></footer>}
+      <span>Sabelotodos · las puntuaciones solo duran lo que dura la partida.</span><span>Contenido revisado a mano; si ves un error, avisa.</span></footer>}
     <Modal open={modal === 'settings'} onClose={() => setModal(null)} title="Ajustes" icon={<span className="h-9 w-9 grid place-items-center rounded-xl bg-violet-500/10 text-violet-600"><Settings2 className="w-5 h-5" /></span>}><SettingsPanel st={st} set={set} claude={claude} /></Modal>
   </div>;
 }

@@ -89,8 +89,8 @@ export function useClaude() {
 }
 
 export function Logo({ size = 36 }) {
-  return <span className="relative grid place-items-center rounded-[12px] bg-gradient-to-br from-emerald-400 via-cyan-500 to-indigo-600 text-white shadow-lg shadow-emerald-500/20" style={{ width: size, height: size }}>
-    <svg viewBox="0 0 24 24" width={size * 0.6} height={size * 0.6} fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"><circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3c2.8 3 2.8 15 0 18M12 3c-2.8 3-2.8 15 0 18" /><circle cx="17.5" cy="6.5" r="2.4" fill="currentColor" stroke="none" /></svg>
+  return <span className="relative grid place-items-center rounded-[12px] bg-gradient-to-br from-violet-500 via-fuchsia-500 to-amber-400 text-white shadow-lg shadow-fuchsia-500/25" style={{ width: size, height: size }}>
+    <svg viewBox="0 0 24 24" width={size * 0.62} height={size * 0.62} fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4" /><path d="M12 3a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.3 1.1 2.2h5c0-.9.4-1.6 1.1-2.2A6 6 0 0 0 12 3z" fill="currentColor" fillOpacity=".18" /><path d="M10 9.5a2 2 0 0 1 2-2" /></svg>
   </span>;
 }
 export const Kbd = ({ children }) => <kbd className="hidden md:inline-grid place-items-center min-w-[1.4rem] h-[1.4rem] px-1 rounded-md border border-stone-300 dark:border-slate-700 bg-stone-100 dark:bg-slate-800 text-[11px] font-mono text-stone-600 dark:text-slate-400">{children}</kbd>;

@@ -128,6 +128,10 @@ export default function Portal({ st, open }) {
     </aside>
 
     <div className="min-w-0 space-y-7">
+      <div className="px-1">
+        <h1 className="font-display text-3xl sm:text-4xl font-black tracking-tight leading-[1.05]">¿Cuánto <span className="bg-gradient-to-r from-violet-500 via-fuchsia-500 to-amber-500 bg-clip-text text-transparent">sabes</span>?</h1>
+        <p className="mt-1.5 text-sm sm:text-base font-medium text-stone-600 dark:text-slate-400">Trivia, banderas, estimaciones y lógica. Solo, en el mismo móvil o con amigos online.</p>
+      </div>
       <div className="flex flex-col sm:flex-row gap-2.5">
         <label className="relative flex-1">
           <span className="sr-only">Buscar juegos</span>

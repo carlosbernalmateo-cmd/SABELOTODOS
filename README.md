@@ -1,4 +1,4 @@
-# Geo & Logic Hub
+# Sabelotodos
 
 Minijuegos de geografía, cultura y lógica (Trivia, Ojímetro, ¿Dónde ocurre?, Dos verdades y una mentira, Sudoku, 2048, Buscaminas, Solitario y más).
 
