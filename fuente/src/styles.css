@@ -159,3 +159,7 @@ button{touch-action:manipulation}
 .hub-card .buzz{transition:transform .2s}.hub-card:hover .buzz{transform:translateY(2px) scale(.97)}
 .tnum{font-variant-numeric:tabular-nums}
 .pill{border:1px solid #252A40}
+
+.mascot{transform-origin:50% 100%}
+.mascot-idle{animation:mascotIdle 3.6s ease-in-out infinite}
+@keyframes mascotIdle{0%,100%{transform:translateY(0) scale(1,1) rotate(0)}30%{transform:translateY(-3%) scale(.99,1.02) rotate(-1.2deg)}60%{transform:translateY(0) scale(1.015,.985) rotate(.8deg)}}

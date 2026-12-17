@@ -93,8 +93,18 @@ import iconData from '../assets/icon-96.png';
 /* la mascota se decodifica una sola vez y se reutiliza en todas las tarjetas */
 const blobUrl = d => { try { const [h, b] = d.split(','); const bin = atob(b); const u = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i); return URL.createObjectURL(new Blob([u], { type: h.match(/:(.*?);/)[1] })); } catch (e) { return d; } };
 export const MASCOT = blobUrl(mascotData);
-export function Mascot({ className = '', style, flip }) {
-  return <img src={MASCOT} alt="" draggable="false" width="520" height="656" className={`mascot select-none pointer-events-none ${className}`} style={flip ? { ...style, transform: 'scaleX(-1)' } : style} />;
+/* Mascota con aspecto 3D: sombra de contacto, brillo y sombreado recortados a su silueta, y respiración suave */
+let mascotN = 0;
+export function Mascot({ className = '', style, idle = false }) {
+  const delay = useMemo(() => `${-((mascotN++ * 0.9) % 3.6).toFixed(2)}s`, []);
+  const mask = { WebkitMaskImage: `url(${MASCOT})`, maskImage: `url(${MASCOT})`, WebkitMaskSize: '100% 100%', maskSize: '100% 100%', WebkitMaskRepeat: 'no-repeat', maskRepeat: 'no-repeat' };
+  return <span className={`block pointer-events-none select-none ${className}`} style={style} aria-hidden="true">
+    <span className="absolute left-[14%] right-[10%] -bottom-[3%] h-[9%] rounded-[50%] bg-black/35 blur-[4px]" />
+    <span className={`mascot relative block ${idle ? 'mascot-idle' : ''}`} style={idle ? { animationDelay: delay } : undefined}>
+      <img src={MASCOT} alt="" draggable="false" width="520" height="656" className="block w-full h-auto" style={{ filter: 'drop-shadow(0 7px 5px rgba(0,0,0,.32)) saturate(1.1) contrast(1.05)' }} />
+      <span className="absolute inset-0" style={{ ...mask, background: 'radial-gradient(55% 38% at 34% 20%, rgba(255,255,255,.5), rgba(255,255,255,0) 72%), linear-gradient(155deg, rgba(255,255,255,0) 52%, rgba(60,30,110,.34) 100%)', mixBlendMode: 'soft-light' }} />
+    </span>
+  </span>;
 }
 export function Logo({ size = 40 }) {
   return <img src={iconData} alt="" width={size} height={size} className="rounded-[12px] shadow-lg shadow-violet-900/40 shrink-0" style={{ width: size, height: size }} />;
