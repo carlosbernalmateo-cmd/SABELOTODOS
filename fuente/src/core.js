@@ -172,15 +172,21 @@ export async function claudeGenerate(sample, prompt) {
     throw new Error((e && e.message) || 'No se pudo generar con Claude.');
   }
 }
+const GEMINI_MODELS = ['gemini-3.5-flash-lite', 'gemini-2.5-flash'];
 export async function geminiGenerate(apiKey, prompt) {
-  const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`;
   const body = { contents: [{ role: 'user', parts: [{ text: prompt }] }], generationConfig: { responseMimeType: 'application/json', temperature: 0.9 } };
-  let res;
-  try { res = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) }); }
-  catch (e) { throw new Error('No se pudo conectar con Gemini: la página publicada en Claude no puede llamar a servicios externos. Usa Claude, o abre el archivo HTML descargado.'); }
-  if (!res.ok) { let m = ''; try { m = (await res.json()).error?.message || ''; } catch (e) { } throw new Error(`Gemini respondió ${res.status}. ${m}`); }
-  const j = await res.json();
-  return parseJSONText(j.candidates?.[0]?.content?.parts?.map(p => p.text).join('') || '');
+  let last = '';
+  for (const model of GEMINI_MODELS) {
+    const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(apiKey)}`;
+    let res;
+    try { res = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) }); }
+    catch (e) { throw new Error('No se pudo conectar con Gemini: la página publicada en Claude no puede llamar a servicios externos. Usa Claude, o abre el archivo HTML descargado.'); }
+    if (res.status === 404) { try { last = (await res.json()).error?.message || ''; } catch (e) { } continue; } // modelo retirado: prueba el siguiente
+    if (!res.ok) { let m = ''; try { m = (await res.json()).error?.message || ''; } catch (e) { } throw new Error(`Gemini respondió ${res.status}. ${m}`); }
+    const j = await res.json();
+    return parseJSONText(j.candidates?.[0]?.content?.parts?.map(p => p.text).join('') || '');
+  }
+  throw new Error(`Gemini respondió 404: ningún modelo disponible. ${last}`);
 }
 
 /* temas guardados: misma clave aunque cambien mayúsculas o tildes */
