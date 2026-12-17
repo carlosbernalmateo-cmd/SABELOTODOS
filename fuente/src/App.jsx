@@ -1,7 +1,7 @@
 import React, { useEffect, useMemo, useRef, useState, useCallback } from 'react';
 import {
   Trophy, Sun, Moon, Settings2, Users, User, Plus, Pencil, Trash2, Check, X, Zap, Sparkles, ChevronLeft, Medal, Crown,
-  RotateCcw, ArrowRight, Volume2, VolumeX, Play, Timer, Shuffle, Gauge, Target, Loader2, PlugZap, CircleCheck, CircleAlert
+  RotateCcw, ArrowRight, Volume2, VolumeX, Play, Timer, Shuffle, Gauge, Target, Loader2, PlugZap, CircleCheck, CircleAlert, Search, Gamepad2
 } from 'lucide-react';
 import { CATS } from './data4.js';
 import { uid, fmt, PLAYER_COLORS, DEFAULT, load, save, sfx, setBuzz, AI_PROMPTS, normalizeAI, claudeGenerate, topicKey } from './core.js';
@@ -347,11 +347,11 @@ function GameShell({ gid, st, set, onExit, claude }) {
 }
 
 /* =================== INICIO =================== */
-function Dashboard({ st, open }) {
+function Dashboard({ st, open, q }) {
   const hour = new Date().getHours(); const hello = hour < 6 ? 'Buenas noches' : hour < 14 ? 'Buenos días' : hour < 21 ? 'Buenas tardes' : 'Buenas noches';
   const friends = useRef(null);
   return <div className="space-y-8">
-    <Portal st={st} open={open} />
+    <Portal st={st} open={open} q={q} />
 
     <section id="modo-fiesta" ref={friends} className="relative overflow-clip rounded-[32px] p-7 sm:p-10 bg-white/80 dark:bg-white/[0.04] border border-stone-200/80 dark:border-white/10 scroll-mt-28">
       <div className="absolute -right-20 -top-20 w-72 h-72 rounded-full bg-gradient-to-br from-emerald-400/30 to-fuchsia-500/20 blur-3xl pointer-events-none" />
@@ -375,31 +375,50 @@ function Shell() {
   const set = useCallback((f) => setSt(s => withSolo(f(s))), []);
   const [view, setView] = useState(() => { try { return /sala=[A-Za-z]{4}/.test(location.hash + location.search) ? 'online' : 'home'; } catch (e) { return 'home'; } });
   const [modal, setModal] = useState(null);
+  const [query, setQuery] = useState('');
   const claude = useClaude();
   useEffect(() => setBuzz(st.vibrate), [st.vibrate]);
   useEffect(() => save(st), [st]);
   const [sysDark, setSysDark] = useState(() => window.matchMedia?.('(prefers-color-scheme: dark)').matches);
   useEffect(() => { const m = window.matchMedia?.('(prefers-color-scheme: dark)'); if (!m) return; const h = e => setSysDark(e.matches); m.addEventListener?.('change', h); return () => m.removeEventListener?.('change', h); }, []);
-  const dark = st.theme ? st.theme === 'dark' : sysDark;
+  const dark = st.theme ? st.theme === 'dark' : true;
   useEffect(() => { document.documentElement.classList.toggle('dark', !!dark); document.documentElement.style.colorScheme = dark ? 'dark' : 'light'; }, [dark]);
   const go = (v) => { if (/^g\d+$/.test(v)) set(s => ({ ...s, recent: [v, ...(s.recent || []).filter(x => x !== v)].slice(0, 4), opens: countOpen(s.opens, v) })); setView(v); window.scrollTo({ top: 0, behavior: 'smooth' }); };
   const inGame = GAMES.some(g => g.id === view);
+  const jump = id => { setQuery(''); window.dispatchEvent(new Event('sbl:reset')); if (view !== 'home') setView('home'); setTimeout(() => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 80); };
 
-  return <div className="min-h-dvh text-stone-900 dark:text-slate-100 bg-[#f5f3ef] dark:bg-[#07071a] transition-colors duration-300">
-    <div className="fixed inset-0 pointer-events-none mesh-bg" />
-    <header className="sticky top-0 z-40 pt-3 px-3">
-      <div className={`mx-auto h-16 px-3 flex items-center gap-1.5 rounded-[22px] glass-strong shadow-lg shadow-black/[0.04] ${view === 'home' ? 'max-w-7xl' : 'max-w-6xl'}`}>
-        <button type="button" onClick={() => go('home')} className="flex items-center gap-2.5 mr-auto min-h-11 min-w-11" aria-label="Inicio">
-          <Logo /><span className="font-display text-xl font-black tracking-tight bg-gradient-to-r from-violet-500 via-fuchsia-500 to-amber-500 bg-clip-text text-transparent">Sabelotodos</span></button>
-        <button type="button" onClick={() => set(s => ({ ...s, sound: !s.sound }))} className="h-11 w-11 grid place-items-center rounded-xl hover:bg-black/5 dark:hover:bg-white/10 transition" aria-label={st.sound ? 'Silenciar' : 'Activar sonido'} title={st.sound ? 'Silenciar' : 'Activar sonido'}>{st.sound ? <Volume2 className="w-5 h-5" /> : <VolumeX className="w-5 h-5" />}</button>
-        <button type="button" onClick={() => setModal('settings')} className="h-11 px-3 rounded-xl hover:bg-black/5 dark:hover:bg-white/10 transition relative flex items-center gap-1.5 text-sm font-bold" aria-label="Ajustes y Claude" title="Ajustes y Claude">
-          <Settings2 className="w-5 h-5" /><span className="hidden md:inline">Ajustes</span>{claude && <span className="absolute top-2 left-7 w-2 h-2 rounded-full bg-violet-500 ring-2 ring-white dark:ring-slate-900" />}</button>
-        <button type="button" onClick={() => set(s => ({ ...s, theme: dark ? 'light' : 'dark' }))} className="h-11 w-11 grid place-items-center rounded-xl hover:bg-black/5 dark:hover:bg-white/10 transition" aria-label="Cambiar tema" title="Cambiar tema">
-          {dark ? <Sun className="w-5 h-5" /> : <Moon className="w-5 h-5" />}</button>
+  return <div className="min-h-dvh text-stone-900 dark:text-slate-100 bg-[#f5f3ef] dark:bg-[#0B0D14] transition-colors duration-300">
+    <div className="fixed inset-0 pointer-events-none mesh-bg" aria-hidden="true" />
+    <header className="sticky top-0 z-40 border-b border-stone-200 dark:border-[#252A40] bg-[#f5f3ef]/90 dark:bg-[#0B0D14]/90 backdrop-blur-md">
+      <div className="mx-auto max-w-7xl px-4 min-h-[68px] py-2 flex items-center gap-2 sm:gap-3">
+        <button type="button" onClick={() => { setQuery(''); window.dispatchEvent(new Event('sbl:reset')); go('home'); }} className="flex items-center gap-3 min-h-11 shrink-0 text-left" aria-label="Sabelotodos, ir al inicio">
+          <Logo size={42} />
+          <span className="leading-none"><span className="block font-display text-[19px] sm:text-[22px] font-extrabold tracking-[0.02em]"><span className="text-stone-900 dark:text-white">SABELO</span><span className="text-[#3B82F6]">TODOS</span></span>
+            <span className="hidden sm:block mt-1 text-[10px] font-medium tracking-[0.16em] text-stone-500 dark:text-slate-400">HUB DE JUEGOS MENTALES</span></span></button>
+        <span className="hidden lg:block h-8 w-px bg-stone-300 dark:bg-[#252A40] mx-2" aria-hidden="true" />
+        <nav className="hidden lg:flex items-center" aria-label="Principal">
+          {[['Juegos', 'juegos'], ['Categorías', 'filtros'], ['Reto Diario', 'reto']].map(([t, id]) => <button key={id} type="button" onClick={() => jump(id)} className="min-h-11 px-3 whitespace-nowrap rounded-xl text-[15px] font-medium text-stone-700 dark:text-slate-300 hover:text-stone-900 dark:hover:text-white hover:bg-black/5 dark:hover:bg-white/5 transition">{t}</button>)}
+          <a href="https://github.com/carlosbernalmateo-cmd/SABELOTODOS" target="_blank" rel="noopener noreferrer" className="min-h-11 px-3 whitespace-nowrap inline-flex items-center rounded-xl text-[15px] font-medium text-stone-700 dark:text-slate-300 hover:text-stone-900 dark:hover:text-white hover:bg-black/5 dark:hover:bg-white/5 transition">Comunidad</a>
+        </nav>
+        {view === 'home' && <label className="relative hidden md:block flex-1 min-w-[200px] max-w-xl ml-auto">
+          <span className="sr-only">Buscar juegos, categorías y retos</span>
+          <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-[18px] h-[18px] text-stone-500 dark:text-slate-400 pointer-events-none" />
+          <input type="search" value={query} onChange={e => setQuery(e.target.value)} placeholder="Buscar juegos, retos..." className="w-full h-11 pl-10 pr-28 rounded-xl bg-white dark:bg-[#141724] border border-stone-300 dark:border-[#252A40] text-sm placeholder:text-stone-500 dark:placeholder:text-slate-400 outline-none focus-visible:ring-2 focus-visible:ring-[#3B82F6]" />
+          <button type="button" onClick={() => { const g = GAMES[Math.floor(Math.random() * GAMES.length)]; go(g.id); }} className="absolute right-1.5 top-1/2 -translate-y-1/2 h-8 px-3 rounded-lg bg-stone-100 dark:bg-[#1E2338] border border-stone-300 dark:border-[#252A40] text-xs font-semibold hover:bg-stone-200 dark:hover:bg-[#262C47] transition">Sorpréndeme</button>
+        </label>}
+        <div className={`flex items-center gap-1.5 sm:gap-2 ${view === 'home' ? '' : 'ml-auto'} shrink-0`}>
+          <button type="button" onClick={() => go('online')} className="h-11 px-3.5 sm:px-4 rounded-xl bg-[#10B981] hover:bg-[#34D399] text-[#04231a] font-bold text-sm inline-flex items-center gap-2 shadow-lg shadow-emerald-500/20 transition active:scale-95 whitespace-nowrap"><Gamepad2 className="w-[18px] h-[18px]" /><span className="hidden min-[420px]:inline">Jugar online</span><span className="min-[420px]:hidden">Online</span></button>
+          <button type="button" onClick={() => set(s => ({ ...s, sound: !s.sound }))} className="hidden sm:grid h-11 w-11 place-items-center rounded-xl hover:bg-black/5 dark:hover:bg-white/10 transition" aria-label={st.sound ? 'Silenciar' : 'Activar sonido'} title={st.sound ? 'Silenciar' : 'Activar sonido'}>{st.sound ? <Volume2 className="w-5 h-5" /> : <VolumeX className="w-5 h-5" />}</button>
+          <button type="button" onClick={() => set(s => ({ ...s, theme: dark ? 'light' : 'dark' }))} className="hidden sm:grid h-11 w-11 place-items-center rounded-xl hover:bg-black/5 dark:hover:bg-white/10 transition" aria-label="Cambiar tema" title="Cambiar tema">{dark ? <Sun className="w-5 h-5" /> : <Moon className="w-5 h-5" />}</button>
+          <button type="button" onClick={() => setModal('settings')} className="relative h-11 w-11 grid place-items-center rounded-full border border-stone-300 dark:border-[#252A40] bg-white dark:bg-[#141724] hover:bg-stone-100 dark:hover:bg-[#1A1F33] transition" aria-label="Perfil y ajustes" title="Perfil y ajustes"><User className="w-5 h-5" />{claude && <span className="absolute top-1 right-1 w-2.5 h-2.5 rounded-full bg-violet-500 ring-2 ring-white dark:ring-[#0B0D14]" />}</button>
+        </div>
       </div>
+      {view === 'home' && <div className="md:hidden px-4 pb-2.5"><label className="relative block"><span className="sr-only">Buscar juegos</span>
+        <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-[18px] h-[18px] text-stone-500 dark:text-slate-400 pointer-events-none" />
+        <input type="search" value={query} onChange={e => setQuery(e.target.value)} placeholder="Buscar juegos, categorías, retos..." className="w-full h-11 pl-10 pr-3 rounded-xl bg-white dark:bg-[#141724] border border-stone-300 dark:border-[#252A40] text-base placeholder:text-stone-500 dark:placeholder:text-slate-400 outline-none focus-visible:ring-2 focus-visible:ring-[#3B82F6]" /></label></div>}
     </header>
     <main className={`relative mx-auto px-4 pt-6 sm:pt-8 pb-14 ${view === 'home' ? 'max-w-7xl' : 'max-w-6xl'}`}>
-      {view === 'home' && <Dashboard st={st} open={go} />}
+      {view === 'home' && <Dashboard st={st} open={go} q={query} />}
       {['g1', 'g2', 'g3', 'g4', 'g7', 'g8', 'g10', 'g11'].includes(view) && <GameShell key={view} gid={view} st={st} set={set} onExit={() => go('home')} claude={claude} />}
       {view === 'g5' && <WordleGame st={st} set={set} onExit={() => go('home')} claude={claude} />}
       {view === 'g12' && <CalculoGame st={st} set={set} onExit={() => go('home')} />}

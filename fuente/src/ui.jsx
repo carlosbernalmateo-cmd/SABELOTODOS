@@ -88,9 +88,15 @@ export function useClaude() {
   return s;
 }
 
-export function Logo({ size = 36 }) {
-  return <span className="relative grid place-items-center rounded-[12px] bg-gradient-to-br from-violet-500 via-fuchsia-500 to-amber-400 text-white shadow-lg shadow-fuchsia-500/25" style={{ width: size, height: size }}>
-    <svg viewBox="0 0 24 24" width={size * 0.62} height={size * 0.62} fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M9 18h6M10 21h4" /><path d="M12 3a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.3 1.1 2.2h5c0-.9.4-1.6 1.1-2.2A6 6 0 0 0 12 3z" fill="currentColor" fillOpacity=".18" /><path d="M10 9.5a2 2 0 0 1 2-2" /></svg>
-  </span>;
+import mascotData from '../assets/mascot.webp';
+import iconData from '../assets/icon-96.png';
+/* la mascota se decodifica una sola vez y se reutiliza en todas las tarjetas */
+const blobUrl = d => { try { const [h, b] = d.split(','); const bin = atob(b); const u = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i); return URL.createObjectURL(new Blob([u], { type: h.match(/:(.*?);/)[1] })); } catch (e) { return d; } };
+export const MASCOT = blobUrl(mascotData);
+export function Mascot({ className = '', style, flip }) {
+  return <img src={MASCOT} alt="" draggable="false" width="520" height="656" className={`mascot select-none pointer-events-none ${className}`} style={flip ? { ...style, transform: 'scaleX(-1)' } : style} />;
+}
+export function Logo({ size = 40 }) {
+  return <img src={iconData} alt="" width={size} height={size} className="rounded-[12px] shadow-lg shadow-violet-900/40 shrink-0" style={{ width: size, height: size }} />;
 }
 export const Kbd = ({ children }) => <kbd className="hidden md:inline-grid place-items-center min-w-[1.4rem] h-[1.4rem] px-1 rounded-md border border-stone-300 dark:border-slate-700 bg-stone-100 dark:bg-slate-800 text-[11px] font-mono text-stone-600 dark:text-slate-400">{children}</kbd>;

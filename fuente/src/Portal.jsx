@@ -1,8 +1,10 @@
-import React, { useMemo, useRef, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Home, Clock, Sparkles, Users, User, Search, Globe2, Brain, Type, Puzzle, Calculator, Play, ChevronRight, ChevronLeft, Shuffle, X, Flame, Trophy, Check } from 'lucide-react';
 import { currentStreak, dailyStatus, triedCount } from './progress.js';
 import { QCOUNT, GAMES } from './shared.jsx';
 import { POSTER, PosterArt } from './art.jsx';
+import { Mascot } from './ui.jsx';
+import { TriviaScene, OjiScene, GeoScene, MinesScene, WordleScene, CalcScene } from './scenes.jsx';
 
 /* Portada tipo portal de juegos: barra lateral, buscador, destacado y filas temáticas */
 const CATS = [
@@ -33,17 +35,17 @@ const infoOf = (g, st) => g.id === 'g5' ? '778 palabras' : g.id === 'g9' ? 'Caso
 function Tile({ g, open, className = '' }) {
   const P = POSTER[g.id]; const Icon = g.icon;
   return <button type="button" onClick={() => open(g.id)} aria-label={`Jugar a ${g.title}`}
-    className={`group relative block text-left overflow-clip rounded-2xl bg-gradient-to-br ${P.bg} text-white aspect-[4/3] w-full shadow-md hover:shadow-xl hover:-translate-y-1 active:scale-[.97] transition duration-200 grain ${className}`}>
-    <PosterArt id={g.id} className="absolute -right-3 -top-3 w-[64%] opacity-95 transition-transform duration-500 group-hover:scale-110 group-hover:-rotate-2 origin-top-right" />
-    <div className="absolute inset-x-0 bottom-0 h-3/5 bg-gradient-to-t from-black/60 via-black/25 to-transparent" />
+    className={`hub-card group relative block text-left overflow-clip rounded-[20px] bg-gradient-to-br ${P.bg} text-white aspect-[4/3] w-full shadow-md grain ${className}`}>
+    <PosterArt id={g.id} className="absolute -right-3 -top-3 w-[58%] opacity-90 transition-transform duration-500 group-hover:scale-105 origin-top-right" />
+    <Mascot className="absolute -right-1 -bottom-3 w-[27%] drop-shadow-[0_4px_8px_rgba(0,0,0,.35)]" />
+    <div className="absolute inset-x-0 bottom-0 h-3/5 bg-gradient-to-t from-black/65 via-black/25 to-transparent" />
     <div className="absolute left-2.5 top-2.5 flex gap-1.5">
-      <span className="h-7 w-7 grid place-items-center rounded-lg bg-white/20 backdrop-blur"><Icon className="w-4 h-4" /></span>
+      <span className="h-7 w-7 grid place-items-center rounded-lg bg-black/25 backdrop-blur border border-white/15"><Icon className="w-4 h-4" /></span>
       {NEWG.includes(g.id) && <span className="h-7 px-2 grid place-items-center rounded-lg bg-amber-300 text-amber-950 text-[11px] font-extrabold tracking-wide">NUEVO</span>}
     </div>
-    <span className="absolute right-2.5 bottom-2.5 h-9 w-9 grid place-items-center rounded-full bg-white text-slate-900 shadow-lg scale-75 opacity-0 group-hover:opacity-100 group-hover:scale-100 transition"><Play className="w-4 h-4 fill-current ml-0.5" /></span>
-    <div className="absolute inset-x-0 bottom-0 p-3 pr-12">
+    <div className="absolute inset-x-0 bottom-0 p-3 pr-[31%]">
       <div className="font-display font-extrabold leading-tight text-[15px] sm:text-base drop-shadow">{g.title}</div>
-      <div className="text-[11px] text-white/90 truncate">{g.sub}</div>
+      <div className="text-[11px] text-white/90 leading-snug line-clamp-2">{g.sub}</div>
     </div>
   </button>;
 }
@@ -74,9 +76,9 @@ function Grid({ ids, open, st }) {
 
 function Progress({ st, open, streak }) {
   const daily = dailyStatus(st); const doneN = daily.filter(d => d.done).length;
-  return <section aria-label="Tu progreso" className="rounded-3xl glass p-4 sm:p-6 space-y-5">
+  return <section id="reto" aria-label="Reto diario y progreso" className="scroll-mt-28 rounded-3xl glass p-4 sm:p-6 space-y-5">
     <div className="flex items-center gap-3 flex-wrap">
-      <h2 className="font-display text-xl sm:text-2xl font-extrabold tracking-tight mr-auto">Tu progreso</h2>
+      <h2 className="font-display text-xl sm:text-2xl font-extrabold tracking-tight mr-auto">Reto diario</h2>
       <span className="inline-flex items-center gap-1.5 h-9 px-3 rounded-full bg-orange-500/15 text-orange-800 dark:text-amber-300 text-sm font-bold"><Flame className="w-4 h-4" />{streak > 0 ? `${streak} ${streak === 1 ? 'día' : 'días'} de racha` : 'Sin racha: juega hoy'}</span>
       {(st.streak?.best || 0) > 0 && <span className="inline-flex items-center gap-1.5 h-9 px-3 rounded-full bg-stone-200/70 dark:bg-white/10 text-sm font-bold"><Trophy className="w-4 h-4" />Mejor: {st.streak.best}</span>}
       <span className="inline-flex items-center gap-1.5 h-9 px-3 rounded-full bg-stone-200/70 dark:bg-white/10 text-sm font-bold">{triedCount(st)}/{GAMES.length} juegos probados</span>
@@ -93,88 +95,97 @@ function Progress({ st, open, streak }) {
   </section>;
 }
 
-export default function Portal({ st, open }) {
-  const [tab, setTab] = useState('inicio');
-  const [q, setQ] = useState('');
-  const recent = (st.recent || []).filter(id => byId(id));
-  const day = Math.floor(Date.now() / 864e5);
-  const featured = byId(PRIO[day % PRIO.length]);
-  const side = [byId(PRIO[(day + 1) % PRIO.length]), GAMES[4 + (day % (GAMES.length - 4))]].filter(g => g.id !== featured.id);
-  const streak = currentStreak(st);
+/* barra inferior: retos de hoy, juegos probados y cuenta atrás hasta medianoche (se actualiza sola, sin repintar la portada) */
+function ProgressBar({ st }) {
+  const [now, setNow] = useState(() => new Date());
+  useEffect(() => { const t = setInterval(() => setNow(new Date()), 1000); return () => clearInterval(t); }, []);
+  const daily = dailyStatus(st, now); const doneN = daily.filter(d => d.done).length;
+  const next = new Date(now); next.setHours(24, 0, 0, 0);
+  const ms = Math.max(0, next - now); const pad = n => String(n).padStart(2, '0');
+  const cd = `${pad(Math.floor(ms / 36e5))}:${pad(Math.floor(ms / 6e4) % 60)}:${pad(Math.floor(ms / 1e3) % 60)}`;
+  return <div className="fixed inset-x-0 bottom-0 z-30 border-t border-stone-200 dark:border-[#252A40] bg-white/90 dark:bg-[#0B0D14]/90 backdrop-blur pb-[env(safe-area-inset-bottom)]" role="status" aria-label="Resumen del día">
+    <div className="mx-auto max-w-7xl px-4 h-12 flex items-center justify-center gap-x-3 sm:gap-x-5 text-xs sm:text-sm text-stone-600 dark:text-slate-400 whitespace-nowrap overflow-hidden">
+      <span>Progreso hoy: <b className="text-stone-900 dark:text-white tnum">{doneN}/{daily.length}</b><span className="hidden sm:inline"> retos completados</span></span>
+      <span aria-hidden="true">·</span>
+      <span><b className="text-stone-900 dark:text-white tnum">{triedCount(st)}</b> <span className="hidden min-[400px]:inline">juegos probados</span><span className="min-[400px]:hidden">probados</span></span>
+      <span aria-hidden="true">·</span>
+      <span>Próximo reto<span className="hidden min-[400px]:inline"> en</span> <b className="text-stone-900 dark:text-white tnum">{cd}</b></span>
+    </div></div>;
+}
 
-  const NAV = [{ id: 'inicio', t: 'Inicio', I: Home }, { id: 'recientes', t: 'Recientes', I: Clock }, { id: 'nuevos', t: 'Nuevos', I: Sparkles }, { id: 'multi', t: 'Con amigos', I: Users }];
+const PILLS = [{ id: 'inicio', t: 'Todos' }, { id: 'trivia', t: 'Trivia' }, { id: 'puzzle', t: 'Lógica' }, { id: 'geo', t: 'Geografía' }, { id: 'numeros', t: 'Matemáticas' }, { id: 'clasicos', t: 'Clásicos' }];
+const CLASICOS = ['g21', 'g18', 'g13', 'g15', 'g5', 'g19'];
+
+const Pill = ({ id, t, active, setTab }) => <button type="button" onClick={() => setTab(id)} aria-pressed={active}
+  className={`pill shrink-0 min-h-11 px-4 rounded-full text-sm font-semibold transition ${active ? 'bg-slate-900 text-white border-slate-900 dark:bg-[#1E2338] dark:text-white dark:border-[#3B4262]' : 'bg-white text-stone-700 border-stone-300 dark:bg-[#141724] dark:text-slate-300 hover:bg-stone-100 dark:hover:bg-[#1A1F33]'}`}>{t}</button>;
+const Big = ({ id, open, setTab, className = '', children, glow }) => <button type="button" onClick={() => id === 'geo' ? setTab('geo') : open(id)} style={{ '--glow': glow }}
+  className={`hub-card group relative text-left overflow-clip text-white shadow-xl grain ${className}`}>{children}</button>;
+
+export default function Portal({ st, open, q = '' }) {
+  const [tab, setTab] = useState('inicio');
+  const recent = (st.recent || []).filter(id => byId(id));
+  const streak = currentStreak(st);
+  useEffect(() => { const h = () => setTab('inicio'); window.addEventListener('sbl:reset', h); return () => window.removeEventListener('sbl:reset', h); }, []);
+
   const page = useMemo(() => {
     const nq = fold(q).trim();
     if (nq) return { title: `Resultados para «${q.trim()}»`, ids: GAMES.filter(g => fold(`${g.title} ${g.sub} ${g.blurb}`).includes(nq)).map(g => g.id) };
     if (tab === 'recientes') return { title: 'Recientes', ids: recent, empty: 'Aún no has jugado a nada. Elige un juego y aparecerá aquí.' };
-    if (tab === 'nuevos') return { title: 'Nuevos', ids: NEWG };
-    if (tab === 'multi') return { title: 'Con amigos', ids: GAMES.filter(g => !solo(g.id)).map(g => g.id) };
+    if (tab === 'clasicos') return { title: 'Clásicos', ids: CLASICOS };
     if (tab.startsWith('row:')) { const r = ROWS[+tab.slice(4)]; return { title: r.t, ids: r.ids }; }
     const c = CATS.find(x => x.id === tab); if (c) return { title: c.t, ids: GAMES.filter(g => (GCATS[g.id] || []).includes(c.id)).map(g => g.id) };
     return null;
   }, [q, tab, recent.join()]);
-  const pick = id => { setQ(''); setTab(id); };
-  const item = (n, active, onClick, I, label) => <button type="button" key={n} onClick={onClick} aria-current={active ? 'page' : undefined}
-    className={`shrink-0 min-h-11 px-3.5 rounded-xl flex items-center gap-2.5 text-sm font-bold transition ${active ? 'bg-stone-900 text-white dark:bg-white dark:text-slate-900 shadow' : 'text-stone-700 dark:text-slate-300 hover:bg-black/5 dark:hover:bg-white/10'}`}><I className="w-[18px] h-[18px]" />{label}</button>;
   const active = q ? '' : tab;
+  return <div className="min-w-0 space-y-6 sm:space-y-8 pb-16">
+    <div id="filtros" className="-mx-1 px-1 flex gap-2 overflow-x-auto no-scrollbar scroll-mt-28" role="group" aria-label="Filtrar juegos por categoría">{PILLS.map(p => <Pill key={p.id} {...p} active={active === p.id} setTab={setTab} />)}</div>
 
-  return <div className="lg:grid lg:grid-cols-[210px_minmax(0,1fr)] lg:gap-8">
-    <aside className="hidden lg:block">
-      <nav aria-label="Categorías" className="sticky top-24 space-y-1">
-        {NAV.map(n => item(n.id, active === n.id, () => pick(n.id), n.I, n.t))}
-        <p className="px-3.5 pt-5 pb-1 text-[11px] font-extrabold uppercase tracking-[0.18em] text-stone-600 dark:text-slate-400">Categorías</p>
-        {CATS.map(c => item(c.id, active === c.id, () => pick(c.id), c.I, c.t))}
-      </nav>
-    </aside>
-
-    <div className="min-w-0 space-y-7">
-      <div className="px-1">
-        <h1 className="font-display text-3xl sm:text-4xl font-black tracking-tight leading-[1.05]">¿Cuánto <span className="bg-gradient-to-r from-violet-500 via-fuchsia-500 to-amber-500 bg-clip-text text-transparent">sabes</span>?</h1>
-        <p className="mt-1.5 text-sm sm:text-base font-medium text-stone-600 dark:text-slate-400">Trivia, banderas, estimaciones y lógica. Solo, en el mismo móvil o con amigos online.</p>
-      </div>
-      <div className="flex flex-col sm:flex-row gap-2.5">
-        <label className="relative flex-1">
-          <span className="sr-only">Buscar juegos</span>
-          <Search className="absolute z-10 left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-stone-500 dark:text-slate-400 pointer-events-none" />
-          <input type="search" value={q} onChange={e => setQ(e.target.value)} placeholder="Buscar juegos…" className="w-full h-12 pl-12 pr-11 rounded-2xl glass-strong text-base font-semibold placeholder:text-stone-500 dark:placeholder:text-slate-400 outline-none focus-visible:ring-2 focus-visible:ring-emerald-500" />
-          {q && <button type="button" onClick={() => setQ('')} aria-label="Borrar búsqueda" className="absolute right-1 top-1/2 -translate-y-1/2 h-11 w-11 grid place-items-center rounded-xl hover:bg-black/5 dark:hover:bg-white/10"><X className="w-4 h-4" /></button>}
-        </label>
-        <div className="flex gap-2">
-          <button type="button" onClick={() => open(GAMES[Math.floor(Math.random() * GAMES.length)].id)} className="flex-1 sm:flex-none h-12 px-4 rounded-2xl glass-strong font-bold flex items-center justify-center gap-2 hover:scale-[1.03] active:scale-95 transition whitespace-nowrap"><Shuffle className="w-5 h-5" />Sorpréndeme</button>
-          <button type="button" onClick={() => open('online')} className="flex-1 sm:flex-none h-12 px-4 rounded-2xl bg-emerald-700 text-white font-bold flex items-center justify-center gap-2 hover:scale-[1.03] active:scale-95 transition shadow-lg shadow-emerald-600/25 whitespace-nowrap"><Users className="w-5 h-5" />Jugar online</button>
-        </div>
-      </div>
-
-      <div className="lg:hidden -mx-1 px-1 flex gap-2 overflow-x-auto no-scrollbar [mask-image:linear-gradient(to_right,black_calc(100%-36px),transparent)]">
-        {NAV.map(n => item(n.id, active === n.id, () => pick(n.id), n.I, n.t))}
-        {CATS.map(c => item(c.id, active === c.id, () => pick(c.id), c.I, c.t))}
-      </div>
-
-      {page ? <section aria-live="polite">
-        <div className="flex items-end gap-3 mb-4"><h1 className="font-display text-2xl sm:text-3xl font-extrabold tracking-tight">{page.title}</h1><span className="text-sm text-stone-600 dark:text-slate-400 pb-1">{page.ids.length} {page.ids.length === 1 ? 'juego' : 'juegos'}</span></div>
-        {page.ids.length ? <Grid ids={page.ids} open={open} st={st} /> : <p className="p-8 rounded-2xl glass text-center text-stone-600 dark:text-slate-400">{page.empty || 'No hay juegos que coincidan. Prueba con otra palabra.'}</p>}
-      </section> : <>
-        <section aria-label="Juego destacado" className="grid gap-3 sm:gap-4 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)]">
-          <button type="button" onClick={() => open(featured.id)} className={`poster group relative text-left overflow-clip rounded-3xl bg-gradient-to-br ${POSTER[featured.id].bg} text-white p-5 sm:p-8 min-h-[250px] sm:min-h-[320px] shadow-xl ${POSTER[featured.id].glow} hover:shadow-2xl transition duration-300 grain`}>
-            <PosterArt id={featured.id} className="absolute -right-6 -top-6 w-[52%] sm:w-[48%] opacity-95 transition-transform duration-700 group-hover:scale-105 group-hover:-rotate-2 origin-top-right" />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/55 via-black/10 to-transparent" />
-            <div className="relative flex flex-col h-full min-h-[210px] sm:min-h-[260px]">
-              <span className="self-start h-7 px-3 grid place-items-center rounded-full bg-white/25 backdrop-blur text-[11px] font-extrabold tracking-[0.16em]">JUEGO DEL DÍA</span>
-              <div className="mt-auto max-w-[78%] sm:max-w-[60%]">
-                <div className="font-display text-3xl sm:text-5xl font-extrabold tracking-tight leading-[0.95] drop-shadow">{featured.title}</div>
-                <p className="mt-2 text-sm sm:text-base text-white/95 leading-snug">{featured.blurb}</p>
-                <span className="mt-4 inline-flex h-12 px-6 items-center gap-2 rounded-2xl bg-white text-slate-900 font-extrabold shadow-lg group-hover:scale-105 transition"><Play className="w-4 h-4 fill-current" />Jugar ahora</span>
+    {page ? <section aria-live="polite">
+      <div className="flex items-end gap-3 mb-4"><h1 className="font-display text-2xl sm:text-3xl font-extrabold tracking-tight">{page.title}</h1><span className="text-sm text-stone-600 dark:text-slate-400 pb-1">{page.ids.length} {page.ids.length === 1 ? 'juego' : 'juegos'}</span></div>
+      {page.ids.length ? <Grid ids={page.ids} open={open} st={st} /> : <p className="p-8 rounded-2xl glass text-center text-stone-600 dark:text-slate-400">{page.empty || 'No hay juegos que coincidan. Prueba con otra palabra.'}</p>}
+    </section> : <>
+      <section id="juegos" aria-label="Juegos destacados" className="scroll-mt-28 space-y-3 sm:space-y-4">
+        <div className="grid gap-3 sm:gap-4 lg:grid-cols-[65fr_35fr]">
+          <Big open={open} setTab={setTab} id="g4" glow="rgba(109,40,217,.65)" className="rounded-[24px] p-5 sm:p-8 min-h-[300px] sm:min-h-[340px] bg-gradient-to-br from-[#6D28D9] to-[#312E81]">
+            <TriviaScene />
+            <div className="relative flex flex-col h-full min-h-[250px] sm:min-h-[276px] max-w-[64%] min-[420px]:max-w-[68%] sm:max-w-[44%]">
+              <span className="self-start h-7 px-3 grid place-items-center rounded-full bg-white/15 border border-white/25 text-[11px] font-extrabold tracking-[0.16em]">RETO DEL DÍA</span>
+              <div className="mt-auto">
+                <div className="font-display text-4xl sm:text-5xl font-extrabold tracking-tight leading-none">Trivia</div>
+                <div className="font-display text-lg sm:text-xl font-bold text-violet-200 mt-1">¿Cuánto sabes?</div>
+                <p className="mt-2 text-sm sm:text-[15px] text-white/90 leading-snug">Preguntas contrarreloj sobre cultura, ciencia, arte y lógica. Juega solo o en salas online con amigos.</p>
+                <span className="mt-4 inline-flex h-12 px-6 items-center gap-2 rounded-xl bg-white text-slate-900 font-extrabold shadow-lg group-hover:scale-105 transition"><Play className="w-4 h-4 fill-current" />Jugar ahora</span>
               </div>
             </div>
-          </button>
-          <div className="grid grid-cols-2 lg:grid-cols-1 gap-3 sm:gap-4">{side.map(g => <Tile key={g.id} g={g} open={open} className="lg:!aspect-auto lg:h-full" />)}</div>
-        </section>
+          </Big>
+          <Big open={open} setTab={setTab} id="g3" glow="rgba(245,158,11,.6)" className="rounded-[24px] p-5 min-h-[300px] sm:min-h-[340px] bg-gradient-to-br from-[#F59E0B] to-[#C2410C]">
+            <OjiScene />
+            <span className="absolute left-4 top-4 h-7 px-3 grid place-items-center rounded-full bg-white/20 border border-white/30 text-[11px] font-extrabold tracking-[0.16em]">ESTIMACIÓN</span>
+            <div className="absolute inset-x-0 bottom-0 p-5 pt-12 bg-gradient-to-t from-[#9A3412]/90 via-[#C2410C]/60 to-transparent">
+              <div className="font-display text-2xl sm:text-3xl font-extrabold tracking-tight">Ojímetro</div>
+              <p className="text-sm text-white/90">Calcula distancias y adivina medidas</p>
+              <span className="mt-2 inline-flex h-10 px-4 items-center gap-1.5 rounded-xl bg-white/20 border border-white/30 font-bold text-sm group-hover:bg-white group-hover:text-orange-900 transition"><Play className="w-4 h-4 fill-current" />Jugar</span>
+            </div>
+          </Big>
+        </div>
+        <div className="grid grid-cols-1 min-[480px]:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+          {[['geo', 'Geografía', 'Mapas, fronteras y capitales', 'from-[#0284C7] to-[#0D9488]', 'rgba(13,148,136,.6)', GeoScene],
+            ['g18', 'Buscaminas', 'Despeja el tablero sin detonar minas', 'from-[#2563EB] to-[#1E3A8A]', 'rgba(37,99,235,.6)', MinesScene],
+            ['g5', 'Wordle', 'Adivina la palabra en 6 intentos', 'from-[#10B981] to-[#047857]', 'rgba(16,185,129,.55)', WordleScene],
+            ['g12', 'Cálculo rápido', 'Retos de agilidad mental matemática', 'from-[#F43F5E] to-[#EA580C]', 'rgba(244,63,94,.55)', CalcScene]].map(([id, t, d, bg, glow, Scene]) =>
+            <Big key={id} open={open} setTab={setTab} id={id} glow={glow} className={`rounded-[20px] aspect-[16/10] min-[480px]:aspect-[4/3] bg-gradient-to-br ${bg}`}>
+              <Scene />
+              <div className="absolute inset-x-0 bottom-0 p-4 pt-10 bg-gradient-to-t from-black/45 to-transparent">
+                <div className="font-display font-extrabold text-xl leading-tight">{t}</div><div className="text-[13px] text-white/90 leading-snug">{d}</div></div>
+            </Big>)}
+        </div>
+      </section>
 
-        <Progress st={st} open={open} streak={streak} />
+      <Progress st={st} open={open} streak={streak} />
 
-        {recent.length > 0 && <Row title="Seguir jugando" desc="Lo último que has jugado" ids={recent} open={open} onAll={() => pick('recientes')} />}
-        {ROWS.map((r, i) => <Row key={r.t} title={r.t} desc={r.d} ids={r.ids} open={open} onAll={() => pick('row:' + i)} />)}
-      </>}
-    </div>
+      {recent.length > 0 && <Row title="Seguir jugando" desc="Lo último que has jugado" ids={recent} open={open} onAll={() => setTab('recientes')} />}
+      {ROWS.map((r, i) => <Row key={r.t} title={r.t} desc={r.d} ids={r.ids} open={open} onAll={() => setTab('row:' + i)} />)}
+    </>}
+    <ProgressBar st={st} />
   </div>;
 }
