@@ -6,12 +6,14 @@ import { POSTER } from './art.jsx';
 import { COUNTRIES } from './world.js';
 import { Flag, Burst, useUI } from './ui.jsx';
 import { sfx, shuffle, buzz } from './core.js';
+import * as NET from './net.js';
 
 /* ======================================================================
-   Salas online comunes. Todo viaja por «presence» de la capacidad room:
-   cada jugador publica su perfil y su respuesta; el anfitrión publica además
-   el estado de la partida (gs). Los eventos (emit) no se usan porque la
-   plataforma solo deja enviarlos a quien puede editar el artefacto.
+   Salas online comunes. Todo viaja por «presence» de una sala (net.js la da con
+   la capacidad room de Claude o con Firebase): cada jugador publica su perfil y
+   su respuesta; el anfitrión publica además el estado de la partida (gs).
+   Con Firebase, las reglas de la base de datos hacen cumplir quién puede escribir
+   qué (ver database.rules.json) y la hora de cada respuesta la pone el servidor.
    ====================================================================== */
 export const ART_URL = 'https://claude.ai/artifact/Ds1fSsD19g3B2129sSbu6f';
 export const ONLINE_GAMES = ['g4', 'g8', 'g1', 'g2'];
@@ -25,11 +27,10 @@ const REVEAL_MS = 9000, MAX_PLAYERS = 12;
 /* ---------- validación de todo lo que llega de otros jugadores ---------- */
 const S = (v, n) => typeof v === 'string' ? v.replace(/[\u0000-\u001f\u007f-\u009f​-‏‪-‮⁠-⁯<>]/g, '').slice(0, n) : '';
 const N = (v, lo, hi, d = 0) => typeof v === 'number' && isFinite(v) ? Math.min(hi, Math.max(lo, v)) : d;
-const PID = (v) => typeof v === 'string' && /^[a-z0-9]{6,16}$/.test(v) ? v : null;
+const PID = (v) => typeof v === 'string' && /^[A-Za-z0-9]{6,36}$/.test(v) ? v : null;
 const ISO = (v) => typeof v === 'string' && /^[A-Z]{2}$/.test(v) ? v : null;
 const CODE = (v) => typeof v === 'string' && /^[A-Z]{4}$/.test(v) ? v : null;
 const cleanCode = (s) => s.toUpperCase().replace(/[^A-Z]/g, '').slice(0, 4);
-const newCode = () => Array.from({ length: 4 }, () => ALPH[Math.floor(Math.random() * ALPH.length)]).join('');
 function getPid() {
   try { let p = localStorage.getItem('glh:pid'); if (!PID(p)) { p = (Math.random().toString(36).slice(2) + Math.random().toString(36).slice(2)).slice(0, 10); localStorage.setItem('glh:pid', p); } return p; }
   catch (e) { return (Math.random().toString(36).slice(2) + '000000').slice(0, 10); }
@@ -48,12 +49,12 @@ function readGs(gs) {
   if (gs.sc && typeof gs.sc === 'object') Object.keys(gs.sc).slice(0, 24).forEach(k => { if (PID(k)) sc[k] = Math.round(N(gs.sc[k], 0, 1e6)); });
   if (gs.nm && typeof gs.nm === 'object') Object.keys(gs.nm).slice(0, 24).forEach(k => { if (PID(k)) nm[k] = S(gs.nm[k], 16); });
   if (gs.res && typeof gs.res === 'object') Object.keys(gs.res).slice(0, 24).forEach(k => { const r = gs.res[k]; if (PID(k) && r && typeof r === 'object') res[k] = { c: N(r.c, -1, 3, -1), ok: !!r.ok, p: Math.round(N(r.p, 0, 1000)) }; });
-  return { e: N(gs.e, 0, 1e14), g: ONLINE_GAMES.includes(gs.g) ? gs.g : 'g4', n: ROUNDS.includes(gs.n) ? gs.n : 10, tl: TIMES.includes(gs.tl) ? gs.tl : 20,
+  return { e: N(gs.e, 0, 1e14), rs: N(gs.rs, 0, 1e14), g: ONLINE_GAMES.includes(gs.g) ? gs.g : 'g4', n: ROUNDS.includes(gs.n) ? gs.n : 10, tl: TIMES.includes(gs.tl) ? gs.tl : 20,
     ph, r: Math.round(N(gs.r, 0, 30)), q: readPayload(gs.q, ph === 'rev'), sc, nm, res };
 }
 function readPlayer(p) {
   const pr = p.presence || {}; const pid = PID(pr.pid); if (!pid || p.kind !== 'viewer') return null;
-  const ans = pr.ans && typeof pr.ans === 'object' ? { e: N(pr.ans.e, 0, 1e14), r: Math.round(N(pr.ans.r, -1, 30, -1)), c: Math.round(N(pr.ans.c, -1, 3, -1)), t: N(pr.ans.t, 0, 60000, 60000) } : null;
+  const ans = pr.ans && typeof pr.ans === 'object' ? { e: N(pr.ans.e, 0, 1e14), r: Math.round(N(pr.ans.r, -1, 30, -1)), c: Math.round(N(pr.ans.c, -1, 3, -1)), t: N(pr.ans.t, 0, 60000, 60000), ts: N(pr.ans.ts, 0, 1e14) } : null;
   const rx = pr.rx && typeof pr.rx === 'object' && REACTS.includes(pr.rx.e) ? { e: pr.rx.e, n: Math.round(N(pr.rx.n, 0, 1e9)) } : null;
   return { peer: p.peer, pid, me: p.isMe && p.sameTab, nm: S(pr.nm, 16) || 'Jugador', emo: EMOJIS.includes(pr.emo) ? pr.emo : '🙂', col: COLORS.includes(pr.col) ? pr.col : COLORS[7],
     host: pr.host === true, hs: N(pr.hs, 0, 1e14, 1e14), gs: pr.host === true ? readGs(pr.gs) : null, ans, rx, at: p.updatedAt };
@@ -85,7 +86,7 @@ function makeDeck(g, n, st, set) {
   set(s => { const prev = (s.seen?.[g] || []).filter(id => !ids.includes(id)); const all = prev.concat(ids); return { ...s, seen: { ...s.seen, [g]: all.length >= pool.length ? ids : all } }; });
   return deck.map(r => buildRound(g, r));
 }
-const wire = (gs, deckQ) => ({ e: gs.e, g: gs.g, n: gs.n, tl: gs.tl, ph: gs.ph, r: gs.r, sc: gs.sc, nm: gs.nm, res: gs.ph === 'rev' ? gs.res : {},
+const wire = (gs, deckQ) => ({ e: gs.e, rs: gs.rs, g: gs.g, n: gs.n, tl: gs.tl, ph: gs.ph, r: gs.r, sc: gs.sc, nm: gs.nm, res: gs.ph === 'rev' ? gs.res : {},
   q: deckQ ? (gs.ph === 'rev' ? deckQ : { ...deckQ, a: undefined, x: undefined }) : null });
 const speedPts = (t, tl) => Math.round(100 + 100 * Math.max(0, 1 - t / ((tl || 20) * 1000)));
 
@@ -94,32 +95,36 @@ function useOnlineRoom(code, profile, pid) {
   const [status, setStatus] = useState('idle');
   const [peers, setPeers] = useState([]);
   const [left, setLeft] = useState(null);
+  const [conn, setConn] = useState(true);
+  const [errCode, setErrCode] = useState('');
   const ref = useRef(null); const mine = useRef({});
   const [retry, setRetry] = useState(0);
   useEffect(() => {
     if (!code) { setStatus('idle'); return; }
-    let alive = true, unsub = null; setStatus('connecting');
-    const timer = setTimeout(() => { if (alive && !ref.current) setStatus('off'); }, 15000);
+    let alive = true, unsub = null, unConn = null; setStatus('connecting'); setErrCode('');
+    const timer = setTimeout(() => { if (alive && !ref.current) setStatus('off'); }, 25000);
     (async () => {
       try {
-        const room = window.claude?.use ? await window.claude.use('room') : null;
-        if (!alive) return; if (!room) { setStatus('off'); return; }
-        const g = await room.join('gl-' + code.toLowerCase());
+        const g = await NET.join(code, profile);
         if (!alive) { g.leave().catch(() => { }); return; }
-        ref.current = g; setStatus('on');
+        ref.current = g; setStatus('on'); setConn(true);
         unsub = g.onPeers(ch => { setPeers(ch.peers); if (ch.left.length) setLeft(ch.left); }, () => { if (alive) { ref.current = null; setStatus('lost'); } });
+        unConn = g.onConnection ? g.onConnection(setConn) : null;
         g.presence({ v: 1, pid, ...profile, ...mine.current }).catch(() => { });
-      } catch (e) { if (alive) setStatus(e?.code === 'not_permitted' || e?.code === 'not_granted' ? 'off' : 'lost'); }
+      } catch (e) {
+        if (!alive) return; setErrCode(String(e?.code || e?.message || '').slice(0, 60));
+        setStatus(e?.code === 'no_room' ? 'missing' : e?.code === 'full' ? 'full' : e?.code === 'not_permitted' || e?.code === 'not_granted' || e?.code === 'not_configured' ? 'off' : 'lost');
+      }
     })();
-    return () => { alive = false; clearTimeout(timer); unsub?.(); ref.current?.leave?.().catch?.(() => { }); ref.current = null; };
+    return () => { alive = false; clearTimeout(timer); unsub?.(); unConn?.(); ref.current?.leave?.().catch?.(() => { }); ref.current = null; };
   }, [code, retry]);
-  // al volver a la app, si la sala se perdió, reconectar
+  // al volver a la app, si la sala se perdió, reconectar (Firebase se reconecta solo mientras el estado es «on»)
   useEffect(() => {
-    const onVis = () => { if (document.visibilityState === 'visible' && code && (status === 'lost' || (ref.current && !ref.current.connected()))) setRetry(r => r + 1); };
+    const onVis = () => { if (document.visibilityState === 'visible' && code && (status === 'lost' || (NET.backend() === 'claude' && ref.current && !ref.current.connected()))) setRetry(r => r + 1); };
     document.addEventListener('visibilitychange', onVis); return () => document.removeEventListener('visibilitychange', onVis);
   }, [code, status]);
   const say = (patch) => { Object.assign(mine.current, patch); ref.current?.presence(patch).catch(() => { }); };
-  return { status, peers, say, left, reconnect: () => setRetry(r => r + 1) };
+  return { status, peers, say, left, conn, errCode, reconnect: () => setRetry(r => r + 1) };
 }
 function useWakeLock(on) {
   useEffect(() => {
@@ -134,7 +139,10 @@ function useWakeLock(on) {
 /* ====================================================================== */
 export default function OnlineHub({ st, set, onExit, onTurns }) {
   const { toast } = useUI();
-  const pid = useMemo(getPid, []);
+  const localPid = useMemo(getPid, []);
+  const [, setTick] = useState(0);
+  useEffect(() => { let alive = true; NET.ready().then(() => alive && setTick(t => t + 1)).catch(() => { }); return () => { alive = false; }; }, []);
+  const pid = (NET.backend() === 'firebase' && NET.myPidNow()) || localPid;   // con Firebase, el pid es el uid anónimo
   const profile = { nm: S(st.me?.nm, 16), emo: EMOJIS.includes(st.me?.emo) ? st.me.emo : EMOJIS[0], col: COLORS.includes(st.me?.col) ? st.me.col : COLORS[0] };
   const [code, setCode] = useState(null);
   const [creator, setCreator] = useState(false);
@@ -150,7 +158,7 @@ export default function OnlineHub({ st, set, onExit, onTurns }) {
   const amHost = !!(hostP && hostP.pid === pid);
   const lastGs = useRef(null);
   const remote = hostP?.gs || null;
-  if (remote && !amHost) lastGs.current = remote;
+  if (remote) lastGs.current = remote;   // también siendo anfitrión: si recargo, retomo la partida desde el último estado publicado
 
   // reclamar o ceder el papel de anfitrión
   useEffect(() => {
@@ -170,11 +178,12 @@ export default function OnlineHub({ st, set, onExit, onTurns }) {
   // guardar la sala para volver si se recarga
   useEffect(() => { try { if (code) localStorage.setItem('glh:room', JSON.stringify({ code, at: Date.now() })); } catch (e) { } }, [code]);
 
-  const leave = () => { try { localStorage.removeItem('glh:room'); } catch (e) { } setCode(null); };
-  if (!code) return <Entry st={st} set={set} onExit={onExit} onTurns={onTurns}
-    onCreate={() => { setCreator(true); setCode(newCode()); }} onJoin={(c) => setCode(c)} />;
+  const leave = () => { try { localStorage.removeItem('glh:room'); } catch (e) { } try { if (/sala=/i.test(location.hash + location.search)) history.replaceState(null, '', location.pathname); } catch (e) { } lastGs.current = null; setCode(null); };
+  useEffect(() => { if (R.status === 'missing' || R.status === 'full') { toast(R.status === 'full' ? `La sala ${code} está llena (máx. ${MAX_PLAYERS})` : `La sala ${code} no existe o ya ha caducado`); leave(); } }, [R.status]);
+  const create = async () => { try { const c = await NET.createRoom(); setCreator(true); setCode(c); } catch (e) { toast(e?.code === 'offline' || e?.code === 'timeout' ? 'Sin conexión con el servidor: no se ha podido crear la sala' : 'No se ha podido crear la sala. Inténtalo de nuevo'); } };
+  if (!code) return <Entry st={st} set={set} onExit={onExit} onTurns={onTurns} onCreate={create} onJoin={(c) => setCode(c)} />;
   if (R.status === 'off') return <Unavailable code={code} onBack={leave} onTurns={onTurns} />;
-  if (R.status !== 'on') return <Connecting code={code} status={R.status} onBack={leave} onRetry={R.reconnect} />;
+  if (R.status !== 'on') return <Connecting code={code} status={R.status} detail={R.errCode} onBack={leave} onRetry={R.reconnect} />;
   return <Room key={code} st={st} set={set} code={code} pid={pid} R={R} players={players} me={me} hostP={hostP} amHost={amHost}
     gs={amHost ? null : remote} lastGs={lastGs} onLeave={leave} />;
 }
@@ -182,11 +191,14 @@ export default function OnlineHub({ st, set, onExit, onTurns }) {
 /* ---------- entrada: perfil + crear / unirse ---------- */
 function Entry({ st, set, onExit, onCreate, onJoin, onTurns }) {
   const [nm, setNm] = useState(st.me?.nm || '');
+  const [busy, setBusy] = useState(false);
   const [emo, setEmo] = useState(st.me?.emo || EMOJIS[0]);
   const [col, setCol] = useState(st.me?.col || COLORS[0]);
   const hashCode = useMemo(() => { try { const m = (location.hash + location.search).match(/sala=([A-Za-z]{4})/); return m ? m[1].toUpperCase() : ''; } catch (e) { return ''; } }, []);
   const saved = useMemo(() => { try { const r = JSON.parse(localStorage.getItem('glh:room') || 'null'); return r && CODE(r.code) && Date.now() - r.at < 3 * 3600e3 ? r.code : null; } catch (e) { return null; } }, []);
   const [code, setCode] = useState(hashCode);
+  // enlace directo (…#sala=ABCD): si ya tengo nombre guardado, entro sin pasos intermedios
+  useEffect(() => { if (hashCode && st.me?.nm) onJoin(hashCode); }, []);
   const save = () => set(s => ({ ...s, me: { nm: nm.trim().slice(0, 16), emo, col } }));
   const ok = nm.trim().length > 0;
   return <div className="max-w-3xl mx-auto animate-rise space-y-5">
@@ -213,7 +225,7 @@ function Entry({ st, set, onExit, onCreate, onJoin, onTurns }) {
       <div className="p-5 rounded-3xl bg-white/80 dark:bg-white/5 border border-black/5 dark:border-white/10 shadow-sm flex flex-col">
         <div className="font-display text-2xl font-extrabold">Crear sala</div>
         <p className="text-sm opacity-70 mt-1">Serás el anfitrión: eliges juego, rondas y tiempo.</p>
-        <button type="button" disabled={!ok} onClick={() => { save(); onCreate(); }} className="mt-auto pt-0 h-14 mt-5 rounded-2xl bg-emerald-700 hover:bg-emerald-500 disabled:opacity-40 text-white font-bold text-lg">Crear sala</button>
+        <button type="button" disabled={!ok || busy} onClick={async () => { save(); setBusy(true); try { await onCreate(); } finally { setBusy(false); } }} className="mt-auto pt-0 h-14 mt-5 rounded-2xl bg-emerald-700 hover:bg-emerald-500 disabled:opacity-40 text-white font-bold text-lg">{busy ? 'Creando…' : 'Crear sala'}</button>
       </div>
       <div className="p-5 rounded-3xl bg-white/80 dark:bg-white/5 border border-black/5 dark:border-white/10 shadow-sm">
         <div className="font-display text-2xl font-extrabold">Unirme</div>
@@ -225,10 +237,11 @@ function Entry({ st, set, onExit, onCreate, onJoin, onTurns }) {
     <p className="text-xs opacity-60 leading-relaxed text-center">¿Estáis todos en el mismo móvil? <button type="button" onClick={onTurns} className="underline font-semibold">Usa el modo por turnos</button>.</p>
   </div>;
 }
-function Connecting({ code, status, onBack, onRetry }) {
+function Connecting({ code, status, detail, onBack, onRetry }) {
   return <div className="max-w-md mx-auto text-center py-16 animate-rise">
     {status === 'lost' ? <WifiOff className="w-10 h-10 mx-auto text-amber-500" /> : <Loader2 className="w-10 h-10 mx-auto animate-spin text-emerald-500" />}
     <div className="mt-4 font-display text-2xl font-extrabold">{status === 'lost' ? 'Se ha perdido la conexión' : `Entrando en la sala ${code}…`}</div>
+    {status === 'lost' && detail && <div className="mt-1 text-xs opacity-50 font-mono break-all">{detail}</div>}
     <div className="mt-6 flex gap-2 justify-center">{status === 'lost' && <button type="button" onClick={onRetry} className="h-12 px-5 rounded-2xl bg-emerald-700 text-white font-bold">Reconectar</button>}
       <button type="button" onClick={onBack} className="h-12 px-5 rounded-2xl glass font-bold">Salir</button></div>
   </div>;
@@ -238,7 +251,9 @@ function Unavailable({ code, onBack, onTurns }) {
     <div className="rounded-[28px] p-6 sm:p-8 bg-amber-50 dark:bg-amber-500/10 border border-amber-300/60 text-center">
       <WifiOff className="w-10 h-10 mx-auto text-amber-500" />
       <h2 className="mt-3 font-display text-2xl font-extrabold">La sala online no está disponible aquí</h2>
-      <p className="mt-2 text-sm leading-relaxed opacity-80">Las salas solo funcionan con la página abierta dentro de Claude, con tu sesión iniciada y acceso a esta página. Si has descargado el archivo, o la abres con un enlace público, no se puede conectar.</p>
+      <p className="mt-2 text-sm leading-relaxed opacity-80">{NET.backend() === 'none'
+        ? 'El modo online todavía no está configurado en esta copia de la web (falta la configuración de Firebase). El resto de juegos funciona con normalidad.'
+        : 'No se ha podido abrir la sala. Dentro de Claude las salas necesitan tu sesión iniciada y acceso a esta página; fuera de Claude, conexión a internet.'}</p>
       <div className="mt-5 grid gap-2">
         <button type="button" onClick={onTurns} className="h-12 rounded-2xl bg-stone-900 dark:bg-white dark:text-stone-900 text-white font-bold">Jugar por turnos en este móvil</button>
         <button type="button" onClick={onBack} className="h-12 rounded-2xl glass font-bold">Volver</button>
@@ -261,8 +276,13 @@ function Room({ st, set, code, pid, R, players, me, hostP, amHost, gs: remoteGs,
     if (amHost && !wasHost.current) {
       wasHost.current = true; const base = lastGs.current;
       if (base && (base.ph === 'q' || base.ph === 'rev')) { // continuar con preguntas nuevas desde esta ronda
-        deck.current = Array(base.r).fill(null).concat(makeDeck(base.g, base.n - base.r, st, set));
-        publish({ ...base, ph: 'q', e: Date.now(), res: {} });
+        // si la ronda ya estaba puntuada ('rev'), se pasa a la siguiente: repetirla puntuaría dos veces
+        const nr = base.ph === 'rev' ? base.r + 1 : base.r;
+        if (nr >= base.n) publish({ ...base, ph: 'end', res: {} });
+        else {
+          deck.current = Array(nr).fill(null).concat(makeDeck(base.g, base.n - nr, st, set));
+          publish({ ...base, ph: 'q', r: nr, e: Date.now(), rs: NET.now(), res: {} });
+        }
       } else publish(base ? { ...base, res: {} } : hgs);
     }
     if (!amHost) wasHost.current = false;
@@ -277,19 +297,19 @@ function Room({ st, set, code, pid, R, players, me, hostP, amHost, gs: remoteGs,
   const start = (g = hgsRef.current.g, n = hgsRef.current.n, tl = hgsRef.current.tl) => {
     deck.current = makeDeck(g, n, st, set);
     const sc = {}, nm = {}; players.forEach(p => { sc[p.pid] = 0; nm[p.pid] = p.nm; });
-    publish({ e: Date.now(), g, n, tl, ph: 'q', r: 0, sc, nm, res: {} });
+    publish({ e: Date.now(), rs: NET.now(), g, n, tl, ph: 'q', r: 0, sc, nm, res: {} });
   };
   const reveal = () => {
     { const cur = hgsRef.current;
       if (cur.ph !== 'q') return; const q = deck.current[cur.r]; if (!q) return; const res = {}; const sc = { ...cur.sc }; const nm = { ...cur.nm };
       playersRef.current.forEach(p => { nm[p.pid] = p.nm; if (sc[p.pid] === undefined) sc[p.pid] = 0;
         const a = p.ans && p.ans.e === cur.e && p.ans.r === cur.r ? p.ans : null;
-        const ok = !!a && a.c === q.a; const pts = ok ? speedPts(a.t, cur.tl) : 0; sc[p.pid] += pts; res[p.pid] = { c: a ? a.c : -1, ok, p: pts }; });
+        const ok = !!a && a.c === q.a; const tt = a && a.ts && cur.rs ? N(a.ts - cur.rs, 0, 60000) : a?.t; /* con Firebase, la hora de la respuesta es la del servidor */ const pts = ok ? speedPts(tt, cur.tl) : 0; sc[p.pid] += pts; res[p.pid] = { c: a ? a.c : -1, ok, p: pts }; });
       publish({ ...cur, ph: 'rev', sc, nm, res }); }
   };
   const advance = () => {
     const cur = hgsRef.current; if (cur.ph !== 'rev') return;
-    publish(cur.r + 1 >= cur.n ? { ...cur, ph: 'end', res: {} } : { ...cur, ph: 'q', r: cur.r + 1, res: {} });
+    publish(cur.r + 1 >= cur.n ? { ...cur, ph: 'end', res: {} } : { ...cur, ph: 'q', r: cur.r + 1, rs: NET.now(), res: {} });
   };
   useEffect(() => { // fin de tiempo o todos han respondido
     if (!amHost || hgs.ph !== 'q' || !hgs.tl) return;
@@ -304,13 +324,16 @@ function Room({ st, set, code, pid, R, players, me, hostP, amHost, gs: remoteGs,
   useEffect(() => { if (!amHost || hgs.ph !== 'rev') return; const t = setTimeout(advance, REVEAL_MS); return () => clearTimeout(t); }, [amHost, hgs.ph, hgs.r]);
 
   /* --- reloj local de la pregunta --- */
+  // con hora de servidor (Firebase) todos cuentan desde el mismo instante (gs.rs); si no, desde que ven la pregunta
   const [t0, setT0] = useState(0); const [now, setNow] = useState(Date.now());
   const qKey = gs ? `${gs.e}:${gs.r}:${gs.ph}` : '';
+  const synced = NET.hasServerTime() && !!gs?.rs;
   useEffect(() => { if (gs?.ph === 'q') setT0(Date.now()); }, [qKey]);
   useEffect(() => { if (gs?.ph !== 'q') return; const i = setInterval(() => setNow(Date.now()), 200); return () => clearInterval(i); }, [qKey]);
-  const elapsed = Math.max(0, now - t0); const left = gs ? (gs.tl ? Math.max(0, gs.tl - elapsed / 1000) : 999) : 0;
+  const clock = synced ? NET.now() : now; const t00 = synced ? gs.rs : t0;
+  const elapsed = Math.max(0, clock - t00); const left = gs ? (gs.tl ? Math.max(0, gs.tl - elapsed / 1000) : 999) : 0;
   const myAns = me && inRound(me) ? me.ans : null;
-  const answer = (i) => { if (!gs || gs.ph !== 'q' || myAns || left <= 0) return; R.say({ ans: { e: gs.e, r: gs.r, c: i, t: Math.round(Date.now() - t0) } }); sfx('tick', st.sound); };
+  const answer = (i) => { if (!gs || gs.ph !== 'q' || myAns || left <= 0) return; R.say({ ans: { e: gs.e, r: gs.r, c: i, t: Math.min(60000, Math.round(Math.max(0, (synced ? NET.now() : Date.now()) - t00))) } }); sfx('tick', st.sound); };
 
   // sonido y vibración al revelar
   const [burst, setBurst] = useState(0);
@@ -326,11 +349,13 @@ function Room({ st, set, code, pid, R, players, me, hostP, amHost, gs: remoteGs,
   const rxN = useRef(0); const react = (e) => { rxN.current += 1; R.say({ rx: { e, n: Date.now() % 1e9 + rxN.current } }); };
 
   const share = async () => {
-    const text = `¡Juega conmigo en Geo & Logic! Abre la página y entra con el código ${code}.`;
-    try { if (navigator.share) { await navigator.share({ title: 'Geo & Logic', text, url: ART_URL }); return; } } catch (e) { if (e?.name === 'AbortError') return; }
-    try { window.open('https://wa.me/?text=' + encodeURIComponent(text + ' ' + ART_URL), '_blank', 'noopener'); } catch (e) { }
+    const link = NET.shareLink(code, ART_URL); const direct = link !== ART_URL;
+    const text = direct ? `¡Juega conmigo en Geo & Logic! Entra a la sala ${code} con este enlace:` : `¡Juega conmigo en Geo & Logic! Abre la página y entra con el código ${code}.`;
+    try { if (navigator.share) { await navigator.share({ title: 'Geo & Logic', text, url: link }); return; } } catch (e) { if (e?.name === 'AbortError') return; }
+    try { window.open('https://wa.me/?text=' + encodeURIComponent(text + ' ' + link), '_blank', 'noopener'); } catch (e) { }
   };
   const copy = () => { try { navigator.clipboard.writeText(code); toast('Código copiado', 'ok'); } catch (e) { toast('Código: ' + code); } };
+  const link = NET.shareLink(code, ART_URL);
   const exit = async () => { if (gs && (gs.ph === 'q' || gs.ph === 'rev') && !(await confirm({ title: '¿Salir de la sala?', body: amHost ? 'Eres el anfitrión: otro jugador tomará el control.' : 'Si vuelves con el mismo código recuperas tus puntos.', ok: 'Salir' }))) return; R.say({ host: false, gs: null }); onLeave(); };
 
   const meta = GAMES.find(g => g.id === (gs?.g || 'g4'));
@@ -339,11 +364,11 @@ function Room({ st, set, code, pid, R, players, me, hostP, amHost, gs: remoteGs,
     <div className="pointer-events-none fixed inset-0 z-50 overflow-hidden">{floats.map(f => <div key={f.id} className="absolute bottom-24 text-4xl float-up" style={{ left: f.x + '%' }}>{f.e}<div className="text-[10px] font-bold text-center bg-black/50 text-white rounded px-1">{f.nm}</div></div>)}</div>
     <div className="flex items-center gap-2 mb-3">
       <button type="button" onClick={exit} aria-label="Salir de la sala" className="h-11 w-11 grid place-items-center rounded-xl glass"><LogOut className="w-5 h-5" /></button>
-      <div className="flex-1 min-w-0 h-11 px-4 rounded-xl glass flex items-center gap-2 text-sm font-bold"><Wifi className="w-4 h-4 text-emerald-500 shrink-0" /><span className="truncate">Sala {code}{gs && gs.ph !== 'lobby' ? ` · ${meta.title}` : ''}</span></div>
+      <div className="flex-1 min-w-0 h-11 px-4 rounded-xl glass flex items-center gap-2 text-sm font-bold">{R.conn ? <Wifi className="w-4 h-4 text-emerald-500 shrink-0" /> : <WifiOff className="w-4 h-4 text-amber-500 shrink-0 animate-pulse" />}<span className="truncate">{R.conn ? <>Sala {code}{gs && gs.ph !== 'lobby' ? ` · ${meta.title}` : ''}</> : 'Reconectando…'}</span></div>
       {gs && (gs.ph === 'q' || gs.ph === 'rev') && <div className="h-11 px-3 rounded-xl glass flex items-center font-bold text-sm tabular-nums">{gs.r + 1}/{gs.n}</div>}
     </div>
     {!gs ? <div className="py-20 text-center opacity-70"><Loader2 className="w-8 h-8 mx-auto animate-spin" /><div className="mt-3 font-semibold">Esperando al anfitrión…</div></div>
-      : gs.ph === 'lobby' ? <Lobby code={code} gs={gs} amHost={amHost} hostP={hostP} roster={roster} onSet={(p) => publish({ ...hgsRef.current, ...p })} onStart={() => start()} onShare={share} onCopy={copy} />
+      : gs.ph === 'lobby' ? <Lobby code={code} link={link} gs={gs} amHost={amHost} hostP={hostP} roster={roster} onSet={(p) => publish({ ...hgsRef.current, ...p })} onStart={() => start()} onShare={share} onCopy={copy} />
       : gs.ph === 'end' ? <Podium gs={gs} roster={roster} pid={pid} amHost={amHost} onAgain={() => start(hgsRef.current.g, hgsRef.current.n, hgsRef.current.tl)} onLobby={() => publish({ ...hgsRef.current, ph: 'lobby', r: 0, res: {} })} />
       : <Question gs={gs} roster={roster} me={me} myAns={myAns} left={left} answer={answer} amHost={amHost} pid={pid} onNext={advance} onReveal={reveal} />}
     {gs && gs.ph !== 'lobby' && <div className="mt-4 flex justify-center gap-1.5">{REACTS.map(e => <button type="button" key={e} onClick={() => react(e)} aria-label={`Reaccionar ${e}`} className="h-11 w-11 grid place-items-center rounded-full glass text-xl active:scale-90 transition">{e}</button>)}</div>}
@@ -358,7 +383,7 @@ function QR({ text }) {
   return <div className="w-40 h-40 bg-white rounded-2xl p-2 shadow-inner [&>svg]:w-full [&>svg]:h-full" dangerouslySetInnerHTML={{ __html: svg }} />;
 }
 
-function Lobby({ code, gs, amHost, hostP, roster, onSet, onStart, onShare, onCopy }) {
+function Lobby({ code, link, gs, amHost, hostP, roster, onSet, onStart, onShare, onCopy }) {
   const [showQR, setShowQR] = useState(false);
   return <div className="space-y-4 animate-rise">
     <div className="rounded-[28px] bg-gradient-to-br from-slate-900 via-indigo-950 to-black text-white p-6 sm:p-8 shadow-2xl text-center relative overflow-clip">
@@ -370,7 +395,7 @@ function Lobby({ code, gs, amHost, hostP, roster, onSet, onStart, onShare, onCop
           <button type="button" onClick={onShare} className="h-12 px-5 rounded-2xl bg-emerald-500 hover:bg-emerald-400 font-bold flex items-center gap-2"><Share2 className="w-5 h-5" />Invitar (WhatsApp…)</button>
           <button type="button" onClick={() => setShowQR(s => !s)} className="h-12 px-5 rounded-2xl bg-white/10 hover:bg-white/15 font-bold flex items-center gap-2"><QrCode className="w-5 h-5" />{showQR ? 'Ocultar QR' : 'QR'}</button>
         </div>
-        {showQR && <div className="mt-4 flex flex-col items-center gap-2"><QR text={ART_URL} /><div className="text-xs text-white/60 max-w-xs">El QR abre la página; después entran con el código <b>{code}</b>.</div></div>}
+        {showQR && <div className="mt-4 flex flex-col items-center gap-2"><QR text={link} /><div className="text-xs text-white/60 max-w-xs">{link === ART_URL ? <>El QR abre la página; después entran con el código <b>{code}</b>.</> : <>El QR abre la sala <b>{code}</b> directamente.</>}</div></div>}
       </div>
     </div>
     <div className="p-5 rounded-3xl bg-white/80 dark:bg-white/5 border border-black/5 dark:border-white/10">

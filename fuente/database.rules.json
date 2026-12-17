@@ -1,0 +1,222 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "rooms": {
+      "$code": {
+        ".validate": "$code.matches(/^[A-Z]{4}$/)",
+        "meta": {
+          ".read": "auth != null",
+          ".write": "auth != null && !data.exists() && newData.exists()",
+          ".validate": "newData.hasChildren(['createdAt', 'owner']) && newData.child('createdAt').val() === now && newData.child('owner').val() === auth.uid",
+          "createdAt": {
+            ".validate": "newData.isNumber()"
+          },
+          "owner": {
+            ".validate": "newData.isString() && newData.val().length >= 6 && newData.val().length <= 36"
+          },
+          "$o": {
+            ".validate": false
+          }
+        },
+        "host": {
+          ".read": "auth != null",
+          ".write": "auth != null && root.child('rooms/' + $code + '/meta').exists() && ((newData.exists() && newData.val() === auth.uid && root.child('rooms/' + $code + '/players/' + auth.uid).exists() && (!data.exists() || data.val() === auth.uid || root.child('rooms/' + $code + '/players/' + data.val() + '/online').val() !== true)) || (!newData.exists() && data.val() === auth.uid))",
+          ".validate": "newData.isString()"
+        },
+        "players": {
+          ".read": "auth != null",
+          "$pid": {
+            ".write": "auth != null && $pid === auth.uid && root.child('rooms/' + $code + '/meta/createdAt').val() > now - 86400000",
+            ".validate": "newData.hasChildren(['pid', 'nm', 'emo', 'col', 'online'])",
+            "pid": {
+              ".validate": "newData.val() === $pid"
+            },
+            "nm": {
+              ".validate": "newData.isString() && newData.val().length <= 16 && !newData.val().matches(/[<>]/)"
+            },
+            "emo": {
+              ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 8"
+            },
+            "col": {
+              ".validate": "newData.isString() && newData.val().matches(/^#[0-9a-fA-F]{6}$/)"
+            },
+            "v": {
+              ".validate": "newData.isNumber()"
+            },
+            "online": {
+              ".validate": "newData.isBoolean()"
+            },
+            "seen": {
+              ".validate": "newData.isNumber()"
+            },
+            "host": {
+              ".validate": "newData.isBoolean()"
+            },
+            "hs": {
+              ".validate": "newData.isNumber()"
+            },
+            "rx": {
+              ".validate": "newData.hasChildren(['e', 'n'])",
+              "e": {
+                ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 8"
+              },
+              "n": {
+                ".validate": "newData.isNumber()"
+              },
+              "$o": {
+                ".validate": false
+              }
+            },
+            "ansd": {
+              ".validate": "newData.hasChildren(['e', 'r']) && newData.child('e').val() === root.child('rooms/' + $code + '/players/' + root.child('rooms/' + $code + '/host').val() + '/gs/e').val() && newData.child('r').val() === root.child('rooms/' + $code + '/players/' + root.child('rooms/' + $code + '/host').val() + '/gs/r').val() && root.child('rooms/' + $code + '/players/' + root.child('rooms/' + $code + '/host').val() + '/gs/ph').val() === 'q'",
+              "e": {
+                ".validate": "newData.isNumber()"
+              },
+              "r": {
+                ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 14 && newData.val() % 1 === 0"
+              },
+              "$o": {
+                ".validate": false
+              }
+            },
+            "gs": {
+              ".validate": "newData.hasChildren(['e', 'g', 'n', 'tl', 'ph', 'r']) && root.child('rooms/' + $code + '/host').val() === $pid",
+              "e": {
+                ".validate": "newData.isNumber()"
+              },
+              "rs": {
+                ".validate": "newData.isNumber() && newData.val() <= now + 10000"
+              },
+              "g": {
+                ".validate": "newData.val() === 'g4' || newData.val() === 'g8' || newData.val() === 'g1' || newData.val() === 'g2'"
+              },
+              "n": {
+                ".validate": "newData.val() === 5 || newData.val() === 10 || newData.val() === 15"
+              },
+              "tl": {
+                ".validate": "newData.val() === 0 || newData.val() === 10 || newData.val() === 15 || newData.val() === 20 || newData.val() === 30"
+              },
+              "ph": {
+                ".validate": "newData.val() === 'lobby' || newData.val() === 'q' || newData.val() === 'rev' || newData.val() === 'end'"
+              },
+              "r": {
+                ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 14 && newData.val() % 1 === 0"
+              },
+              "q": {
+                ".validate": "newData.hasChildren(['p', 'o'])",
+                "id": {
+                  ".validate": "newData.isString() && newData.val().length >= 0 && newData.val().length <= 40"
+                },
+                "g": {
+                  ".validate": "newData.val() === 'g4' || newData.val() === 'g8' || newData.val() === 'g1' || newData.val() === 'g2'"
+                },
+                "p": {
+                  ".validate": "newData.isString() && newData.val().length >= 0 && newData.val().length <= 420"
+                },
+                "f": {
+                  ".validate": "newData.isString() && newData.val().matches(/^[A-Z]{2}$/)"
+                },
+                "big": {
+                  ".validate": "newData.isBoolean()"
+                },
+                "cat": {
+                  ".validate": "newData.isString() && newData.val().length >= 0 && newData.val().length <= 30"
+                },
+                "ai": {
+                  ".validate": "newData.isBoolean()"
+                },
+                "a": {
+                  ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 3 && newData.val() % 1 === 0"
+                },
+                "x": {
+                  ".validate": "newData.isString() && newData.val().length >= 0 && newData.val().length <= 520"
+                },
+                "o": {
+                  ".validate": "newData.hasChildren()",
+                  "$i": {
+                    ".validate": "$i.matches(/^[0-3]$/) && newData.hasChild('t')",
+                    "t": {
+                      ".validate": "newData.isString() && newData.val().length >= 0 && newData.val().length <= 220"
+                    },
+                    "f": {
+                      ".validate": "newData.isString() && newData.val().matches(/^[A-Z]{2}$/)"
+                    },
+                    "$o": {
+                      ".validate": false
+                    }
+                  }
+                },
+                "$o": {
+                  ".validate": false
+                }
+              },
+              "sc": {
+                "$k": {
+                  ".validate": "$k.matches(/^[A-Za-z0-9]{6,36}$/) && newData.isNumber() && newData.val() >= 0 && newData.val() % 1 === 0 && newData.val() <= 200 * (newData.parent().parent().child('r').val() + 1)"
+                }
+              },
+              "nm": {
+                "$k": {
+                  ".validate": "$k.matches(/^[A-Za-z0-9]{6,36}$/) && newData.isString() && newData.val().length <= 16"
+                }
+              },
+              "res": {
+                "$k": {
+                  ".validate": "$k.matches(/^[A-Za-z0-9]{6,36}$/) && newData.hasChildren(['c', 'ok', 'p'])",
+                  "c": {
+                    ".validate": "newData.isNumber() && newData.val() >= -1 && newData.val() <= 3 && newData.val() % 1 === 0"
+                  },
+                  "ok": {
+                    ".validate": "newData.isBoolean()"
+                  },
+                  "p": {
+                    ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 200 && newData.val() % 1 === 0"
+                  },
+                  "$o": {
+                    ".validate": false
+                  }
+                }
+              },
+              "$o": {
+                ".validate": false
+              }
+            },
+            "$other": {
+              ".validate": false
+            }
+          }
+        },
+        "sec": {
+          ".read": "auth != null && root.child('rooms/' + $code + '/host').val() === auth.uid",
+          "$pid": {
+            ".read": "auth != null && $pid === auth.uid",
+            ".write": "auth != null && $pid === auth.uid && root.child('rooms/' + $code + '/meta/createdAt').val() > now - 86400000",
+            ".validate": "newData.hasChildren(['e', 'r', 'c', 't', 'ts']) && newData.child('e').val() === root.child('rooms/' + $code + '/players/' + root.child('rooms/' + $code + '/host').val() + '/gs/e').val() && newData.child('r').val() === root.child('rooms/' + $code + '/players/' + root.child('rooms/' + $code + '/host').val() + '/gs/r').val() && root.child('rooms/' + $code + '/players/' + root.child('rooms/' + $code + '/host').val() + '/gs/ph').val() === 'q' && newData.child('ts').val() >= root.child('rooms/' + $code + '/players/' + root.child('rooms/' + $code + '/host').val() + '/gs/rs').val() - 1500 && (root.child('rooms/' + $code + '/players/' + root.child('rooms/' + $code + '/host').val() + '/gs/tl').val() === 0 || newData.child('ts').val() <= root.child('rooms/' + $code + '/players/' + root.child('rooms/' + $code + '/host').val() + '/gs/rs').val() + root.child('rooms/' + $code + '/players/' + root.child('rooms/' + $code + '/host').val() + '/gs/tl').val() * 1000 + 3000) && (!data.exists() || data.child('e').val() !== newData.child('e').val() || data.child('r').val() !== newData.child('r').val())",
+            "e": {
+              ".validate": "newData.isNumber()"
+            },
+            "r": {
+              ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 14 && newData.val() % 1 === 0"
+            },
+            "c": {
+              ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 3 && newData.val() % 1 === 0"
+            },
+            "t": {
+              ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 60000"
+            },
+            "ts": {
+              ".validate": "newData.isNumber() && newData.val() === now"
+            },
+            "$o": {
+              ".validate": false
+            }
+          }
+        },
+        "$other": {
+          ".validate": false
+        }
+      }
+    }
+  }
+}

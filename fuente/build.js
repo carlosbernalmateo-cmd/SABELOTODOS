@@ -8,7 +8,7 @@ const lazyBanks={name:'lazy-banks',setup(b){b.onResolve({filter:/\/banks\.js$/},
   b.onLoad({filter:/.*/,namespace:'lb'},()=>({loader:'js',contents:`const C={};export const QCOUNT=${JSON.stringify(QCOUNT)};export const QBANK={};
 for(const g of Object.keys(QCOUNT))Object.defineProperty(QBANK,g,{enumerable:true,get(){return C[g]||(C[g]=JSON.parse(document.getElementById('qb-'+g).textContent))}});`}))}};
 const bankTags=Object.entries(banks).map(([g,r])=>`<script type="application/json" id="qb-${g}">${JSON.stringify(r).replace(/</g,'\\u003c')}</script>`).join('');
-(async()=>{await require('esbuild').build({entryPoints:['src/main.jsx'],plugins:[lazyBanks],bundle:true,minify:!process.env.NOMIN,outfile:'dist/app.js',loader:{'.js':'jsx'},jsx:'automatic',define:{'process.env.NODE_ENV':'"production"'},external:['*.css']});
+(async()=>{await require('esbuild').build({entryPoints:['src/main.jsx'],plugins:[lazyBanks],bundle:true,minify:!process.env.NOMIN,outfile:'dist/app.js',loader:{'.js':'jsx'},jsx:'automatic',alias:process.env.FAKE_FB?{'firebase/app':'/home/claude/hub/tests/fake/firebase-fake.js','firebase/auth':'/home/claude/hub/tests/fake/firebase-fake.js','firebase/database':'/home/claude/hub/tests/fake/firebase-fake.js'}:undefined,define:{'process.env.NODE_ENV':'"production"'},external:['*.css']});
 execSync('npx tailwindcss -i src/styles.css -o dist/app.css --minify',{stdio:'pipe'});
 const flagsZ=require('zlib').deflateSync(Buffer.from(JSON.stringify(JSON.parse(fs.readFileSync('/home/claude/build/flags.json','utf8')))),{level:9}).toString('base64');
 const esc=s=>s.replace(/<\/script/gi,'<\\/script');
@@ -19,5 +19,5 @@ const html=`<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta nam
 ${bankTags}
 <script>window.__FLAGSZ="${flagsZ}";</script>
 <script>${esc(fs.readFileSync('dist/app.js','utf8'))}</script></body></html>`;
-fs.writeFileSync('dist/geo-logic-hub.html',html);console.log('OK',(html.length/1048576).toFixed(2),'MB');
+fs.writeFileSync(process.env.FAKE_FB?'dist/test-fake.html':'dist/geo-logic-hub.html',html);console.log('OK',(html.length/1048576).toFixed(2),'MB');
 })().catch(e=>{console.error(e);process.exit(1)});

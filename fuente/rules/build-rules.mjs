@@ -1,0 +1,88 @@
+// Genera database.rules.json (las reglas de Firebase Realtime Database).
+// Se escribe en JS para no repetir a mano las expresiones largas; el JSON generado es lo que se pega en la consola.
+import fs from 'node:fs';
+const ME = "auth.uid";
+const P = "'rooms/' + $code";
+const HOST = `root.child(${P} + '/host').val()`;
+const GS = (k) => `root.child(${P} + '/players/' + ${HOST} + '/gs/${k}').val()`;
+const FRESH = `root.child(${P} + '/meta/createdAt').val() > now - 86400000`;           // las salas caducan a las 24 h
+const INT = (v, lo, hi) => `${v}.isNumber() && ${v}.val() >= ${lo} && ${v}.val() <= ${hi} && ${v}.val() % 1 === 0`;
+const STR = (max, min = 0) => ({ '.validate': `newData.isString() && newData.val().length >= ${min} && newData.val().length <= ${max}` });
+const ISO = { '.validate': "newData.isString() && newData.val().matches(/^[A-Z]{2}$/)" };
+const NUM = { '.validate': 'newData.isNumber()' };
+const BOOL = { '.validate': 'newData.isBoolean()' };
+const ONEOF = (arr) => ({ '.validate': arr.map(x => `newData.val() === ${typeof x === 'string' ? `'${x}'` : x}`).join(' || ') });
+const NO = { '.validate': false };
+
+// la respuesta debe ser de la ronda en curso y llegar dentro de su ventana de tiempo (hora de servidor)
+const ROUND = `newData.child('e').val() === ${GS('e')} && newData.child('r').val() === ${GS('r')} && ${GS('ph')} === 'q'`;
+const WINDOW = `newData.child('ts').val() >= ${GS('rs')} - 1500 && (${GS('tl')} === 0 || newData.child('ts').val() <= ${GS('rs')} + ${GS('tl')} * 1000 + 3000)`;
+const ONCE = "(!data.exists() || data.child('e').val() !== newData.child('e').val() || data.child('r').val() !== newData.child('r').val())";
+
+const rules = { rules: {
+  '.read': false, '.write': false,
+  rooms: { $code: {
+    '.validate': "$code.matches(/^[A-Z]{4}$/)",
+    // 1) código único: meta solo se puede crear una vez (si el código ya existe, la escritura se rechaza)
+    meta: {
+      '.read': 'auth != null',
+      '.write': 'auth != null && !data.exists() && newData.exists()',
+      '.validate': `newData.hasChildren(['createdAt', 'owner']) && newData.child('createdAt').val() === now && newData.child('owner').val() === ${ME}`,
+      createdAt: NUM, owner: STR(36, 6), $o: NO,
+    },
+    // 2) anfitrión: lo reclama quien esté en la sala y no haya otro, o si el actual está desconectado
+    host: {
+      '.read': 'auth != null',
+      '.write': `auth != null && root.child(${P} + '/meta').exists() && ((newData.exists() && newData.val() === ${ME} && root.child(${P} + '/players/' + ${ME}).exists() && (!data.exists() || data.val() === ${ME} || root.child(${P} + '/players/' + data.val() + '/online').val() !== true)) || (!newData.exists() && data.val() === ${ME}))`,
+      '.validate': 'newData.isString()',
+    },
+    players: {
+      '.read': 'auth != null',
+      $pid: {
+        '.write': `auth != null && $pid === ${ME} && ${FRESH}`,   // cada uno solo escribe en su propio nodo
+        '.validate': "newData.hasChildren(['pid', 'nm', 'emo', 'col', 'online'])",
+        pid: { '.validate': 'newData.val() === $pid' },
+        nm: { '.validate': "newData.isString() && newData.val().length <= 16 && !newData.val().matches(/[<>]/)" },
+        emo: STR(8, 1),
+        col: { '.validate': "newData.isString() && newData.val().matches(/^#[0-9a-fA-F]{6}$/)" },
+        v: NUM, online: BOOL, seen: NUM, host: BOOL, hs: NUM,
+        rx: { '.validate': "newData.hasChildren(['e', 'n'])", e: STR(8, 1), n: NUM, $o: NO },
+        // 3) «ya ha respondido»: público, sin la opción elegida
+        ansd: { '.validate': `newData.hasChildren(['e', 'r']) && ${ROUND}`, e: NUM, r: { '.validate': INT('newData', 0, 14) }, $o: NO },
+        // 4) estado de la partida: solo el anfitrión, con formato y límites de puntos
+        gs: {
+          '.validate': `newData.hasChildren(['e', 'g', 'n', 'tl', 'ph', 'r']) && ${HOST} === $pid`,
+          e: NUM, rs: { '.validate': 'newData.isNumber() && newData.val() <= now + 10000' },
+          g: ONEOF(['g4', 'g8', 'g1', 'g2']), n: ONEOF([5, 10, 15]), tl: ONEOF([0, 10, 15, 20, 30]), ph: ONEOF(['lobby', 'q', 'rev', 'end']),
+          r: { '.validate': INT('newData', 0, 14) },
+          q: {
+            '.validate': "newData.hasChildren(['p', 'o'])",
+            id: STR(40), g: ONEOF(['g4', 'g8', 'g1', 'g2']), p: STR(420), f: ISO, big: BOOL, cat: STR(30), ai: BOOL, a: { '.validate': INT('newData', 0, 3) }, x: STR(520),
+            o: { '.validate': 'newData.hasChildren()', $i: { '.validate': "$i.matches(/^[0-3]$/) && newData.hasChild('t')", t: STR(220), f: ISO, $o: NO } },
+            $o: NO,
+          },
+          // puntos: nunca más de 200 por ronda jugada (100 base + hasta 100 de rapidez)
+          sc: { $k: { '.validate': "$k.matches(/^[A-Za-z0-9]{6,36}$/) && newData.isNumber() && newData.val() >= 0 && newData.val() % 1 === 0 && newData.val() <= 200 * (newData.parent().parent().child('r').val() + 1)" } },
+          nm: { $k: { '.validate': "$k.matches(/^[A-Za-z0-9]{6,36}$/) && newData.isString() && newData.val().length <= 16" } },
+          res: { $k: { '.validate': "$k.matches(/^[A-Za-z0-9]{6,36}$/) && newData.hasChildren(['c', 'ok', 'p'])", c: { '.validate': INT('newData', -1, 3) }, ok: BOOL, p: { '.validate': INT('newData', 0, 200) }, $o: NO } },
+          $o: NO,
+        },
+        $other: NO,
+      },
+    },
+    // 5) respuestas reales: solo las lee su dueño y el anfitrión; una por ronda; con la hora del servidor
+    sec: {
+      '.read': `auth != null && ${HOST} === ${ME}`,
+      $pid: {
+        '.read': `auth != null && $pid === ${ME}`,
+        '.write': `auth != null && $pid === ${ME} && ${FRESH}`,
+        '.validate': `newData.hasChildren(['e', 'r', 'c', 't', 'ts']) && ${ROUND} && ${WINDOW} && ${ONCE}`,
+        e: NUM, r: { '.validate': INT('newData', 0, 14) }, c: { '.validate': INT('newData', 0, 3) }, t: { '.validate': 'newData.isNumber() && newData.val() >= 0 && newData.val() <= 60000' },
+        ts: { '.validate': 'newData.isNumber() && newData.val() === now' }, $o: NO,
+      },
+    },
+    $other: NO,
+  } },
+} };
+fs.writeFileSync(new URL('../database.rules.json', import.meta.url), JSON.stringify(rules, null, 2) + '\n');
+console.log('database.rules.json generado');
