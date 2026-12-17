@@ -1,12 +1,12 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import qrcode from 'qrcode-generator';
 import { Users, Wifi, WifiOff, Loader2, Copy, Share2, QrCode, Crown, Check, X, Play, RotateCcw, Home, Timer, LogOut, ChevronRight, Sparkles } from 'lucide-react';
-import { BASE, GAMES, Pick } from './shared.jsx';
+import { BASE, GAMES, Pick, AIPanel } from './shared.jsx';
 import { CATS } from './data4.js';
 import { POSTER } from './art.jsx';
 import { COUNTRIES } from './world.js';
 import { Flag, Burst, useUI } from './ui.jsx';
-import { sfx, shuffle, buzz, estimateScore, timesOff, fmt } from './core.js';
+import { sfx, shuffle, buzz, estimateScore, timesOff, fmt, topicKey } from './core.js';
 import * as NET from './net.js';
 
 /* ======================================================================
@@ -82,7 +82,9 @@ function buildRound(g, r) {
 }
 function makeDeck(g, n, st, set) {
   const all = BASE[g].concat(st.ai[g] || []);
-  let pool = all; // Trivia: categoría y dificultad que haya elegido el anfitrión
+  let pool = all;
+  const tp = st.topicOnly?.[g]; if (tp) { const only = pool.filter(r => topicKey(r.topic) === topicKey(tp)); if (only.length) pool = only; } // tema de IA elegido
+  // Trivia: categoría y dificultad que haya elegido el anfitrión
   if (g === 'g4') { if (st.triviaCat && st.triviaCat !== 'Mixto') pool = pool.filter(r => r.cat === st.triviaCat); if (st.triviaDiff && st.triviaDiff !== 'Todas') pool = pool.filter(r => r.d === st.triviaDiff); }
   const seen = new Set(st.seen?.[g] || []);
   let fresh = shuffle(pool.filter(r => !seen.has(r.id)));
@@ -144,7 +146,7 @@ function useWakeLock(on) {
 }
 
 /* ====================================================================== */
-export default function OnlineHub({ st, set, onExit, onTurns }) {
+export default function OnlineHub({ st, set, claude, onExit, onTurns }) {
   const { toast } = useUI();
   const localPid = useMemo(getPid, []);
   const [, setTick] = useState(0);
@@ -191,7 +193,7 @@ export default function OnlineHub({ st, set, onExit, onTurns }) {
   if (!code) return <Entry st={st} set={set} onExit={onExit} onTurns={onTurns} onCreate={create} onJoin={(c) => setCode(c)} />;
   if (R.status === 'off') return <Unavailable code={code} onBack={leave} onTurns={onTurns} />;
   if (R.status !== 'on') return <Connecting code={code} status={R.status} detail={R.errCode} onBack={leave} onRetry={R.reconnect} />;
-  return <Room key={code} st={st} set={set} code={code} pid={pid} R={R} players={players} me={me} hostP={hostP} amHost={amHost}
+  return <Room key={code} st={st} set={set} claude={claude} code={code} pid={pid} R={R} players={players} me={me} hostP={hostP} amHost={amHost}
     gs={amHost ? null : remote} lastGs={lastGs} onLeave={leave} />;
 }
 
@@ -270,7 +272,7 @@ function Unavailable({ code, onBack, onTurns }) {
 }
 
 /* ---------- la sala: lobby, preguntas, revelación y final ---------- */
-function Room({ st, set, code, pid, R, players, me, hostP, amHost, gs: remoteGs, lastGs, onLeave }) {
+function Room({ st, set, claude, code, pid, R, players, me, hostP, amHost, gs: remoteGs, lastGs, onLeave }) {
   const { toast, confirm } = useUI();
   // estado del anfitrión (solo si lo soy)
   const [hgs, setHgs] = useState(() => lastGs.current ? { ...lastGs.current, q: null } : { e: 0, g: 'g4', n: 10, tl: 20, ph: 'lobby', r: 0, sc: {}, nm: {}, res: {} });
@@ -377,7 +379,7 @@ function Room({ st, set, code, pid, R, players, me, hostP, amHost, gs: remoteGs,
       {gs && (gs.ph === 'q' || gs.ph === 'rev') && <div className="h-11 px-3 rounded-xl glass flex items-center font-bold text-sm tabular-nums">{gs.r + 1}/{gs.n}</div>}
     </div>
     {!gs ? <div className="py-20 text-center opacity-70"><Loader2 className="w-8 h-8 mx-auto animate-spin" /><div className="mt-3 font-semibold">Esperando al anfitrión…</div></div>
-      : gs.ph === 'lobby' ? <Lobby st={st} set={set} code={code} link={link} gs={gs} amHost={amHost} hostP={hostP} roster={roster} onSet={(p) => publish({ ...hgsRef.current, ...p })} onStart={() => start()} onShare={share} onCopy={copy} />
+      : gs.ph === 'lobby' ? <Lobby st={st} set={set} claude={claude} code={code} link={link} gs={gs} amHost={amHost} hostP={hostP} roster={roster} onSet={(p) => publish({ ...hgsRef.current, ...p })} onStart={() => start()} onShare={share} onCopy={copy} />
       : gs.ph === 'end' ? <Podium gs={gs} roster={roster} pid={pid} amHost={amHost} onAgain={() => start(hgsRef.current.g, hgsRef.current.n, hgsRef.current.tl)} onLobby={() => publish({ ...hgsRef.current, ph: 'lobby', r: 0, res: {} })} />
       : <Question gs={gs} roster={roster} me={me} myAns={myAns} left={left} answer={answer} amHost={amHost} pid={pid} onNext={advance} onReveal={reveal} />}
     {gs && gs.ph !== 'lobby' && <div className="mt-4 flex justify-center gap-1.5">{REACTS.map(e => <button type="button" key={e} onClick={() => react(e)} aria-label={`Reaccionar ${e}`} className="h-11 w-11 grid place-items-center rounded-full glass text-xl active:scale-90 transition">{e}</button>)}</div>}
@@ -392,7 +394,7 @@ function QR({ text }) {
   return <div className="w-40 h-40 bg-white rounded-2xl p-2 shadow-inner [&>svg]:w-full [&>svg]:h-full" dangerouslySetInnerHTML={{ __html: svg }} />;
 }
 
-function Lobby({ st, set, code, link, gs, amHost, hostP, roster, onSet, onStart, onShare, onCopy }) {
+function Lobby({ st, set, claude, code, link, gs, amHost, hostP, roster, onSet, onStart, onShare, onCopy }) {
   const [showQR, setShowQR] = useState(false);
   return <div className="space-y-4 animate-rise">
     <div className="rounded-[28px] bg-gradient-to-br from-slate-900 via-indigo-950 to-black text-white p-6 sm:p-8 shadow-2xl text-center relative overflow-clip">
@@ -424,7 +426,8 @@ function Lobby({ st, set, code, link, gs, amHost, hostP, roster, onSet, onStart,
         <Pick wrap label="Categoría" opts={['Mixto', ...CATS].map(c => [c, c === 'Mixto' ? '🎲 Mixto' : c])} val={st.triviaCat || 'Mixto'} on={c => set(x => ({ ...x, triviaCat: c }))} />
         <Pick wrap label="Dificultad" opts={['Todas', 'Fácil', 'Media', 'Difícil']} val={st.triviaDiff || 'Todas'} on={c => set(x => ({ ...x, triviaDiff: c }))} />
       </> : <p className="text-xs opacity-60">La categoría y la dificultad las elige el anfitrión.</p>)}
-      <p className="text-sm font-semibold opacity-80 text-center">{gs.n} preguntas · {gs.tl ? `${gs.tl} s por pregunta` : 'sin tiempo'}{gs.g === 'g4' && amHost ? ` · ${st.triviaCat && st.triviaCat !== 'Mixto' ? st.triviaCat : 'todas las categorías'}${st.triviaDiff && st.triviaDiff !== 'Todas' ? ' · ' + st.triviaDiff : ''}` : ''}</p>
+      <p className="text-sm font-semibold opacity-80 text-center">{gs.n} preguntas · {gs.tl ? `${gs.tl} s por pregunta` : 'sin tiempo'}{amHost && st.topicOnly?.[gs.g] ? ` · tema «${st.topicOnly[gs.g]}»` : ''}{gs.g === 'g4' && amHost ? ` · ${st.triviaCat && st.triviaCat !== 'Mixto' ? st.triviaCat : 'todas las categorías'}${st.triviaDiff && st.triviaDiff !== 'Todas' ? ' · ' + st.triviaDiff : ''}` : ''}</p>
+      {amHost && ['g1', 'g2', 'g3', 'g4'].includes(gs.g) && <AIPanel gid={gs.g} st={st} set={set} claude={claude} />}
       {amHost ? <button type="button" onClick={onStart} className="w-full h-14 rounded-2xl bg-stone-900 dark:bg-white dark:text-stone-900 text-white font-display text-xl font-extrabold flex items-center justify-center gap-2 hover:scale-[1.01] active:scale-[.99] transition"><Play className="w-5 h-5 fill-current" />Empezar</button>
         : <div className="h-14 rounded-2xl bg-stone-100 dark:bg-white/5 grid place-items-center font-semibold opacity-70">Esperando a que {hostP?.nm || 'el anfitrión'} empiece…</div>}
     </div>
