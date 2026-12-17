@@ -13,6 +13,9 @@ import { G4E } from './data_trivia3.js';
 import { G4F } from './data_trivia4.js';
 import { G4G } from './data_trivia5.js';
 import { G4H2 } from './data_trivia6.js';
+import { G4I } from './data_nuevo1.js';
+import { G4K } from './data_nuevo3.js';
+import { G1I, G2I, G3I } from './data_nuevo2.js';
 import { G1F } from './data_dos4.js';
 import { G1G } from './data_dos5.js';
 import { G1H } from './data_dos6.js';
@@ -27,7 +30,7 @@ import { G2E, G3E, G2_DROP, G2_FIX } from './data_more3.js';
 import { G1C, G2C, G3C, G4C } from './data_more.js';
 
 import { G11M } from './data_mm.js';
-const G3ALL = G3.concat(G3C, G3E, G3F, G3G, G3H, G3J);
+const G3ALL = G3.concat(G3C, G3E, G3F, G3G, G3H, G3J, G3I);
 const G11 = G11M;
 // preguntas repetidas (misma pregunta con otro id) detectadas al revisar el banco
 const DUP_G4 = new Set(["g4-d23", "g4-d24", "g4-d41", "g4-d43", "g4-d44", "g4-d45", "g4-d55", "g4-d58", "g4-e014", "g4-e100", "g4-f023", "g4-f028", "g4-f034", "g4-f036", "g4-f063", "g4-f098", "g4-f118", "g4-f165", "g4-g036", "g4-g037", "g4-g076", "g4-g095", "g4-g102", "g4-g116", "g4-g123", "g4-g134", "g4-g181", "g4-g240", "g4-h002", "g4-h003", "g4-h009", "g4-h018", "g4-h024", "g4-h026", "g4-h034", "g4-h036", "g4-h077", "g4-h084", "g4-h103", "g4-h105", "g4-h106", "g4-h108", "g4-h110", "g4-h117", "g4-h122", "g4-h129", "g4-h137", "g4-h138", "g4-h139", "g4-h162", "g4-h177", "g4-h179"]);
@@ -150,6 +153,6 @@ const SHORT_TXT = {
 };
 const trimQ = q => SHORT_TXT[q] || q.replace(/,? (aproximadamente|más o menos|de media)(?=[,?])/g, '').replace(/ (aproximadamente|más o menos) /g, ' ').replace(/\s+\?/g, '?');
 const qc = rows => rows.filter(r => !QC_DROP.has(r.id)).map(r => { const q = G3_SHORT[r.id] || QC_FIX[r.id]; const o = q ? { ...r, q } : r; return /^g3-/.test(o.id) ? { ...o, q: trimQ(o.q) } : o; });
-const RAW = { g11: G11, g1: G1.concat(G1B, G1C, G1D, G1E, G1F, G1G, G1H).filter(r => r.difficulty === 'Alta'), g2: G2.concat(G2B, G2H, G2C, G2E, G2F, G2G).filter(r => !G2_DROP.has(r.id)).map(r => G2_FIX[r.id] ? { ...r, q: G2_FIX[r.id] } : r), g3: G3ALL, g4: G4.concat(G4B).filter(r => !DROP_G4.has(r.id)).concat(G4H, G4C, G4D, G4E, G4F, G4G, G4H2).filter(r => !DUP_G4.has(r.id)) };
+const RAW = { g11: G11, g1: G1.concat(G1B, G1C, G1D, G1E, G1F, G1G, G1H, G1I).filter(r => r.difficulty === 'Alta'), g2: G2.concat(G2B, G2H, G2C, G2E, G2F, G2G, G2I).filter(r => !G2_DROP.has(r.id)).map(r => G2_FIX[r.id] ? { ...r, q: G2_FIX[r.id] } : r), g3: G3ALL, g4: G4.concat(G4B).filter(r => !DROP_G4.has(r.id)).concat(G4H, G4C, G4D, G4E, G4F, G4G, G4H2, G4I, G4K).filter(r => !DUP_G4.has(r.id)) };
 export const QBANK = Object.fromEntries(Object.entries(RAW).map(([g, rows]) => [g, qc(rows)]));
 export const QCOUNT = Object.fromEntries(Object.entries(QBANK).map(([g, rows]) => [g, rows.length]));

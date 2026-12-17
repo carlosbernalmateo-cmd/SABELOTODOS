@@ -1,0 +1,27 @@
+// Lote de diciembre: preguntas nuevas escritas a mano. La respuesta correcta va primero (el juego baraja).
+const T = (n, cat, d, q, o, x) => ({ id: 'g4-i' + String(n).padStart(3, '0'), cat, d, q, o, a: 0, x });
+export const G4I = [
+T(6,'Geografía','Media','¿Qué desierto ocupa buena parte de Mongolia y del norte de China?',['Gobi','Taklamakán','Kalahari','Thar'],'Es un desierto frío, con inviernos muy duros.'),
+T(8,'Geografía','Difícil','¿Qué país africano fue conocido antiguamente como Abisinia?',['Etiopía','Eritrea','Somalia','Sudán'],'Abisinia fue el nombre histórico de Etiopía.'),
+T(12,'Geografía','Difícil','¿Qué país sudamericano tiene costa tanto en el Pacífico como en el Caribe?',['Colombia','Venezuela','Ecuador','Perú'],'Es el único de Sudamérica con las dos costas.'),
+T(20,'Historia','Difícil','¿Quién unificó China en el 221 a. C. y se proclamó su primer emperador?',['Qin Shi Huang','Kublai Kan','Sun Tzu','Confucio'],'Comenzó la construcción de la primera gran muralla.'),
+T(21,'Historia','Difícil','¿Qué batalla de 1805 fue la mayor victoria de Napoleón sobre rusos y austriacos?',['Austerlitz','Waterloo','Leipzig','Borodinó'],'También se la llama la batalla de los Tres Emperadores.'),
+T(22,'Historia','Difícil','¿Qué batalla naval de 1571 enfrentó a la Liga Santa con el Imperio otomano?',['Lepanto','Trafalgar','Actium','Salamina'],'Cervantes combatió en ella y perdió el uso de una mano.'),
+T(25,'Historia','Difícil','¿Qué tratado de 1494 repartió el Atlántico entre España y Portugal?',['Tordesillas','Alcáçovas','Utrecht','Zaragoza'],'Trazó una línea al oeste de las islas de Cabo Verde.'),
+T(26,'Historia','Difícil','¿Qué rey firmó la Carta Magna en 1215?',['Juan sin Tierra','Ricardo Corazón de León','Enrique VIII','Eduardo I'],'Limitó el poder real en Inglaterra.'),
+T(27,'Historia','Difícil','¿Qué emperador romano dividió el Imperio entre sus hijos al morir en el año 395?',['Teodosio I','Constantino','Diocleciano','Justiniano'],'Fue la división definitiva en Oriente y Occidente.'),
+T(29,'Historia','Difícil','¿Qué rey abdicó en 1556 en favor de su hijo Felipe II?',['Carlos I','Fernando el Católico','Felipe el Hermoso','Carlos II'],'Se retiró al monasterio de Yuste.'),
+T(30,'Historia','Difícil','¿Qué ciudad fue sede de los juicios contra los dirigentes nazis tras la guerra?',['Núremberg','Berlín','Múnich','Fráncfort'],'Se celebraron entre 1945 y 1946.'),
+T(34,'Historia','Difícil','¿Qué líder proclamó la República Popular China en 1949?',['Mao Zedong','Sun Yat-sen','Deng Xiaoping','Chiang Kai-shek'],'Lo hizo desde la plaza de Tiananmén.'),
+T(36,'Historia','Media','¿En qué guerra se libró la batalla de Gettysburg?',['Guerra de Secesión de EE. UU.','Guerra de Independencia de EE. UU.','Guerra de 1812','Guerra hispano-estadounidense'],'Fue en 1863 y suele considerarse el punto de giro de la guerra.'),
+T(47,'Ciencia','Difícil','¿Qué científica ganó premios Nobel en dos ciencias distintas?',['Marie Curie','Rosalind Franklin','Lise Meitner','Dorothy Hodgkin'],'Física en 1903 y Química en 1911.'),
+T(54,'Arte y cultura','Media','¿Quién compuso Las cuatro estaciones?',['Antonio Vivaldi','Johann Sebastian Bach','Wolfgang Amadeus Mozart','Georg Friedrich Händel'],'Son cuatro conciertos para violín.'),
+T(61,'Arte y cultura','Media','¿Cuántas sinfonías compuso Beethoven?',['9','7','12','5'],'La novena incluye el Himno a la Alegría.'),
+T(67,'Arte y cultura','Difícil','¿Qué compositor español escribió Noches en los jardines de España?',['Manuel de Falla','Isaac Albéniz','Enrique Granados','Joaquín Rodrigo'],'Es una obra para piano y orquesta.'),
+T(73,'Curiosidades','Media','¿Cuántas fichas tiene un dominó doble seis?',['28','24','36','32'],'Combinaciones de dos números del 0 al 6.'),
+T(78,'Curiosidades','Media','¿Qué número es XL en cifras romanas?',['40','60','90','14'],'Es 50 menos 10.'),
+T(79,'Curiosidades','Media','¿Qué pieza de ajedrez solo se mueve en diagonal?',['Alfil','Torre','Caballo','Dama'],'Cada alfil se queda siempre en casillas del mismo color.'),
+T(83,'Curiosidades','Media','¿Cuál es el ave más grande del mundo?',['Avestruz','Emú','Casuario','Ñandú'],'No vuela, pero corre a unos 70 km/h.'),
+T(87,'Curiosidades','Media','¿Cuál es el mayor mamífero terrestre?',['Elefante africano','Rinoceronte blanco','Hipopótamo','Jirafa'],'Puede superar las seis toneladas.'),
+T(88,'Curiosidades','Media','¿Qué número no se puede escribir con cifras romanas?',['Cero','Mil','Cien','Cinco'],'Los romanos no tenían símbolo para el cero.'),
+];
