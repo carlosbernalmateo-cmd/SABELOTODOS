@@ -93,10 +93,11 @@ export function shareLink(code, fallback) {
 async function joinFirebase(code, prof) {
   const { f, pid: me } = await signIn(); const { D, db } = f;
   const base = `rooms/${code}`; const R = (p) => D.ref(db, base + '/' + p);
-  const meta = await withTimeout(D.get(R('meta')), 12000, 'offline');
+  const T = (step, pr) => pr.catch(e => { if (e && !e.step) e.step = step; throw e; });  // para saber en qué paso falla
+  const meta = await T('leer sala', withTimeout(D.get(R('meta')), 12000, 'offline'));
   if (!meta.exists()) throw err('no_room');
 
-  const first = await withTimeout(D.get(R('players')), 12000, 'offline');
+  const first = await T('leer jugadores', withTimeout(D.get(R('players')), 12000, 'offline'));
   const here = Object.entries(first.val() || {}).filter(([k, v]) => k !== me && v && v.online === true).length;
   if (here >= 12) throw err('full');
 
@@ -112,7 +113,7 @@ async function joinFirebase(code, prof) {
       const pr = { ...node, pid }; const isHost = pr.host === true && hostPid === pid;   // el anfitrión real lo decide rooms/host
       pr.host = isHost; if (!isHost) delete pr.gs;
       const sec = (isMe ? (secMine || secAll[pid]) : secAll[pid]) || null;
-      if (sec && typeof sec === 'object' && sec.e !== undefined) pr.ans = { e: sec.e, r: sec.r, c: sec.c, t: sec.t, ts: sec.ts };
+      if (sec && typeof sec === 'object' && sec.e !== undefined) pr.ans = { e: sec.e, r: sec.r, c: sec.c, v: sec.v, t: sec.t, ts: sec.ts };
       else if (pr.ansd && typeof pr.ansd === 'object') pr.ans = { e: pr.ansd.e, r: pr.ansd.r, c: -1, t: 60000 };
       delete pr.ansd; delete pr.online; delete pr.seen;
       out.push({ peer: pid, isMe, sameTab: isMe, kind: 'viewer', presence: pr, updatedAt: Number(node.seen) || 0 });
@@ -130,11 +131,11 @@ async function joinFirebase(code, prof) {
   // ---- anunciarse (primera vez o tras reconectar) y programar el «desconectado» en el servidor ----
   const announce = async () => {
     if (closed) return;
-    const snap = await D.get(meRef);
-    if (!snap.exists()) await D.set(meRef, { pid: me, v: 1, nm: profile.nm || 'Jugador', emo: profile.emo || '🦊', col: profile.col || '#64748b', online: true, seen: D.serverTimestamp(), host: false, hs: 0 });
-    else await D.update(meRef, { online: true, seen: D.serverTimestamp() });
+    const snap = await T('leer mi nodo', D.get(meRef));
+    if (!snap.exists()) await T('crear mi nodo', D.set(meRef, { pid: me, v: 1, nm: profile.nm || 'Jugador', emo: profile.emo || '🦊', col: profile.col || '#64748b', online: true, seen: D.serverTimestamp(), host: false, hs: 0 }));
+    else await T('actualizar mi nodo', D.update(meRef, { online: true, seen: D.serverTimestamp() }));
     // Firebase valida la escritura contra las reglas al REGISTRAR el onDisconnect, así que el nodo ya debe existir
-    await D.onDisconnect(meRef).update({ online: false, seen: D.serverTimestamp() });
+    await T('registrar desconexión', D.onDisconnect(meRef).update({ online: false, seen: D.serverTimestamp() }));
   };
   let annP = Promise.resolve();
   const connRef = D.ref(db, '.info/connected');
@@ -143,13 +144,13 @@ async function joinFirebase(code, prof) {
     if (connected && firstDone) annP = annP.then(announce).catch(() => { });
   });
   subs.push(connSub);
-  subs.push(D.onValue(R('players'), s => { players = s.val() || {}; emit(); }, (e) => lost(e)));
+  subs.push(D.onValue(R('players'), s => { players = s.val() || {}; emit(); }, (e) => { e.step = 'escuchar jugadores'; lost(e); }));
   subs.push(D.onValue(R('host'), s => {
     hostPid = s.val() || null;
     if (hostPid === me && !secAllUnsub) secAllUnsub = D.onValue(R('sec'), x => { secAll = x.val() || {}; emit(); }, () => { });
     if (hostPid !== me && secAllUnsub) { stop(secAllUnsub); secAllUnsub = null; secAll = {}; }
     emit();
-  }, (e) => lost(e)));
+  }, (e) => { e.step = 'escuchar anfitrión'; lost(e); }));
   subs.push(D.onValue(R('sec/' + me), s => { secMine = s.val() || null; emit(); }, () => { }));
 
   try { await withTimeout(announce(), 12000, 'offline'); } catch (e) { subs.forEach(stop); throw e; }
@@ -161,7 +162,7 @@ async function joinFirebase(code, prof) {
   const doPatch = async (patch) => {
     const node = {}; const o = clean(patch) || {};
     if ('ans' in o && o.ans) {
-      const a = o.ans; const secv = { e: a.e, r: a.r, c: a.c, t: a.t, ts: D.serverTimestamp() };
+      const a = o.ans; const secv = { e: a.e, r: a.r, c: a.c, t: a.t, ts: D.serverTimestamp(), ...(a.v > 0 ? { v: a.v } : {}) };
       try { await W(D.update(D.ref(db, base), { ['players/' + me + '/ansd']: { e: a.e, r: a.r }, ['sec/' + me]: secv })); } catch (e) { }
     }
     if ('host' in o) {

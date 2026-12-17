@@ -5,7 +5,7 @@ import { BASE, GAMES } from './shared.jsx';
 import { POSTER } from './art.jsx';
 import { COUNTRIES } from './world.js';
 import { Flag, Burst, useUI } from './ui.jsx';
-import { sfx, shuffle, buzz } from './core.js';
+import { sfx, shuffle, buzz, estimateScore, timesOff, fmt } from './core.js';
 import * as NET from './net.js';
 
 /* ======================================================================
@@ -16,7 +16,7 @@ import * as NET from './net.js';
    qué (ver database.rules.json) y la hora de cada respuesta la pone el servidor.
    ====================================================================== */
 export const ART_URL = 'https://claude.ai/artifact/Ds1fSsD19g3B2129sSbu6f';
-export const ONLINE_GAMES = ['g4', 'g8', 'g1', 'g2'];
+export const ONLINE_GAMES = ['g4', 'g3', 'g8', 'g1', 'g2'];
 const EMOJIS = ['🦊', '🐼', '🐸', '🦁', '🐙', '🦄', '🐧', '🐯', '🐨', '🦉', '🐳', '🌵'];
 const COLORS = ['#f43f5e', '#f59e0b', '#10b981', '#0ea5e9', '#8b5cf6', '#ec4899', '#14b8a6', '#64748b'];
 const REACTS = ['👏', '😂', '😱', '🔥', '🤯', '😭'];
@@ -38,6 +38,8 @@ function getPid() {
 function readPayload(q, withAnswer) {
   if (!q || typeof q !== 'object') return null;
   const o = Array.isArray(q.o) ? q.o.slice(0, 4).map(x => ({ t: S(x?.t, 220), f: ISO(x?.f) })) : [];
+  if (q.g === 'g3') return { id: S(q.id, 40), g: 'g3', p: S(q.p, 420), f: null, big: false, o: [], cat: S(q.cat, 30), ai: !!q.ai, num: true, u: S(q.u, 12),
+    v: withAnswer && typeof q.v === 'number' && q.v > 0 ? q.v : 0, a: -1, x: withAnswer ? S(q.x, 520) : '' };
   if (o.length < 2) return null;
   return { id: S(q.id, 40), g: ONLINE_GAMES.includes(q.g) ? q.g : 'g4', p: S(q.p, 420), f: ISO(q.f), big: !!q.big, o, cat: S(q.cat, 30), ai: !!q.ai,
     a: withAnswer ? N(q.a, 0, o.length - 1, -1) : -1, x: withAnswer ? S(q.x, 520) : '' };
@@ -48,13 +50,13 @@ function readGs(gs) {
   const sc = {}, nm = {}, res = {};
   if (gs.sc && typeof gs.sc === 'object') Object.keys(gs.sc).slice(0, 24).forEach(k => { if (PID(k)) sc[k] = Math.round(N(gs.sc[k], 0, 1e6)); });
   if (gs.nm && typeof gs.nm === 'object') Object.keys(gs.nm).slice(0, 24).forEach(k => { if (PID(k)) nm[k] = S(gs.nm[k], 16); });
-  if (gs.res && typeof gs.res === 'object') Object.keys(gs.res).slice(0, 24).forEach(k => { const r = gs.res[k]; if (PID(k) && r && typeof r === 'object') res[k] = { c: N(r.c, -1, 3, -1), ok: !!r.ok, p: Math.round(N(r.p, 0, 1000)) }; });
+  if (gs.res && typeof gs.res === 'object') Object.keys(gs.res).slice(0, 24).forEach(k => { const r = gs.res[k]; if (PID(k) && r && typeof r === 'object') res[k] = { c: N(r.c, -1, 3, -1), ok: !!r.ok, p: Math.round(N(r.p, 0, 1000)), v: typeof r.v === 'number' && r.v > 0 ? r.v : 0 }; });
   return { e: N(gs.e, 0, 1e14), rs: N(gs.rs, 0, 1e14), g: ONLINE_GAMES.includes(gs.g) ? gs.g : 'g4', n: ROUNDS.includes(gs.n) ? gs.n : 10, tl: TIMES.includes(gs.tl) ? gs.tl : 20,
     ph, r: Math.round(N(gs.r, 0, 30)), q: readPayload(gs.q, ph === 'rev'), sc, nm, res };
 }
 function readPlayer(p) {
   const pr = p.presence || {}; const pid = PID(pr.pid); if (!pid || p.kind !== 'viewer') return null;
-  const ans = pr.ans && typeof pr.ans === 'object' ? { e: N(pr.ans.e, 0, 1e14), r: Math.round(N(pr.ans.r, -1, 30, -1)), c: Math.round(N(pr.ans.c, -1, 3, -1)), t: N(pr.ans.t, 0, 60000, 60000), ts: N(pr.ans.ts, 0, 1e14) } : null;
+  const ans = pr.ans && typeof pr.ans === 'object' ? { e: N(pr.ans.e, 0, 1e14), r: Math.round(N(pr.ans.r, -1, 30, -1)), c: Math.round(N(pr.ans.c, -1, 3, -1)), v: typeof pr.ans.v === 'number' && pr.ans.v > 0 ? pr.ans.v : 0, t: N(pr.ans.t, 0, 60000, 60000), ts: N(pr.ans.ts, 0, 1e14) } : null;
   const rx = pr.rx && typeof pr.rx === 'object' && REACTS.includes(pr.rx.e) ? { e: pr.rx.e, n: Math.round(N(pr.rx.n, 0, 1e9)) } : null;
   return { peer: p.peer, pid, me: p.isMe && p.sameTab, nm: S(pr.nm, 16) || 'Jugador', emo: EMOJIS.includes(pr.emo) ? pr.emo : '🙂', col: COLORS.includes(pr.col) ? pr.col : COLORS[7],
     host: pr.host === true, hs: N(pr.hs, 0, 1e14, 1e14), gs: pr.host === true ? readGs(pr.gs) : null, ans, rx, at: p.updatedAt };
@@ -63,6 +65,7 @@ function readPlayer(p) {
 /* ---------- rondas: el anfitrión las construye y las reparte ---------- */
 function buildRound(g, r) {
   let p = '', f = null, big = false, o = [], a = 0, x = r.x || '', cat = r.cat || '';
+  if (g === 'g3') return { id: r.id, g, p: r.q, f: null, big: false, o: [], a: 0, v: r.a, u: r.u || '', num: true, x, cat, ai: !!r.ai };
   if (g === 'g4') { p = r.q; o = r.o.map(t => ({ t })); a = r.a; }
   else if (g === 'g2') { p = r.q; o = r.o.map(([t, iso]) => ({ t, f: iso })); a = r.a; }
   else if (g === 'g1') { p = `¿Cuál es la mentira sobre ${r.country}?`; f = r.iso; o = r.s.map(t => ({ t })); a = r.lie; cat = r.continent; }
@@ -87,7 +90,7 @@ function makeDeck(g, n, st, set) {
   return deck.map(r => buildRound(g, r));
 }
 const wire = (gs, deckQ) => ({ e: gs.e, rs: gs.rs, g: gs.g, n: gs.n, tl: gs.tl, ph: gs.ph, r: gs.r, sc: gs.sc, nm: gs.nm, res: gs.ph === 'rev' ? gs.res : {},
-  q: deckQ ? (gs.ph === 'rev' ? deckQ : { ...deckQ, a: undefined, x: undefined }) : null });
+  q: deckQ ? (gs.ph === 'rev' ? deckQ : { ...deckQ, a: undefined, x: undefined, v: undefined }) : null });
 const speedPts = (t, tl) => Math.round(100 + 100 * Math.max(0, 1 - t / ((tl || 20) * 1000)));
 
 /* ---------- conexión ---------- */
@@ -108,11 +111,11 @@ function useOnlineRoom(code, profile, pid) {
         const g = await NET.join(code, profile);
         if (!alive) { g.leave().catch(() => { }); return; }
         ref.current = g; setStatus('on'); setConn(true);
-        unsub = g.onPeers(ch => { setPeers(ch.peers); if (ch.left.length) setLeft(ch.left); }, () => { if (alive) { ref.current = null; setStatus('lost'); } });
+        unsub = g.onPeers(ch => { setPeers(ch.peers); if (ch.left.length) setLeft(ch.left); }, (e) => { if (alive) { ref.current = null; setErrCode(String((e?.code || e?.message || '') + (e?.step ? ' · ' + e.step : '')).slice(0, 80)); setStatus('lost'); } });
         unConn = g.onConnection ? g.onConnection(setConn) : null;
         g.presence({ v: 1, pid, ...profile, ...mine.current }).catch(() => { });
       } catch (e) {
-        if (!alive) return; setErrCode(String(e?.code || e?.message || '').slice(0, 60));
+        if (!alive) return; setErrCode(String((e?.code || e?.message || '') + (e?.step ? ' · ' + e.step : '')).slice(0, 80));
         setStatus(e?.code === 'no_room' ? 'missing' : e?.code === 'full' ? 'full' : e?.code === 'not_permitted' || e?.code === 'not_granted' || e?.code === 'not_configured' ? 'off' : 'lost');
       }
     })();
@@ -180,7 +183,7 @@ export default function OnlineHub({ st, set, onExit, onTurns }) {
 
   const leave = () => { try { localStorage.removeItem('glh:room'); } catch (e) { } try { if (/sala=/i.test(location.hash + location.search)) history.replaceState(null, '', location.pathname); } catch (e) { } lastGs.current = null; setCode(null); };
   useEffect(() => { if (R.status === 'missing' || R.status === 'full') { toast(R.status === 'full' ? `La sala ${code} está llena (máx. ${MAX_PLAYERS})` : `La sala ${code} no existe o ya ha caducado`); leave(); } }, [R.status]);
-  const create = async () => { try { const c = await NET.createRoom(); setCreator(true); setCode(c); } catch (e) { toast(e?.code === 'offline' || e?.code === 'timeout' ? 'Sin conexión con el servidor: no se ha podido crear la sala' : 'No se ha podido crear la sala. Inténtalo de nuevo'); } };
+  const create = async () => { try { const c = await NET.createRoom(); setCreator(true); setCode(c); } catch (e) { toast(e?.code === 'offline' || e?.code === 'timeout' ? 'Sin conexión con el servidor: no se ha podido crear la sala' : 'No se ha podido crear la sala (' + String(e?.code || e?.message || 'error').slice(0, 40) + '). Inténtalo de nuevo'); } };
   if (!code) return <Entry st={st} set={set} onExit={onExit} onTurns={onTurns} onCreate={create} onJoin={(c) => setCode(c)} />;
   if (R.status === 'off') return <Unavailable code={code} onBack={leave} onTurns={onTurns} />;
   if (R.status !== 'on') return <Connecting code={code} status={R.status} detail={R.errCode} onBack={leave} onRetry={R.reconnect} />;
@@ -304,6 +307,8 @@ function Room({ st, set, code, pid, R, players, me, hostP, amHost, gs: remoteGs,
       if (cur.ph !== 'q') return; const q = deck.current[cur.r]; if (!q) return; const res = {}; const sc = { ...cur.sc }; const nm = { ...cur.nm };
       playersRef.current.forEach(p => { nm[p.pid] = p.nm; if (sc[p.pid] === undefined) sc[p.pid] = 0;
         const a = p.ans && p.ans.e === cur.e && p.ans.r === cur.r ? p.ans : null;
+        if (q.num) { // Ojímetro: gana quien más se acerca (en veces), hasta 200 puntos
+          const gv = a && a.v > 0 ? a.v : 0; const pts = gv ? Math.round(estimateScore(gv, q.v) / 5) : 0; sc[p.pid] += pts; res[p.pid] = { c: a ? 0 : -1, ok: pts >= 100, p: pts, v: gv }; return; }
         const ok = !!a && a.c === q.a; const tt = a && a.ts && cur.rs ? N(a.ts - cur.rs, 0, 60000) : a?.t; /* con Firebase, la hora de la respuesta es la del servidor */ const pts = ok ? speedPts(tt, cur.tl) : 0; sc[p.pid] += pts; res[p.pid] = { c: a ? a.c : -1, ok, p: pts }; });
       publish({ ...cur, ph: 'rev', sc, nm, res }); }
   };
@@ -333,7 +338,7 @@ function Room({ st, set, code, pid, R, players, me, hostP, amHost, gs: remoteGs,
   const clock = synced ? NET.now() : now; const t00 = synced ? gs.rs : t0;
   const elapsed = Math.max(0, clock - t00); const left = gs ? (gs.tl ? Math.max(0, gs.tl - elapsed / 1000) : 999) : 0;
   const myAns = me && inRound(me) ? me.ans : null;
-  const answer = (i) => { if (!gs || gs.ph !== 'q' || myAns || left <= 0) return; R.say({ ans: { e: gs.e, r: gs.r, c: i, t: Math.min(60000, Math.round(Math.max(0, (synced ? NET.now() : Date.now()) - t00))) } }); sfx('tick', st.sound); };
+  const answer = (i, v) => { if (!gs || gs.ph !== 'q' || myAns || left <= 0) return; R.say({ ans: { e: gs.e, r: gs.r, c: i, ...(v > 0 ? { v } : {}), t: Math.min(60000, Math.round(Math.max(0, (synced ? NET.now() : Date.now()) - t00))) } }); sfx('tick', st.sound); };
 
   // sonido y vibración al revelar
   const [burst, setBurst] = useState(0);
@@ -437,6 +442,7 @@ function Question({ gs, roster, me, myAns, left, answer, amHost, pid, onNext, on
       <div className={`mt-4 font-display font-extrabold leading-tight ${q.p.length > 140 ? 'text-xl sm:text-2xl' : 'text-2xl sm:text-3xl'}`}>{q.p}</div>
       <div className="mt-4 h-2 rounded-full bg-black/20 overflow-clip"><div className="h-full bg-white transition-[width] duration-200 ease-linear" style={{ width: `${frac * 100}%` }} /></div>
     </div>
+    {q.num && <NumAnswer q={q} gs={gs} rev={rev} myAns={myAns} myRes={myRes} left={left} answer={answer} roster={roster} />}
     <div className={`mt-3 grid gap-2.5 ${q.o.length === 3 ? 'grid-cols-1' : 'grid-cols-1 sm:grid-cols-2'}`}>{q.o.map((o, i) => {
       const picked = myAns?.c === i || (rev && myRes?.c === i); const correct = rev && q.a === i;
       const who = rev ? roster.filter(p => gs.res?.[p.pid]?.c === i) : [];
@@ -464,6 +470,29 @@ function Question({ gs, roster, me, myAns, left, answer, amHost, pid, onNext, on
         : <div className="text-center text-sm opacity-60">La siguiente empieza en unos segundos…</div>}
     </div>}
   </div>;
+}
+
+function NumAnswer({ q, gs, rev, myAns, myRes, left, answer, roster }) {
+  const [txt, setTxt] = useState(''); const key = gs.e + ':' + gs.r;
+  useEffect(() => setTxt(''), [key]);
+  const val = parseFloat(String(txt).replace(/\./g, '').replace(',', '.'));  // «1.500,5» → 1500.5
+  const valid = isFinite(val) && val > 0 && val <= 1e15;
+  const send = () => { if (valid && !myAns && left > 0 && !rev) answer(0, val); };
+  const mine = rev ? myRes?.v : myAns?.v;
+  if (rev) {
+    const rows = roster.filter(p => gs.res?.[p.pid]?.v > 0).sort((a, b) => gs.res[b.pid].p - gs.res[a.pid].p);
+    return <div className="mt-3 p-4 rounded-2xl bg-white/80 dark:bg-white/5 border border-black/5 dark:border-white/10 animate-rise">
+      <div className="text-xs font-bold uppercase tracking-widest opacity-60">Valor real</div>
+      <div className="font-display text-3xl font-black tabular-nums">{fmt(q.v, q.v >= 100 ? 0 : 2)} <span className="text-lg opacity-70">{q.u}</span></div>
+      <div className="mt-2 space-y-1">{rows.map(p => <div key={p.pid} className="flex items-center gap-2 text-sm"><Avatar p={p} size={24} /><span className="font-bold truncate flex-1">{p.nm}</span>
+        <span className="tabular-nums opacity-80">{fmt(gs.res[p.pid].v, gs.res[p.pid].v >= 100 ? 0 : 2)} {q.u}</span><span className="text-xs opacity-60">×{fmt(timesOff(gs.res[p.pid].v, q.v), 2)}</span></div>)}</div></div>;
+  }
+  return <form className="mt-3 flex gap-2" onSubmit={e => { e.preventDefault(); send(); }}>
+    <div className="flex-1 flex items-center gap-2 h-14 px-4 rounded-2xl bg-white/90 dark:bg-white/10 border border-black/10 dark:border-white/15 focus-within:ring-2 ring-amber-400">
+      <input inputMode="decimal" autoComplete="off" disabled={!!myAns || left <= 0} value={myAns ? fmt(mine || 0, 2) : txt} onChange={e => setTxt(e.target.value.replace(/[^0-9.,]/g, '').slice(0, 18))}
+        placeholder="Tu estimación" className="flex-1 min-w-0 bg-transparent outline-none text-xl font-bold tabular-nums" aria-label="Tu estimación" />
+      <span className="font-semibold opacity-70">{q.u}</span></div>
+    <button type="submit" disabled={!valid || !!myAns || left <= 0} className="h-14 px-5 rounded-2xl bg-amber-500 text-white font-bold disabled:opacity-40">Enviar</button></form>;
 }
 
 function Podium({ gs, roster, pid, amHost, onAgain, onLobby }) {
