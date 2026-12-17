@@ -19,7 +19,7 @@ const strip = (v) => { // como Firebase: null y objetos vacíos no existen; arra
 };
 const stats = { writes: 0, denied: 0, deniedLog: [] };
 
-function apply(uid, op, p, value) {
+function apply(uid, op, p, value, dry = false) {
   const now = Date.now(); const auth = uid ? { uid } : null;
   const d = auth ? db.as(auth) : new db.constructor({ rules: db.rules, data: db.root, now });
   let r;
@@ -30,7 +30,7 @@ function apply(uid, op, p, value) {
   } catch (e) { return { ok: false, error: 'ERROR ' + e.message }; }
   stats.writes++;
   if (!r.allowed) { stats.denied++; stats.deniedLog.push({ uid, op, path: p, info: String(r.info || '').split('\n').filter(l => /=> false|Attempt/.test(l)).slice(0, 3).join(' | ') }); return { ok: false, error: 'PERMISSION_DENIED' }; }
-  db = new db.constructor({ rules: db.rules, data: r.newDatabase.root, now, auth: null });
+  if (!dry) db = new db.constructor({ rules: db.rules, data: r.newDatabase.root, now, auth: null });
   return { ok: true };
 }
 function read(uid, p) {
@@ -53,7 +53,7 @@ http.createServer(async (req, res) => {
   if (u.pathname === '/api/bye') { const b = await body(req); const c = conns.get(b.conn); if (c) { runOd(c); conns.delete(b.conn); } return send({ ok: true }); }
   if (u.pathname === '/api/op') { const b = await body(req); const c = conns.get(b.conn); if (c) c.last = Date.now(); return send(apply(b.uid, b.op, b.path, b.value)); }
   if (u.pathname === '/api/od') { const b = await body(req); const c = conns.get(b.conn) || { uid: b.uid, last: Date.now(), od: [] }; conns.set(b.conn, c);
-    if (b.op === 'cancel') c.od = c.od.filter(o => norm(o.path) !== norm(b.path)); else c.od = c.od.filter(o => norm(o.path) !== norm(b.path)).concat([{ op: b.op, path: b.path, value: b.value }]); return send({ ok: true }); }
+    if (b.op === 'cancel') c.od = c.od.filter(o => norm(o.path) !== norm(b.path)); else if (!apply(b.uid, b.op, b.path, b.value, true).ok) return send({ ok: false, error: 'PERMISSION_DENIED' }, 403); /* Firebase real valida la escritura al REGISTRAR el onDisconnect */ else c.od = c.od.filter(o => norm(o.path) !== norm(b.path)).concat([{ op: b.op, path: b.path, value: b.value }]); return send({ ok: true }); }
   if (u.pathname === '/api/read') { const r = read(u.searchParams.get('uid') || null, u.searchParams.get('path')); return send(r, r.ok ? 200 : 403); }
   // estático
   let f = path.join(ROOT, u.pathname === '/' ? 'test-fake.html' : u.pathname); if (!f.startsWith(ROOT) || !fs.existsSync(f)) { res.writeHead(404); return res.end('no'); }

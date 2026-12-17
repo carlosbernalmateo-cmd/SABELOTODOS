@@ -130,10 +130,11 @@ async function joinFirebase(code, prof) {
   // ---- anunciarse (primera vez o tras reconectar) y programar el «desconectado» en el servidor ----
   const announce = async () => {
     if (closed) return;
-    await D.onDisconnect(meRef).update({ online: false, seen: D.serverTimestamp() });
     const snap = await D.get(meRef);
     if (!snap.exists()) await D.set(meRef, { pid: me, v: 1, nm: profile.nm || 'Jugador', emo: profile.emo || '🦊', col: profile.col || '#64748b', online: true, seen: D.serverTimestamp(), host: false, hs: 0 });
     else await D.update(meRef, { online: true, seen: D.serverTimestamp() });
+    // Firebase valida la escritura contra las reglas al REGISTRAR el onDisconnect, así que el nodo ya debe existir
+    await D.onDisconnect(meRef).update({ online: false, seen: D.serverTimestamp() });
   };
   let annP = Promise.resolve();
   const connRef = D.ref(db, '.info/connected');

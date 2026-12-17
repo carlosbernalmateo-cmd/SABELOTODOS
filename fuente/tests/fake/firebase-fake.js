@@ -31,7 +31,7 @@ export const update = (r, v) => op('update', r, v);
 export const remove = (r) => op('remove', r);
 
 export function onDisconnect(r) {
-  const reg = (kind, value) => whenUp().then(() => post('/od', { op: kind, path: r.path, value: value === undefined ? null : JSON.parse(JSON.stringify(value)) }));
+  const reg = (kind, value) => whenUp().then(() => post('/od', { op: kind, path: r.path, value: value === undefined ? null : JSON.parse(JSON.stringify(value)) })).then(j => { if (j && j.ok === false) throw Object.assign(new Error(j.error), { code: j.error }); });
   return { set: (v) => reg('set', v), update: (v) => reg('update', v), remove: () => reg('remove'), cancel: () => whenUp().then(() => post('/od', { op: 'cancel', path: r.path })) };
 }
 
