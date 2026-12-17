@@ -112,32 +112,33 @@ function dinoListen(on) {
   window[f]('pointermove', dinoMove, { passive: true }); window[f]('pointerdown', dinoDown, { passive: true });
 }
 let mascotN = 0;
-export function Mascot({ className = '', style, idle = false }) {
-  const uid = useId().replace(/:/g, '');
+const REST_ARM = 62, normDeg = a => ((a + 180) % 360 + 360) % 360 - 180;
+/* [brazo derecho, brazo izquierdo] para señalar en dirección th (grados de pantalla, 0 = derecha, -90 = arriba) */
+const armsFor = th => { th = normDeg(th); return Math.cos(th * Math.PI / 180) >= 0 ? [clampN(th, -100, 100), REST_ARM] : [REST_ARM, clampN(normDeg(180 - th), -100, 100)]; };
+/* El muñequito del Ojímetro como mascota: señala lo que le digas (aims) y, si mueves el ratón o el dedo, te mira y te señala a ti */
+export function Mascot({ className = '', style, idle = false, aims = [-150] }) {
   const delay = useMemo(() => `${-((mascotN++ * 0.9) % 3.6).toFixed(2)}s`, []);
   const svg = useRef(null), body = useRef(null), pup = useRef(null), aR = useRef(null), aL = useRef(null);
+  const key = aims.join(',');
   useEffect(() => {
     const reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const list = key.split(',').map(Number); let ai = Math.floor(Math.random() * list.length);
+    const look = th => { pup.current.style.transform = `translate(${(Math.cos(th * Math.PI / 180) * 1.1).toFixed(2)}px,${(Math.sin(th * Math.PI / 180) * 1.1).toFixed(2)}px)`; };
+    const setAim = () => { const th = list[ai % list.length]; const [r, l] = armsFor(th); aR.current.style.transform = `rotate(${r.toFixed(1)}deg)`; aL.current.style.transform = `rotate(${l.toFixed(1)}deg)`; look(th); };
+    setAim();
     const d = {
       el: svg.current, on: false,
       apply(p, r) {
         if (reduce || !r.width || r.bottom < -80 || r.top > innerHeight + 80) return;
-        if (!p) {
-          if (!d.on) return; d.on = false;
-          pup.current.style.transform = ''; body.current.style.transform = '';
-          for (const a of [aR.current, aL.current]) { a.style.animation = ''; a.style.transform = idle && a === aR.current ? '' : 'rotate(62deg)'; }
-          return;
-        }
+        if (!p) { if (!d.on) return; d.on = false; body.current.style.transform = ''; setAim(); return; }
         d.on = true;
-        const s = r.width / 200, cx = r.left + 100 * s, ey = r.top + 88 * s, sy = r.top + 150 * s;
+        const s = r.width / 34, cx = r.left + 17 * s, ey = r.top + 11 * s, sy = r.top + 13 * s;
         const dx = p.x - cx, dy = p.y - ey, dist = Math.hypot(dx, dy) || 1, k = Math.min(1, dist / 150);
-        pup.current.style.transform = `translate(${(dx / dist * 5 * k).toFixed(2)}px,${(dy / dist * 5 * k).toFixed(2)}px)`;
+        pup.current.style.transform = `translate(${(dx / dist * 1.2 * k).toFixed(2)}px,${(dy / dist * 1.2 * k).toFixed(2)}px)`;
         body.current.style.transform = `rotate(${clampN(dx / r.width * 4, -7, 7).toFixed(2)}deg)`;
-        const right = dx >= 0, deg = Math.PI / 180;
-        const angR = right ? clampN(Math.atan2(p.y - sy, p.x - (r.left + 150 * s)) / deg, -88, 85) : 62;
-        const angL = right ? 62 : clampN(Math.atan2(p.y - sy, (r.left + 50 * s) - p.x) / deg, -88, 85);
-        aR.current.style.animation = 'none'; aL.current.style.animation = 'none';
-        aR.current.style.transform = `rotate(${angR.toFixed(1)}deg)`; aL.current.style.transform = `rotate(${angL.toFixed(1)}deg)`;
+        const sx = r.left + (dx >= 0 ? 26.6 : 8.2) * s;
+        const [ra, la] = armsFor(Math.atan2(p.y - sy, p.x - sx) / (Math.PI / 180));
+        aR.current.style.transform = `rotate(${ra.toFixed(1)}deg)`; aL.current.style.transform = `rotate(${la.toFixed(1)}deg)`;
       },
       hop(x, y) {
         if (reduce) return;
@@ -147,43 +148,26 @@ export function Mascot({ className = '', style, idle = false }) {
       },
     };
     DINOS.add(d); dinoListen(true);
-    return () => { DINOS.delete(d); if (!DINOS.size) dinoListen(false); };
-  }, [idle]);
-  const fill = `url(#b${uid})`, spike = `url(#s${uid})`, edge = { stroke: '#B97800', strokeOpacity: .55, strokeWidth: 2, strokeLinejoin: 'round' };
-  const origin = { transformBox: 'view-box', transformOrigin: '150px 150px' };
-  const arm = <>
-    <path d="M144 141 Q170 136 190 145 L190 159 Q170 164 144 159 Z" fill={fill} {...edge} />
-    <circle cx="192" cy="152" r="10" fill={fill} {...edge} />
-    <rect x="198" y="147" width="17" height="8" rx="4" fill={fill} {...edge} />
-  </>;
+    const t = list.length > 1 && !reduce ? setInterval(() => { ai++; if (!d.on) setAim(); }, 1900 + Math.random() * 500) : 0;
+    return () => { clearInterval(t); DINOS.delete(d); if (!DINOS.size) dinoListen(false); };
+  }, [key]);
+  const ink = '#1c1917';
+  const arm = <><path d="M22.6 13 L30 13" /><circle cx="31.2" cy="13" r="1.7" fill="#fff" /><path d="M32.9 13 L35 13" /></>;
+  const armStyle = { transformBox: 'fill-box', transformOrigin: '0% 50%', transition: 'transform .35s cubic-bezier(.3,1.4,.5,1)' };
   return <span className={`block pointer-events-none select-none ${className}`} style={style} aria-hidden="true">
-    <span className="absolute left-[14%] right-[10%] -bottom-[3%] h-[9%] rounded-[50%] bg-black/35 blur-[4px]" />
+    <span className="absolute left-[18%] right-[18%] -bottom-[2%] h-[8%] rounded-[50%] bg-black/35 blur-[4px]" />
     <span className={`mascot relative block ${idle ? 'mascot-idle' : ''}`} style={idle ? { animationDelay: delay } : undefined}>
-      <svg ref={svg} viewBox="0 0 200 250" className="dino-svg block w-full h-auto overflow-visible" style={{ filter: 'drop-shadow(0 6px 5px rgba(0,0,0,.3))' }}>
-        <defs>
-          <radialGradient id={`b${uid}`} cx=".36" cy=".24" r=".9"><stop offset="0" stopColor="#FFF4A8" /><stop offset=".4" stopColor="#FFD43B" /><stop offset="1" stopColor="#EE9A00" /></radialGradient>
-          <linearGradient id={`s${uid}`} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#FFB84D" /><stop offset="1" stopColor="#F26A00" /></linearGradient>
-          <radialGradient id={`v${uid}`} cx=".5" cy=".25" r=".85"><stop offset="0" stopColor="#FFFEEA" /><stop offset="1" stopColor="#FFE47A" /></radialGradient>
-        </defs>
-        <g ref={body} style={{ transformBox: 'view-box', transformOrigin: '100px 232px', transition: 'transform .25s ease-out' }}>
-          <path d="M54 190 C14 204 0 172 10 144 C22 168 40 174 62 166 Z" fill={fill} {...edge} />
-          <path d="M72 38 L80 10 L95 32 Z M94 30 L106 2 L119 30 Z M118 34 L131 12 L139 40 Z" fill={spike} {...edge} />
-          <ellipse cx="76" cy="233" rx="22" ry="11" fill="#F5B300" {...edge} /><ellipse cx="124" cy="233" rx="22" ry="11" fill="#F5B300" {...edge} />
-          <g transform="translate(200 0) scale(-1 1)"><g ref={aL} style={{ ...origin, transform: 'rotate(62deg)', transition: 'transform .22s ease-out' }}>{arm}</g></g>
-          <path d="M100 26 C140 26 164 58 160 98 C176 130 172 196 142 224 C124 238 76 238 58 224 C28 196 24 130 40 98 C36 58 60 26 100 26 Z" fill={fill} {...edge} />
-          <ellipse cx="100" cy="170" rx="38" ry="48" fill={`url(#v${uid})`} opacity=".9" />
-          <path d="M70 58 Q96 36 124 52" stroke="#fff" strokeOpacity=".5" strokeWidth="7" strokeLinecap="round" fill="none" />
+      <svg ref={svg} viewBox="-4 -1 39 36" className="dino-svg block w-full h-auto overflow-visible" style={{ filter: 'drop-shadow(0 4px 4px rgba(0,0,0,.35))' }}>
+        <g ref={body} fill="none" stroke={ink} strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" style={{ transformBox: 'fill-box', transformOrigin: '50% 100%', transition: 'transform .25s ease-out' }}>
+          <path d="M10 24 L9 32 L7 33" /><path d="M16 24 L17 32 L19 33" />
+          <g transform="translate(26.8 0) scale(-1 1)"><g ref={aL} style={armStyle}>{arm}</g></g>
+          <path d="M5 4 Q4 2 7 2 L19 1.5 Q22 1.6 22 4.5 L22.5 20 Q22.6 23 19.5 23.2 L7 24 Q4.2 24 4.3 21 Z" fill="#fff" />
           <g className="dino-eyes" style={{ animationDelay: delay }}>
-            <ellipse cx="74" cy="86" rx="15" ry="18" fill="#fff" {...edge} /><ellipse cx="126" cy="86" rx="15" ry="18" fill="#fff" {...edge} />
-            <g ref={pup} style={{ transition: 'transform .12s ease-out' }}>
-              <circle cx="75" cy="88" r="8.5" fill="#1b1209" /><circle cx="125" cy="88" r="8.5" fill="#1b1209" />
-              <circle cx="78" cy="84" r="3" fill="#fff" /><circle cx="128" cy="84" r="3" fill="#fff" />
-            </g>
+            <circle cx="10" cy="11" r="2.9" fill="#fff" strokeWidth="1" /><circle cx="16.5" cy="10.7" r="2.9" fill="#fff" strokeWidth="1" />
+            <g ref={pup} fill={ink} stroke="none" style={{ transition: 'transform .12s ease-out' }}><circle cx="10" cy="11" r="1.4" /><circle cx="16.5" cy="10.7" r="1.4" /></g>
           </g>
-          <ellipse cx="55" cy="110" rx="9" ry="6" fill="#FF8FA3" opacity=".55" /><ellipse cx="145" cy="110" rx="9" ry="6" fill="#FF8FA3" opacity=".55" />
-          <circle cx="94" cy="104" r="1.8" fill="#9A5B00" /><circle cx="106" cy="104" r="1.8" fill="#9A5B00" />
-          <path d="M82 114 Q100 142 118 114 Q100 120 82 114 Z" fill="#7A2E12" /><ellipse cx="100" cy="124" rx="8" ry="4.5" fill="#FF7A8A" />
-          <g ref={aR} className={idle ? 'dino-wave' : undefined} style={{ ...origin, transform: idle ? undefined : 'rotate(62deg)', transition: 'transform .22s ease-out' }}>{arm}</g>
+          <path d="M9 17 Q13 21.5 17 17" />
+          <g ref={aR} style={armStyle}>{arm}</g>
         </g>
       </svg>
     </span>

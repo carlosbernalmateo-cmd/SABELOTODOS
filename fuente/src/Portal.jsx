@@ -37,7 +37,7 @@ function Tile({ g, open, className = '' }) {
   return <button type="button" onClick={() => open(g.id)} aria-label={`Jugar a ${g.title}`}
     className={`hub-card group relative block text-left overflow-clip rounded-[20px] bg-gradient-to-br ${P.bg} text-white aspect-[4/3] w-full shadow-md grain ${className}`}>
     <PosterArt id={g.id} className="absolute -right-3 -top-3 w-[58%] opacity-90 transition-transform duration-500 group-hover:scale-105 origin-top-right" />
-    <Mascot className="absolute -right-1 -bottom-3 w-[27%] drop-shadow-[0_4px_8px_rgba(0,0,0,.35)]" />
+    <Mascot aims={[-155,-135]} className="absolute right-1 -bottom-2 w-[24%]" />
     <div className="absolute inset-x-0 bottom-0 h-3/5 bg-gradient-to-t from-black/65 via-black/25 to-transparent" />
     <div className="absolute left-2.5 top-2.5 flex gap-1.5">
       <span className="h-7 w-7 grid place-items-center rounded-lg bg-black/25 backdrop-blur border border-white/15"><Icon className="w-4 h-4" /></span>
