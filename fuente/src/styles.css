@@ -163,3 +163,11 @@ button{touch-action:manipulation}
 .mascot{transform-origin:50% 100%}
 .mascot-idle{animation:mascotIdle 3.6s ease-in-out infinite}
 @keyframes mascotIdle{0%,100%{transform:translateY(0) scale(1,1) rotate(0)}30%{transform:translateY(-3%) scale(.99,1.02) rotate(-1.2deg)}60%{transform:translateY(0) scale(1.015,.985) rotate(.8deg)}}
+
+.dino-svg{transform-origin:50% 100%}
+.dino-hop{animation:mascotHop .6s ease-out}
+.dino-eyes{transform-box:fill-box;transform-origin:center;animation:dinoBlink 5.2s infinite}
+@keyframes dinoBlink{0%,93%,100%{transform:scaleY(1)}96%{transform:scaleY(.08)}}
+.dino-wave{animation:dinoWave 1.5s ease-in-out infinite}
+@keyframes dinoWave{0%,100%{transform:rotate(-28deg)}50%{transform:rotate(-58deg)}}
+@media (prefers-reduced-motion:reduce){.dino-eyes,.dino-wave,.mascot-idle{animation:none}}

@@ -398,7 +398,6 @@ function Shell() {
         <span className="hidden lg:block h-8 w-px bg-stone-300 dark:bg-[#252A40] mx-2" aria-hidden="true" />
         <nav className="hidden lg:flex items-center" aria-label="Principal">
           {[['Juegos', 'juegos'], ['Categorías', 'filtros'], ['Reto Diario', 'reto']].map(([t, id]) => <button key={id} type="button" onClick={() => jump(id)} className="min-h-11 px-3 whitespace-nowrap rounded-xl text-[15px] font-medium text-stone-700 dark:text-slate-300 hover:text-stone-900 dark:hover:text-white hover:bg-black/5 dark:hover:bg-white/5 transition">{t}</button>)}
-          <a href="https://github.com/carlosbernalmateo-cmd/SABELOTODOS" target="_blank" rel="noopener noreferrer" className="min-h-11 px-3 whitespace-nowrap inline-flex items-center rounded-xl text-[15px] font-medium text-stone-700 dark:text-slate-300 hover:text-stone-900 dark:hover:text-white hover:bg-black/5 dark:hover:bg-white/5 transition">Comunidad</a>
         </nav>
         {view === 'home' && <label className="relative hidden md:block flex-1 min-w-[200px] max-w-xl ml-auto">
           <span className="sr-only">Buscar juegos, categorías y retos</span>

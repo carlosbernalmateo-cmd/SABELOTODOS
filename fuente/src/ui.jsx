@@ -1,4 +1,4 @@
-import React, { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
+import React, { createContext, useCallback, useContext, useEffect, useId, useMemo, useRef, useState } from 'react';
 import { X, Globe2, AlertTriangle, CheckCircle2, Info } from 'lucide-react';
 import { initials, PLAYER_COLORS } from './core.js';
 
@@ -88,21 +88,104 @@ export function useClaude() {
   return s;
 }
 
-import mascotData from '../assets/mascot.webp';
 import iconData from '../assets/icon-96.png';
 /* la mascota se decodifica una sola vez y se reutiliza en todas las tarjetas */
-const blobUrl = d => { try { const [h, b] = d.split(','); const bin = atob(b); const u = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i); return URL.createObjectURL(new Blob([u], { type: h.match(/:(.*?);/)[1] })); } catch (e) { return d; } };
-export const MASCOT = blobUrl(mascotData);
-/* Mascota con aspecto 3D: sombra de contacto, brillo y sombreado recortados a su silueta, y respiración suave */
+/* Dino interactivo (SVG propio): los ojos, la cabeza y el brazo siguen al cursor/dedo; al pulsar, salta. */
+const clampN = (v, a, b) => Math.min(b, Math.max(a, v));
+const DINOS = new Set();
+let ptr = null, raf = 0, lastMove = 0, relaxT = 0, listening = false;
+function dinoFrame() {
+  raf = 0;
+  const active = ptr && Date.now() - lastMove < 4500;
+  const list = [...DINOS], rects = list.map(d => d.el.getBoundingClientRect());
+  list.forEach((d, i) => d.apply(active ? ptr : null, rects[i]));
+}
+function dinoMove(e) {
+  ptr = { x: e.clientX, y: e.clientY }; lastMove = Date.now();
+  if (!raf) raf = requestAnimationFrame(dinoFrame);
+  clearTimeout(relaxT); relaxT = setTimeout(() => { if (!raf) raf = requestAnimationFrame(dinoFrame); }, 4600);
+}
+function dinoDown(e) { dinoMove(e); DINOS.forEach(d => d.hop(e.clientX, e.clientY)); }
+function dinoListen(on) {
+  if (on === listening) return; listening = on;
+  const f = on ? 'addEventListener' : 'removeEventListener';
+  window[f]('pointermove', dinoMove, { passive: true }); window[f]('pointerdown', dinoDown, { passive: true });
+}
 let mascotN = 0;
 export function Mascot({ className = '', style, idle = false }) {
+  const uid = useId().replace(/:/g, '');
   const delay = useMemo(() => `${-((mascotN++ * 0.9) % 3.6).toFixed(2)}s`, []);
-  const mask = { WebkitMaskImage: `url(${MASCOT})`, maskImage: `url(${MASCOT})`, WebkitMaskSize: '100% 100%', maskSize: '100% 100%', WebkitMaskRepeat: 'no-repeat', maskRepeat: 'no-repeat' };
+  const svg = useRef(null), body = useRef(null), pup = useRef(null), aR = useRef(null), aL = useRef(null);
+  useEffect(() => {
+    const reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const d = {
+      el: svg.current, on: false,
+      apply(p, r) {
+        if (reduce || !r.width || r.bottom < -80 || r.top > innerHeight + 80) return;
+        if (!p) {
+          if (!d.on) return; d.on = false;
+          pup.current.style.transform = ''; body.current.style.transform = '';
+          for (const a of [aR.current, aL.current]) { a.style.animation = ''; a.style.transform = idle && a === aR.current ? '' : 'rotate(62deg)'; }
+          return;
+        }
+        d.on = true;
+        const s = r.width / 200, cx = r.left + 100 * s, ey = r.top + 88 * s, sy = r.top + 150 * s;
+        const dx = p.x - cx, dy = p.y - ey, dist = Math.hypot(dx, dy) || 1, k = Math.min(1, dist / 150);
+        pup.current.style.transform = `translate(${(dx / dist * 5 * k).toFixed(2)}px,${(dy / dist * 5 * k).toFixed(2)}px)`;
+        body.current.style.transform = `rotate(${clampN(dx / r.width * 4, -7, 7).toFixed(2)}deg)`;
+        const right = dx >= 0, deg = Math.PI / 180;
+        const angR = right ? clampN(Math.atan2(p.y - sy, p.x - (r.left + 150 * s)) / deg, -88, 85) : 62;
+        const angL = right ? 62 : clampN(Math.atan2(p.y - sy, (r.left + 50 * s) - p.x) / deg, -88, 85);
+        aR.current.style.animation = 'none'; aL.current.style.animation = 'none';
+        aR.current.style.transform = `rotate(${angR.toFixed(1)}deg)`; aL.current.style.transform = `rotate(${angL.toFixed(1)}deg)`;
+      },
+      hop(x, y) {
+        if (reduce) return;
+        const r = d.el.getBoundingClientRect(); if (!r.width) return;
+        if (Math.hypot(x - (r.left + r.width / 2), y - (r.top + r.height / 2)) > 360) return;
+        d.el.classList.remove('dino-hop'); void d.el.getBoundingClientRect(); d.el.classList.add('dino-hop');
+      },
+    };
+    DINOS.add(d); dinoListen(true);
+    return () => { DINOS.delete(d); if (!DINOS.size) dinoListen(false); };
+  }, [idle]);
+  const fill = `url(#b${uid})`, spike = `url(#s${uid})`, edge = { stroke: '#B97800', strokeOpacity: .55, strokeWidth: 2, strokeLinejoin: 'round' };
+  const origin = { transformBox: 'view-box', transformOrigin: '150px 150px' };
+  const arm = <>
+    <path d="M144 141 Q170 136 190 145 L190 159 Q170 164 144 159 Z" fill={fill} {...edge} />
+    <circle cx="192" cy="152" r="10" fill={fill} {...edge} />
+    <rect x="198" y="147" width="17" height="8" rx="4" fill={fill} {...edge} />
+  </>;
   return <span className={`block pointer-events-none select-none ${className}`} style={style} aria-hidden="true">
     <span className="absolute left-[14%] right-[10%] -bottom-[3%] h-[9%] rounded-[50%] bg-black/35 blur-[4px]" />
     <span className={`mascot relative block ${idle ? 'mascot-idle' : ''}`} style={idle ? { animationDelay: delay } : undefined}>
-      <img src={MASCOT} alt="" draggable="false" width="520" height="656" className="block w-full h-auto" style={{ filter: 'drop-shadow(0 7px 5px rgba(0,0,0,.32)) saturate(1.1) contrast(1.05)' }} />
-      <span className="absolute inset-0" style={{ ...mask, background: 'radial-gradient(55% 38% at 34% 20%, rgba(255,255,255,.5), rgba(255,255,255,0) 72%), linear-gradient(155deg, rgba(255,255,255,0) 52%, rgba(60,30,110,.34) 100%)', mixBlendMode: 'soft-light' }} />
+      <svg ref={svg} viewBox="0 0 200 250" className="dino-svg block w-full h-auto overflow-visible" style={{ filter: 'drop-shadow(0 6px 5px rgba(0,0,0,.3))' }}>
+        <defs>
+          <radialGradient id={`b${uid}`} cx=".36" cy=".24" r=".9"><stop offset="0" stopColor="#FFF4A8" /><stop offset=".4" stopColor="#FFD43B" /><stop offset="1" stopColor="#EE9A00" /></radialGradient>
+          <linearGradient id={`s${uid}`} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#FFB84D" /><stop offset="1" stopColor="#F26A00" /></linearGradient>
+          <radialGradient id={`v${uid}`} cx=".5" cy=".25" r=".85"><stop offset="0" stopColor="#FFFEEA" /><stop offset="1" stopColor="#FFE47A" /></radialGradient>
+        </defs>
+        <g ref={body} style={{ transformBox: 'view-box', transformOrigin: '100px 232px', transition: 'transform .25s ease-out' }}>
+          <path d="M54 190 C14 204 0 172 10 144 C22 168 40 174 62 166 Z" fill={fill} {...edge} />
+          <path d="M72 38 L80 10 L95 32 Z M94 30 L106 2 L119 30 Z M118 34 L131 12 L139 40 Z" fill={spike} {...edge} />
+          <ellipse cx="76" cy="233" rx="22" ry="11" fill="#F5B300" {...edge} /><ellipse cx="124" cy="233" rx="22" ry="11" fill="#F5B300" {...edge} />
+          <g transform="translate(200 0) scale(-1 1)"><g ref={aL} style={{ ...origin, transform: 'rotate(62deg)', transition: 'transform .22s ease-out' }}>{arm}</g></g>
+          <path d="M100 26 C140 26 164 58 160 98 C176 130 172 196 142 224 C124 238 76 238 58 224 C28 196 24 130 40 98 C36 58 60 26 100 26 Z" fill={fill} {...edge} />
+          <ellipse cx="100" cy="170" rx="38" ry="48" fill={`url(#v${uid})`} opacity=".9" />
+          <path d="M70 58 Q96 36 124 52" stroke="#fff" strokeOpacity=".5" strokeWidth="7" strokeLinecap="round" fill="none" />
+          <g className="dino-eyes" style={{ animationDelay: delay }}>
+            <ellipse cx="74" cy="86" rx="15" ry="18" fill="#fff" {...edge} /><ellipse cx="126" cy="86" rx="15" ry="18" fill="#fff" {...edge} />
+            <g ref={pup} style={{ transition: 'transform .12s ease-out' }}>
+              <circle cx="75" cy="88" r="8.5" fill="#1b1209" /><circle cx="125" cy="88" r="8.5" fill="#1b1209" />
+              <circle cx="78" cy="84" r="3" fill="#fff" /><circle cx="128" cy="84" r="3" fill="#fff" />
+            </g>
+          </g>
+          <ellipse cx="55" cy="110" rx="9" ry="6" fill="#FF8FA3" opacity=".55" /><ellipse cx="145" cy="110" rx="9" ry="6" fill="#FF8FA3" opacity=".55" />
+          <circle cx="94" cy="104" r="1.8" fill="#9A5B00" /><circle cx="106" cy="104" r="1.8" fill="#9A5B00" />
+          <path d="M82 114 Q100 142 118 114 Q100 120 82 114 Z" fill="#7A2E12" /><ellipse cx="100" cy="124" rx="8" ry="4.5" fill="#FF7A8A" />
+          <g ref={aR} className={idle ? 'dino-wave' : undefined} style={{ ...origin, transform: idle ? undefined : 'rotate(62deg)', transition: 'transform .22s ease-out' }}>{arm}</g>
+        </g>
+      </svg>
     </span>
   </span>;
 }
