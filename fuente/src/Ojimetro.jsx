@@ -83,23 +83,29 @@ function Ruler({ lv, setLv, minL, maxL, ppd, done, guessL, realL, realLabel, dra
     const l = d + Math.log10(k); if (l < minL - 1e-9 || l > maxL + 1e-9) continue;
     const x = X(l); if (x < -30 || x > W + 30) continue;
     const major = k === 1, mid = [2, 3, 5, 7].includes(k);
+    // las marcas se atenúan hacia los extremos (campana centrada en el pulgar)
+    const dx = (x - W / 2) / (W * 0.34); const bell = done ? 0.85 : Math.exp(-dx * dx);
+    const hgt = (major ? 52 : mid ? 40 : 28) * (0.5 + 0.5 * bell);
+    const op = (major ? 0.85 : mid ? 0.55 : 0.38) * (0.2 + 0.8 * bell);
     const showLabel = major || ((k === 2 || k === 5) && ppd >= 150) || ((k === 3 || k === 7) && ppd >= 330);
-    ticks.push(<g key={d + '-' + k}><line x1={x} x2={x} y1={0} y2={major ? 62 : mid ? 40 : k % 1 ? 12 : 20} stroke="currentColor" strokeWidth={major ? 1.6 : 1} opacity={major ? 0.9 : mid ? 0.55 : 0.3} />
-      {showLabel && !(major && ppd < 40 && d % 2) && <text x={x} y={86} textAnchor="middle" fontSize={major ? 13 : 11} fontWeight={major ? 800 : 600} fill="currentColor" opacity={major ? 0.95 : 0.6}>{tickLabel(Math.pow(10, d) * k)}</text>}</g>);
+    ticks.push(<g key={d + '-' + k}><line x1={x} x2={x} y1={46 - hgt / 2} y2={46 + hgt / 2} stroke="currentColor" strokeWidth={3} strokeLinecap="round" opacity={op} />
+      {showLabel && !(major && ppd < 40 && d % 2) && <text x={x} y={92} textAnchor="middle" fontSize={major ? 12 : 10.5} fontWeight={major ? 800 : 600} fill="currentColor" opacity={(major ? 0.7 : 0.45) * (0.25 + 0.75 * bell)}>{tickLabel(Math.pow(10, d) * k)}</text>}</g>);
   }
   const xMin = X(minL), xMax = X(maxL);
-  return <div ref={box} className="relative select-none touch-none" onWheel={onWheel}>
-    {/* aguja + muñequito */}
-    {!done && <div className="absolute z-20 pointer-events-none" style={{ left: W / 2, top: -54, transform: 'translateX(-50%)' }}>
-      <div className="text-stone-900 dark:text-stone-100"><Buddy mood="idle" walking={dragging} dir={dirRef.current} /></div></div>}
-    <div className="relative h-[104px] rounded-md border border-stone-300 dark:border-stone-700 bg-white dark:bg-stone-950 overflow-clip cursor-grab active:cursor-grabbing text-stone-900 dark:text-stone-100"
-      onPointerDown={onDown} onPointerMove={onMove} onPointerUp={onUp} onPointerCancel={onUp} role="slider" aria-label="Arrastra la regla para estimar" aria-valuenow={nice(Math.pow(10, lv))} tabIndex={0}
+  const gv = nice(Math.pow(10, lv));
+  const thumbTxt = gv >= 1e9 ? `${fmt(gv / 1e9)} mil M` : gv >= 1e6 ? `${fmt(gv / 1e6)} M` : full(gv);
+  return <div ref={box} className={`relative select-none touch-none ${done ? '' : 'cursor-grab active:cursor-grabbing'}`} onWheel={onWheel} onPointerDown={onDown} onPointerMove={onMove} onPointerUp={onUp} onPointerCancel={onUp}>
+    {/* pulgar: píldora negra con el valor en vivo + vástago */}
+    {!done && <div className="absolute z-20 pointer-events-none flex flex-col items-center" style={{ left: W / 2, top: -52, transform: 'translateX(-50%)' }}>
+      <div className={`h-10 min-w-[56px] px-4 grid place-items-center rounded-full bg-stone-900 text-white dark:bg-white dark:text-stone-900 text-[19px] font-black tabular-nums whitespace-nowrap shadow-[0_6px_14px_-4px_rgba(0,0,0,.45)] transition-transform duration-150 ${dragging ? 'scale-110' : ''}`} aria-hidden="true">{thumbTxt}</div>
+      <div className="w-1 rounded-full bg-stone-900 dark:bg-white" style={{ height: 52 + 104 - 28 }} /></div>}
+    <div className="relative h-[104px] overflow-clip text-stone-900 dark:text-stone-100"
+      role="slider" aria-label="Arrastra la regla para estimar" aria-valuenow={nice(Math.pow(10, lv))} tabIndex={0}
       onKeyDown={e => { if (done) return; if (e.key === 'ArrowRight') { dirRef.current = 1; setLv(clamp(Math.log10(stepNice(Math.pow(10, lv), 1)), minL, maxL)); } if (e.key === 'ArrowLeft') { dirRef.current = -1; setLv(clamp(Math.log10(stepNice(Math.pow(10, lv), -1)), minL, maxL)); } }}>
       {xMin > 0 && <div className="absolute inset-y-0 left-0 bg-stone-200/70 dark:bg-stone-800/70" style={{ width: xMin }} />}
       {xMax < W && <div className="absolute inset-y-0 right-0 bg-stone-200/70 dark:bg-stone-800/70" style={{ left: xMax }} />}
       <svg width={W} height={104} className="absolute inset-0"><text x="10" y="16" fontSize="10" fontWeight="800" letterSpacing="1.5" fill="currentColor" opacity=".28">{String(unit || '').toUpperCase()}</text>{ticks}
       </svg>
-      {!done && <div className="absolute top-0 bottom-0 w-[3px] -ml-[1.5px] bg-stone-900 dark:bg-white z-10" style={{ left: W / 2 }} />}
       {done && guessL != null && <div className="absolute top-0 bottom-0 w-[3px] -ml-[1.5px] bg-stone-900 dark:bg-white z-10" style={{ left: X(guessL) }} />}
       {done && guessL != null && buddyL != null && <div className="absolute top-0 bottom-0 bg-amber-400/25" style={{ left: Math.min(X(guessL), X(buddyL)), width: Math.abs(X(guessL) - X(buddyL)) }} />}
       {done && showReal && realL != null && <div className="absolute top-0 -bottom-2 w-[4px] -ml-[2px] bg-emerald-700 z-10 oji-real" style={{ left: X(realL) }} />}
