@@ -19,6 +19,7 @@ import { G1I, G2I, G3I } from './data_nuevo2.js';
 import { G1F } from './data_dos4.js';
 import { G1G } from './data_dos5.js';
 import { G1H } from './data_dos6.js';
+import { G1J } from './data_dos7.js';
 import { G3G } from './data_more5.js';
 import { G3H } from './data_more7.js';
 import { G3J } from './data_oji2.js';
@@ -153,6 +154,6 @@ const SHORT_TXT = {
 };
 const trimQ = q => SHORT_TXT[q] || q.replace(/,? (aproximadamente|más o menos|de media)(?=[,?])/g, '').replace(/ (aproximadamente|más o menos) /g, ' ').replace(/\s+\?/g, '?');
 const qc = rows => rows.filter(r => !QC_DROP.has(r.id)).map(r => { const q = G3_SHORT[r.id] || QC_FIX[r.id]; const o = q ? { ...r, q } : r; return /^g3-/.test(o.id) ? { ...o, q: trimQ(o.q) } : o; });
-const RAW = { g11: G11, g1: G1.concat(G1B, G1C, G1D, G1E, G1F, G1G, G1H, G1I).filter(r => r.difficulty === 'Alta').filter(r => !/^Su capital es [^.]+\.$/.test(r.s[r.lie])), g2: G2.concat(G2B, G2H, G2C, G2E, G2F, G2G, G2I).filter(r => !G2_DROP.has(r.id)).map(r => G2_FIX[r.id] ? { ...r, q: G2_FIX[r.id] } : r), g3: G3ALL, g4: G4.concat(G4B).filter(r => !DROP_G4.has(r.id)).concat(G4H, G4C, G4D, G4E, G4F, G4G, G4H2, G4I, G4K).filter(r => !DUP_G4.has(r.id)) };
+const RAW = { g11: G11, g1: G1J, g2: G2.concat(G2B, G2H, G2C, G2E, G2F, G2G, G2I).filter(r => !G2_DROP.has(r.id)).map(r => G2_FIX[r.id] ? { ...r, q: G2_FIX[r.id] } : r), g3: G3ALL, g4: G4.concat(G4B).filter(r => !DROP_G4.has(r.id)).concat(G4H, G4C, G4D, G4E, G4F, G4G, G4H2, G4I, G4K).filter(r => !DUP_G4.has(r.id)) };
 export const QBANK = Object.fromEntries(Object.entries(RAW).map(([g, rows]) => [g, qc(rows)]));
 export const QCOUNT = Object.fromEntries(Object.entries(QBANK).map(([g, rows]) => [g, rows.length]));

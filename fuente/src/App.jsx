@@ -288,8 +288,8 @@ function GameShell({ gid, st, set, onExit, claude }) {
         <Pick wrap label="Dificultad" opts={['Todas', 'Fácil', 'Media', 'Difícil']} val={st.triviaDiff || 'Todas'} on={c => set(s => ({ ...s, triviaDiff: c }))} />
       </div>}
       {gid === 'g1' && <div><div className="text-xs font-bold uppercase tracking-[0.16em] opacity-60 mb-2">Dificultad</div>
-        <div className="flex flex-wrap gap-2">{[[false, 'Normal'], [true, 'Difícil · país oculto']].map(([v, l]) => <button type="button" key={l} aria-pressed={(st.dosHard !== false) === v} onClick={() => set(s => ({ ...s, dosHard: v }))} className={`min-h-11 px-4 rounded-xl text-sm font-semibold border transition ${(st.dosHard !== false) === v ? 'bg-slate-900 border-slate-900 text-white dark:bg-white dark:text-slate-900' : 'border-stone-300 dark:border-white/15'}`}>{l}</button>)}</div>
-        {st.dosHard !== false && <p className="text-xs text-stone-600 dark:text-slate-400 mt-2">No verás el nombre, la bandera ni el continente. Tendrás que deducir el país a partir de las tres afirmaciones.</p>}</div>}
+        <div className="flex flex-wrap gap-2">{[[false, 'Normal'], [true, 'Difícil · país oculto']].map(([v, l]) => <button type="button" key={l} aria-pressed={!!st.dosHard === v} onClick={() => set(s => ({ ...s, dosHard: v }))} className={`min-h-11 px-4 rounded-xl text-sm font-semibold border transition ${!!st.dosHard === v ? 'bg-slate-900 border-slate-900 text-white dark:bg-white dark:text-slate-900' : 'border-stone-300 dark:border-white/15'}`}>{l}</button>)}</div>
+        {st.dosHard && <p className="text-xs text-stone-600 dark:text-slate-400 mt-2">No verás el nombre, la bandera ni el continente. Tendrás que deducir el país a partir de las tres afirmaciones.</p>}</div>}
       {gid === 'g8' && <div><div className="text-xs font-bold uppercase tracking-[0.16em] opacity-60 mb-2">Dificultad</div>
         <div className="flex flex-wrap gap-2">{[[false, 'Normal'], [true, 'Difícil · banderas parecidas']].map(([v, l]) => <button type="button" key={l} onClick={() => set(s => ({ ...s, flagHard: v }))} className={`min-h-11 px-4 rounded-xl text-sm font-semibold border transition ${!!st.flagHard === v ? 'bg-slate-900 border-slate-900 text-white dark:bg-white dark:text-slate-900' : 'border-stone-300 dark:border-white/15'}`}>{l}</button>)}</div></div>}
       {(gid === 'g7' || gid === 'g8' || gid === 'g10') && <div><div className="text-xs font-bold uppercase tracking-[0.16em] opacity-60 mb-2">Región</div>
@@ -335,7 +335,7 @@ function GameShell({ gid, st, set, onExit, claude }) {
     {multi && <Scoreboard players={players} scores={scores} current={player.id} gid={gid} />}
     {gid !== 'g3' && !handoff && <div className="flex gap-1 mb-4">{Array.from({ length: roundLen }, (_, i) => { const r0 = round - 1; return <span key={i} className={`h-1.5 flex-1 rounded-full transition ${i < r0 || (i === r0 && answered) ? `bg-gradient-to-r ${P.bg}` : i === r0 ? 'bg-stone-400/50' : 'bg-stone-300/50 dark:bg-white/10'}`} />; })}</div>}
     {handoff ? <Handoff player={player} gid={gid} onReady={() => setHandoff(false)} label={`Ronda ${round} de ${roundLen}`} /> : <>
-      {gid === 'g1' && <RoundG1 {...props} hard={st.dosHard !== false} />}
+      {gid === 'g1' && <RoundG1 {...props} hard={!!st.dosHard} />}
       {gid === 'g2' && <RoundG2 {...props} />}
       {gid === 'g3' && <RoundG3 {...props} />}
       {gid === 'g4' && <RoundG4 {...props} />}
