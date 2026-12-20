@@ -55,7 +55,7 @@ export function RoundG1({ tlim, r, timed, sound, onResult, onNext, nextLabel, cl
         <div className="absolute inset-x-0 bottom-0 p-5 sm:p-7 flex items-end gap-4">
           {hide ? <span aria-hidden="true" className="h-16 sm:h-20 w-24 sm:w-32 grid place-items-center rounded-lg bg-stone-200 dark:bg-slate-700 text-4xl font-black text-stone-500 dark:text-slate-300">?</span> : <Flag iso={r.iso} className="h-16 sm:h-20 shadow-xl !rounded-lg" />}
           <div className="min-w-0 pb-1">
-            <div className="text-[11px] font-bold uppercase tracking-[0.2em] text-emerald-800/70 dark:text-emerald-300/70 flex items-center gap-2">Expediente · {r.continent} {r.ai && <AiTag />}</div>
+            <div className="text-[11px] font-bold uppercase tracking-[0.2em] text-emerald-800/70 dark:text-emerald-300/70 flex items-center gap-2">Expediente · {hide ? '???' : r.continent} {r.ai && <AiTag />}</div>
             <div className="text-3xl sm:text-4xl font-extrabold tracking-tight leading-none mt-1">{hide ? 'País oculto' : r.country}</div>
           </div>
         </div>
