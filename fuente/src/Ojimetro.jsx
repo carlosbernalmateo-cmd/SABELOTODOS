@@ -28,28 +28,62 @@ function tickLabel(v) {
 }
 function hash(s) { let h = 0; for (const ch of String(s)) h = (h * 31 + ch.charCodeAt(0)) | 0; return Math.abs(h); }
 
-/* El muñequito: un garabato que camina, salta y pone caras */
-function Buddy({ mood = 'idle', walking, dir = 1 }) {
-  const face = { happy: 'M9 17 Q13 21 17 17', meh: 'M9 18 L17 18', sad: 'M9 19 Q13 15 17 19', idle: 'M10 18 Q13 19.5 16 18' }[mood] || 'M10 18 Q13 19.5 16 18';
+/* El muñequito: un garabato que camina, corre, salta y pone caras */
+function Buddy({ mood = 'idle', walking, dir = 1, run = 0 }) {
+  const face = { happy: 'M9 17 Q13 21 17 17', meh: 'M9 18 L17 18', sad: 'M9 19 Q13 15 17 19', idle: 'M10 18 Q13 19.5 16 18',
+    effort: 'M9.5 18.5 Q13 17 16.5 18.5', wow: 'M11.5 17 Q13 15.6 14.5 17 Q13 21.4 11.5 17 Z', yawn: 'M10.5 16.6 Q13 15 15.5 16.6 Q15.8 22 13 22 Q10.2 22 10.5 16.6 Z',
+    worry: 'M9.5 19 Q11 17.4 12.5 19 Q14 20.6 16.5 18.6', dizzy: 'M9 18.5 Q10.3 16.8 11.6 18.5 Q12.9 20.2 14.2 18.5 Q15.5 16.8 16.8 18.5', wink: 'M9 17 Q13 21.5 17 17' }[mood] || 'M10 18 Q13 19.5 16 18';
+  const wide = mood === 'wow' || mood === 'worry', shut = mood === 'happy' || mood === 'yawn', x = mood === 'dizzy';
+  const r = shut ? 0.9 : wide ? 1.9 : 1.4;
+  const arms = run ? ['M4.5 13 L0.5 10', 'M22.6 13 L26 10'] : mood === 'happy' ? ['M4.5 12 L0.5 6', 'M22.5 12 L26 6'] : mood === 'wow' || mood === 'worry' ? ['M4.5 12 L1 5', 'M22.5 12 L26 5'] : ['M4.5 13 L1 17', 'M22.6 13 L25.5 17'];
+  const legs = run === 2 ? ' fast' : '';
   return <svg viewBox="0 0 26 40" width="34" height="52" className={`overflow-visible ${mood === 'happy' ? 'animate-hop' : ''}`} style={{ transform: `scaleX(${dir})` }} aria-hidden="true">
     <g fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-      <g className={walking ? 'animate-waddle' : ''} style={{ transformOrigin: '13px 26px' }}>
+      <g className={walking || run ? 'animate-waddle' + legs : ''} style={{ transformOrigin: '13px 26px', transform: run === 2 ? 'rotate(7deg)' : undefined }}>
         <path d="M5 4 Q4 2 7 2 L19 1.5 Q22 1.6 22 4.5 L22.5 20 Q22.6 23 19.5 23.2 L7 24 Q4.2 24 4.3 21 Z" fill="var(--buddy-fill, #fff)" />
-        <circle cx="10" cy="11" r={mood === 'happy' ? 0.9 : 1.4} fill="currentColor" stroke="none" />
-        <circle cx="16.5" cy="10.6" r={mood === 'happy' ? 0.9 : 1.4} fill="currentColor" stroke="none" />
-        {mood === 'happy' && <><path d="M8.5 10 Q10 8.6 11.5 10" /><path d="M15 9.6 Q16.5 8.2 18 9.6" /></>}
+        <g className={mood === 'idle' || mood === 'effort' ? 'dino-eyes' : ''} style={{ transformBox: 'fill-box', transformOrigin: 'center' }}>
+          {x ? <><path d="M8.6 9.6 L11.4 12.4 M11.4 9.6 L8.6 12.4 M15.1 9.2 L17.9 12 M17.9 9.2 L15.1 12" strokeWidth="1.3" /></> : mood === 'wink' ? <><circle cx="10" cy="11" r="1.4" fill="currentColor" stroke="none" /><path d="M15 10.8 Q16.5 9.6 18 10.8" /></> : <>
+            <circle cx="10" cy="11" r={r} fill="currentColor" stroke="none" /><circle cx="16.5" cy="10.6" r={r} fill="currentColor" stroke="none" /></>}
+        </g>
+        {shut && <><path d="M8.5 10 Q10 8.6 11.5 10" /><path d="M15 9.6 Q16.5 8.2 18 9.6" /></>}
         {mood === 'sad' && <><path d="M8 8.5 L11.5 9.6" /><path d="M18.5 8.2 L15 9.4" /></>}
-        <path d={face} />
-        <path d={mood === 'happy' ? 'M4.5 12 L0.5 6' : 'M4.5 13 L1 17'} /><path d={mood === 'happy' ? 'M22.5 12 L26 6' : 'M22.6 13 L25.5 17'} />
+        {(mood === 'effort' || mood === 'worry') && <><path d="M8 8.6 L11.5 9.6" /><path d="M18.5 8.2 L15 9.4" /></>}
+        {mood === 'worry' && <path d="M23.5 6 Q25 9 23.5 10.5 Q22 9 23.5 6 Z" fill="#38bdf8" stroke="none" />}
+        <path d={face} fill={mood === 'wow' || mood === 'yawn' ? 'currentColor' : 'none'} fillOpacity=".15" />
+        <path className={run ? 'animate-leg-b' + legs : ''} style={{ transformOrigin: '4.5px 13px' }} d={arms[0]} /><path className={run ? 'animate-leg-a' + legs : ''} style={{ transformOrigin: '22.6px 13px' }} d={arms[1]} />
       </g>
-      <path className={walking ? 'animate-leg-a' : ''} style={{ transformOrigin: '10px 24px' }} d="M10 24 L9 32 L7 33" />
-      <path className={walking ? 'animate-leg-b' : ''} style={{ transformOrigin: '16px 24px' }} d="M16 24 L17 32 L19 33" />
+      <path className={walking || run ? 'animate-leg-a' + legs : ''} style={{ transformOrigin: '10px 24px' }} d="M10 24 L9 32 L7 33" />
+      <path className={walking || run ? 'animate-leg-b' + legs : ''} style={{ transformOrigin: '16px 24px' }} d="M16 24 L17 32 L19 33" />
     </g>
   </svg>;
 }
 
+/* El muñequito en vivo mientras juegas: camina y corre al arrastrar, se asombra, se aburre, se agobia con el tiempo */
+function LiveBuddy({ lv, dragging, dirRef, minL, maxL, worry, W }) {
+  const [lvl, setLvl] = useState(0); const [idleMood, setIdleMood] = useState(null); const [pop, setPop] = useState(0); const [wow, setWow] = useState(false);
+  const st = useRef({ lv, t: performance.now(), v: 0, dec: Math.floor(lv) }); const stopT = useRef(0); const wowT = useRef(0);
+  useEffect(() => {
+    const s = st.current, now = performance.now(), dt = Math.max(8, now - s.t);
+    const v = Math.abs(lv - s.lv) / dt * 1000; s.v = s.v * 0.6 + v * 0.4; s.lv = lv; s.t = now;
+    if (s.v > 0.12) { const n = s.v > 1.6 ? 2 : 1; setLvl(n); clearTimeout(stopT.current); stopT.current = setTimeout(() => setLvl(0), 160); }
+    const d = Math.floor(lv); if (d !== s.dec) { s.dec = d; setPop(p => p + 1); setWow(true); clearTimeout(wowT.current); wowT.current = setTimeout(() => setWow(false), 700); }
+  }, [lv]);
+  useEffect(() => () => { clearTimeout(stopT.current); clearTimeout(wowT.current); }, []);
+  // aburrido: si no haces nada, de vez en cuando bosteza, guiña o mira
+  useEffect(() => {
+    if (lvl || dragging || worry) { setIdleMood(null); return; }
+    let t2; const t = setInterval(() => { setIdleMood(['yawn', 'wink', 'wow'][Math.floor(Math.random() * 3)]); clearTimeout(t2); t2 = setTimeout(() => setIdleMood(null), 1500); }, 4200 + Math.random() * 1500);
+    return () => { clearInterval(t); clearTimeout(t2); };
+  }, [lvl, dragging, worry]);
+  const edge = (lv <= minL + 0.002 || lv >= maxL - 0.002) && (lvl > 0 || dragging);
+  const mood = edge ? 'dizzy' : worry ? 'worry' : wow && lvl ? 'wow' : lvl === 2 ? 'wow' : lvl === 1 || dragging ? 'effort' : idleMood || 'idle';
+  return <div className="absolute z-10 -top-[56px] pointer-events-none text-stone-900 dark:text-stone-100" style={{ left: Math.max(30, W / 2 - 92), transform: 'translateX(-50%)' }}>
+    <div key={pop} className={pop && wow ? 'animate-hop-once' : ''}><Buddy mood={mood} run={edge ? 0 : lvl} dir={dirRef.current} walking={false} /></div>
+  </div>;
+}
+
 /* La regla logarítmica */
-function Ruler({ lv, setLv, minL, maxL, ppd, done, guessL, realL, realLabel, dragging, setDragging, dirRef, mood, onWidth, buddyL, walking, reaction, bubble, showReal, unit, onTick }) {
+function Ruler({ lv, setLv, minL, maxL, ppd, done, guessL, realL, realLabel, dragging, setDragging, dirRef, mood, onWidth, buddyL, walking, reaction, bubble, showReal, unit, onTick, worry }) {
   const box = useRef(null); const [W, setW] = useState(600);
   useLayoutEffect(() => { const el = box.current; if (!el) return; const upd = () => { setW(el.clientWidth); onWidth?.(el.clientWidth); }; const ro = new ResizeObserver(upd); ro.observe(el); upd(); return () => ro.disconnect(); }, []);
   const drag = useRef(null); const inertia = useRef(0);
@@ -95,6 +129,7 @@ function Ruler({ lv, setLv, minL, maxL, ppd, done, guessL, realL, realLabel, dra
   const gv = nice(Math.pow(10, lv));
   const thumbTxt = gv >= 1e9 ? `${fmt(gv / 1e9)} mil M` : gv >= 1e6 ? `${fmt(gv / 1e6)} M` : full(gv);
   return <div ref={box} className={`relative select-none touch-none ${done ? '' : 'cursor-grab active:cursor-grabbing'}`} onWheel={onWheel} onPointerDown={onDown} onPointerMove={onMove} onPointerUp={onUp} onPointerCancel={onUp}>
+    {!done && <LiveBuddy lv={lv} dragging={dragging} dirRef={dirRef} minL={minL} maxL={maxL} worry={worry} W={W} />}
     {/* pulgar: píldora negra con el valor en vivo + vástago */}
     {!done && <div className="absolute z-20 pointer-events-none flex flex-col items-center" style={{ left: W / 2, top: -52, transform: 'translateX(-50%)' }}>
       <div className={`h-10 min-w-[56px] px-4 grid place-items-center rounded-full bg-stone-900 text-white dark:bg-white dark:text-stone-900 text-[19px] font-black tabular-nums whitespace-nowrap shadow-[0_6px_14px_-4px_rgba(0,0,0,.45)] transition-transform duration-150 ${dragging ? 'scale-110' : ''}`} aria-hidden="true">{thumbTxt}</div>
@@ -221,7 +256,7 @@ export function RoundG3({ tlim, r, idx, total, sound, onResult, onNext, nextLabe
       <div className="h-5 mt-1 text-sm text-stone-600 dark:text-slate-400">{hv ? `≈ ${hv}` : ''}</div>
       {limit > 0 && !result && <div className="mt-2 text-xs font-bold tabular-nums text-stone-600 dark:text-slate-400">{Math.max(0, Math.ceil(limit - secs))} s</div>}
     </div>
-    <Ruler lv={shownLv} setLv={setLv} minL={result ? -99 : minL} maxL={result ? 99 : maxL} ppd={result ? view.ppd : PPD} done={!!result} unit={r.u} showReal={stage >= 3}
+    <Ruler worry={limit > 0 && !result && secs > limit * 0.7} lv={shownLv} setLv={setLv} minL={result ? -99 : minL} maxL={result ? 99 : maxL} ppd={result ? view.ppd : PPD} done={!!result} unit={r.u} showReal={stage >= 3}
       buddyL={buddyL} walking={stage === 2} reaction={stage >= 3 ? react?.kind : null} bubble={stage >= 3 ? react?.phrase : null}
       guessL={result ? Math.log10(result.g) : null} realL={L} realLabel={`${full(r.a)} ${r.u}`} dragging={dragging} setDragging={setDragging} dirRef={dirRef} mood={mood} onWidth={w => { widthRef.current = w; }} onTick={() => sfx('tick', sound)} />
     {!result ? <>
