@@ -4,7 +4,7 @@ import {
   RotateCcw, ArrowRight, Volume2, VolumeX, Play, Timer, Shuffle, Gauge, Target, Loader2, PlugZap, CircleCheck, CircleAlert, Search, Gamepad2
 } from 'lucide-react';
 import { CATS } from './data4.js';
-import { uid, fmt, PLAYER_COLORS, DEFAULT, load, save, sfx, setBuzz, AI_PROMPTS, normalizeAI, claudeGenerate, topicKey } from './core.js';
+import { uid, fmt, PLAYER_COLORS, DEFAULT, load, save, sfx, setBuzz, AI_PROMPTS, normalizeAI, claudeGenerate, topicKey, markSeen, freshCandidates } from './core.js';
 import { Avatar, Modal, Burst, UIProvider, useUI, useClaude, Logo } from './ui.jsx';
 import { BASE, QCOUNT, GAMES, card, AIPanel, Pick } from './shared.jsx';
 import { POSTER, PosterArt, HeroCollage } from './art.jsx';
@@ -199,7 +199,7 @@ function GameShell({ gid, st, set, onExit, claude }) {
   const timed = tlRaw !== undefined ? tlRaw > 0 : !!st.timed[gid];
   const [daily, setDaily] = useState(false);
   const roundLen = daily ? 5 : (st.roundLen || 10);
-  const used = useRef(new Set());
+  const used = useRef(new Set()); const warnedAll = useRef(false);
   const inRound = useRef([]);
   const T = useTeam(st, set);
   const [phase, setPhase] = useState('intro');
@@ -226,10 +226,15 @@ function GameShell({ gid, st, set, onExit, claude }) {
     if (!pool.length) return null;
     if (d) { const r = dailyList()[idx % 5]; return r; }
     const review = !!st.review?.[gid];
-    const seen = new Set(st.seen[gid] || []);
-    let cand = review ? pool.filter(r => !used.current.has(r.id) && (!prev || r.id !== prev.id)) : pool.filter(r => !seen.has(r.id) && (!prev || r.id !== prev.id)); let newSeen = st.seen[gid] || [];
-    if (!cand.length && review) { used.current = new Set(); cand = pool.filter(r => !prev || r.id !== prev.id); if (!cand.length) cand = pool; }
-    else if (!cand.length) { const ids = new Set(pool.map(r => r.id)); newSeen = newSeen.filter(i => !ids.has(i)); cand = pool.filter(r => !prev || r.id !== prev.id); toast('¡Has visto todas las rondas! El mazo se baraja de nuevo.'); }
+    let cand, newSeen = st.seen[gid] || [];
+    if (review) {
+      cand = pool.filter(r => !used.current.has(r.id) && (!prev || r.id !== prev.id));
+      if (!cand.length) { used.current = new Set(); cand = pool.filter(r => !prev || r.id !== prev.id); if (!cand.length) cand = pool; }
+    } else {
+      const fc = freshCandidates(pool.filter(r => !prev || r.id !== prev.id), newSeen);
+      cand = fc.cand.length ? fc.cand : pool;
+      if (fc.exhausted && !warnedAll.current) { warnedAll.current = true; toast('Ya has visto todas las preguntas de este mazo: salen primero las que viste hace más tiempo.'); }
+    }
     if (!review && ['g1', 'g2', 'g4'].includes(gid)) {
       const p = tot > 1 ? idx / (tot - 1) : 0.5;
       const want = gid === 'g4' ? (p < 0.5 ? 1 : 2) : (p < 0.5 ? 1 : 2);
@@ -249,7 +254,7 @@ function GameShell({ gid, st, set, onExit, claude }) {
     const r = cand[Math.floor(Math.random() * cand.length)];
     inRound.current.push(r);
     used.current.add(r.id);
-    if (!review) set(s => ({ ...s, seen: { ...s.seen, [gid]: [...newSeen, r.id] } }));
+    if (!review) set(s => ({ ...s, seen: { ...s.seen, [gid]: markSeen(s.seen[gid], [r.id]) } }));
     return r;
   };
   const begin = (ids, d = false) => {
