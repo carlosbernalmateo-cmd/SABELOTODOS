@@ -6,7 +6,7 @@ import { CATS } from './data4.js';
 import { POSTER } from './art.jsx';
 import { COUNTRIES } from './world.js';
 import { Flag, Burst, useUI } from './ui.jsx';
-import { sfx, shuffle, buzz, estimateScore, timesOff, fmt, topicKey } from './core.js';
+import { sfx, shuffle, buzz, estimateScore, timesOff, fmt, topicKey, markSeen, freshCandidates } from './core.js';
 import * as NET from './net.js';
 
 /* ======================================================================
@@ -86,13 +86,17 @@ function makeDeck(g, n, st, set) {
   const tp = st.topicOnly?.[g]; if (tp) { const only = pool.filter(r => topicKey(r.topic) === topicKey(tp)); if (only.length) pool = only; } // tema de IA elegido
   // Trivia: categoría y dificultad que haya elegido el anfitrión
   if (g === 'g4') { if (st.triviaCat && st.triviaCat !== 'Mixto') pool = pool.filter(r => r.cat === st.triviaCat); if (st.triviaDiff && st.triviaDiff !== 'Todas') pool = pool.filter(r => r.d === st.triviaDiff); }
-  const seen = new Set(st.seen?.[g] || []);
-  let fresh = shuffle(pool.filter(r => !seen.has(r.id)));
-  if (fresh.length < n) { fresh = fresh.concat(shuffle(pool.filter(r => seen.has(r.id))).slice(0, n - fresh.length)); }
-  let deck = fresh.slice(0, n);
+  // anti-repetición: primero lo no visto; si no queda, lo visto hace más tiempo (el orden de st.seen es de antiguo a reciente)
+  const sl = st.seen?.[g] || [];
+  const { cand, exhausted } = freshCandidates(pool, sl, n);
+  let deck = shuffle(cand).slice(0, n);
+  if (!exhausted && deck.length < n) { // quedan pocas sin ver: se completan con las vistas hace más tiempo
+    const pos = new Map(sl.map((id, i) => [id, i])); const have = new Set(deck.map(r => r.id));
+    deck = deck.concat(pool.filter(r => !have.has(r.id)).sort((a, b) => pos.get(a.id) - pos.get(b.id)).slice(0, n - deck.length));
+  }
   if (deck.length < n) { const have = new Set(deck.map(r => r.id)); deck = deck.concat(shuffle(all.filter(r => !have.has(r.id))).slice(0, n - deck.length)); } // pocas con ese filtro: se completa con otras
   const ids = deck.map(r => r.id);
-  set(s => { const prev = (s.seen?.[g] || []).filter(id => !ids.includes(id)); const all = prev.concat(ids); return { ...s, seen: { ...s.seen, [g]: all.length >= pool.length ? ids : all } }; });
+  set(s => ({ ...s, seen: { ...s.seen, [g]: markSeen(s.seen?.[g], ids) } }));
   return deck.map(r => buildRound(g, r));
 }
 const wire = (gs, deckQ) => ({ e: gs.e, rs: gs.rs, g: gs.g, n: gs.n, tl: gs.tl, ph: gs.ph, r: gs.r, sc: gs.sc, nm: gs.nm, res: gs.ph === 'rev' ? gs.res : {},
@@ -299,6 +303,9 @@ function Room({ st, set, claude, code, pid, R, players, me, hostP, amHost, gs: r
   const gs = amHost ? { ...hgs, q: deck.current[hgs.r] ? readPayload(deck.current[hgs.r], hgs.ph === 'rev') : null } : remoteGs;
 
   // jugadores en la partida
+  // quien no es anfitrión también apunta las preguntas que ve, para que al ser anfitrión se prefieran las que no conoce
+  const qid = !amHost && gs?.q?.id;
+  useEffect(() => { if (qid) set(s => s.seen?.[gs.g]?.[s.seen[gs.g].length - 1] === qid ? s : { ...s, seen: { ...s.seen, [gs.g]: markSeen(s.seen?.[gs.g], [qid]) } }); }, [qid]);
   const roster = players.map(p => ({ ...p, score: gs?.sc?.[p.pid] || 0 }));
   const inRound = (p) => p.ans && gs && p.ans.e === gs.e && p.ans.r === gs.r;
 
