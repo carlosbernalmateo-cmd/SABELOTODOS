@@ -70,6 +70,7 @@ function buildRound(g, r) {
   if (g === 'g4') { p = r.q; o = r.o.map(t => ({ t })); a = r.a; }
   else if (g === 'g2') { p = r.q; o = r.o.map(([t, iso]) => ({ t, f: iso })); a = r.a; }
   else if (g === 'g1') { p = `¿Cuál es la mentira sobre ${r.country}?`; f = r.iso; o = r.s.map(t => ({ t })); a = r.lie; cat = r.continent; }
+  else if (g === 'g8' && r.ai) { p = r.q; o = r.o.map(t => ({ t })); a = r.a; cat = r.cat || 'Banderas'; }
   else if (g === 'g8') {
     p = '¿De qué país es esta bandera?'; f = r.c; big = true;
     const same = shuffle(COUNTRIES.filter(c => c.c !== r.c && c.reg[0] === r.reg[0]));
@@ -434,7 +435,8 @@ function Lobby({ st, set, claude, code, link, gs, amHost, hostP, roster, onSet, 
         <Pick wrap label="Dificultad" opts={['Todas', 'Fácil', 'Media', 'Difícil']} val={st.triviaDiff || 'Todas'} on={c => set(x => ({ ...x, triviaDiff: c }))} />
       </> : <p className="text-xs opacity-60">La categoría y la dificultad las elige el anfitrión.</p>)}
       <p className="text-sm font-semibold opacity-80 text-center">{gs.n} preguntas · {gs.tl ? `${gs.tl} s por pregunta` : 'sin tiempo'}{amHost && st.topicOnly?.[gs.g] ? ` · tema «${st.topicOnly[gs.g]}»` : ''}{gs.g === 'g4' && amHost ? ` · ${st.triviaCat && st.triviaCat !== 'Mixto' ? st.triviaCat : 'todas las categorías'}${st.triviaDiff && st.triviaDiff !== 'Todas' ? ' · ' + st.triviaDiff : ''}` : ''}</p>
-      {amHost && ['g1', 'g2', 'g3', 'g4'].includes(gs.g) && <AIPanel gid={gs.g} st={st} set={set} claude={claude} />}
+      {amHost && ['g1', 'g2', 'g3', 'g4', 'g8'].includes(gs.g) && <AIPanel gid={gs.g} st={st} set={set} claude={claude} />}
+      {!amHost && ['g1', 'g2', 'g3', 'g4', 'g8'].includes(gs.g) && <p className="text-xs opacity-60">El modo IA (preguntas nuevas con Gemini) lo activa solo el anfitrión con su clave; tú no necesitas ninguna.</p>}
       {amHost ? <button type="button" onClick={onStart} className="w-full h-14 rounded-2xl bg-stone-900 dark:bg-white dark:text-stone-900 text-white font-display text-xl font-extrabold flex items-center justify-center gap-2 hover:scale-[1.01] active:scale-[.99] transition"><Play className="w-5 h-5 fill-current" />Empezar</button>
         : <div className="h-14 rounded-2xl bg-stone-100 dark:bg-white/5 grid place-items-center font-semibold opacity-70">Esperando a que {hostP?.nm || 'el anfitrión'} empiece…</div>}
     </div>

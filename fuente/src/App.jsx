@@ -6,7 +6,7 @@ import {
 import { CATS } from './data4.js';
 import { uid, fmt, PLAYER_COLORS, DEFAULT, load, save, sfx, setBuzz, AI_PROMPTS, normalizeAI, claudeGenerate, topicKey, markSeen, freshCandidates } from './core.js';
 import { Avatar, Modal, Burst, UIProvider, useUI, useClaude, Logo } from './ui.jsx';
-import { BASE, QCOUNT, GAMES, card, AIPanel, Pick } from './shared.jsx';
+import { BASE, QCOUNT, GAMES, card, AIPanel, KeyHelp, Pick } from './shared.jsx';
 import { POSTER, PosterArt, HeroCollage } from './art.jsx';
 import { AddPlayer, WhoPlays, useTeam } from './players.jsx';
 import { Scoreboard, Handoff, Results } from './Match.jsx';
@@ -99,8 +99,9 @@ function SettingsPanel({ st, set, claude }) {
     </section>
     <OfflineCopy />
     <section className="space-y-2">
-      <h3 className="font-display text-base font-bold">Alternativa: Gemini <span className="font-normal text-stone-600 dark:text-slate-400">(solo con el archivo descargado)</span></h3>
+      <h3 className="font-display text-base font-bold">Modo IA con Gemini <span className="font-normal text-stone-600 dark:text-slate-400">(web publicada o archivo descargado)</span></h3>
       <p className="text-xs leading-relaxed text-amber-700 dark:text-amber-300">La clave se guarda solo en este navegador y nunca se envía a otros jugadores de una sala. Aun así, no compartas un archivo descargado ni la pantalla con la clave puesta: bórrala antes.</p>
+      <KeyHelp />
       <div className="flex gap-2"><input type="password" value={k} onChange={e => setK(e.target.value)} placeholder="API Key de Gemini" autoComplete="off" className="flex-1 min-w-0 h-11 px-3.5 rounded-2xl bg-white dark:bg-white/5 border border-stone-300 dark:border-white/10 font-mono text-base sm:text-sm" />
         <button type="button" onClick={() => { set(s => ({ ...s, apiKey: k.trim() })); toast(k.trim() ? 'Clave guardada.' : 'Clave borrada.', 'ok'); }} className="h-11 px-4 rounded-2xl bg-slate-900 text-white dark:bg-white dark:text-slate-900 font-semibold">Guardar</button></div>
     </section>
@@ -130,7 +131,7 @@ function poolFilter(gid, st) {
   const tp = st.topicOnly?.[gid]; if (tp) { const only = all.filter(r => topicKey(r.topic) === topicKey(tp)); if (only.length) all = only; }
   const hid = st.hidden?.[gid]; if (hid?.length) all = all.filter(r => !hid.includes(r.id));
   if (st.review?.[gid]) { const mm = st.missed?.[gid] || []; const only = all.filter(r => mm.includes(r.id)); if (only.length) all = only; }
-  if (gid === 'g7' || gid === 'g8' || gid === 'g10') all = all.filter(c => inRegion(c, st.mapRegion || 'Mundo'));
+  if (gid === 'g7' || gid === 'g8' || gid === 'g10') all = all.filter(c => c.ai || inRegion(c, st.mapRegion || 'Mundo'));
   if (gid === 'g4') {
     if (st.triviaCat && st.triviaCat !== 'Mixto') all = all.filter(r => r.cat === st.triviaCat);
     if (st.triviaDiff && st.triviaDiff !== 'Todas') all = all.filter(r => r.d === st.triviaDiff);
@@ -314,7 +315,7 @@ function GameShell({ gid, st, set, onExit, claude }) {
       <button type="button" onClick={start} className={`w-full h-16 rounded-2xl bg-gradient-to-r ${P.bg} text-white font-display font-extrabold text-xl flex items-center justify-center gap-2 shadow-xl ${P.glow} hover:brightness-110 active:scale-[.98] transition`}><Play className="w-6 h-6 fill-current" />¡A jugar!</button>
       {st.topicOnly?.[gid] && <div className="flex items-center gap-2 p-3 rounded-2xl bg-violet-500/10 text-violet-800 dark:text-violet-200 text-sm font-semibold"><Sparkles className="w-4 h-4 shrink-0" /><span className="flex-1 min-w-0">Jugando solo con el tema «{st.topicOnly[gid]}»</span>
         <button type="button" onClick={() => set(s => { const o = { ...(s.topicOnly || {}) }; delete o[gid]; return { ...s, topicOnly: o }; })} className="h-9 px-3 rounded-xl bg-white/70 dark:bg-white/10 font-bold shrink-0">Volver a todos</button></div>}
-      {!['g7', 'g8', 'g10', 'g11'].includes(gid) && <AIPanel gid={gid} st={st} set={set} claude={claude} />}
+      {!['g7', 'g10', 'g11'].includes(gid) && <AIPanel gid={gid} st={st} set={set} claude={claude} />}
     </div></div>;
 
   if (phase === 'done') {
@@ -345,7 +346,7 @@ function GameShell({ gid, st, set, onExit, claude }) {
       {gid === 'g3' && <RoundG3 {...props} />}
       {gid === 'g4' && <RoundG4 {...props} />}
       {gid === 'g7' && <RoundG7 {...props} region={st.mapRegion || 'Mundo'} />}
-      {gid === 'g8' && <RoundG8 {...props} hard={!!st.flagHard} />}
+      {gid === 'g8' && (q.ai ? <RoundG4 {...props} /> : <RoundG8 {...props} hard={!!st.flagHard} />)}
       {gid === 'g10' && <RoundG10 {...props} />}
       {gid === 'g11' && <RoundG11 {...props} pool={BASE.g11} />}
     </>}

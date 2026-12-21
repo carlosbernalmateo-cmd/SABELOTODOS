@@ -106,6 +106,7 @@ const EX = {
   g1: '{"country":"Suecia","iso":"SE","continent":"Europa","s":["Adoptó el euro en 2002.","Tiene frontera terrestre con Noruega y Finlandia.","Es miembro de la OTAN desde 2024."],"lie":0,"x":"La mentira: adoptó el euro. Sigue con la corona sueca; rechazó el euro en un referéndum en 2003."}',
   g2: '{"cat":"Suceso histórico","difficulty":"Alta","q":"En 1980 nació un sindicato independiente en los astilleros de Gdansk.","o":[["Polonia","PL"],["Chequia","CZ"],["Hungría","HU"],["Lituania","LT"]],"a":0,"x":"Fue Solidaridad, liderado por Lech Wałęsa."}',
   g3: '{"cat":"Construcciones","q":"¿Cuántos metros mide el Burj Khalifa?","u":"m","a":828,"x":"Es el edificio más alto del mundo."}',
+  g8: '{"cat":"Banderas","d":"Media","q":"¿Qué país tiene la única bandera nacional que no es rectangular ni cuadrada?","o":["Nepal","Bután","Camboya","Laos"],"a":0,"x":"La bandera de Nepal está formada por dos triángulos superpuestos."}',
   g4: '{"cat":"Historia","d":"Difícil","q":"¿Qué tratado de 1494 repartió el Atlántico entre España y Portugal?","o":["Tordesillas","Alcáçovas","Utrecht","Zaragoza"],"a":0,"x":"Trazó una línea al oeste de las islas de Cabo Verde."}',
 };
 export const AI_PROMPTS = {
@@ -129,6 +130,12 @@ ${RULES}
 Ejemplo del formato y del nivel (no lo copies): ${EX.g3}
 ${COMMON}
 No repitas: ${avoid}`,
+  g8: (topic, avoid, _c, diff, n = 15) => `Genera ${n} preguntas NUEVAS de test sobre BANDERAS del mundo (vexilología)${topic ? `, centradas en: ${topic}` : ''}: su historia, colores, símbolos, formas, parecidos entre banderas, qué representan sus elementos y curiosidades. La pregunta se lee sin ver la bandera, así que describe lo necesario en el texto. Dificultad media-alta.
+Formato: {"cat":"Banderas","d":"Fácil"|"Media"|"Difícil","q":"pregunta","o":["opción","opción","opción","opción"],"a":0-3,"x":"explicación de 1-2 frases"}
+${RULES}
+Ejemplo del formato y del nivel (no lo copies): ${EX.g8}
+${COMMON}
+No repitas: ${avoid}`,
   g4: (topic, avoid, cat, diff, n = 15) => `Genera ${n} preguntas NUEVAS de trivia${topic ? ` sobre: ${topic}` : ''}${cat && cat !== 'Mixto' ? ` de la categoría ${cat}` : ' repartidas entre Geografía, Historia, Ciencia, Arte y cultura y Curiosidades'}${diff && diff !== 'Todas' ? ` de dificultad ${diff}` : ' con dificultad variada (Fácil, Media, Difícil)'}. Cuatro opciones plausibles, una correcta.
 Formato: {"cat":"Geografía"|"Historia"|"Ciencia"|"Arte y cultura"|"Curiosidades","d":"Fácil"|"Media"|"Difícil","q":"pregunta","o":["opción","opción","opción","opción"],"a":0-3,"x":"explicación de 1-2 frases"}
 ${RULES}
@@ -143,7 +150,7 @@ export function validRound(gid, r) {
   if (gid === 'g1') return str(r.country) && Array.isArray(r.s) && r.s.length === 3 && r.s.every(str) && [0, 1, 2].includes(r.lie) && str(r.x);
   if (gid === 'g2') return str(r.q) && Array.isArray(r.o) && r.o.length === 4 && r.o.every(o => Array.isArray(o) && str(o[0])) && [0, 1, 2, 3].includes(r.a) && str(r.x);
   if (gid === 'g3') return str(r.q) && num(r.a) && r.a > 0 && str(r.x);
-  if (gid === 'g4') return str(r.q) && Array.isArray(r.o) && r.o.length === 4 && r.o.every(str) && [0, 1, 2, 3].includes(r.a) && str(r.x);
+  if (gid === 'g4' || gid === 'g8') return str(r.q) && Array.isArray(r.o) && r.o.length === 4 && r.o.every(str) && [0, 1, 2, 3].includes(r.a) && str(r.x);
   return false;
 }
 export function normalizeAI(gid, arr) {
@@ -154,7 +161,7 @@ export function normalizeAI(gid, arr) {
   const quality = r => {
     if (gid === 'g1') { const f = r.s.map(fold); return !r.s.some(hasParen) && new Set(f).size === 3 && r.s.every(t => t.trim().split(/\s+/).length <= 30); }
     if (hasParen(r.q) || r.q.trim().split(/\s+/).length > 26) return false;
-    if (gid === 'g4') { const o = r.o.map(fold); const c = o[r.a]; return new Set(o).size === 4 && !(c.length >= 4 && fold(r.q).includes(c)); }
+    if (gid === 'g4' || gid === 'g8') { const o = r.o.map(fold); const c = o[r.a]; return new Set(o).size === 4 && !(c.length >= 4 && fold(r.q).includes(c)); }
     if (gid === 'g2') return new Set(r.o.map(x => fold(x[0]))).size === 4;
     return true;
   };
@@ -166,7 +173,8 @@ export function normalizeAI(gid, arr) {
     if (gid === 'g2') { o.o = r.o.map(x => [x[0], String(x[1] || '').toUpperCase()]); o.difficulty = r.difficulty === 'Alta' ? 'Alta' : 'Media'; o.cat = r.cat || 'Suceso'; }
     if (gid === 'g3') { o.cat = r.cat || 'Reto'; o.u = r.u || ''; }
     if (gid === 'g4') { o.d = ['Fácil', 'Media', 'Difícil'].includes(r.d) ? r.d : 'Media'; o.cat = ['Geografía', 'Historia', 'Ciencia', 'Arte y cultura', 'Curiosidades'].includes(r.cat) ? r.cat : 'Curiosidades'; }
-    if (gid === 'g4' || gid === 'g2') shuffleOpts(o);
+    if (gid === 'g8') { o.d = ['Fácil', 'Media', 'Difícil'].includes(r.d) ? r.d : 'Media'; o.cat = 'Banderas'; }
+    if (gid === 'g4' || gid === 'g8' || gid === 'g2') shuffleOpts(o);
     return o;
   });
   ok.rejected = arr.length - ok.length;
