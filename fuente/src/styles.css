@@ -65,6 +65,8 @@ button{touch-action:manipulation}
 .animate-waddle{animation:waddle .3s ease-in-out infinite}
 .animate-leg-a{animation:legA .3s ease-in-out infinite}
 .animate-leg-b{animation:legB .3s ease-in-out infinite}
+.animate-hop-once{animation:hopOnce .5s ease-out}
+.fast.animate-waddle{animation-duration:.18s}.fast.animate-leg-a,.fast.animate-leg-b{animation-duration:.18s}
 }
 .rotate-6.animate-stamp{--rot:6deg}.-rotate-12.animate-stamp{--rot:-12deg}
 .paper{background-image:radial-gradient(rgba(120,100,60,.06) 1px,transparent 1px);background-size:3px 3px}
@@ -170,4 +172,5 @@ button{touch-action:manipulation}
 @keyframes dinoBlink{0%,93%,100%{transform:scaleY(1)}96%{transform:scaleY(.08)}}
 .dino-wave{animation:dinoWave 1.5s ease-in-out infinite}
 @keyframes dinoWave{0%,100%{transform:rotate(-28deg)}50%{transform:rotate(-58deg)}}
-@media (prefers-reduced-motion:reduce){.dino-eyes,.dino-wave,.mascot-idle{animation:none}}
+@keyframes hopOnce{0%,100%{transform:translateY(0)}40%{transform:translateY(-9px)}}
+@media (prefers-reduced-motion:reduce){.animate-hop-once,.animate-waddle,.animate-leg-a,.animate-leg-b,.dino-eyes,.dino-wave,.mascot-idle{animation:none}}
