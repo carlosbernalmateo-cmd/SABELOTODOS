@@ -13,7 +13,7 @@ for (const g of Object.keys(QCOUNT)) Object.defineProperty(BASE, g, { enumerable
 Object.defineProperty(BASE, 'g22', { enumerable: true, get: () => silPool() });   // siluetas: se calculan la primera vez que se usan
 export { QCOUNT };
 export const GAMES = [
-  { id: 'g4', title: 'Trivia', short: 'Trivia', sub: '5 categorías · 3 dificultades', icon: Brain, accent: 'violet', active: true, blurb: 'Preguntas contra el reloj, como en un concurso de la tele.' },
+  { id: 'g4', title: 'Trivia', short: 'Trivia', sub: '6 categorías · 3 dificultades', icon: Brain, accent: 'violet', active: true, blurb: 'Preguntas contra el reloj, como en un concurso de la tele.' },
   { id: 'g3', title: 'Ojímetro', short: 'Ojímetro', sub: 'Estimación a ojo', icon: Gauge, accent: 'amber', active: true, blurb: 'Nadie sabe el número. Tú tampoco. Acércate todo lo que puedas.' },
   { id: 'g2', title: '¿Dónde ocurre esto?', short: '¿Dónde ocurre?', sub: 'Leyes insólitas y sucesos reales', icon: Scale, accent: 'indigo', active: true, blurb: 'Leyes, tradiciones y sucesos reales. Adivina el país.' },
   { id: 'g1', title: 'Dos verdades y una mentira', short: 'Dos verdades', sub: 'Geografía avanzada', icon: Globe2, accent: 'emerald', active: true, blurb: 'Tres datos sobre un país. Uno es falso. Descúbrelo.' },

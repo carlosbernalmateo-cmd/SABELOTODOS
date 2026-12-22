@@ -1,7 +1,7 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Home, Clock, Sparkles, Users, User, Search, Globe2, Brain, Type, Puzzle, Calculator, Play, ChevronRight, ChevronLeft, Shuffle, X, Flame, Trophy, Check } from 'lucide-react';
 import { currentStreak, dailyStatus, triedCount } from './progress.js';
-import { QCOUNT, GAMES } from './shared.jsx';
+import { QCOUNT, GAMES, BASE } from './shared.jsx';
 import { POSTER, PosterArt } from './art.jsx';
 import { Mascot } from './ui.jsx';
 import { TriviaScene, OjiScene, GeoScene, MinesScene, WordleScene, CalcScene } from './scenes.jsx';
@@ -181,6 +181,16 @@ export default function Portal({ st, open, q = '' }) {
                 <div className="font-display font-extrabold text-xl leading-tight">{t}</div><div className="text-[13px] text-white/90 leading-snug">{d}</div></div>
             </Big>)}
         </div>
+        <button type="button" onClick={() => window.dispatchEvent(new CustomEvent('sbl:futbol'))} aria-label="Jugar a la trivia de fútbol"
+          className="group w-full min-h-[96px] rounded-[20px] p-4 sm:p-5 flex items-center gap-4 text-left text-white bg-gradient-to-r from-[#15803D] via-[#166534] to-[#14532D] border border-white/10 shadow-lg hover:brightness-110 active:scale-[.99] transition">
+          <span className="text-4xl sm:text-5xl shrink-0" aria-hidden="true">⚽</span>
+          <span className="flex-1 min-w-0">
+            <span className="block font-display text-2xl sm:text-3xl font-extrabold tracking-tight leading-none">Trivia de fútbol</span>
+            <span className="block mt-1 text-sm text-white/90 leading-snug">Finales míticas, goles, entrenadores, dorsales y trayectorias. Solo para quien ha visto fútbol. Solo o en salas online.</span>
+            <span className="block mt-1 text-xs text-white/70">{BASE.g4.filter(r => r.cat === 'Fútbol').length} preguntas</span>
+          </span>
+          <span className="shrink-0 inline-flex h-11 px-5 items-center gap-2 rounded-xl bg-white text-green-900 font-extrabold shadow group-hover:scale-105 transition"><Play className="w-4 h-4 fill-current" />Jugar</span>
+        </button>
       </section>
 
       <Progress st={st} open={open} streak={streak} />

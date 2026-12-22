@@ -136,7 +136,7 @@ ${RULES}
 Ejemplo del formato y del nivel (no lo copies): ${EX.g8}
 ${COMMON}
 No repitas: ${avoid}`,
-  g4: (topic, avoid, cat, diff, n = 15) => `Genera ${n} preguntas NUEVAS de trivia${topic ? ` sobre: ${topic}` : ''}${cat && cat !== 'Mixto' ? ` de la categoría ${cat}` : ' repartidas entre Geografía, Historia, Ciencia, Arte y cultura y Curiosidades'}${diff && diff !== 'Todas' ? ` de dificultad ${diff}` : ' con dificultad variada (Fácil, Media, Difícil)'}. Cuatro opciones plausibles, una correcta.
+  g4: (topic, avoid, cat, diff, n = 15) => `Genera ${n} preguntas NUEVAS de trivia${topic ? ` sobre: ${topic}` : ''}${cat && cat !== 'Mixto' ? ` de la categoría ${cat}` : ' repartidas entre Geografía, Historia, Ciencia, Arte y cultura y Curiosidades'}${cat === 'Fútbol' ? ' (nivel aficionado avanzado: detalles de partidos y finales, goleadores, entrenadores, dorsales, trayectorias de jugadores, ligas y competiciones europeas; nada que acierte quien no haya visto fútbol)' : ''}${diff && diff !== 'Todas' ? ` de dificultad ${diff}` : ' con dificultad variada (Fácil, Media, Difícil)'}. Cuatro opciones plausibles, una correcta.
 Formato: {"cat":"Geografía"|"Historia"|"Ciencia"|"Arte y cultura"|"Curiosidades","d":"Fácil"|"Media"|"Difícil","q":"pregunta","o":["opción","opción","opción","opción"],"a":0-3,"x":"explicación de 1-2 frases"}
 ${RULES}
 Ejemplo del formato y del nivel (no lo copies): ${EX.g4}
@@ -172,7 +172,7 @@ export function normalizeAI(gid, arr) {
     if (gid === 'g1') { o.iso = String(r.iso || '').toUpperCase(); o.difficulty = 'Alta'; o.continent = r.continent || ''; }
     if (gid === 'g2') { o.o = r.o.map(x => [x[0], String(x[1] || '').toUpperCase()]); o.difficulty = r.difficulty === 'Alta' ? 'Alta' : 'Media'; o.cat = r.cat || 'Suceso'; }
     if (gid === 'g3') { o.cat = r.cat || 'Reto'; o.u = r.u || ''; }
-    if (gid === 'g4') { o.d = ['Fácil', 'Media', 'Difícil'].includes(r.d) ? r.d : 'Media'; o.cat = ['Geografía', 'Historia', 'Ciencia', 'Arte y cultura', 'Curiosidades'].includes(r.cat) ? r.cat : 'Curiosidades'; }
+    if (gid === 'g4') { o.d = ['Fácil', 'Media', 'Difícil'].includes(r.d) ? r.d : 'Media'; o.cat = ['Geografía', 'Historia', 'Ciencia', 'Arte y cultura', 'Curiosidades', 'Fútbol'].includes(r.cat) ? r.cat : 'Curiosidades'; }
     if (gid === 'g8') { o.d = ['Fácil', 'Media', 'Difícil'].includes(r.d) ? r.d : 'Media'; o.cat = 'Banderas'; }
     if (gid === 'g4' || gid === 'g8' || gid === 'g2') shuffleOpts(o);
     return o;
