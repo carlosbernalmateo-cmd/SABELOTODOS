@@ -83,6 +83,7 @@ function Progress({ st, open, streak }) {
       {(st.streak?.best || 0) > 0 && <span className="inline-flex items-center gap-1.5 h-9 px-3 rounded-full bg-stone-200/70 dark:bg-white/10 text-sm font-bold"><Trophy className="w-4 h-4" />Mejor: {st.streak.best}</span>}
       <span className="inline-flex items-center gap-1.5 h-9 px-3 rounded-full bg-stone-200/70 dark:bg-white/10 text-sm font-bold">{triedCount(st)}/{GAMES.length} juegos probados</span>
       <button type="button" onClick={() => window.dispatchEvent(new Event('sbl:profile'))} className="inline-flex items-center gap-1.5 min-h-11 px-3 rounded-full bg-amber-400/20 text-amber-900 dark:text-amber-200 text-sm font-bold hover:bg-amber-400/30"><Trophy className="w-4 h-4" />Mi perfil y logros</button>
+      <button type="button" onClick={() => window.dispatchEvent(new CustomEvent('sbl:profile', { detail: { tab: 'rank' } }))} className="inline-flex items-center gap-1.5 min-h-11 px-3 rounded-full bg-indigo-500/15 text-indigo-800 dark:text-indigo-200 text-sm font-bold hover:bg-indigo-500/25"><Users className="w-4 h-4" />Ranking</button>
     </div>
     <div>
       <h3 className="text-sm font-extrabold uppercase tracking-[0.14em] text-stone-600 dark:text-slate-400 mb-2">Retos del día · {doneN}/{daily.length}</h3>

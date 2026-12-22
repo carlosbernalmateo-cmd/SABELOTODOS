@@ -260,6 +260,40 @@
         }
       }
     },
+    "ranking": {
+      "$gid": {
+        ".read": "auth != null",
+        ".validate": "$gid.matches(/^g[0-9]{1,2}$/)",
+        "$uid": {
+          ".write": "auth != null && $uid === auth.uid",
+          ".validate": "newData.hasChildren(['nm', 'r', 'n', 'wk', 'wp', 'mo', 'mp'])",
+          "nm": {
+            ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 16 && !newData.val().matches(/[<>]/)"
+          },
+          "r": {
+            ".validate": "newData.isNumber() && newData.val() % 1 === 0 && newData.val() >= 100 && newData.val() <= 4000 && ((!data.exists() && newData.val() >= 936 && newData.val() <= 1064) || (data.exists() && newData.val() - data.val() <= 64 && data.val() - newData.val() <= 64))"
+          },
+          "n": {
+            ".validate": "newData.isNumber() && newData.val() % 1 === 0 && newData.val() >= 0 && newData.val() <= 1000000 && (!data.exists() || newData.val() <= data.val() + 1)"
+          },
+          "wk": {
+            ".validate": "newData.isString() && newData.val().matches(/^[0-9]{4}-W(0[1-9]|[1-4][0-9]|5[0-3])$/)"
+          },
+          "mo": {
+            ".validate": "newData.isString() && newData.val().matches(/^[0-9]{4}-(0[1-9]|1[0-2])$/)"
+          },
+          "wp": {
+            ".validate": "newData.isNumber() && newData.val() % 1 === 0 && ((data.exists() && data.parent().child('wk').val() === newData.parent().child('wk').val() && newData.val() - data.val() <= 64 && data.val() - newData.val() <= 64) || ((!data.exists() || data.parent().child('wk').val() !== newData.parent().child('wk').val()) && newData.val() >= -64 && newData.val() <= 64))"
+          },
+          "mp": {
+            ".validate": "newData.isNumber() && newData.val() % 1 === 0 && ((data.exists() && data.parent().child('mo').val() === newData.parent().child('mo').val() && newData.val() - data.val() <= 64 && data.val() - newData.val() <= 64) || ((!data.exists() || data.parent().child('mo').val() !== newData.parent().child('mo').val()) && newData.val() >= -64 && newData.val() <= 64))"
+          },
+          "$o": {
+            ".validate": false
+          }
+        }
+      }
+    },
     "elo": {
       "$uid": {
         ".read": "auth != null",
