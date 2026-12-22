@@ -68,7 +68,7 @@ export function DeepDive({ claude, prompt, dark }) {
   useEffect(() => () => ctrl.current?.abort(), []);
   if (!claude) return null;
   const go = async () => {
-    setBusy(true); setErr(''); setText(''); ctrl.current = new AbortController();
+    setBusy(true); setErr(''); setKeyHelp(false); setText(''); ctrl.current = new AbortController();
     try { await claude(prompt, { modelTier: 'quick', signal: ctrl.current.signal, onText: ({ text }) => setText(text) }); }
     catch (e) { if (e?.code !== 'cancelled') setErr(e?.code === 'not_granted' ? 'No has dado permiso para usar Claude.' : e?.code === 'rate_limited' ? 'Demasiadas peticiones: espera un poco.' : 'No se pudo obtener la explicación.'); }
     setBusy(false);
@@ -83,9 +83,24 @@ export function DeepDive({ claude, prompt, dark }) {
 /* Generar rondas con IA */
 const AI_COUNTS = [5, 10, 15, 25, 50];
 const AI_CHUNK = 20;
+export function KeyHelp() {
+  const steps = [
+    <>Abre <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer" className="underline font-semibold">aistudio.google.com/apikey</a> e inicia sesión con tu cuenta de Google.</>,
+    <>Pulsa <b>«Crear clave de API»</b> (<i>Create API key</i>). Si te pide un proyecto, elige uno o deja que cree uno nuevo.</>,
+    <>Copia la clave que aparece (empieza por <code>AIza…</code>).</>,
+    <>Vuelve aquí y pulsa tu <b>icono de perfil</b> (arriba a la derecha) → <b>Ajustes</b>.</>,
+    <>En «Modo IA con Gemini» pega la clave y pulsa <b>Guardar</b>.</>,
+    <>Vuelve a esta pantalla y pulsa de nuevo el botón de generar.</>,
+  ];
+  return <div className="rounded-xl bg-amber-500/10 border border-amber-500/30 p-3 text-sm text-amber-950 dark:text-amber-100 space-y-2">
+    <div className="font-bold">Cómo conseguir y poner la clave de Gemini</div>
+    <ol className="list-decimal pl-5 space-y-1">{steps.map((t, i) => <li key={i}>{t}</li>)}</ol>
+    <p className="text-xs opacity-80">La clave se guarda solo en tu navegador (hay que ponerla en cada dispositivo). Dentro del artefacto de Claude no hace falta ni funciona: allí se usa Claude. En una sala online solo la necesita el anfitrión. Si Google te pide algún dato, es cosa tuya con Google: no la compartas con nadie.</p>
+  </div>;
+}
 export function AIPanel({ gid, st, set, claude }) {
   const { toast } = useUI();
-  const [topic, setTopic] = useState(''); const [busy, setBusy] = useState(false); const [err, setErr] = useState(''); const [prog, setProg] = useState('');
+  const [topic, setTopic] = useState(''); const [busy, setBusy] = useState(false); const [err, setErr] = useState(''); const [keyHelp, setKeyHelp] = useState(false); const [prog, setProg] = useState('');
   const count = st.aiCount?.[gid] || 15;
   const setCount = c => set(s => ({ ...s, aiCount: { ...(s.aiCount || {}), [gid]: c } }));
   const provider = claude ? 'claude' : st.apiKey ? 'gemini' : null;
@@ -105,12 +120,12 @@ export function AIPanel({ gid, st, set, claude }) {
     toast(`Borradas las preguntas de «${t.name}».`);
   };
   const run = async (force = false) => {
-    if (!provider) { setErr('La generación con IA funciona dentro de Claude. Fuera de Claude, añade una clave de Gemini en Ajustes.'); return; }
+    if (!provider) { setErr('No tienes puesta la clave de Gemini, así que el modo IA no puede generar preguntas.'); setKeyHelp(true); return; }
     // si el tema ya existe y le quedan preguntas sin jugar, se usan esas en vez de crear otras
     if (match && !force && match.left > 0) { playTopic(match); return; }
     const tp = match ? match.name : typed;
     setBusy(true); setErr('');
-    const key = r => (gid === 'g1' ? r.country + r.s.join('') : r.q).toLowerCase().replace(/[^a-z0-9áéíóúñü]/g, '');
+    const key = r => (gid === 'g1' ? r.country + r.s.join('') : (r.q || '')).toLowerCase().replace(/[^a-z0-9áéíóúñü]/g, '');
     let pool = BASE[gid].concat(st.ai[gid] || []); const known = new Set(pool.map(key));
     let made = 0, fails = 0;
     try {
@@ -137,7 +152,7 @@ export function AIPanel({ gid, st, set, claude }) {
       else setErr('No llegó ninguna pregunta nueva. Prueba otra vez o cambia el tema.');
       if (made && made < count) setErr(`Solo llegaron ${made} de ${count}; las que llegaron están guardadas.`);
       setTopic('');
-    } catch (e) { setErr(e.message || String(e)); }
+    } catch (e) { const m = e.message || String(e); setErr(m); setKeyHelp(provider === 'gemini' && /Gemini respondió (400|401|403)|API key/i.test(m)); }
     setBusy(false); setProg('');
   };
   const chip = 'h-9 px-3 rounded-xl text-sm font-semibold border';
@@ -149,7 +164,7 @@ export function AIPanel({ gid, st, set, claude }) {
         className="flex-1 min-w-0 h-11 px-3.5 rounded-xl bg-white dark:bg-slate-950 border border-stone-300 dark:border-slate-700 text-base sm:text-sm focus:outline-none focus:ring-2 focus:ring-violet-500/40" />
       <datalist id={`aitopics-${gid}`}>{topics.map(t => <option key={t.name} value={t.name} />)}</datalist>
       <button type="button" onClick={() => run()} disabled={busy} className="h-11 px-4 rounded-xl bg-violet-600 hover:bg-violet-500 text-white font-semibold flex items-center justify-center gap-2 disabled:opacity-70 shrink-0">
-        {busy ? <><Loader2 className="w-4 h-4 animate-spin" />Generando{prog ? ` ${prog}` : '…'}</> : match && match.left > 0 ? <><Sparkles className="w-4 h-4" />Jugar «{match.name}» ({match.left} sin jugar)</> : <><Sparkles className="w-4 h-4" />Generar {count} {gid === 'g4' || gid === 'g3' ? 'preguntas' : 'rondas'}</>}</button>
+        {busy ? <><Loader2 className="w-4 h-4 animate-spin" />Generando{prog ? ` ${prog}` : '…'}</> : match && match.left > 0 ? <><Sparkles className="w-4 h-4" />Jugar «{match.name}» ({match.left} sin jugar)</> : <><Sparkles className="w-4 h-4" />Generar {count} {gid === 'g4' || gid === 'g3' || gid === 'g8' ? 'preguntas' : 'rondas'}</>}</button>
     </div>
     <div className="flex items-center gap-2 flex-wrap" role="group" aria-label="Cuántas generar">
       <span className="text-xs font-semibold text-stone-600 dark:text-slate-400 mr-1">Cuántas:</span>
@@ -157,9 +172,11 @@ export function AIPanel({ gid, st, set, claude }) {
         className={`${chip} min-w-11 ${count === c ? 'bg-violet-600 text-white border-violet-600' : 'bg-white dark:bg-slate-950 border-stone-300 dark:border-slate-700'}`}>{c}</button>)}
       {match && match.left > 0 && !busy && <button type="button" onClick={() => run(true)} className="text-xs font-semibold text-violet-700 dark:text-violet-300 underline ml-auto">Generar {count} más de «{match.name}»</button>}
     </div>
+    {gid === 'g8' && <p className="text-xs text-stone-600 dark:text-slate-400">En Banderas la IA crea preguntas de texto sobre banderas (historia, colores, símbolos); las banderas normales de la partida no cambian.</p>}
     {count > AI_CHUNK && <p className="text-xs text-stone-600 dark:text-slate-400">Se piden en tandas de {AI_CHUNK}: {count} puede tardar unos minutos.</p>}
     {busy && count <= AI_CHUNK && <p className="text-xs text-stone-600 dark:text-slate-400">Suele tardar entre 20 y 60 segundos.</p>}
     {err && <p className="text-sm text-rose-600 dark:text-rose-400">{err}</p>}
+    {err && keyHelp && <KeyHelp />}
     {topics.length > 0 && <div className="space-y-1.5">
       <div className="text-xs font-semibold text-stone-600 dark:text-slate-400">Tus temas guardados (no se vuelven a generar):</div>
       <div className="flex flex-wrap gap-2">{topics.map(t => <span key={t.name} className={`inline-flex items-center rounded-xl border ${topicKey(st.topicOnly?.[gid]) === topicKey(t.name) ? 'border-violet-500 bg-violet-500/10' : 'border-stone-300 dark:border-slate-700 bg-white dark:bg-slate-950'}`}>
