@@ -1,0 +1,72 @@
+/* Perfil del jugador: estadísticas por juego, logros, reportes y puntuación Elo.
+   Todo es lógica pura (sin React) para poder probarla en Node. */
+import { DAILY_GAMES, dayKey } from './progress.js';
+
+/* ---------- estadísticas ---------- */
+// st.stats[gid] = { q: preguntas respondidas, c: aciertos, g: partidas terminadas, p: partidas perfectas, run: racha actual, best: mejor racha, ow: victorias online, og: partidas online }
+export const emptyS = () => ({ q: 0, c: 0, g: 0, p: 0, run: 0, best: 0, ow: 0, og: 0 });
+const upd = (st, gid, f) => ({ ...st, stats: { ...(st.stats || {}), [gid]: f({ ...emptyS(), ...((st.stats || {})[gid] || {}) }) } });
+export const recordQ = (st, gid, ok) => upd(st, gid, s => { const run = ok ? s.run + 1 : 0; return { ...s, q: s.q + 1, c: s.c + (ok ? 1 : 0), run, best: Math.max(s.best, run) }; });
+export const recordEnd = (st, gid, { perfect = false, online = false, won = false } = {}) =>
+  upd(st, gid, s => ({ ...s, g: s.g + (online ? 0 : 1), p: s.p + (perfect ? 1 : 0), og: s.og + (online ? 1 : 0), ow: s.ow + (online && won ? 1 : 0) }));
+export const accuracy = s => s && s.q > 0 ? Math.round(100 * s.c / s.q) : null;
+export const totals = st => Object.values(st.stats || {}).reduce((a, s) => ({ q: a.q + (s.q || 0), c: a.c + (s.c || 0), g: a.g + (s.g || 0), p: a.p + (s.p || 0), best: Math.max(a.best, s.best || 0), ow: a.ow + (s.ow || 0), og: a.og + (s.og || 0) }), { q: 0, c: 0, g: 0, p: 0, best: 0, ow: 0, og: 0 });
+
+/* ---------- Elo ---------- */
+export const ELO_START = 1000, ELO_MIN = 100, ELO_MAX = 4000;
+export const eloK = n => n < 10 ? 48 : 32;           // los primeros partidos mueven más
+export const eloExpected = (a, b) => 1 / (1 + Math.pow(10, (b - a) / 400));
+/* me = {r, n, score}; others = [{r, score}]. Devuelve el nuevo {r, n} (o null si no hay rival).
+   Con varios rivales se compara con cada uno y se reparte entre ellos, así nadie mueve más de K puntos. */
+export function eloUpdate(me, others) {
+  if (!others.length) return null;
+  let d = 0;
+  for (const o of others) { const s = me.score > o.score ? 1 : me.score === o.score ? 0.5 : 0; d += s - eloExpected(me.r, o.r); }
+  const r = Math.min(ELO_MAX, Math.max(ELO_MIN, Math.round(me.r + eloK(me.n) * d / others.length)));
+  return { r, n: me.n + 1 };
+}
+export const eloOf = (st, gid) => (st.elo || {})[gid] || { r: ELO_START, n: 0 };
+
+/* ---------- logros ---------- */
+const anyStat = (st, f) => Object.values(st.stats || {}).some(s => f({ ...emptyS(), ...s }));
+const maxElo = st => Math.max(0, ...Object.values(st.elo || {}).map(e => e.r || 0));
+export const ACHIEVEMENTS = [
+  { id: 'primer', ico: '🎯', t: 'Primer acierto', d: 'Acierta tu primera pregunta.', ok: st => totals(st).c >= 1 },
+  { id: 'c100', ico: '💯', t: 'Cien aciertos', d: 'Suma 100 respuestas correctas.', ok: st => totals(st).c >= 100 },
+  { id: 'c500', ico: '🧠', t: 'Mente enciclopédica', d: 'Suma 500 respuestas correctas.', ok: st => totals(st).c >= 500 },
+  { id: 'c2000', ico: '🏛️', t: 'Biblioteca andante', d: 'Suma 2.000 respuestas correctas.', ok: st => totals(st).c >= 2000 },
+  { id: 'run10', ico: '🔥', t: 'Racha de 10', d: '10 aciertos seguidos en un mismo juego.', ok: st => totals(st).best >= 10 },
+  { id: 'run25', ico: '⚡', t: 'Imparable', d: '25 aciertos seguidos en un mismo juego.', ok: st => totals(st).best >= 25 },
+  { id: 'perfecta', ico: '⭐', t: 'Partida perfecta', d: 'Acierta todas las preguntas de una partida (en solitario).', ok: st => totals(st).p >= 1 },
+  { id: 'perfecta5', ico: '🌟', t: 'Pleno habitual', d: '5 partidas perfectas.', ok: st => totals(st).p >= 5 },
+  { id: 'dia3', ico: '📅', t: 'Tres días seguidos', d: 'Juega 3 días seguidos.', ok: st => (st.streak?.best || 0) >= 3 },
+  { id: 'dia7', ico: '🗓️', t: 'Una semana entera', d: 'Juega 7 días seguidos.', ok: st => (st.streak?.best || 0) >= 7 },
+  { id: 'retos', ico: '✅', t: 'Día redondo', d: 'Completa los 4 retos del día.', ok: (st, now) => DAILY_GAMES.every(id => st.dailyDone?.[id] === dayKey(now)) },
+  { id: 'prueba10', ico: '🧭', t: 'Explorador', d: 'Prueba 10 juegos distintos.', ok: st => Object.values(st.opens || {}).filter(n => n > 0).length >= 10 },
+  { id: 'prueba21', ico: '🎮', t: 'Todoterreno', d: 'Prueba 20 juegos distintos.', ok: st => Object.values(st.opens || {}).filter(n => n > 0).length >= 20 },
+  { id: 'formas10', ico: '🗺️', t: 'Cartógrafo', d: 'Reconoce 10 países por su silueta.', ok: st => (st.stats?.g22?.c || 0) >= 10 },
+  { id: 'online1', ico: '🌐', t: 'A la sala', d: 'Termina tu primera partida online.', ok: st => totals(st).og >= 1 },
+  { id: 'ganador', ico: '🏆', t: 'Campeón de sala', d: 'Gana una partida online.', ok: st => totals(st).ow >= 1 },
+  { id: 'ganador10', ico: '👑', t: 'Rey de la sala', d: 'Gana 10 partidas online.', ok: st => totals(st).ow >= 10 },
+  { id: 'elo1200', ico: '📈', t: 'Elo 1200', d: 'Llega a 1200 de Elo en algún juego.', ok: st => maxElo(st) >= 1200 },
+  { id: 'elo1400', ico: '🚀', t: 'Elo 1400', d: 'Llega a 1400 de Elo en algún juego.', ok: st => maxElo(st) >= 1400 },
+  { id: 'reporte', ico: '🔎', t: 'Ojo de lince', d: 'Reporta una pregunta errónea.', ok: st => (st.reports || []).length >= 1 },
+];
+/* logros cumplidos que aún no están guardados */
+export const newAchievements = (st, now = new Date()) => ACHIEVEMENTS.filter(a => !(st.ach || {})[a.id] && a.ok(st, now));
+
+/* ---------- reportes ---------- */
+export const REPORT_WHY = [['wrong', 'La respuesta correcta es otra'], ['unclear', 'La pregunta es confusa o ambigua'], ['outdated', 'El dato está desactualizado'], ['other', 'Otro problema']];
+export const qKey = s => String(s || '').replace(/[^A-Za-z0-9_-]/g, '_').slice(0, 60) || 'x';
+export const hasReport = (st, gid, id) => (st.reports || []).some(r => r.g === gid && r.id === id);
+export const addReport = (st, rep) => hasReport(st, rep.g, rep.id) ? st : { ...st, reports: [...(st.reports || []), rep].slice(-300) };
+/* texto de una pregunta de cualquier juego, para el reporte */
+export function describeQ(gid, r) {
+  if (!r) return { q: '', a: '' };
+  if (gid === 'g1') return { q: `Dos verdades · ${r.country}: ${(r.s || []).join(' / ')}`, a: `Mentira: ${r.s?.[r.lie] ?? ''}` };
+  if (gid === 'g2') return { q: r.q || '', a: String(r.o?.[r.a]?.[0] ?? '') };
+  if (gid === 'g3') return { q: r.q || '', a: `${r.a ?? ''} ${r.u || ''}`.trim() };
+  if (gid === 'g11') return { q: r.q || '', a: `${r.a ?? ''} ${r.u || ''}`.trim() };
+  return { q: r.q || r.p || '', a: String(Array.isArray(r.o) ? (typeof r.o[r.a] === 'string' ? r.o[r.a] : r.o[r.a]?.t ?? '') : '') };
+}
+export const reportsText = st => (st.reports || []).map(r => `[${r.g}] ${r.id} · ${(REPORT_WHY.find(w => w[0] === r.why) || [])[1] || r.why}\n  ${r.q}\n  Respuesta dada como correcta: ${r.a}`).join('\n\n');

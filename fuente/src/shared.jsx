@@ -1,14 +1,16 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { Globe2, Scale, Gauge, Brain, Type, Grid3x3, Sparkles, Loader2, MessageCircle, Wand2, ArrowRight, MapPinned, Flag as FlagIcon, Fingerprint, Landmark, ArrowUpDown, Calculator, Hash, Copy, Skull, ListOrdered, Grid3x3 as GridIco, Bomb, Search as SearchIco, Route, Spade } from 'lucide-react';
+import { Globe2, Scale, Gauge, Brain, Type, Grid3x3, Sparkles, Loader2, MessageCircle, Wand2, ArrowRight, MapPinned, Flag as FlagIcon, Fingerprint, Landmark, ArrowUpDown, Calculator, Hash, Copy, Skull, ListOrdered, Grid3x3 as GridIco, Bomb, Search as SearchIco, Route, Spade, Hexagon } from 'lucide-react';
 import { MAP_POOL } from './Mapa.jsx';
 import { FLAG_POOL } from './Choice.jsx';
 import { QBANK, QCOUNT } from './banks.js';
 import { AI_PROMPTS, normalizeAI, claudeGenerate, geminiGenerate, topicKey } from './core.js';
 import { useUI, Kbd } from './ui.jsx';
+import { silPool } from './siluetas.js';
 
 export const BASE = { g10: FLAG_POOL.map(r => ({ ...r, id: 'g10-' + r.c })), g7: MAP_POOL, g8: FLAG_POOL };
 // los bancos de preguntas se leen la primera vez que se usan (no al abrir la página)
 for (const g of Object.keys(QCOUNT)) Object.defineProperty(BASE, g, { enumerable: true, get: () => QBANK[g] });
+Object.defineProperty(BASE, 'g22', { enumerable: true, get: () => silPool() });   // siluetas: se calculan la primera vez que se usan
 export { QCOUNT };
 export const GAMES = [
   { id: 'g4', title: 'Trivia', short: 'Trivia', sub: '5 categorías · 3 dificultades', icon: Brain, accent: 'violet', active: true, blurb: 'Preguntas contra el reloj, como en un concurso de la tele.' },
@@ -17,6 +19,7 @@ export const GAMES = [
   { id: 'g1', title: 'Dos verdades y una mentira', short: 'Dos verdades', sub: 'Geografía avanzada', icon: Globe2, accent: 'emerald', active: true, blurb: 'Tres datos sobre un país. Uno es falso. Descúbrelo.' },
   { id: 'g7', title: 'Mapamundi', short: 'Mapamundi', sub: 'Localiza cada país', icon: MapPinned, accent: 'sky', active: true, blurb: 'Te digo un país y lo encuentras en el mapa. Cuanto más cerca, más puntos.' },
   { id: 'g8', title: 'Banderas', short: 'Banderas', sub: '197 países', icon: FlagIcon, accent: 'yellow', active: true, blurb: '¿De quién es esta bandera? Cuatro opciones del mismo continente.' },
+  { id: 'g22', title: 'Formas de países', short: 'Formas', sub: 'Adivina el país por su silueta', icon: Hexagon, accent: 'emerald', active: true, blurb: 'Solo ves el contorno de un país. ¿Cuál es? Cuatro opciones del mismo continente.' },
   { id: 'g10', title: 'Capitales', short: 'Capitales', sub: '197 países', icon: Landmark, accent: 'sky', active: true, blurb: '¿Cuál es la capital de este país? Cuatro opciones.' },
   { id: 'g11', title: 'Mayor o menor', short: 'Mayor o menor', sub: 'Compara dos datos', icon: ArrowUpDown, accent: 'amber', active: true, blurb: 'Dos datos del mundo. ¿Cuál tiene el valor más alto?' },
   { id: 'g9', title: 'Murdoku', short: 'Murdoku', sub: 'Sudoku + asesinato', icon: Fingerprint, accent: 'rose', active: true, blurb: 'Coloca a los sospechosos con las pistas y descubre quién lo hizo. Online con amigos.' },

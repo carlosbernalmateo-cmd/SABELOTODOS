@@ -6,6 +6,9 @@ import { CATS } from './data4.js';
 import { POSTER } from './art.jsx';
 import { COUNTRIES } from './world.js';
 import { Flag, Burst, useUI } from './ui.jsx';
+import { recordQ, recordEnd, eloUpdate, eloOf } from './profile.js';
+import { ReportButton, sendReportNow } from './Perfil.jsx';
+import { Silhouette } from './Choice.jsx';
 import { sfx, shuffle, buzz, estimateScore, timesOff, fmt, topicKey, markSeen, freshCandidates } from './core.js';
 import * as NET from './net.js';
 
@@ -17,7 +20,7 @@ import * as NET from './net.js';
    qué (ver database.rules.json) y la hora de cada respuesta la pone el servidor.
    ====================================================================== */
 export const ART_URL = 'https://claude.ai/artifact/Ds1fSsD19g3B2129sSbu6f';
-export const ONLINE_GAMES = ['g4', 'g3', 'g8', 'g1', 'g2'];
+export const ONLINE_GAMES = ['g4', 'g3', 'g8', 'g22', 'g1', 'g2'];
 const EMOJIS = ['🦊', '🐼', '🐸', '🦁', '🐙', '🦄', '🐧', '🐯', '🐨', '🦉', '🐳', '🌵'];
 const COLORS = ['#f43f5e', '#f59e0b', '#10b981', '#0ea5e9', '#8b5cf6', '#ec4899', '#14b8a6', '#64748b'];
 const REACTS = ['👏', '😂', '😱', '🔥', '🤯', '😭'];
@@ -42,7 +45,7 @@ function readPayload(q, withAnswer) {
   if (q.g === 'g3') return { id: S(q.id, 40), g: 'g3', p: S(q.p, 420), f: null, big: false, o: [], cat: S(q.cat, 30), ai: !!q.ai, num: true, u: S(q.u, 12),
     v: withAnswer && typeof q.v === 'number' && q.v > 0 ? q.v : 0, a: -1, x: withAnswer ? S(q.x, 520) : '' };
   if (o.length < 2) return null;
-  return { id: S(q.id, 40), g: ONLINE_GAMES.includes(q.g) ? q.g : 'g4', p: S(q.p, 420), f: ISO(q.f), big: !!q.big, o, cat: S(q.cat, 30), ai: !!q.ai,
+  return { id: S(q.id, 40), g: ONLINE_GAMES.includes(q.g) ? q.g : 'g4', p: S(q.p, 420), f: ISO(q.f), big: !!q.big, sil: !!q.sil, o, cat: S(q.cat, 30), ai: !!q.ai,
     a: withAnswer ? N(q.a, 0, o.length - 1, -1) : -1, x: withAnswer ? S(q.x, 520) : '' };
 }
 function readGs(gs) {
@@ -78,12 +81,20 @@ function buildRound(g, r) {
     const picks = same.slice(0, 3); while (picks.length < 3) picks.push(other[picks.length]);
     o = [{ t: r.es }, ...picks.map(c => ({ t: c.es }))]; a = 0; x = `${r.es} · capital: ${r.cap}.`; cat = r.reg[0];
   }
+  else if (g === 'g22') {   // la silueta se dibuja en cada dispositivo a partir del código del país (f)
+    p = '¿Qué país tiene esta silueta?'; f = r.c; big = true;
+    const same = shuffle(COUNTRIES.filter(c => c.c !== r.c && c.reg[0] === r.reg[0]));
+    const other = shuffle(COUNTRIES.filter(c => c.c !== r.c && c.reg[0] !== r.reg[0]));
+    const picks = same.slice(0, 3); while (picks.length < 3) picks.push(other[picks.length]);
+    o = [{ t: r.es }, ...picks.map(c => ({ t: c.es }))]; a = 0; x = `${r.es} · capital: ${r.cap}.`; cat = r.reg[0];
+  }
   const order = shuffle(o.map((_, i) => i));
-  return { id: r.id, g, p, f, big, o: order.map(i => o[i]), a: order.indexOf(a), x, cat, ai: !!r.ai };
+  return { id: r.id, g, p, f, big, sil: g === 'g22', o: order.map(i => o[i]), a: order.indexOf(a), x, cat, ai: !!r.ai };
 }
 function makeDeck(g, n, st, set) {
   const all = BASE[g].concat(st.ai[g] || []);
   let pool = all;
+  { const hid = st.hidden?.[g]; if (hid?.length) { const ok = all.filter(r => !hid.includes(r.id)); if (ok.length >= n) pool = ok; } }   // preguntas ocultadas o reportadas por el anfitrión
   const tp = st.topicOnly?.[g]; if (tp) { const only = pool.filter(r => topicKey(r.topic) === topicKey(tp)); if (only.length) pool = only; } // tema de IA elegido
   // Trivia: categoría y dificultad que haya elegido el anfitrión
   if (g === 'g4') { if (st.triviaCat && st.triviaCat !== 'Mixto') pool = pool.filter(r => r.cat === st.triviaCat); if (st.triviaDiff && st.triviaDiff !== 'Todas') pool = pool.filter(r => r.d === st.triviaDiff); }
@@ -361,6 +372,29 @@ function Room({ st, set, claude, code, pid, R, players, me, hostP, amHost, gs: r
   useEffect(() => { if (gs?.ph === 'end') sfx('end', st.sound); }, [gs?.ph === 'end' ? gs.e : 0]);
   useWakeLock(gs?.ph === 'q' || gs?.ph === 'rev');
 
+  // estadísticas: cada pregunta revelada cuenta una vez para mi perfil
+  const stRef = useRef(st); stRef.current = st;
+  const lastQ = useRef('');
+  useEffect(() => { if (gs?.ph !== 'rev' || !gs.q) return; const r = gs.res?.[pid]; const k = `${code}:${gs.e}:${gs.r}`; if (!r || lastQ.current === k) return; lastQ.current = k; set(s => recordQ(s, gs.g, !!r.ok)); }, [qKey]);
+  // fin de partida: cuenta como partida online y mueve mi Elo (solo si éramos al menos dos jugando)
+  const [eloRes, setEloRes] = useState(null);
+  const endKey = gs?.ph === 'end' ? `${code}:${gs.e}` : '';
+  useEffect(() => {
+    if (!endKey || gs.sc?.[pid] === undefined || stRef.current.endKey === endKey) return;
+    const g = gs.g, sc = gs.sc, mine = sc[pid]; const others = Object.keys(sc).filter(k => k !== pid);
+    const won = others.length > 0 && mine > 0 && others.every(k => mine >= sc[k]) && others.some(k => mine > sc[k]);
+    set(s => ({ ...recordEnd(s, g, { online: true, won }), endKey }));
+    if (!others.length) return;
+    (async () => {
+      let el = {}; try { el = await NET.getElos([pid, ...others], g); } catch (e) { }
+      const base = el[pid] || eloOf(stRef.current, g);
+      const nu = eloUpdate({ r: base.r, n: base.n, score: mine }, others.map(k => ({ r: el[k]?.r ?? 1000, score: sc[k] })));
+      if (!nu) return;
+      set(s => ({ ...s, elo: { ...(s.elo || {}), [g]: nu } })); setEloRes({ r: nu.r, d: nu.r - base.r, n: nu.n });
+      NET.putElo(g, nu).catch(() => { });
+    })();
+  }, [endKey]);
+
   // reacciones
   const rxSeen = useRef({}); const [floats, setFloats] = useState([]);
   useEffect(() => { players.forEach(p => { if (!p.rx) return; const k = p.pid; if (rxSeen.current[k] === undefined) { rxSeen.current[k] = p.rx.n; return; }
@@ -388,8 +422,8 @@ function Room({ st, set, claude, code, pid, R, players, me, hostP, amHost, gs: r
     </div>
     {!gs ? <div className="py-20 text-center opacity-70"><Loader2 className="w-8 h-8 mx-auto animate-spin" /><div className="mt-3 font-semibold">Esperando al anfitrión…</div></div>
       : gs.ph === 'lobby' ? <Lobby st={st} set={set} claude={claude} code={code} link={link} gs={gs} amHost={amHost} hostP={hostP} roster={roster} onSet={(p) => publish({ ...hgsRef.current, ...p })} onStart={() => start()} onShare={share} onCopy={copy} />
-      : gs.ph === 'end' ? <Podium gs={gs} roster={roster} pid={pid} amHost={amHost} onAgain={() => start(hgsRef.current.g, hgsRef.current.n, hgsRef.current.tl)} onLobby={() => publish({ ...hgsRef.current, ph: 'lobby', r: 0, res: {} })} />
-      : <Question gs={gs} roster={roster} me={me} myAns={myAns} left={left} answer={answer} amHost={amHost} pid={pid} onNext={advance} onReveal={reveal} />}
+      : gs.ph === 'end' ? <Podium gs={gs} roster={roster} pid={pid} amHost={amHost} elo={eloRes} onAgain={() => start(hgsRef.current.g, hgsRef.current.n, hgsRef.current.tl)} onLobby={() => publish({ ...hgsRef.current, ph: 'lobby', r: 0, res: {} })} />
+      : <Question gs={gs} roster={roster} me={me} myAns={myAns} left={left} answer={answer} amHost={amHost} pid={pid} onNext={advance} onReveal={reveal} st={st} onReport={(why, d) => sendReportNow(set, toast, { g: gs.q.g, id: gs.q.id, q: d.q, a: d.a, why })} />}
     {gs && gs.ph !== 'lobby' && <div className="mt-4 flex justify-center gap-1.5">{REACTS.map(e => <button type="button" key={e} onClick={() => react(e)} aria-label={`Reaccionar ${e}`} className="h-11 w-11 grid place-items-center rounded-full glass text-xl active:scale-90 transition">{e}</button>)}</div>}
   </div>;
 }
@@ -444,7 +478,7 @@ function Lobby({ st, set, claude, code, link, gs, amHost, hostP, roster, onSet, 
 }
 
 const TILE = ['from-rose-500 to-red-600', 'from-sky-500 to-blue-600', 'from-amber-400 to-orange-500', 'from-emerald-500 to-green-600'];
-function Question({ gs, roster, me, myAns, left, answer, amHost, pid, onNext, onReveal }) {
+function Question({ gs, roster, me, myAns, left, answer, amHost, pid, onNext, onReveal, st, onReport }) {
   const q = gs.q; if (!q) return <div className="py-16 text-center"><Loader2 className="w-8 h-8 mx-auto animate-spin" /></div>;
   const rev = gs.ph === 'rev'; const meta = GAMES.find(g => g.id === q.g);
   const answered = roster.filter(p => p.ans && p.ans.e === gs.e && p.ans.r === gs.r);
@@ -455,7 +489,8 @@ function Question({ gs, roster, me, myAns, left, answer, amHost, pid, onNext, on
     <div className={`relative overflow-clip rounded-[28px] bg-gradient-to-br ${POSTER[q.g].bg} text-white p-5 sm:p-7 shadow-xl`}>
       <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.18em] text-white/80"><span>{meta.title}</span>{q.cat && <span className="opacity-70">· {q.cat}</span>}{q.ai && <span className="ml-1 px-1.5 py-0.5 rounded bg-white/20 normal-case tracking-normal"><Sparkles className="inline w-3 h-3" /> IA</span>}
         {!rev && <span className={`ml-auto h-10 w-10 grid place-items-center rounded-full font-display text-lg tabular-nums ${gs.tl && left < 4 ? 'bg-white text-rose-600 animate-pulse' : 'bg-black/20'}`}>{gs.tl ? Math.ceil(left) : '∞'}</span>}</div>
-      {q.f && <div className={`mt-4 ${q.big ? 'flex justify-center' : ''}`}><Flag iso={q.f} className={q.big ? '!h-32 sm:!h-44 shadow-2xl !rounded-lg' : 'h-10 shadow-lg'} /></div>}
+      {q.sil && q.f && <div className="mt-4 mx-auto w-[min(70%,260px)] aspect-square rounded-3xl bg-black/20 p-2"><Silhouette iso={q.f} reveal={rev} className="w-full h-full" /></div>}
+      {!q.sil && q.f && <div className={`mt-4 ${q.big ? 'flex justify-center' : ''}`}><Flag iso={q.f} className={q.big ? '!h-32 sm:!h-44 shadow-2xl !rounded-lg' : 'h-10 shadow-lg'} /></div>}
       <div className={`mt-4 font-display font-extrabold leading-tight ${q.p.length > 140 ? 'text-xl sm:text-2xl' : 'text-2xl sm:text-3xl'}`}>{q.p}</div>
       <div className="mt-4 h-2 rounded-full bg-black/20 overflow-clip"><div className="h-full bg-white transition-[width] duration-200 ease-linear" style={{ width: `${frac * 100}%` }} /></div>
     </div>
@@ -480,6 +515,7 @@ function Question({ gs, roster, me, myAns, left, answer, amHost, pid, onNext, on
         <div className="flex-1 text-sm"><b className="text-base">{myRes?.ok ? '¡Correcto!' : myRes && myRes.c >= 0 ? 'Fallaste' : 'Sin respuesta'}</b>{q.x && <div className="opacity-80 mt-0.5">{q.x}</div>}</div>
         <div className="font-display text-2xl font-black tabular-nums">+{myRes?.p || 0}</div>
       </div>
+      {(['g1', 'g2', 'g3', 'g4'].includes(q.g) || q.ai) && (() => { const d = q.num ? { q: q.p, a: `${q.v} ${q.u}` } : { q: q.p, a: q.o?.[q.a]?.t || '' }; return <ReportButton st={st} gid={q.g} id={q.id} q={d.q} a={d.a} onReport={why => onReport(why, d)} />; })()}
       <div className="p-3 rounded-2xl bg-white/80 dark:bg-white/5 border border-black/5 dark:border-white/10 space-y-1.5">{ranking.slice(0, 8).map((p, k) => <div key={p.pid} className={`flex items-center gap-2 px-2 h-11 rounded-xl ${p.me ? 'bg-emerald-500/10' : ''}`}>
         <span className="w-5 text-sm font-black opacity-60">{k + 1}</span><Avatar p={p} size={30} /><span className="flex-1 font-bold truncate">{p.nm}</span>
         {gs.res?.[p.pid]?.p > 0 && <span className="text-xs font-bold text-emerald-700 dark:text-emerald-400">+{gs.res[p.pid].p}</span>}<span className="font-display font-extrabold tabular-nums w-14 text-right">{p.score}</span></div>)}</div>
@@ -512,7 +548,7 @@ function NumAnswer({ q, gs, rev, myAns, myRes, left, answer, roster }) {
     <button type="submit" disabled={!valid || !!myAns || left <= 0} className="h-14 px-5 rounded-2xl bg-amber-500 text-white font-bold disabled:opacity-40">Enviar</button></form>;
 }
 
-function Podium({ gs, roster, pid, amHost, onAgain, onLobby }) {
+function Podium({ gs, roster, pid, amHost, onAgain, onLobby, elo }) {
   const rows = Object.keys(gs.sc).map(k => { const p = roster.find(r => r.pid === k); return { pid: k, nm: p?.nm || gs.nm[k] || 'Jugador', emo: p?.emo || '👋', col: p?.col || COLORS[7], score: gs.sc[k], here: !!p }; }).sort((a, b) => b.score - a.score);
   const top = [rows[1], rows[0], rows[2]];
   return <div className="animate-rise">
@@ -523,6 +559,7 @@ function Podium({ gs, roster, pid, amHost, onAgain, onLobby }) {
         <Avatar p={p} size={k === 1 ? 64 : 48} /><div className="mt-1 font-bold truncate max-w-full text-sm">{p.nm}</div><div className="font-display font-black tabular-nums">{p.score}</div>
         <div className={`mt-1 w-full rounded-t-xl bg-white/25 grid place-items-center font-display text-2xl font-black ${k === 1 ? 'h-24' : k === 0 ? 'h-16' : 'h-12'}`}>{k === 1 ? 1 : k === 0 ? 2 : 3}</div></div> : <div key={k} className="w-24 sm:w-28" />)}</div>
     </div>
+    {elo && <div className="mt-3 p-3 rounded-2xl bg-indigo-500/10 border border-indigo-400/30 text-center font-semibold">Tu Elo en {GAMES.find(g => g.id === gs.g)?.short}: <b className="font-display text-xl tabular-nums">{elo.r}</b> <span className={elo.d >= 0 ? 'text-emerald-700 dark:text-emerald-400' : 'text-rose-600'}>({elo.d >= 0 ? '+' : ''}{elo.d})</span></div>}
     {rows.length > 3 && <div className="mt-3 p-3 rounded-2xl bg-white/80 dark:bg-white/5 border border-black/5 dark:border-white/10 space-y-1">{rows.slice(3).map((p, k) => <div key={p.pid} className="flex items-center gap-2 px-2 h-10"><span className="w-5 text-sm font-black opacity-60">{k + 4}</span><Avatar p={p} size={28} dim={!p.here} /><span className="flex-1 font-bold truncate">{p.nm}</span><span className="font-display font-extrabold tabular-nums">{p.score}</span></div>)}</div>}
     {amHost ? <div className="mt-4 grid sm:grid-cols-2 gap-2">
       <button type="button" onClick={onAgain} className="h-14 rounded-2xl bg-stone-900 dark:bg-white dark:text-stone-900 text-white font-bold text-lg flex items-center justify-center gap-2"><RotateCcw className="w-5 h-5" />Jugar otra vez</button>

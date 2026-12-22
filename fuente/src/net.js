@@ -75,6 +75,30 @@ export async function createRoom() {
   throw err('no_code', 'No se ha podido reservar un código libre');
 }
 
+/* ---------- reportes de preguntas y puntuación Elo (solo Firebase; sin él, se guardan en el dispositivo) ---------- */
+const kid = (s) => String(s || '').replace(/[^A-Za-z0-9_-]/g, '_').slice(0, 60) || 'x';
+/** Envía el reporte de una pregunta. Devuelve true si llegó al servidor. */
+export async function sendReport(gid, qid, why, text) {
+  if (backend() !== 'firebase') return false;
+  const { f, pid } = await signIn();
+  await withTimeout(f.D.set(f.D.ref(f.db, `reports/${kid(gid)}/${kid(qid)}/${pid}`), { w: why, t: f.D.serverTimestamp(), q: String(text || '').slice(0, 200) }), 10000, 'offline');
+  return true;
+}
+/** Elo guardado de varios jugadores en un juego: {pid: {r, n}} (los que no tienen, no aparecen). */
+export async function getElos(pids, gid) {
+  if (backend() !== 'firebase') return {};
+  const { f } = await signIn(); const out = {};
+  await Promise.all(pids.map(async p => { try { const s = await withTimeout(f.D.get(f.D.ref(f.db, `elo/${kid(p)}/${kid(gid)}`)), 8000, 'offline'); const v = s.val(); if (v && typeof v.r === 'number') out[p] = { r: v.r, n: v.n || 0 }; } catch (e) { } }));
+  return out;
+}
+/** Guarda mi Elo (solo puedo escribir el mío; las reglas limitan cuánto puede cambiar de una vez). */
+export async function putElo(gid, e) {
+  if (backend() !== 'firebase') return false;
+  const { f, pid } = await signIn();
+  await withTimeout(f.D.set(f.D.ref(f.db, `elo/${pid}/${kid(gid)}`), { r: e.r, n: e.n }), 10000, 'offline');
+  return true;
+}
+
 /** Entra en una sala existente. */
 export async function join(code, profile) {
   const kind = backend();

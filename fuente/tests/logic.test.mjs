@@ -147,3 +147,56 @@ test('anti-repetición: markSeen mueve al final sin duplicar', () => {
   assert.deepEqual(markSeen(['a', 'b', 'c'], ['a', 'd']), ['b', 'c', 'a', 'd']);
   assert.deepEqual(markSeen(undefined, ['x']), ['x']);
 });
+
+/* ---- Perfil: estadísticas, logros, Elo y reportes ---- */
+import { recordQ, recordEnd, accuracy, totals, newAchievements, eloUpdate, eloExpected, addReport, hasReport, describeQ, ACHIEVEMENTS } from '../src/profile.js';
+import { silhouette, silPool } from '../src/siluetas.js';
+test('Estadísticas: aciertos, racha y partida perfecta', () => {
+  let st = {};
+  for (const ok of [true, true, false, true]) st = recordQ(st, 'g4', ok);
+  assert.deepEqual([st.stats.g4.q, st.stats.g4.c, st.stats.g4.run, st.stats.g4.best], [4, 3, 1, 2]);
+  assert.equal(accuracy(st.stats.g4), 75);
+  st = recordEnd(st, 'g4', { perfect: true });
+  st = recordEnd(st, 'g4', { online: true, won: true });
+  const t = totals(st); assert.deepEqual([t.g, t.p, t.og, t.ow], [1, 1, 1, 1]);
+  assert.equal(accuracy(undefined), null);
+});
+test('Logros: se desbloquean al cumplir la condición y no se repiten', () => {
+  assert.equal(newAchievements({}).length, 0);
+  let st = {}; for (let i = 0; i < 10; i++) st = recordQ(st, 'g4', true);
+  const ids = newAchievements(st).map(a => a.id);
+  assert.ok(ids.includes('primer') && ids.includes('run10') && !ids.includes('c100'));
+  const done = { ...st, ach: Object.fromEntries(ids.map(i => [i, '2026-12-22'])) };
+  assert.equal(newAchievements(done).length, 0);
+  assert.equal(new Set(ACHIEVEMENTS.map(a => a.id)).size, ACHIEVEMENTS.length, 'ids únicos');
+  assert.ok(newAchievements({ elo: { g4: { r: 1210, n: 5 } } }).some(a => a.id === 'elo1200'));
+});
+test('Elo: dos rivales iguales, el ganador gana K/2 y es simétrico', () => {
+  const w = eloUpdate({ r: 1000, n: 20, score: 500 }, [{ r: 1000, score: 100 }]);
+  const l = eloUpdate({ r: 1000, n: 20, score: 100 }, [{ r: 1000, score: 500 }]);
+  assert.deepEqual(w, { r: 1016, n: 21 }); assert.deepEqual(l, { r: 984, n: 21 });
+  assert.equal(eloUpdate({ r: 1000, n: 0, score: 5 }, [{ r: 1000, score: 5 }]).r, 1000, 'empate entre iguales no cambia');
+  assert.equal(eloUpdate({ r: 1000, n: 0, score: 5 }, []), null, 'sin rivales no hay Elo');
+  assert.ok(Math.abs(eloExpected(1400, 1000) - 0.909) < 0.001);
+});
+test('Elo: nunca mueve más de K (48 los 10 primeros partidos, 32 después), ni en sala grande', () => {
+  const rivals = Array.from({ length: 11 }, () => ({ r: 1000, score: 0 }));
+  assert.ok(eloUpdate({ r: 1000, n: 20, score: 9 }, rivals).r - 1000 <= 32);
+  assert.ok(eloUpdate({ r: 1000, n: 3, score: 9 }, rivals).r - 1000 <= 48);
+  assert.ok(1000 - eloUpdate({ r: 1000, n: 20, score: 0 }, [{ r: 1000, score: 9 }]).r <= 32);
+  assert.ok(eloUpdate({ r: 4000, n: 50, score: 9 }, [{ r: 100, score: 0 }]).r <= 4000);
+});
+test('Reportes: no se duplican y describen la pregunta', () => {
+  let st = addReport({}, { g: 'g4', id: 'g4-1', q: '¿?', a: 'x', why: 'wrong', t: 1 });
+  st = addReport(st, { g: 'g4', id: 'g4-1', q: '¿?', a: 'x', why: 'other', t: 2 });
+  assert.equal(st.reports.length, 1); assert.ok(hasReport(st, 'g4', 'g4-1')); assert.ok(!hasReport(st, 'g2', 'g4-1'));
+  assert.equal(describeQ('g4', { q: 'P', o: ['a', 'b'], a: 1 }).a, 'b');
+  assert.equal(describeQ('g2', { q: 'P', o: [['Chile', 'CL'], ['Peru', 'PE']], a: 1 }).a, 'Peru');
+  assert.equal(describeQ('g1', { country: 'Chile', s: ['a', 'b', 'c'], lie: 2 }).a, 'Mentira: c');
+});
+test('Siluetas: hay contorno para todos los países del juego', () => {
+  const pool = silPool(); assert.ok(pool.length >= 120, 'suficientes países: ' + pool.length);
+  for (const c of pool) { const d = silhouette(c.c); assert.ok(typeof d === 'string' && d.length > 40 && !/NaN/.test(d), c.c); }
+  assert.ok(pool.some(c => c.c === 'ES') && pool.some(c => c.c === 'IT') && !pool.some(c => c.c === 'VA'));
+  assert.equal(silhouette('XX'), null);
+});

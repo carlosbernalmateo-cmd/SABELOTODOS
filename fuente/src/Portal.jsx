@@ -14,23 +14,23 @@ const CATS = [
   { id: 'puzzle', t: 'Puzzle', I: Puzzle },
   { id: 'numeros', t: 'Números', I: Calculator },
 ];
-const GCATS = { g1: ['geo', 'trivia'], g2: ['geo', 'trivia'], g3: ['numeros', 'trivia'], g4: ['trivia'], g5: ['palabras'], g6: ['puzzle', 'numeros'], g7: ['geo'], g8: ['geo'], g9: ['puzzle'], g10: ['geo'], g11: ['numeros', 'trivia'], g12: ['numeros'], g13: ['puzzle', 'numeros'], g14: ['puzzle', 'geo'], g15: ['palabras'], g16: ['trivia'], g17: ['puzzle'], g18: ['puzzle'], g19: ['palabras'], g20: ['geo', 'puzzle'], g21: ['puzzle'] };
-const NEWG = ['g12', 'g13', 'g14', 'g15', 'g16', 'g17', 'g18', 'g19', 'g20', 'g21'];
+const GCATS = { g1: ['geo', 'trivia'], g2: ['geo', 'trivia'], g3: ['numeros', 'trivia'], g4: ['trivia'], g5: ['palabras'], g6: ['puzzle', 'numeros'], g7: ['geo'], g8: ['geo'], g9: ['puzzle'], g10: ['geo'], g11: ['numeros', 'trivia'], g12: ['numeros'], g13: ['puzzle', 'numeros'], g14: ['puzzle', 'geo'], g15: ['palabras'], g16: ['trivia'], g17: ['puzzle'], g18: ['puzzle'], g19: ['palabras'], g20: ['geo', 'puzzle'], g22: ['geo'], g21: ['puzzle'] };
+const NEWG = ['g22', 'g12', 'g13', 'g14', 'g15', 'g16', 'g17', 'g18', 'g19', 'g20', 'g21'];
 const SOLO = ['g6', 'g12', 'g13', 'g14', 'g15', 'g16', 'g17', 'g18', 'g19', 'g20', 'g21'];
 const solo = id => SOLO.includes(id);
 const PRIO = ['g4', 'g3', 'g2', 'g1'];
 const ROWS = [
   { t: 'Lo más jugado', d: 'Trivia, Ojímetro y preguntas sobre países', ids: ['g4', 'g3', 'g2', 'g1'] },
   { t: 'Clásicos de siempre', d: 'Solitario, buscaminas, 2048 y más', ids: ['g21', 'g18', 'g13', 'g15', 'g5'] },
-  { t: 'Da la vuelta al mundo', d: 'Mapas, banderas, capitales y fronteras', ids: ['g7', 'g8', 'g10', 'g20', 'g14'] },
+  { t: 'Da la vuelta al mundo', d: 'Mapas, banderas, capitales y fronteras', ids: ['g7', 'g8', 'g22', 'g10', 'g20', 'g14'] },
   { t: 'Entrena tu mente', d: 'Rompecabezas y agilidad mental', ids: ['g6', 'g17', 'g9', 'g19', 'g12'] },
   { t: 'Pon a prueba tu cultura', d: 'Preguntas contra el reloj', ids: ['g4', 'g2', 'g16', 'g3', 'g11'] },
   { t: '5 minutos de diversión', d: 'Partidas rápidas, sin complicaciones', ids: ['g13', 'g14', 'g12', 'g5', 'g11', 'g8'] },
-  { t: 'Con amigos', d: 'Pasaos el móvil por turnos', ids: ['g4', 'g3', 'g2', 'g1', 'g8', 'g9'] },
+  { t: 'Con amigos', d: 'Pasaos el móvil por turnos', ids: ['g4', 'g3', 'g2', 'g1', 'g8', 'g22', 'g9'] },
 ];
 const fold = t => String(t || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
 const byId = id => GAMES.find(g => g.id === id);
-const infoOf = (g, st) => g.id === 'g5' ? '778 palabras' : g.id === 'g9' ? 'Casos infinitos' : g.id === 'g6' ? '15 niveles' : g.id === 'g12' ? 'Infinitas operaciones' : ['g13', 'g15', 'g18', 'g21'].includes(g.id) ? 'Infinitas partidas' : ['g14', 'g17', 'g19'].includes(g.id) ? 'Récord por nivel' : g.id === 'g16' ? '190 hechos' : g.id === 'g20' ? '155 países' : ['g7', 'g8', 'g10'].includes(g.id) ? '197 países' : `${(QCOUNT[g.id] || 0) + ((st.ai || {})[g.id] || []).length} rondas`;
+const infoOf = (g, st) => g.id === 'g5' ? '778 palabras' : g.id === 'g9' ? 'Casos infinitos' : g.id === 'g6' ? '15 niveles' : g.id === 'g12' ? 'Infinitas operaciones' : ['g13', 'g15', 'g18', 'g21'].includes(g.id) ? 'Infinitas partidas' : ['g14', 'g17', 'g19'].includes(g.id) ? 'Récord por nivel' : g.id === 'g16' ? '190 hechos' : g.id === 'g20' ? '155 países' : ['g7', 'g8', 'g10'].includes(g.id) ? '197 países' : g.id === 'g22' ? '149 siluetas' : `${(QCOUNT[g.id] || 0) + ((st.ai || {})[g.id] || []).length} rondas`;
 
 function Tile({ g, open, className = '' }) {
   const P = POSTER[g.id]; const Icon = g.icon;
@@ -82,6 +82,7 @@ function Progress({ st, open, streak }) {
       <span className="inline-flex items-center gap-1.5 h-9 px-3 rounded-full bg-orange-500/15 text-orange-800 dark:text-amber-300 text-sm font-bold"><Flame className="w-4 h-4" />{streak > 0 ? `${streak} ${streak === 1 ? 'día' : 'días'} de racha` : 'Sin racha: juega hoy'}</span>
       {(st.streak?.best || 0) > 0 && <span className="inline-flex items-center gap-1.5 h-9 px-3 rounded-full bg-stone-200/70 dark:bg-white/10 text-sm font-bold"><Trophy className="w-4 h-4" />Mejor: {st.streak.best}</span>}
       <span className="inline-flex items-center gap-1.5 h-9 px-3 rounded-full bg-stone-200/70 dark:bg-white/10 text-sm font-bold">{triedCount(st)}/{GAMES.length} juegos probados</span>
+      <button type="button" onClick={() => window.dispatchEvent(new Event('sbl:profile'))} className="inline-flex items-center gap-1.5 min-h-11 px-3 rounded-full bg-amber-400/20 text-amber-900 dark:text-amber-200 text-sm font-bold hover:bg-amber-400/30"><Trophy className="w-4 h-4" />Mi perfil y logros</button>
     </div>
     <div>
       <h3 className="text-sm font-extrabold uppercase tracking-[0.14em] text-stone-600 dark:text-slate-400 mb-2">Retos del día · {doneN}/{daily.length}</h3>
