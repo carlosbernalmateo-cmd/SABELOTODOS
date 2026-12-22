@@ -89,7 +89,7 @@
                 ".validate": "newData.isNumber() && newData.val() <= now + 10000"
               },
               "g": {
-                ".validate": "newData.val() === 'g4' || newData.val() === 'g3' || newData.val() === 'g8' || newData.val() === 'g1' || newData.val() === 'g2'"
+                ".validate": "newData.val() === 'g4' || newData.val() === 'g3' || newData.val() === 'g8' || newData.val() === 'g1' || newData.val() === 'g2' || newData.val() === 'g22'"
               },
               "n": {
                 ".validate": "newData.val() === 5 || newData.val() === 10 || newData.val() === 15"
@@ -109,7 +109,7 @@
                   ".validate": "newData.isString() && newData.val().length >= 0 && newData.val().length <= 40"
                 },
                 "g": {
-                  ".validate": "newData.val() === 'g4' || newData.val() === 'g3' || newData.val() === 'g8' || newData.val() === 'g1' || newData.val() === 'g2'"
+                  ".validate": "newData.val() === 'g4' || newData.val() === 'g3' || newData.val() === 'g8' || newData.val() === 'g1' || newData.val() === 'g2' || newData.val() === 'g22'"
                 },
                 "p": {
                   ".validate": "newData.isString() && newData.val().length >= 0 && newData.val().length <= 420"
@@ -124,6 +124,9 @@
                   ".validate": "newData.isString() && newData.val().length >= 0 && newData.val().length <= 30"
                 },
                 "ai": {
+                  ".validate": "newData.isBoolean()"
+                },
+                "sil": {
                   ".validate": "newData.isBoolean()"
                 },
                 "a": {
@@ -230,6 +233,48 @@
         },
         "$other": {
           ".validate": false
+        }
+      }
+    },
+    "reports": {
+      "$gid": {
+        ".validate": "$gid.matches(/^g[0-9]{1,2}$/)",
+        "$qid": {
+          ".validate": "$qid.matches(/^[A-Za-z0-9_-]{1,60}$/)",
+          "$uid": {
+            ".write": "auth != null && $uid === auth.uid",
+            ".validate": "newData.hasChildren(['w', 't'])",
+            "w": {
+              ".validate": "newData.val() === 'wrong' || newData.val() === 'unclear' || newData.val() === 'outdated' || newData.val() === 'other'"
+            },
+            "t": {
+              ".validate": "newData.isNumber() && newData.val() === now"
+            },
+            "q": {
+              ".validate": "newData.isString() && newData.val().length >= 0 && newData.val().length <= 200"
+            },
+            "$o": {
+              ".validate": false
+            }
+          }
+        }
+      }
+    },
+    "elo": {
+      "$uid": {
+        ".read": "auth != null",
+        "$gid": {
+          ".validate": "$gid.matches(/^g[0-9]{1,2}$/) && newData.hasChildren(['r', 'n'])",
+          ".write": "auth != null && $uid === auth.uid",
+          "r": {
+            ".validate": "newData.isNumber() && newData.val() % 1 === 0 && newData.val() >= 100 && newData.val() <= 4000 && ((!data.exists() && newData.val() >= 936 && newData.val() <= 1064) || (data.exists() && newData.val() - data.val() <= 64 && data.val() - newData.val() <= 64))"
+          },
+          "n": {
+            ".validate": "newData.isNumber() && newData.val() % 1 === 0 && newData.val() >= 0 && newData.val() <= 1000000 && (!data.exists() || newData.val() <= data.val() + 1)"
+          },
+          "$o": {
+            ".validate": false
+          }
         }
       }
     }

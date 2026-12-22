@@ -129,3 +129,36 @@ test('reacciones con formato', () => {
   assert.ok(w.w(B, `/rooms/ABCD/players/${B.uid}/rx`, { e: '🔥', n: 12 }));
   assert.equal(w.w(B, `/rooms/ABCD/players/${B.uid}/rx`, { e: '🔥', n: 12, z: 1 }), false);
 });
+
+/* ---- reportes de preguntas y Elo ---- */
+test('reportes: cada uno escribe el suyo (uno por pregunta), con motivo válido, y nadie los lee desde la app', () => {
+  const w = new World().at(0);
+  const rep = (o = {}) => ({ w: 'wrong', t: SV, q: '¿Capital de X?', ...o });
+  assert.ok(w.w(A, `/reports/g4/g4-d23/${A.uid}`, rep()));
+  assert.equal(w.w(B, `/reports/g4/g4-d23/${A.uid}`, rep()), false, 'no se escribe en el reporte de otro');
+  assert.equal(w.w(A, `/reports/g4/g4-d24/${A.uid}`, rep({ w: 'insulto' })), false, 'motivo inválido');
+  assert.equal(w.w(A, `/reports/g4/g4-d24/${A.uid}`, rep({ t: 5 })), false, 'la hora la pone el servidor');
+  assert.equal(w.w(A, `/reports/g4/g4-d24/${A.uid}`, rep({ q: 'x'.repeat(201) })), false, 'texto demasiado largo');
+  assert.equal(w.w(A, `/reports/g4/g4-d24/${A.uid}`, rep({ extra: 1 })), false, 'campos extra');
+  assert.equal(w.w(A, `/reports/zz/g4-d24/${A.uid}`, rep()), false, 'juego mal formado');
+  assert.equal(new World().at(0).w(null, `/reports/g4/g4-d25/${A.uid}`, rep()), false, 'sin sesión');
+  assert.equal(w.r(A, `/reports/g4/g4-d23/${A.uid}`), false, 'no se leen desde la app');
+});
+test('elo: solo el mío, parte de ~1000 y no se mueve más de 64 de golpe', () => {
+  const w = new World().at(0);
+  assert.ok(w.w(A, `/elo/${A.uid}/g4`, { r: 1000, n: 0 }));
+  assert.equal(w.w(B, `/elo/${A.uid}/g4`, { r: 1000, n: 0 }), false, 'no se escribe el Elo de otro');
+  assert.equal(new World().at(0).w(A, `/elo/${A.uid}/g4`, { r: 1500, n: 1 }), false, 'el primer valor debe estar cerca de 1000');
+  assert.ok(w.r(B, `/elo/${A.uid}/g4`), 'cualquiera con sesión lo lee');
+  assert.equal(new World().at(0).r(null, `/elo/${A.uid}/g4`), false, 'sin sesión no se lee');
+  assert.ok(w.w(A, `/elo/${A.uid}/g4`, { r: 1032, n: 1 }));
+  assert.equal(w.w(A, `/elo/${A.uid}/g4`, { r: 1200, n: 2 }), false, 'salto de más de 64');
+  assert.equal(w.w(A, `/elo/${A.uid}/g4`, { r: 1040, n: 9 }), false, 'n solo sube de uno en uno');
+  assert.ok(w.w(A, `/elo/${A.uid}/g4`, { r: 1000, n: 2 }), 'bajar dentro del límite');
+  assert.equal(w.w(A, `/elo/${A.uid}/g4`, { r: 1000.5, n: 3 }), false, 'entero');
+});
+test('formas de países (g22) se puede jugar online: el juego y la silueta pasan la validación', () => {
+  const w = new World().setup();
+  const gs = gsOf({ g: 'g22', q: { id: 'g22-IT', g: 'g22', p: '¿Qué país tiene esta silueta?', f: 'IT', big: true, sil: true, o: [{ t: 'Italia' }, { t: 'Chile' }, { t: 'Japón' }, { t: 'Perú' }], cat: 'Europa', ai: false } });
+  assert.ok(w.w(A, `/rooms/ABCD/players/${A.uid}/gs`, gs));
+});

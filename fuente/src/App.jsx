@@ -10,7 +10,7 @@ import { BASE, QCOUNT, GAMES, card, AIPanel, KeyHelp, Pick } from './shared.jsx'
 import { POSTER, PosterArt, HeroCollage } from './art.jsx';
 import { AddPlayer, WhoPlays, useTeam } from './players.jsx';
 import { Scoreboard, Handoff, Results } from './Match.jsx';
-import { RoundG1, RoundG2, RoundG4, RoundG8, RoundG10, RoundG11 } from './Choice.jsx';
+import { RoundG1, RoundG2, RoundG4, RoundG8, RoundG10, RoundG11, RoundG22 } from './Choice.jsx';
 import { RoundG7, MAP_REGIONS, inRegion } from './Mapa.jsx';
 import MurdokuGame from './Murdoku.jsx';
 import OnlineHub from './Online.jsx';
@@ -20,6 +20,8 @@ import SudokuGame from './Sudoku.jsx';
 import CalculoGame from './Calculo.jsx';
 import Portal from './Portal.jsx';
 import { countOpen } from './progress.js';
+import { recordQ, recordEnd, newAchievements, describeQ } from './profile.js';
+import { ProfilePanel, ReportButton, sendReportNow } from './Perfil.jsx';
 import Game2048 from './Game2048.jsx';
 import MemoriaGame from './Memoria.jsx';
 import AhorcadoGame from './Ahorcado.jsx';
@@ -131,7 +133,7 @@ function poolFilter(gid, st) {
   const tp = st.topicOnly?.[gid]; if (tp) { const only = all.filter(r => topicKey(r.topic) === topicKey(tp)); if (only.length) all = only; }
   const hid = st.hidden?.[gid]; if (hid?.length) all = all.filter(r => !hid.includes(r.id));
   if (st.review?.[gid]) { const mm = st.missed?.[gid] || []; const only = all.filter(r => mm.includes(r.id)); if (only.length) all = only; }
-  if (gid === 'g7' || gid === 'g8' || gid === 'g10') all = all.filter(c => c.ai || inRegion(c, st.mapRegion || 'Mundo'));
+  if (gid === 'g7' || gid === 'g8' || gid === 'g10' || gid === 'g22') all = all.filter(c => c.ai || inRegion(c, st.mapRegion || 'Mundo'));
   if (gid === 'g4') {
     if (st.triviaCat && st.triviaCat !== 'Mixto') all = all.filter(r => r.cat === st.triviaCat);
     if (st.triviaDiff && st.triviaDiff !== 'Todas') all = all.filter(r => r.d === st.triviaDiff);
@@ -146,6 +148,7 @@ const RULES = {
   g7: ['Te digo un país y tú lo tocas en el mapa. Haz zoom con los dedos o la rueda.', 'Acertar el país da 150 pts (+50 por rapidez). Si fallas, sumas hasta 100 según lo cerca que hayas tocado.'],
   g8: ['Una bandera y cuatro países del mismo continente. ¿De quién es?', '100 pts por acierto y hasta 50 más si respondes rápido.'],
   g10: ['Te digo un país y eliges su capital entre cuatro opciones.', '100 pts por acierto y hasta 50 más si respondes rápido.'],
+  g22: ['Solo ves el contorno de un país. ¿Cuál es? Cuatro opciones del mismo continente.', '100 pts por acierto y hasta 50 más si respondes rápido.'],
   g11: ['Dos elementos del mismo tema (montañas, países, animales, planetas…). Toca el que tenga el valor mayor.', '100 pts por acierto y hasta 50 más si respondes rápido.'],
 };
 function GameHero({ gid, compact }) {
@@ -195,7 +198,7 @@ function GameShell({ gid, st, set, onExit, claude }) {
   const { toast } = useUI();
   const pool = poolFilter(gid, st);
   const unseen = pool.filter(r => !(st.seen[gid] || []).includes(r.id)).length;
-  const QG = ['g1', 'g2', 'g3', 'g4', 'g8', 'g10', 'g11'].includes(gid);
+  const QG = ['g1', 'g2', 'g3', 'g4', 'g8', 'g10', 'g11', 'g22'].includes(gid);
   const tlRaw = QG ? st.tl?.[gid] : undefined;
   const timed = tlRaw !== undefined ? tlRaw > 0 : !!st.timed[gid];
   const [daily, setDaily] = useState(false);
@@ -209,7 +212,7 @@ function GameShell({ gid, st, set, onExit, claude }) {
     if (phase !== 'done') return;
     const t = new Date().toLocaleDateString('sv-SE'); const y = new Date(Date.now() - 864e5).toLocaleDateString('sv-SE');
     set(s => { const last = s.streak?.last; let n = s.streak?.n || 0; if (last !== t) n = last === y ? n + 1 : 1;
-      return { ...s, streak: { last: t, n, best: Math.max(n, s.streak?.best || 0) }, ...(daily ? { dailyDone: { ...(s.dailyDone || {}), [gid]: t } } : {}) }; });
+      return { ...recordEnd(s, gid, { perfect: !multi && roundLen > 0 && (hits[player?.id] || 0) >= roundLen }), streak: { last: t, n, best: Math.max(n, s.streak?.best || 0) }, ...(daily ? { dailyDone: { ...(s.dailyDone || {}), [gid]: t } } : {}) }; });
   }, [phase]);
   const [team, setTeamIds] = useState([]); const [turn, setTurn] = useState(0);
   const [q, setQ] = useState(null); const [n, setN] = useState(0);
@@ -267,6 +270,7 @@ function GameShell({ gid, st, set, onExit, claude }) {
   const startDaily = () => { if (!T.ok) { toast('Elige al menos dos jugadores, o juega solo.'); return; } T.remember(); begin(T.ids, true); };
   const onResult = (ok, pts) => {
     setAnswered(true);
+    set(s => recordQ(s, gid, ok));
     if (q && gid !== 'g11') set(s => { const m = new Set(s.missed?.[gid] || []); if (ok) m.delete(q.id); else m.add(q.id); return { ...s, missed: { ...(s.missed || {}), [gid]: [...m] } }; });
     setScores(s => ({ ...s, [player.id]: Math.max(0, (s[player.id] || 0) + pts) }));
     if (ok) setHits(h => ({ ...h, [player.id]: (h[player.id] || 0) + 1 }));
@@ -285,7 +289,7 @@ function GameShell({ gid, st, set, onExit, claude }) {
         {[[pool.length, 'en total'], [unseen, 'sin jugar'], [roundLen, T.mode === 'grupo' ? 'por jugador' : 'por partida']].map(([v, l]) => <div key={l} className="p-3 rounded-2xl bg-stone-100 dark:bg-white/5"><div className="font-display text-3xl font-extrabold tabular-nums">{v}</div><div className="text-xs text-stone-600 dark:text-slate-400">{l}</div></div>)}
       </div>
       <p className="text-sm text-stone-600 dark:text-slate-300 flex gap-2"><Target className="w-4 h-4 mt-0.5 shrink-0" />{RULES[gid][1]}</p>
-      {['g1', 'g2', 'g3', 'g4', 'g8', 'g10'].includes(gid) && <div className="grid sm:grid-cols-2 gap-2">
+      {['g1', 'g2', 'g3', 'g4', 'g8', 'g10', 'g22'].includes(gid) && <div className="grid sm:grid-cols-2 gap-2">
         <button type="button" onClick={startDaily} className="h-14 px-4 rounded-2xl border border-amber-400/60 bg-amber-400/10 text-left font-semibold flex items-center gap-3 hover:bg-amber-400/20 active:scale-[.98] transition"><Sparkles className="w-5 h-5 text-amber-500 shrink-0" /><span className="leading-tight">Reto del día<span className="block text-xs font-normal opacity-70">{st.dailyDone?.[gid] === today() ? '¡Hecho hoy! Puedes repetirlo' : '5 rondas, las mismas para todos'}</span></span></button>
         {(st.missed?.[gid] || []).length > 0 && <button type="button" onClick={() => set(x => ({ ...x, review: { ...(x.review || {}), [gid]: !x.review?.[gid] } }))} className={`h-14 px-4 rounded-2xl border text-left font-semibold flex items-center gap-3 active:scale-[.98] transition ${st.review?.[gid] ? 'border-violet-500 bg-violet-500/15' : 'border-stone-300 dark:border-white/15 hover:bg-stone-100 dark:hover:bg-white/5'}`}><RotateCcw className="w-5 h-5 text-violet-500 shrink-0" /><span className="leading-tight">{st.review?.[gid] ? 'Repasando fallos' : 'Repasar fallos'}<span className="block text-xs font-normal opacity-70">{(st.missed[gid] || []).length} para repasar · {st.review?.[gid] ? 'toca para volver a todas' : 'toca para activar'}</span></span></button>}
       </div>}
@@ -298,7 +302,7 @@ function GameShell({ gid, st, set, onExit, claude }) {
         {st.dosHard && <p className="text-xs text-stone-600 dark:text-slate-400 mt-2">No verás el nombre, la bandera ni el continente. Tendrás que deducir el país a partir de las tres afirmaciones.</p>}</div>}
       {gid === 'g8' && <div><div className="text-xs font-bold uppercase tracking-[0.16em] opacity-60 mb-2">Dificultad</div>
         <div className="flex flex-wrap gap-2">{[[false, 'Normal'], [true, 'Difícil · banderas parecidas']].map(([v, l]) => <button type="button" key={l} onClick={() => set(s => ({ ...s, flagHard: v }))} className={`min-h-11 px-4 rounded-xl text-sm font-semibold border transition ${!!st.flagHard === v ? 'bg-slate-900 border-slate-900 text-white dark:bg-white dark:text-slate-900' : 'border-stone-300 dark:border-white/15'}`}>{l}</button>)}</div></div>}
-      {(gid === 'g7' || gid === 'g8' || gid === 'g10') && <div><div className="text-xs font-bold uppercase tracking-[0.16em] opacity-60 mb-2">Región</div>
+      {(gid === 'g7' || gid === 'g8' || gid === 'g10' || gid === 'g22') && <div><div className="text-xs font-bold uppercase tracking-[0.16em] opacity-60 mb-2">Región</div>
         <div className="flex flex-wrap gap-2">{Object.keys(MAP_REGIONS).map(c => <button type="button" key={c} onClick={() => set(s => ({ ...s, mapRegion: c }))} className={`h-11 px-4 rounded-xl text-sm font-semibold border transition ${(st.mapRegion || 'Mundo') === c ? 'bg-sky-600 border-sky-600 text-white' : 'border-stone-300 dark:border-white/15 hover:border-sky-400'}`}>{c === 'Mundo' ? '🌍 Todo el mundo' : c}</button>)}</div></div>}
       <WhoPlays st={st} set={set} {...T} />
       <div className="space-y-4 p-4 rounded-2xl bg-stone-100 dark:bg-white/5">
@@ -315,7 +319,7 @@ function GameShell({ gid, st, set, onExit, claude }) {
       <button type="button" onClick={start} className={`w-full h-16 rounded-2xl bg-gradient-to-r ${P.bg} text-white font-display font-extrabold text-xl flex items-center justify-center gap-2 shadow-xl ${P.glow} hover:brightness-110 active:scale-[.98] transition`}><Play className="w-6 h-6 fill-current" />¡A jugar!</button>
       {st.topicOnly?.[gid] && <div className="flex items-center gap-2 p-3 rounded-2xl bg-violet-500/10 text-violet-800 dark:text-violet-200 text-sm font-semibold"><Sparkles className="w-4 h-4 shrink-0" /><span className="flex-1 min-w-0">Jugando solo con el tema «{st.topicOnly[gid]}»</span>
         <button type="button" onClick={() => set(s => { const o = { ...(s.topicOnly || {}) }; delete o[gid]; return { ...s, topicOnly: o }; })} className="h-9 px-3 rounded-xl bg-white/70 dark:bg-white/10 font-bold shrink-0">Volver a todos</button></div>}
-      {!['g7', 'g10', 'g11'].includes(gid) && <AIPanel gid={gid} st={st} set={set} claude={claude} />}
+      {!['g7', 'g10', 'g11', 'g22'].includes(gid) && <AIPanel gid={gid} st={st} set={set} claude={claude} />}
     </div></div>;
 
   if (phase === 'done') {
@@ -348,9 +352,11 @@ function GameShell({ gid, st, set, onExit, claude }) {
       {gid === 'g7' && <RoundG7 {...props} region={st.mapRegion || 'Mundo'} />}
       {gid === 'g8' && (q.ai ? <RoundG4 {...props} /> : <RoundG8 {...props} hard={!!st.flagHard} />)}
       {gid === 'g10' && <RoundG10 {...props} />}
+      {gid === 'g22' && <RoundG22 {...props} />}
       {gid === 'g11' && <RoundG11 {...props} pool={BASE.g11} />}
     </>}
     {answered && !handoff && q && ['g1', 'g2', 'g3', 'g4'].includes(gid) && <button type="button" onClick={() => { set(x => ({ ...x, hidden: { ...(x.hidden || {}), [gid]: [...(x.hidden?.[gid] || []), q.id] } })); toast('Pregunta ocultada. Puedes recuperarlas en Ajustes.'); }} className="mt-3 mx-auto flex min-h-11 px-4 items-center rounded-xl text-sm font-semibold text-stone-700 dark:text-slate-300 underline decoration-dotted underline-offset-4 hover:text-rose-700">No mostrar más esta pregunta</button>}
+    {answered && !handoff && q && (['g1', 'g2', 'g3', 'g4', 'g11'].includes(gid) || q.ai) && (() => { const d = describeQ(gid, q); return <ReportButton st={st} gid={gid} id={q.id} q={d.q} a={d.a} onReport={why => sendReportNow(set, toast, { g: gid, id: q.id, q: d.q, a: d.a, why })} />; })()}
   </div>;
 }
 
@@ -385,7 +391,11 @@ function Shell() {
   const [modal, setModal] = useState(null);
   const [query, setQuery] = useState('');
   const claude = useClaude();
+  const { toast: shellToast } = useUI();
   useEffect(() => setBuzz(st.vibrate), [st.vibrate]);
+  useEffect(() => { const h = () => setModal('profile'); window.addEventListener('sbl:profile', h); return () => window.removeEventListener('sbl:profile', h); }, []);
+  // logros: se comprueban cada vez que cambia el progreso y se avisa de los nuevos
+  useEffect(() => { const n = newAchievements(st); if (!n.length) return; const d = new Date().toLocaleDateString('sv-SE'); set(s => ({ ...s, ach: { ...(s.ach || {}), ...Object.fromEntries(n.map(x => [x.id, d])) } })); n.forEach((x, i) => setTimeout(() => shellToast(`${x.ico} Logro: ${x.t}`, 'ok'), i * 1800)); }, [st.stats, st.elo, st.reports, st.opens, st.streak, st.dailyDone]);
   useEffect(() => save(st), [st]);
   const [sysDark, setSysDark] = useState(() => window.matchMedia?.('(prefers-color-scheme: dark)').matches);
   useEffect(() => { const m = window.matchMedia?.('(prefers-color-scheme: dark)'); if (!m) return; const h = e => setSysDark(e.matches); m.addEventListener?.('change', h); return () => m.removeEventListener?.('change', h); }, []);
@@ -417,6 +427,7 @@ function Shell() {
           <button type="button" onClick={() => go('online')} className="h-11 px-3.5 sm:px-4 rounded-xl bg-[#10B981] hover:bg-[#34D399] text-[#04231a] font-bold text-sm inline-flex items-center gap-2 shadow-lg shadow-emerald-500/20 transition active:scale-95 whitespace-nowrap"><Gamepad2 className="w-[18px] h-[18px]" /><span className="hidden min-[420px]:inline">Jugar online</span><span className="min-[420px]:hidden">Online</span></button>
           <button type="button" onClick={() => set(s => ({ ...s, sound: !s.sound }))} className="hidden sm:grid h-11 w-11 place-items-center rounded-xl hover:bg-black/5 dark:hover:bg-white/10 transition" aria-label={st.sound ? 'Silenciar' : 'Activar sonido'} title={st.sound ? 'Silenciar' : 'Activar sonido'}>{st.sound ? <Volume2 className="w-5 h-5" /> : <VolumeX className="w-5 h-5" />}</button>
           <button type="button" onClick={() => set(s => ({ ...s, theme: dark ? 'light' : 'dark' }))} className="hidden sm:grid h-11 w-11 place-items-center rounded-xl hover:bg-black/5 dark:hover:bg-white/10 transition" aria-label="Cambiar tema" title="Cambiar tema">{dark ? <Sun className="w-5 h-5" /> : <Moon className="w-5 h-5" />}</button>
+          <button type="button" onClick={() => setModal('profile')} className="hidden sm:grid h-11 w-11 place-items-center rounded-xl hover:bg-black/5 dark:hover:bg-white/10 transition" aria-label="Mi perfil: logros y estadísticas" title="Mi perfil"><Trophy className="w-5 h-5" /></button>
           <button type="button" onClick={() => setModal('settings')} className="relative h-11 w-11 grid place-items-center rounded-full border border-stone-300 dark:border-[#252A40] bg-white dark:bg-[#141724] hover:bg-stone-100 dark:hover:bg-[#1A1F33] transition" aria-label="Perfil y ajustes" title="Perfil y ajustes"><User className="w-5 h-5" />{claude && <span className="absolute top-1 right-1 w-2.5 h-2.5 rounded-full bg-violet-500 ring-2 ring-white dark:ring-[#0B0D14]" />}</button>
         </div>
       </div>
@@ -426,7 +437,7 @@ function Shell() {
     </header>
     <main className={`relative mx-auto px-4 pt-6 sm:pt-8 pb-14 ${view === 'home' ? 'max-w-7xl' : 'max-w-6xl'}`}>
       {view === 'home' && <Dashboard st={st} open={go} q={query} />}
-      {['g1', 'g2', 'g3', 'g4', 'g7', 'g8', 'g10', 'g11'].includes(view) && <GameShell key={view} gid={view} st={st} set={set} onExit={() => go('home')} claude={claude} />}
+      {['g1', 'g2', 'g3', 'g4', 'g7', 'g8', 'g10', 'g11', 'g22'].includes(view) && <GameShell key={view} gid={view} st={st} set={set} onExit={() => go('home')} claude={claude} />}
       {view === 'g5' && <WordleGame st={st} set={set} onExit={() => go('home')} claude={claude} />}
       {view === 'g12' && <CalculoGame st={st} set={set} onExit={() => go('home')} />}
       {view === 'g13' && <Game2048 st={st} set={set} onExit={() => go('home')} />}
@@ -444,6 +455,7 @@ function Shell() {
     </main>
     {!inGame && <footer className="relative max-w-6xl mx-auto px-4 pb-10 text-xs text-stone-600 dark:text-slate-400 flex flex-wrap gap-x-4 gap-y-1 justify-between">
       <span>Sabelotodos · las puntuaciones solo duran lo que dura la partida.</span><span>Contenido revisado a mano; si ves un error, avisa.</span></footer>}
+    <Modal open={modal === 'profile'} wide onClose={() => setModal(null)} title="Mi perfil" icon={<span className="h-9 w-9 grid place-items-center rounded-xl bg-amber-500/10 text-amber-600"><Trophy className="w-5 h-5" /></span>}><ProfilePanel st={st} set={set} /></Modal>
     <Modal open={modal === 'settings'} onClose={() => setModal(null)} title="Ajustes" icon={<span className="h-9 w-9 grid place-items-center rounded-xl bg-violet-500/10 text-violet-600"><Settings2 className="w-5 h-5" /></span>}><SettingsPanel st={st} set={set} claude={claude} /></Modal>
   </div>;
 }

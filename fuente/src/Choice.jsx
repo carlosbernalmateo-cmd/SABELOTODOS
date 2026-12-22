@@ -4,6 +4,7 @@ import { shuffle, sfx, fmt, buzz } from './core.js';
 import { Flag, Burst, Kbd } from './ui.jsx';
 import { useClock, NextButton, DeepDive, AiTag } from './shared.jsx';
 import { COUNTRIES as ALL_C } from './world.js';
+import { silhouette } from './siluetas.js';
 
 const TIMEOUT = 'timeout';
 const SPEED_WINDOW = 12;
@@ -231,6 +232,45 @@ export function RoundG8({ tlim, r, timed, sound, hard, onResult, onNext, nextLab
         </button>; })}</div>
       {done && <div className="relative"><Result r={{ ...r, x: `${r.es} · capital: ${r.cap}. Continente: ${r.reg.join(' / ')}.` }} gain={c.gain} onNext={onNext} nextLabel={nextLabel} claude={claude} dark btn="bg-amber-300 text-amber-950 hover:bg-amber-200"
         deep={`En español de España y en 4-5 frases, explica el significado de los colores y símbolos de la bandera de ${r.es} y cuándo se adoptó. Si algún dato es discutido, dilo. Sin markdown.`} /></div>}
+    </div>
+  </div>;
+}
+
+/* ---------- Formas de países ---------- */
+export function Silhouette({ iso, className = '', reveal }) {
+  const d = useMemo(() => silhouette(iso), [iso]);
+  return <svg viewBox="0 0 200 200" className={className} role="img" aria-label={reveal ? 'Silueta del país' : 'Silueta de un país'}>
+    {d ? <path d={d} fill={reveal ? '#34d399' : '#ecfdf5'} stroke="#064e3b" strokeWidth="0.8" strokeLinejoin="round" /> : <text x="100" y="110" textAnchor="middle" fontSize="60" fill="#ecfdf5">?</text>}
+  </svg>;
+}
+export function RoundG22({ tlim, r, timed, sound, onResult, onNext, nextLabel, claude }) {
+  const opts = useMemo(() => {
+    const same = shuffle(ALL_C.filter(c => c.c !== r.c && c.reg[0] === r.reg[0]));
+    const other = shuffle(ALL_C.filter(c => c.c !== r.c && c.reg[0] !== r.reg[0]));
+    const picks = same.slice(0, 3); while (picks.length < 3) picks.push(other[picks.length]);
+    return [r, ...picks].map(c => ({ c: c.c, es: c.es }));
+  }, [r.id]);
+  const limit = tlim !== undefined ? tlim : timed ? 20 : 0;
+  const c = useChoice({ r, n: 4, correct: 0, limit, timed, sound, onResult });
+  const done = c.answer !== null; const frac = limit ? Math.max(0, 1 - c.elapsed / limit) : 0;
+  return <div className={`relative ${c.shake ? 'animate-shake' : ''}`}>
+    <Burst k={c.burst} />
+    <div className="relative overflow-clip rounded-[28px] bg-gradient-to-br from-teal-600 via-emerald-800 to-slate-900 text-white shadow-2xl p-5 sm:p-8">
+      <div className="relative text-center text-[11px] font-bold uppercase tracking-[0.3em] text-emerald-100/80">Formas de países · ¿Qué país es?</div>
+      <div className="relative mx-auto mt-4 w-[min(78%,300px)] aspect-square rounded-3xl bg-black/20 ring-1 ring-white/15 p-2"><Silhouette iso={r.c} reveal={done} className="w-full h-full drop-shadow-lg" /></div>
+      {limit > 0 ? <div className="relative mt-6 mb-4"><TimeBar frac={done ? 0 : frac} danger={frac < .25} className="bg-emerald-300" /></div> : <div className="mt-6 mb-4" />}
+      <div className="relative grid grid-cols-1 sm:grid-cols-2 gap-2.5">{c.order.map((i, k) => {
+        const o = opts[i]; const picked = c.answer === i, ok = i === 0;
+        return <button type="button" key={i} disabled={done} onClick={() => c.choose(i)}
+          className={`flex items-center gap-3 min-h-[60px] px-4 py-3 rounded-2xl border-2 text-left font-bold transition duration-150
+          ${!done ? 'border-emerald-200/20 bg-white/5 hover:bg-emerald-200/10 hover:border-emerald-300/60 active:scale-[.98]' : ok ? 'border-emerald-400 bg-emerald-500/20' : picked ? 'border-rose-400 bg-rose-500/20' : 'border-transparent bg-white/5 opacity-40'}`}>
+          <span className="h-8 w-8 shrink-0 grid place-items-center rounded-lg bg-emerald-200/15 text-emerald-100 text-sm font-black">{'ABCD'[k]}</span>
+          <span className="flex-1 text-[17px] leading-tight">{o.es}</span>
+          {done && <Flag iso={o.c} className="h-6 rounded-sm" />}
+          {done && ok && <Check className="w-6 h-6 text-emerald-300 animate-pop" />}{done && picked && !ok && <X className="w-6 h-6 text-rose-300 animate-pop" />}
+        </button>; })}</div>
+      {done && <div className="relative"><Result r={{ ...r, x: `${r.es} · capital: ${r.cap}. Región: ${r.reg.join(' / ')}.` }} gain={c.gain} onNext={onNext} nextLabel={nextLabel} claude={claude} dark btn="bg-emerald-300 text-emerald-950 hover:bg-emerald-200"
+        deep={`En español de España y en 4-5 frases, describe la forma de ${r.es} en el mapa (con qué países y mares limita) y da un truco para reconocer su silueta. Si algún dato es discutido, dilo. Sin markdown.`} /></div>}
     </div>
   </div>;
 }

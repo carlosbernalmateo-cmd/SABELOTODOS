@@ -53,11 +53,11 @@ const rules = { rules: {
         gs: {
           '.validate': `newData.hasChildren(['e', 'g', 'n', 'tl', 'ph', 'r']) && ${HOST} === $pid`,
           e: NUM, rs: { '.validate': 'newData.isNumber() && newData.val() <= now + 10000' },
-          g: ONEOF(['g4', 'g3', 'g8', 'g1', 'g2']), n: ONEOF([5, 10, 15]), tl: ONEOF([0, 10, 15, 20, 30]), ph: ONEOF(['lobby', 'q', 'rev', 'end']),
+          g: ONEOF(['g4', 'g3', 'g8', 'g1', 'g2', 'g22']), n: ONEOF([5, 10, 15]), tl: ONEOF([0, 10, 15, 20, 30]), ph: ONEOF(['lobby', 'q', 'rev', 'end']),
           r: { '.validate': INT('newData', 0, 14) },
           q: {
             '.validate': "newData.hasChildren(['p'])",
-            id: STR(40), g: ONEOF(['g4', 'g3', 'g8', 'g1', 'g2']), p: STR(420), f: ISO, big: BOOL, cat: STR(30), ai: BOOL, a: { '.validate': INT('newData', 0, 3) }, x: STR(520), num: BOOL, u: STR(12), v: { '.validate': 'newData.isNumber() && newData.val() > 0 && newData.val() <= 1e15' },
+            id: STR(40), g: ONEOF(['g4', 'g3', 'g8', 'g1', 'g2', 'g22']), p: STR(420), f: ISO, big: BOOL, cat: STR(30), ai: BOOL, sil: BOOL, a: { '.validate': INT('newData', 0, 3) }, x: STR(520), num: BOOL, u: STR(12), v: { '.validate': 'newData.isNumber() && newData.val() > 0 && newData.val() <= 1e15' },
             o: { '.validate': 'newData.hasChildren()', $i: { '.validate': "$i.matches(/^[0-3]$/) && newData.hasChild('t')", t: STR(220), f: ISO, $o: NO } },
             $o: NO,
           },
@@ -83,6 +83,28 @@ const rules = { rules: {
     },
     $other: NO,
   } },
+  // 6) reportes de preguntas erróneas: cualquiera con sesión escribe el suyo (uno por pregunta); solo se leen desde la consola de Firebase
+  reports: { $gid: {
+    '.validate': "$gid.matches(/^g[0-9]{1,2}$/)",
+    $qid: {
+      '.validate': "$qid.matches(/^[A-Za-z0-9_-]{1,60}$/)",
+      $uid: {
+        '.write': `auth != null && $uid === ${ME}`,
+        '.validate': "newData.hasChildren(['w', 't'])",
+        w: ONEOF(['wrong', 'unclear', 'outdated', 'other']),
+        t: { '.validate': 'newData.isNumber() && newData.val() === now' },
+        q: STR(200), $o: NO,
+      },
+    },
+  } },
+  // 7) puntuación Elo por juego: se lee con sesión; cada uno escribe la suya y no puede moverla más de 64 puntos de golpe
+  elo: { $uid: { '.read': 'auth != null', $gid: {
+    '.validate': "$gid.matches(/^g[0-9]{1,2}$/) && newData.hasChildren(['r', 'n'])",
+    '.write': `auth != null && $uid === ${ME}`,
+    r: { '.validate': "newData.isNumber() && newData.val() % 1 === 0 && newData.val() >= 100 && newData.val() <= 4000 && ((!data.exists() && newData.val() >= 936 && newData.val() <= 1064) || (data.exists() && newData.val() - data.val() <= 64 && data.val() - newData.val() <= 64))" },
+    n: { '.validate': "newData.isNumber() && newData.val() % 1 === 0 && newData.val() >= 0 && newData.val() <= 1000000 && (!data.exists() || newData.val() <= data.val() + 1)" },
+    $o: NO,
+  } } },
 } };
 fs.writeFileSync(new URL('../database.rules.json', import.meta.url), JSON.stringify(rules, null, 2) + '\n');
 console.log('database.rules.json generado');
