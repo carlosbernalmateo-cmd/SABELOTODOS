@@ -1,10 +1,10 @@
-import React, { useState } from 'react';
-import { Flag as FlagIcon, Check, Copy, Trash2, Lock } from 'lucide-react';
+import React, { useEffect, useState } from 'react';
+import { Flag as FlagIcon, Check, Copy, Trash2, Lock, Loader2, Crown } from 'lucide-react';
 import { GAMES } from './shared.jsx';
 import { useUI } from './ui.jsx';
 import { fmt } from './core.js';
 import * as NET from './net.js';
-import { REPORT_WHY, addReport, hasReport, qKey, reportsText, ACHIEVEMENTS, totals, accuracy, emptyS, eloOf } from './profile.js';
+import { REPORT_WHY, addReport, hasReport, qKey, reportsText, ACHIEVEMENTS, totals, accuracy, emptyS, eloOf, rankRows, RANK_GAMES } from './profile.js';
 
 /* Guarda el reporte en el dispositivo, oculta la pregunta para quien la reporta y la envía al servidor si hay conexión */
 export function sendReportNow(set, toast, { g, id, q, a, why }) {
@@ -31,7 +31,38 @@ export function ReportButton({ st, gid, id, q, a, onReport, dark }) {
 const titleOf = id => GAMES.find(g => g.id === id)?.short || id;
 
 /* Perfil: resumen, % de aciertos por juego, Elo, logros y reportes */
-export function ProfilePanel({ st, set }) {
+/* Ranking global: apodo y Elo por juego, con vistas de la semana, del mes y total */
+function RankingPanel({ st }) {
+  const [gid, setGid] = useState('g4'); const [view, setView] = useState('t');
+  const [data, setData] = useState(undefined);   // undefined = cargando, null = sin Firebase, [] = vacío
+  useEffect(() => { let alive = true; setData(undefined); NET.getRanking(gid).then(d => alive && setData(d)).catch(() => alive && setData(false)); return () => { alive = false; }; }, [gid]);
+  const rows = data ? rankRows(data, view) : []; const me = NET.myPidNow();
+  const pill = (on) => `min-h-11 px-3.5 rounded-full text-sm font-semibold border transition ${on ? 'bg-slate-900 text-white border-slate-900 dark:bg-[#1E2338] dark:border-[#3B4262]' : 'bg-white dark:bg-[#141724] border-stone-300 dark:border-[#252A40]'}`;
+  return <div className="space-y-4 text-sm">
+    <div className="flex gap-2 overflow-x-auto no-scrollbar -mx-1 px-1" role="group" aria-label="Juego del ranking">{RANK_GAMES.map(id => <button type="button" key={id} aria-pressed={gid === id} onClick={() => setGid(id)} className={`${pill(gid === id)} shrink-0`}>{titleOf(id)}</button>)}</div>
+    <div className="grid grid-cols-3 gap-1 p-1 rounded-2xl bg-stone-200/70 dark:bg-white/10" role="group" aria-label="Periodo">{[['w', 'Semana'], ['m', 'Mes'], ['t', 'Total']].map(([k, l]) => <button type="button" key={k} aria-pressed={view === k} onClick={() => setView(k)} className={`min-h-11 rounded-xl font-bold ${view === k ? 'bg-white dark:bg-white/15 shadow' : 'opacity-70'}`}>{l}</button>)}</div>
+    {data === undefined ? <div className="py-8 grid place-items-center"><Loader2 className="w-6 h-6 animate-spin" /></div>
+      : data === null ? <p className="p-3 rounded-2xl bg-amber-500/10 text-amber-900 dark:text-amber-200">El ranking necesita el servidor online (Firebase), que aquí no está disponible.</p>
+      : data === false ? <p className="p-3 rounded-2xl bg-rose-500/10 text-rose-700 dark:text-rose-300">No se pudo cargar el ranking. Comprueba la conexión e inténtalo de nuevo.</p>
+      : rows.length === 0 ? <p className="p-3 rounded-2xl bg-stone-100 dark:bg-white/5 text-stone-600 dark:text-slate-400">{view === 't' ? 'Todavía nadie ha jugado online a este juego.' : `Nadie ha sumado puntos ${view === 'w' ? 'esta semana' : 'este mes'}. Juega una partida online con amigos.`}</p>
+      : <ol className="space-y-1.5">{rows.slice(0, 30).map((e, i) => <li key={e.pid} className={`flex items-center gap-3 px-3 min-h-12 rounded-2xl ${e.pid === me ? 'bg-emerald-500/15 ring-1 ring-emerald-500/40' : 'bg-stone-100 dark:bg-white/5'}`}>
+        <span className="w-6 text-center font-black tabular-nums">{i === 0 ? <Crown className="w-5 h-5 text-amber-500 mx-auto" /> : i + 1}</span>
+        <span className="flex-1 min-w-0 truncate font-bold">{e.nm}{e.pid === me ? ' (tú)' : ''}</span>
+        <span className="text-xs text-stone-600 dark:text-slate-400 tabular-nums">{e.n} {e.n === 1 ? 'partida' : 'partidas'}</span>
+        <span className="font-display text-lg font-extrabold tabular-nums w-16 text-right">{view === 't' ? e.score : (e.score > 0 ? '+' : '') + e.score}</span></li>)}</ol>}
+    <p className="text-xs text-stone-600 dark:text-slate-400">Semana y mes: puntos de Elo ganados o perdidos en ese periodo. Total: Elo actual (empieza en 1000). Tu apodo es el de tu perfil online y lo ve cualquiera que juegue.</p>
+  </div>;
+}
+
+export function ProfilePanel({ st, set, tab: tab0 = 'perfil' }) {
+  const [tab, setTab] = useState(tab0);
+  useEffect(() => setTab(tab0), [tab0]);
+  return <div className="space-y-4">
+    <div className="grid grid-cols-2 gap-1 p-1 rounded-2xl bg-stone-200/70 dark:bg-white/10" role="tablist">{[['perfil', 'Mi perfil'], ['rank', 'Ranking']].map(([k, l]) => <button type="button" role="tab" aria-selected={tab === k} key={k} onClick={() => setTab(k)} className={`min-h-11 rounded-xl font-bold text-sm ${tab === k ? 'bg-white dark:bg-white/15 shadow' : 'opacity-70'}`}>{l}</button>)}</div>
+    {tab === 'rank' ? <RankingPanel st={st} /> : <ProfileBody st={st} set={set} />}
+  </div>;
+}
+function ProfileBody({ st, set }) {
   const { toast, confirm } = useUI();
   const T = totals(st); const acc = T.q ? Math.round(100 * T.c / T.q) : null;
   const rows = GAMES.map(g => ({ g, s: { ...emptyS(), ...(st.stats?.[g.id] || {}) }, e: st.elo?.[g.id] })).filter(r => r.s.q > 0 || r.s.og > 0 || r.e);

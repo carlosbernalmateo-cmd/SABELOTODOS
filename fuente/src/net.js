@@ -99,6 +99,21 @@ export async function putElo(gid, e) {
   return true;
 }
 
+/** Publica mi fila del ranking de un juego: {nm, r, n, wk, wp, mo, mp}. */
+export async function putRank(gid, e) {
+  if (backend() !== 'firebase') return false;
+  const { f, pid } = await signIn();
+  await withTimeout(f.D.set(f.D.ref(f.db, `ranking/${kid(gid)}/${pid}`), { nm: String(e.nm || 'Jugador').replace(/[<>]/g, '').slice(0, 16) || 'Jugador', r: e.r, n: e.n, wk: e.wk, wp: e.wp, mo: e.mo, mp: e.mp }), 10000, 'offline');
+  return true;
+}
+/** Ranking de un juego: [{pid, nm, r, n, wk, wp, mo, mp}] (vacío si no hay Firebase). */
+export async function getRanking(gid) {
+  if (backend() !== 'firebase') return null;
+  const { f } = await signIn();
+  const s = await withTimeout(f.D.get(f.D.ref(f.db, `ranking/${kid(gid)}`)), 10000, 'offline');
+  return Object.entries(s.val() || {}).filter(([, v]) => v && typeof v.r === 'number').map(([pid, v]) => ({ pid, nm: String(v.nm || 'Jugador').slice(0, 16), r: v.r, n: v.n || 0, wk: v.wk, wp: v.wp || 0, mo: v.mo, mp: v.mp || 0 }));
+}
+
 /** Entra en una sala existente. */
 export async function join(code, profile) {
   const kind = backend();

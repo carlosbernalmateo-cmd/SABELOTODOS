@@ -162,3 +162,20 @@ test('formas de países (g22) se puede jugar online: el juego y la silueta pasan
   const gs = gsOf({ g: 'g22', q: { id: 'g22-IT', g: 'g22', p: '¿Qué país tiene esta silueta?', f: 'IT', big: true, sil: true, o: [{ t: 'Italia' }, { t: 'Chile' }, { t: 'Japón' }, { t: 'Perú' }], cat: 'Europa', ai: false } });
   assert.ok(w.w(A, `/rooms/ABCD/players/${A.uid}/gs`, gs));
 });
+
+/* ---- ranking global ---- */
+test('ranking: cada uno publica su fila; todos con sesión la leen; el periodo no salta más de 64', () => {
+  const row = (o = {}) => ({ nm: 'Ana', r: 1016, n: 1, wk: '2026-W52', wp: 16, mo: '2026-12', mp: 16, ...o });
+  const w = new World().at(0);
+  assert.ok(w.w(A, `/ranking/g4/${A.uid}`, row()));
+  assert.equal(w.w(B, `/ranking/g4/${A.uid}`, row()), false, 'no se escribe la fila de otro');
+  assert.ok(w.r(B, '/ranking/g4'), 'cualquiera con sesión lee la tabla del juego');
+  assert.equal(new World().at(0).r(null, '/ranking/g4'), false, 'sin sesión no se lee');
+  assert.ok(w.w(A, `/ranking/g4/${A.uid}`, row({ r: 1040, n: 2, wp: 40, mp: 40 })));
+  assert.equal(w.w(A, `/ranking/g4/${A.uid}`, row({ r: 1050, n: 3, wp: 400, mp: 400 })), false, 'puntos de la semana inflados');
+  assert.ok(w.w(A, `/ranking/g4/${A.uid}`, row({ r: 1060, n: 3, wk: '2026-W53', wp: 20, mp: 60 })), 'semana nueva: vuelve a empezar');
+  assert.equal(w.w(A, `/ranking/g4/${A.uid}`, row({ r: 1060, n: 3, wk: '2026-W54', wp: 20 })), false, 'semana mal formada');
+  assert.equal(w.w(A, `/ranking/g4/${A.uid}`, row({ nm: '<b>x</b>' })), false, 'apodo con etiquetas');
+  assert.equal(w.w(A, `/ranking/g4/${A.uid}`, row({ nm: 'x'.repeat(17) })), false, 'apodo largo');
+  assert.equal(new World().at(0).w(A, `/ranking/g4/${A.uid}`, row({ r: 1500 })), false, 'el primer Elo debe estar cerca de 1000');
+});

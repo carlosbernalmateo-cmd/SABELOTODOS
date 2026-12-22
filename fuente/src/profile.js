@@ -25,6 +25,27 @@ export function eloUpdate(me, others) {
   const r = Math.min(ELO_MAX, Math.max(ELO_MIN, Math.round(me.r + eloK(me.n) * d / others.length)));
   return { r, n: me.n + 1 };
 }
+/* semanas ISO (lunes a domingo) y meses, para el ranking semanal y mensual */
+export function weekKey(d = new Date()) {
+  const t = new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate())); const day = t.getUTCDay() || 7;
+  t.setUTCDate(t.getUTCDate() + 4 - day);
+  const y0 = new Date(Date.UTC(t.getUTCFullYear(), 0, 1));
+  return `${t.getUTCFullYear()}-W${String(Math.ceil(((t - y0) / 864e5 + 1) / 7)).padStart(2, '0')}`;
+}
+export const monthKey = (d = new Date()) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
+/* Elo nuevo + puntos ganados esta semana y este mes (si cambió el periodo, se empieza de cero) */
+export function withPeriods(prev, nu, d, now = new Date()) {
+  const wk = weekKey(now), mo = monthKey(now);
+  return { ...nu, wk, wp: (prev?.wk === wk ? prev.wp || 0 : 0) + d, mo, mp: (prev?.mo === mo ? prev.mp || 0 : 0) + d };
+}
+/* filas del ranking: view = 'w' (semana) | 'm' (mes) | 't' (total) */
+export function rankRows(list, view, now = new Date()) {
+  const wk = weekKey(now), mo = monthKey(now);
+  return list.filter(e => view === 't' ? e.n > 0 : view === 'w' ? e.wk === wk : e.mo === mo)
+    .map(e => ({ ...e, score: view === 't' ? e.r : view === 'w' ? e.wp : e.mp }))
+    .sort((a, b) => b.score - a.score || b.r - a.r || (a.nm < b.nm ? -1 : 1));
+}
+export const RANK_GAMES = ['g4', 'g3', 'g8', 'g22', 'g1', 'g2'];
 export const eloOf = (st, gid) => (st.elo || {})[gid] || { r: ELO_START, n: 0 };
 
 /* ---------- logros ---------- */

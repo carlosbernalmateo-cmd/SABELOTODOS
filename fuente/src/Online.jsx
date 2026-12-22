@@ -6,7 +6,7 @@ import { CATS } from './data4.js';
 import { POSTER } from './art.jsx';
 import { COUNTRIES } from './world.js';
 import { Flag, Burst, useUI } from './ui.jsx';
-import { recordQ, recordEnd, eloUpdate, eloOf } from './profile.js';
+import { recordQ, recordEnd, eloUpdate, eloOf, withPeriods } from './profile.js';
 import { ReportButton, sendReportNow } from './Perfil.jsx';
 import { Silhouette } from './Choice.jsx';
 import { sfx, shuffle, buzz, estimateScore, timesOff, fmt, topicKey, markSeen, freshCandidates } from './core.js';
@@ -259,6 +259,7 @@ function Entry({ st, set, onExit, onCreate, onJoin, onTurns }) {
       </div>
     </div>
     {!ok && <p className="text-sm text-center opacity-60">Escribe tu nombre para crear o unirte a una sala.</p>}
+    <button type="button" onClick={() => window.dispatchEvent(new CustomEvent('sbl:profile', { detail: { tab: 'rank' } }))} className="w-full min-h-12 rounded-2xl glass font-bold flex items-center justify-center gap-2"><Crown className="w-5 h-5 text-amber-500" />Ver el ranking</button>
     <p className="text-xs opacity-60 leading-relaxed text-center">¿Estáis todos en el mismo móvil? <button type="button" onClick={onTurns} className="underline font-semibold">Usa el modo por turnos</button>.</p>
   </div>;
 }
@@ -390,8 +391,10 @@ function Room({ st, set, claude, code, pid, R, players, me, hostP, amHost, gs: r
       const base = el[pid] || eloOf(stRef.current, g);
       const nu = eloUpdate({ r: base.r, n: base.n, score: mine }, others.map(k => ({ r: el[k]?.r ?? 1000, score: sc[k] })));
       if (!nu) return;
-      set(s => ({ ...s, elo: { ...(s.elo || {}), [g]: nu } })); setEloRes({ r: nu.r, d: nu.r - base.r, n: nu.n });
+      const d = nu.r - base.r; const full = withPeriods(stRef.current.elo?.[g], nu, d);   // puntos de esta semana y este mes
+      set(s => ({ ...s, elo: { ...(s.elo || {}), [g]: full } })); setEloRes({ r: nu.r, d, n: nu.n });
       NET.putElo(g, nu).catch(() => { });
+      NET.putRank(g, { nm: stRef.current.me?.nm || me?.nm || 'Jugador', ...full }).catch(() => { });
     })();
   }, [endKey]);
 

@@ -389,11 +389,12 @@ function Shell() {
   const set = useCallback((f) => setSt(s => withSolo(f(s))), []);
   const [view, setView] = useState(() => { try { return /sala=[A-Za-z]{4}/.test(location.hash + location.search) ? 'online' : 'home'; } catch (e) { return 'home'; } });
   const [modal, setModal] = useState(null);
+  const [profTab, setProfTab] = useState('perfil');
   const [query, setQuery] = useState('');
   const claude = useClaude();
   const { toast: shellToast } = useUI();
   useEffect(() => setBuzz(st.vibrate), [st.vibrate]);
-  useEffect(() => { const h = () => setModal('profile'); window.addEventListener('sbl:profile', h); return () => window.removeEventListener('sbl:profile', h); }, []);
+  useEffect(() => { const h = e => { setProfTab(e?.detail?.tab || 'perfil'); setModal('profile'); }; window.addEventListener('sbl:profile', h); return () => window.removeEventListener('sbl:profile', h); }, []);
   // logros: se comprueban cada vez que cambia el progreso y se avisa de los nuevos
   useEffect(() => { const n = newAchievements(st); if (!n.length) return; const d = new Date().toLocaleDateString('sv-SE'); set(s => ({ ...s, ach: { ...(s.ach || {}), ...Object.fromEntries(n.map(x => [x.id, d])) } })); n.forEach((x, i) => setTimeout(() => shellToast(`${x.ico} Logro: ${x.t}`, 'ok'), i * 1800)); }, [st.stats, st.elo, st.reports, st.opens, st.streak, st.dailyDone]);
   useEffect(() => save(st), [st]);
@@ -427,7 +428,7 @@ function Shell() {
           <button type="button" onClick={() => go('online')} className="h-11 px-3.5 sm:px-4 rounded-xl bg-[#10B981] hover:bg-[#34D399] text-[#04231a] font-bold text-sm inline-flex items-center gap-2 shadow-lg shadow-emerald-500/20 transition active:scale-95 whitespace-nowrap"><Gamepad2 className="w-[18px] h-[18px]" /><span className="hidden min-[420px]:inline">Jugar online</span><span className="min-[420px]:hidden">Online</span></button>
           <button type="button" onClick={() => set(s => ({ ...s, sound: !s.sound }))} className="hidden sm:grid h-11 w-11 place-items-center rounded-xl hover:bg-black/5 dark:hover:bg-white/10 transition" aria-label={st.sound ? 'Silenciar' : 'Activar sonido'} title={st.sound ? 'Silenciar' : 'Activar sonido'}>{st.sound ? <Volume2 className="w-5 h-5" /> : <VolumeX className="w-5 h-5" />}</button>
           <button type="button" onClick={() => set(s => ({ ...s, theme: dark ? 'light' : 'dark' }))} className="hidden sm:grid h-11 w-11 place-items-center rounded-xl hover:bg-black/5 dark:hover:bg-white/10 transition" aria-label="Cambiar tema" title="Cambiar tema">{dark ? <Sun className="w-5 h-5" /> : <Moon className="w-5 h-5" />}</button>
-          <button type="button" onClick={() => setModal('profile')} className="hidden sm:grid h-11 w-11 place-items-center rounded-xl hover:bg-black/5 dark:hover:bg-white/10 transition" aria-label="Mi perfil: logros y estadísticas" title="Mi perfil"><Trophy className="w-5 h-5" /></button>
+          <button type="button" onClick={() => { setProfTab('perfil'); setModal('profile'); }} className="hidden sm:grid h-11 w-11 place-items-center rounded-xl hover:bg-black/5 dark:hover:bg-white/10 transition" aria-label="Mi perfil: logros y estadísticas" title="Mi perfil"><Trophy className="w-5 h-5" /></button>
           <button type="button" onClick={() => setModal('settings')} className="relative h-11 w-11 grid place-items-center rounded-full border border-stone-300 dark:border-[#252A40] bg-white dark:bg-[#141724] hover:bg-stone-100 dark:hover:bg-[#1A1F33] transition" aria-label="Perfil y ajustes" title="Perfil y ajustes"><User className="w-5 h-5" />{claude && <span className="absolute top-1 right-1 w-2.5 h-2.5 rounded-full bg-violet-500 ring-2 ring-white dark:ring-[#0B0D14]" />}</button>
         </div>
       </div>
@@ -455,7 +456,7 @@ function Shell() {
     </main>
     {!inGame && <footer className="relative max-w-6xl mx-auto px-4 pb-10 text-xs text-stone-600 dark:text-slate-400 flex flex-wrap gap-x-4 gap-y-1 justify-between">
       <span>Sabelotodos · las puntuaciones solo duran lo que dura la partida.</span><span>Contenido revisado a mano; si ves un error, avisa.</span></footer>}
-    <Modal open={modal === 'profile'} wide onClose={() => setModal(null)} title="Mi perfil" icon={<span className="h-9 w-9 grid place-items-center rounded-xl bg-amber-500/10 text-amber-600"><Trophy className="w-5 h-5" /></span>}><ProfilePanel st={st} set={set} /></Modal>
+    <Modal open={modal === 'profile'} wide onClose={() => setModal(null)} title="Perfil y ranking" icon={<span className="h-9 w-9 grid place-items-center rounded-xl bg-amber-500/10 text-amber-600"><Trophy className="w-5 h-5" /></span>}><ProfilePanel st={st} set={set} tab={profTab} /></Modal>
     <Modal open={modal === 'settings'} onClose={() => setModal(null)} title="Ajustes" icon={<span className="h-9 w-9 grid place-items-center rounded-xl bg-violet-500/10 text-violet-600"><Settings2 className="w-5 h-5" /></span>}><SettingsPanel st={st} set={set} claude={claude} /></Modal>
   </div>;
 }

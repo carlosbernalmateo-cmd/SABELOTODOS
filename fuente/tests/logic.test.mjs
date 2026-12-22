@@ -200,3 +200,26 @@ test('Siluetas: hay contorno para todos los países del juego', () => {
   assert.ok(pool.some(c => c.c === 'ES') && pool.some(c => c.c === 'IT') && !pool.some(c => c.c === 'VA'));
   assert.equal(silhouette('XX'), null);
 });
+
+/* ---- Ranking: periodos y orden ---- */
+import { weekKey, monthKey, withPeriods, rankRows } from '../src/profile.js';
+test('Ranking: semana ISO y mes', () => {
+  assert.equal(weekKey(new Date('2026-12-22T12:00:00')), '2026-W52');
+  assert.equal(weekKey(new Date('2027-01-01T12:00:00')), '2026-W53');   // el 1 de enero de 2027 aún es la semana 53 de 2026
+  assert.equal(weekKey(new Date('2026-01-01T12:00:00')), '2026-W01');
+  assert.equal(monthKey(new Date('2026-12-22T12:00:00')), '2026-12');
+});
+test('Ranking: puntos de la semana y del mes se acumulan y se reinician al cambiar de periodo', () => {
+  const d1 = new Date('2026-12-22T12:00:00'), d2 = new Date('2026-12-23T12:00:00'), d3 = new Date('2026-12-29T12:00:00');
+  let e = withPeriods(undefined, { r: 1016, n: 1 }, 16, d1);
+  assert.deepEqual([e.wp, e.mp, e.wk, e.mo], [16, 16, '2026-W52', '2026-12']);
+  e = withPeriods(e, { r: 1000, n: 2 }, -16, d2); assert.deepEqual([e.wp, e.mp], [0, 0]);
+  e = withPeriods(e, { r: 1020, n: 3 }, 20, d3); assert.deepEqual([e.wp, e.mp, e.wk], [20, 20, '2026-W53']);   // otra semana, mismo mes → mp sigue
+});
+test('Ranking: filas por vista, ordenadas', () => {
+  const now = new Date('2026-12-22T12:00:00');
+  const list = [{ nm: 'A', r: 1100, n: 5, wk: '2026-W52', wp: 10, mo: '2026-12', mp: 30 }, { nm: 'B', r: 1050, n: 3, wk: '2026-W51', wp: 90, mo: '2026-12', mp: 50 }, { nm: 'C', r: 1200, n: 9, wk: '2026-W52', wp: 40, mo: '2026-11', mp: 5 }];
+  assert.deepEqual(rankRows(list, 't', now).map(x => x.nm), ['C', 'A', 'B']);
+  assert.deepEqual(rankRows(list, 'w', now).map(x => x.nm), ['C', 'A']);
+  assert.deepEqual(rankRows(list, 'm', now).map(x => x.nm), ['B', 'A']);
+});
