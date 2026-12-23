@@ -1781,7 +1781,7 @@ export const G4F = [
 {
 "cat": "Curiosidades",
 "d": "Difícil",
-"q": "¿Quién es el máximo goleador histórico de los Mundiales masculinos?",
+"q": "¿Quién fue el máximo goleador histórico de los Mundiales masculinos hasta 2022?",
 "o": [
 "Miroslav Klose",
 "Pelé",
@@ -1789,7 +1789,7 @@ export const G4F = [
 "Gerd Müller"
 ],
 "a": 0,
-"x": "Klose marcó 16 goles en cuatro Mundiales.",
+"x": "Klose marcó 16 goles en cuatro Mundiales (2002-2014). Según Wikipedia, Mbappé lo superó en el Mundial 2026.",
 "id": "g4-f128"
 },
 {
