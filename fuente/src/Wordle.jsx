@@ -142,7 +142,7 @@ export default function WordleGame({ st, set, onExit, claude }) {
     {multi && <Scoreboard players={players} scores={scores} current={player.id} gid="g5" />}
     {handoff ? <Handoff player={player} gid="g5" onReady={() => setHandoff(false)} label={`Palabra ${wordNo} de ${total}`} /> : <>
       {!multi && <div className="flex justify-end -mt-1 mb-2"><button type="button" onClick={giveHint} disabled={!!hint || status !== 'play'} className="h-11 px-4 rounded-full glass text-xs font-bold flex items-center gap-1 disabled:opacity-40"><Lightbulb className="w-3.5 h-3.5" />Pista (−100)</button></div>}
-      <div className="relative w-full mx-auto space-y-1.5 sm:space-y-2" style={{ maxWidth: `min(350px, calc((100dvh - ${multi ? 450 : 400}px) * 0.84))` }}><Burst k={burst} big />{grid}</div>
+      <div className="relative w-full mx-auto space-y-1.5 sm:space-y-2" style={{ maxWidth: `min(350px, calc((100dvh - ${multi ? 520 : 470}px) * 0.84))` }}><Burst k={burst} big />{grid}</div>
       <div className="mt-5 space-y-2 select-none">
         {ROWS.map((r, ri) => <div key={ri} className="flex justify-center gap-1 sm:gap-1.5">
           {ri === 2 && <button type="button" onClick={() => press('enter')} className="h-[min(3.5rem,7.2dvh)] px-2 sm:px-3 rounded-lg bg-stone-300 dark:bg-white/15 font-bold text-xs sm:text-sm active:scale-95 flex items-center" aria-label="Enviar"><CornerDownLeft className="w-5 h-5 sm:hidden" /><span className="hidden sm:inline">ENVIAR</span></button>}

@@ -11,6 +11,7 @@ import { RoundG1, RoundG2, RoundG4, RoundG8, RoundG10, RoundG11, RoundG22 } from
 import { RoundG7, MAP_REGIONS, inRegion } from './Mapa.jsx';
 import MurdokuGame from './Murdoku.jsx';
 import Aprender from './Aprender.jsx';
+import { DinoTop, DinoBottom } from './DinoFrame.jsx';
 import OnlineHub from './Online.jsx';
 import { RoundG3 } from './Ojimetro.jsx';
 import WordleGame from './Wordle.jsx';
@@ -377,7 +378,7 @@ function GameShell({ gid, st, set, onExit, claude, duel, onDuelEnd }) {
   const nextLabel = last ? 'Ver resultados' : nextP ? `Turno de ${nextP.name}` : 'Siguiente';
   const props = { key: q.id + '-' + n, r: q, idx: multi ? Math.floor(n / players.length) : n, total: mode ? n + 2 : roundLen, timed, tlim: mode ? 0 : tlRaw, sound: st.sound, onResult, onNext, nextLabel, claude };
   const round = multi ? Math.floor(n / players.length) + 1 : n + 1;
-  return <div className={`${gid === 'g7' ? 'max-w-5xl' : gid === 'g3' ? 'max-w-3xl' : 'max-w-2xl'} mx-auto`}>
+  return <div data-playing className={`${gid === 'g7' ? 'max-w-5xl' : gid === 'g3' ? 'max-w-3xl' : 'max-w-2xl'} mx-auto`}>
     <div className="flex items-center gap-2 mb-3">
       <button type="button" onClick={onExit} className="h-11 w-11 grid place-items-center rounded-2xl glass active:scale-95 transition" aria-label="Salir al inicio" title="Salir (la puntuación se borra)"><X className="w-5 h-5" /></button>
       <div className="flex-1 min-w-0 flex items-center gap-2.5 h-11 px-3 rounded-2xl glass">
@@ -449,6 +450,7 @@ function Shell() {
   const go = (v) => { if (/^g\d+$/.test(v)) set(s => ({ ...s, recent: [v, ...(s.recent || []).filter(x => x !== v)].slice(0, 4), opens: countOpen(s.opens, v) })); setView(v); window.scrollTo({ top: 0, behavior: 'smooth' }); };
   useEffect(() => { const h = () => { set(s => ({ ...s, triviaCat: 'Fútbol' })); go('g4'); }; window.addEventListener('sbl:futbol', h); return () => window.removeEventListener('sbl:futbol', h); });
   const inGame = GAMES.some(g => g.id === view);
+  const framed = inGame || view === 'online';
   const [duel, setDuel] = useState(null);
   useEffect(() => { const h = () => { const d = parseDuel(location.hash); if (!d) return; try { history.replaceState(null, '', location.pathname + location.search); } catch (e) { } setDuel(d); go(d.g); }; h(); window.addEventListener('hashchange', h); return () => window.removeEventListener('hashchange', h); }, []);
   useEffect(() => { const h = e => { const g = e.detail; set(s => ({ ...s, review: { ...(s.review || {}), [g]: true } })); setModal(null); go(g); }; window.addEventListener('sbl:repasar', h); return () => window.removeEventListener('sbl:repasar', h); });
@@ -484,7 +486,8 @@ function Shell() {
         <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-[18px] h-[18px] text-stone-500 dark:text-slate-400 pointer-events-none" />
         <input type="search" value={query} onChange={e => setQuery(e.target.value)} placeholder="Buscar juegos, categorías, retos..." className="w-full h-11 pl-10 pr-3 rounded-xl bg-white dark:bg-[#141724] border border-stone-300 dark:border-[#252A40] text-base placeholder:text-stone-500 dark:placeholder:text-slate-400 outline-none focus-visible:ring-2 focus-visible:ring-[#3B82F6]" /></label></div>}
     </header>
-    <main className={`relative mx-auto px-4 pt-6 sm:pt-8 pb-28 ${view === 'home' ? 'max-w-7xl' : 'max-w-6xl'}`}>
+    <main className={`relative mx-auto px-4 ${framed ? 'pt-2 sm:pt-4 pb-6' : 'pt-6 sm:pt-8 pb-28'} ${view === 'home' ? 'max-w-7xl' : 'max-w-6xl'}`}>
+      {framed && <><DinoTop /><div className="dino-gap h-3" /></>}
       {view === 'home' && <Dashboard st={st} open={go} q={query} />}
       {view === 'aprender' && <Aprender st={st} set={set} />}
       {['g1', 'g2', 'g3', 'g4', 'g7', 'g8', 'g10', 'g11', 'g22'].includes(view) && <GameShell key={view + (duel && duel.g === view ? '-duelo' : '')} gid={view} st={st} set={set} onExit={() => { setDuel(null); go('home'); }} claude={claude} duel={duel && duel.g === view ? duel : null} onDuelEnd={() => setDuel(null)} />}
@@ -502,6 +505,7 @@ function Shell() {
       {view === 'g6' && <SudokuGame st={st} set={set} onExit={() => go('home')} />}
       {view === 'g9' && <MurdokuGame st={st} set={set} onExit={() => go('home')} />}
       {view === 'online' && <OnlineHub st={st} set={set} claude={claude} onExit={() => go('home')} onTurns={() => { go('home'); setTimeout(() => document.getElementById('modo-fiesta')?.scrollIntoView({ behavior: 'smooth' }), 300); }} />}
+      {framed && <><div className="h-4" /><DinoBottom /></>}
     </main>
     {!inGame && (view === 'home' || view === 'aprender') && <NavBar active={modal === 'profile' ? (profTab === 'rank' ? 'rank' : 'perfil') : view === 'aprender' ? 'aprender' : 'inicio'} go={k => { if (k === 'aprender') { setModal(null); go('aprender'); } else if (k === 'inicio') { if (view !== 'home') go('home'); setModal(null); setQuery(''); window.dispatchEvent(new Event('sbl:reset')); window.scrollTo({ top: 0, behavior: 'smooth' }); } else { setProfTab(k); setModal('profile'); } }} />}
     {!inGame && <footer className="relative max-w-6xl mx-auto px-4 pb-28 text-xs text-stone-600 dark:text-slate-400 flex flex-wrap gap-x-4 gap-y-1 justify-between">
