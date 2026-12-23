@@ -490,7 +490,6 @@ function Lobby({ st, set, claude, code, link, gs, amHost, hostP, roster, onSet, 
   </div>;
 }
 
-const TILE = ['from-rose-500 to-red-600', 'from-sky-500 to-blue-600', 'from-amber-400 to-orange-500', 'from-emerald-500 to-green-600'];
 function Question({ gs, roster, me, myAns, left, answer, amHost, pid, onNext, onReveal, st, onReport }) {
   const q = gs.q; if (!q) return <div className="py-16 text-center"><Loader2 className="w-8 h-8 mx-auto animate-spin" /></div>;
   const rev = gs.ph === 'rev'; const meta = GAMES.find(g => g.id === q.g);
@@ -500,7 +499,7 @@ function Question({ gs, roster, me, myAns, left, answer, amHost, pid, onNext, on
   const ranking = [...roster].sort((a, b) => b.score - a.score);
   return <div className="animate-rise" key={gs.e + ':' + gs.r}>
     <div className={`relative overflow-clip rounded-[28px] bg-gradient-to-br ${POSTER[q.g].bg} text-white p-5 sm:p-7 shadow-xl`}>
-      <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.18em] text-white/80"><span>{meta.title}</span>{q.cat && <span className="opacity-70">· {q.cat}</span>}{q.ai && <span className="ml-1 px-1.5 py-0.5 rounded bg-white/20 normal-case tracking-normal"><Sparkles className="inline w-3 h-3" /> IA</span>}
+      <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.18em] text-white/80"><span>{meta.title}</span>{q.ai && <span className="ml-1 px-1.5 py-0.5 rounded bg-white/20 normal-case tracking-normal"><Sparkles className="inline w-3 h-3" /> IA</span>}
         {!rev && <span className={`ml-auto h-10 w-10 grid place-items-center rounded-full font-display text-lg tabular-nums ${gs.tl && left < 4 ? 'bg-white text-rose-600 animate-pulse' : 'bg-black/20'}`}>{gs.tl ? Math.ceil(left) : '∞'}</span>}</div>
       {q.sil && q.f && <div className="mt-4 mx-auto w-[min(70%,260px)] aspect-square rounded-3xl bg-black/20 p-2"><Silhouette iso={q.f} reveal={rev} className="w-full h-full" /></div>}
       {!q.sil && q.f && <div className={`mt-4 ${q.big ? 'flex justify-center' : ''}`}><Flag iso={q.f} className={q.big ? '!h-32 sm:!h-44 shadow-2xl !rounded-lg' : 'h-10 shadow-lg'} /></div>}
@@ -508,14 +507,12 @@ function Question({ gs, roster, me, myAns, left, answer, amHost, pid, onNext, on
       <div className="mt-4 h-2 rounded-full bg-black/20 overflow-clip"><div className="h-full bg-white transition-[width] duration-200 ease-linear" style={{ width: `${frac * 100}%` }} /></div>
     </div>
     {q.num && <NumAnswer q={q} gs={gs} rev={rev} myAns={myAns} myRes={myRes} left={left} answer={answer} roster={roster} />}
-    <div className={`mt-3 grid gap-2.5 ${q.o.length === 3 ? 'grid-cols-1' : 'grid-cols-1 sm:grid-cols-2'}`}>{q.o.map((o, i) => {
+    <div className={`mt-4 grid gap-4 ${q.o.length === 3 ? 'grid-cols-1' : 'grid-cols-1 sm:grid-cols-2'}`}>{q.o.map((o, i) => {
       const picked = myAns?.c === i || (rev && myRes?.c === i); const correct = rev && q.a === i;
       const who = rev ? roster.filter(p => gs.res?.[p.pid]?.c === i) : [];
       return <button type="button" key={i} disabled={!!myAns || rev || left <= 0} onClick={() => answer(i)}
-        className={`relative min-h-[64px] px-4 py-3 rounded-2xl text-left font-bold text-white bg-gradient-to-br ${TILE[i]} shadow-md transition
-        ${rev ? (correct ? 'ring-4 ring-emerald-300 scale-[1.01]' : 'opacity-35') : myAns ? (picked ? 'ring-4 ring-white/90' : 'opacity-40') : 'hover:-translate-y-0.5 active:scale-[.98]'}`}>
-        <span className="flex items-center gap-3">{o.f && <Flag iso={o.f} className="h-7" />}<span className="flex-1 text-[17px] leading-snug">{o.t}</span>
-          {correct && <Check className="w-6 h-6 animate-pop" />}{rev && picked && !correct && <X className="w-6 h-6" />}</span>
+        className="quiz-opt relative !block" data-st={rev ? (correct ? 'ok' : picked ? 'bad' : 'dim') : myAns ? (picked ? 'pick' : 'dim') : 'idle'}>
+        <span className="flex items-center gap-3">{o.f && <Flag iso={o.f} className="h-7" />}<span className="flex-1 leading-snug pr-6">{o.t}</span></span>
         {who.length > 0 && <span className="mt-2 flex -space-x-1.5">{who.map(p => <Avatar key={p.pid} p={p} size={26} />)}</span>}
       </button>; })}</div>
     {!rev && <div className="mt-3 flex items-center gap-2 text-sm min-h-[40px]">
