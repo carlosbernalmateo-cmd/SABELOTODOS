@@ -1,6 +1,8 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { ArrowLeft, ArrowRight, ArrowUp, ArrowDown, Undo2, Trophy } from 'lucide-react';
-import { sfx } from './core.js';
+import { sfx, buzz } from './core.js';
+import { Burst } from './ui.jsx';
+import { useFx } from './juice.jsx';
 import { Frame, Stat, EndCard, BTN_SOFT, BTN_MAIN, CARD, useRecord, rnd } from './arcade.jsx';
 
 const SIZE = 4;
@@ -67,6 +69,9 @@ export default function Game2048({ st, set, onExit }) {
   const [over, setOver] = useState(false);
   const [burst, setBurst] = useState(0);
   const [msg, setMsg] = useState('');
+  const [fx, say, clearFx] = useFx();
+  const [boom, setBoom] = useState(0); const [bump, setBump] = useState(null); const bumpT = useRef(0);
+  const combo = useRef(0); const top0 = useRef(0); const beat = useRef(false);
   const best = Math.max(rec.best || 0, score);
   const ref = useRef({}); ref.current = { tiles, score, over, won, keep };
 
@@ -74,15 +79,24 @@ export default function Game2048({ st, set, onExit }) {
     const { tiles, score, over, won, keep } = ref.current;
     if (over || (won && !keep)) return;
     const r = slide(tiles, dir);
-    if (!r.moved) return;
+    if (!r.moved) { // contra la pared: empujoncito y vibración corta
+      clearTimeout(bumpT.current); setBump(dir); buzz(20); bumpT.current = setTimeout(() => setBump(null), 160); return;
+    }
     const next = spawn(r.tiles);
     const ns = score + r.gained;
     setHist(h => [...h.slice(-9), { tiles, score }]);
     setTiles(next); setScore(ns);
     setMsg(r.gained ? `+${r.gained}` : '');
-    sfx(r.gained ? 'ok' : 'tick', st.sound);
+    // racha: jugadas seguidas en las que se junta algo
+    combo.current = r.gained ? combo.current + 1 : 0;
+    if (r.gained) { sfx('combo', st.sound, combo.current - 1); say(`+${r.gained}`); buzz(r.gained >= 64 ? [25, 30, 25] : 12); } else sfx('tick', st.sound);
     setTimeout(() => setTiles(ts => ts.filter(t => !t.gone).map(t => (t.pop || t.born) ? { ...t, pop: false, born: false } : t)), 170);
     const top = Math.max(...next.filter(t => !t.gone).map(t => t.v));
+    const record = rec.best > 0 && ns > rec.best && !beat.current;
+    if (top >= 128 && top > top0.current && top < 2048) { say(`¡Ficha ${top}!`, { banner: true }); setBoom(b => b + 1); sfx('great', st.sound); }
+    else if (record) { say('¡Nuevo récord!', { banner: true }); setBoom(b => b + 1); sfx('great', st.sound); }
+    else if (combo.current >= 4 && combo.current % 2 === 0) say(`¡Racha x${combo.current}!`, { banner: true });
+    top0.current = Math.max(top0.current, top); if (record) beat.current = true;
     if (top >= 2048 && !won && !keep) { setWon(true); setBurst(b => b + 1); sfx('end', st.sound); }
     if (!canMove(next)) { setOver(true); sfx('bad', st.sound); }
     if (ns > (rec.best || 0)) upd(() => ({ best: ns }));
@@ -105,15 +119,16 @@ export default function Game2048({ st, set, onExit }) {
     const dx = e.clientX - s.x, dy = e.clientY - s.y; if (Math.max(Math.abs(dx), Math.abs(dy)) < 22) return;
     move(Math.abs(dx) > Math.abs(dy) ? (dx < 0 ? 0 : 2) : (dy < 0 ? 1 : 3));
   };
-  const undo = () => { if (!hist.length) return; const h = hist[hist.length - 1]; setHist(hist.slice(0, -1)); setTiles(h.tiles.filter(t => !t.gone).map(t => ({ ...t, born: false, pop: false }))); setScore(h.score); setOver(false); setMsg(''); };
-  const again = () => { setTiles(fresh()); setScore(0); setHist([]); setWon(false); setKeep(false); setOver(false); setMsg(''); };
+  const undo = () => { if (!hist.length) return; const h = hist[hist.length - 1]; setHist(hist.slice(0, -1)); setTiles(h.tiles.filter(t => !t.gone).map(t => ({ ...t, born: false, pop: false }))); setScore(h.score); setOver(false); setMsg(''); combo.current = 0; clearFx(); };
+  const again = () => { setTiles(fresh()); setScore(0); setHist([]); setWon(false); setKeep(false); setOver(false); setMsg(''); combo.current = 0; top0.current = 0; beat.current = false; setBoom(0); clearFx(); };
   const maxTile = Math.max(0, ...tiles.filter(t => !t.gone).map(t => t.v));
 
   return <Frame gid="g13" onExit={onExit}>
     <div className="flex gap-2"><Stat label="Puntos" value={score} /><Stat icon={Trophy} label="Récord" value={best} /><Stat label="Mayor" value={maxTile} /></div>
     <p className="text-sm text-stone-600 dark:text-slate-400">Desliza el dedo (o usa las flechas) para juntar fichas iguales. Llega al <b>2048</b>.</p>
     <div className="relative no-select">
-      <div onPointerDown={down} onPointerUp={up} onPointerCancel={() => { start.current = null; }} style={{ touchAction: 'none' }}
+      {fx}<Burst k={boom} big />
+      <div onPointerDown={down} onPointerUp={up} onPointerCancel={() => { start.current = null; }} style={{ touchAction: 'none', transition: 'transform 120ms', transform: bump === null ? undefined : `translate(${[-8, 0, 8, 0][bump]}px, ${[0, -8, 0, 8][bump]}px)` }}
         className="relative w-full aspect-square rounded-[20px] bg-stone-300/80 dark:bg-slate-800 p-2" role="group" aria-label="Tablero del 2048">
         <div className="relative w-full h-full">
           {Array.from({ length: SIZE * SIZE }, (_, i) => <div key={i} className="absolute p-[3px]" style={{ width: '25%', height: '25%', left: `${(i % SIZE) * 25}%`, top: `${Math.floor(i / SIZE) * 25}%` }}>
