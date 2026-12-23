@@ -1,7 +1,7 @@
 {
  "id": "mov-renacimiento",
  "title": "El Renacimiento",
- "minutes": 6,
+ "minutes": 12,
  "cards": [
   {
    "type": "truth",
@@ -123,7 +123,7 @@
    {
     "h": "Trucos nuevos",
     "p": [
-     "Alberti desarrolló la perspectiva lineal y comparó el cuadro con una ventana abierta. Leonardo estudió la perspectiva atmosférica. Las figuras ganaron vida con el contrapposto, un ligero giro del cuerpo que sugiere un movimiento detenido."
+     "Alberti fue uno de los que desarrollaron la geometría de la perspectiva lineal y comparó el cuadro con una ventana abierta. Leonardo estudió la perspectiva atmosférica. Las figuras ganaron vida con el contrapposto, un ligero giro del cuerpo que sugiere un movimiento detenido."
     ]
    },
    {
@@ -136,6 +136,24 @@
     "h": "Gente",
     "p": [
      "Junto a Leonardo, Miguel Ángel y Rafael estuvieron Durero y Holbein, y pintoras como Sofonisba Anguissola, invitada a la corte de Felipe II, o Artemisia Gentileschi. El papa Julio II encargó a Miguel Ángel el techo de la Capilla Sixtina."
+    ]
+   },
+   {
+    "h": "Cómo descubrieron a Giotto",
+    "p": [
+     "Según Vasari, Giotto era hijo de un campesino pobre y Cimabue lo tomó como alumno. Cuenta que pintó una mosca en la nariz de una figura de su maestro, y que Cimabue intentó espantarla."
+    ]
+   },
+   {
+    "h": "Familias y talleres",
+    "p": [
+     "Rafael y Holbein eran hijos de pintores, y Andrea del Sarto de un sastre. Las cuatro hermanas de Sofonisba Anguissola también pintaban."
+    ]
+   },
+   {
+    "h": "Ideas nuevas",
+    "p": [
+     "En 1486 Pico della Mirandola sostuvo en su «Discurso sobre la dignidad del hombre» que las personas pueden superarse gracias a la razón."
     ]
    }
   ]

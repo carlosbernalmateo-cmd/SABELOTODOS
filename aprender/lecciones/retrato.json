@@ -1,7 +1,7 @@
 {
  "id": "retrato",
  "title": "El retrato",
- "minutes": 6,
+ "minutes": 12,
  "image": {
   "src": "aprender/img/retrato.jpg",
   "alt": "Retrato de un hombre con barba y cuello blanco sobre fondo oscuro",
@@ -200,6 +200,12 @@
     "h": "Recuperar su historia",
     "p": [
      "El historiador puertorriqueño Arturo Schomburg viajó a España en 1926 para investigarla. En 2023 el Met le dedicó la primera exposición sobre su vida y obra."
+    ]
+   },
+   {
+    "h": "Recuperar una historia",
+    "p": [
+     "Arturo Schomburg, coleccionista e investigador del Renacimiento de Harlem, fue clave para recuperar la obra de Pareja. Escribió que la historia debe restaurar lo que la esclavitud arrebató. El Met dedicó a Pareja la primera exposición que contaba su historia, con pinturas suyas poco vistas; algunas miden más de tres metros de ancho."
     ]
    }
   ]

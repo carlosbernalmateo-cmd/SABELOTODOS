@@ -1,7 +1,7 @@
 {
  "id": "perspectiva",
  "title": "La perspectiva",
- "minutes": 6,
+ "minutes": 12,
  "image": {
   "src": "aprender/img/perspectiva.jpg",
   "alt": "Habitación de madera con armarios fingidos y suelo de baldosas",
@@ -192,6 +192,18 @@
     "h": "Armarios que no existen",
     "p": [
      "El estudiolo de Gubbio, hoy en el Met, era el retiro privado de Federico da Montefeltro. Parece tener armarios abiertos y sombras, pero es taracea: miles de piezas de madera encajadas en paredes planas."
+    ]
+   },
+   {
+    "h": "El duque curioso",
+    "p": [
+     "Un cronista de su tiempo decía que Federico, el duque de Urbino, procuraba aprender algo nuevo cada día. En una esquina de su gabinete de Gubbio hay un yelmo con un águila, guiño a su carrera militar, y para su palacio de Urbino se hizo una sala parecida."
+    ]
+   },
+   {
+    "h": "Artistas que miden",
+    "p": [
+     "Leonardo diseccionó cadáveres con médicos para dibujar huesos y músculos. Durero medía con compases a personas de todas las edades y pensaba, como Aristóteles, que la vista es el más noble de los sentidos. Alberti, que además diseñó la fachada de Santa María Novella, se definía como «hombre universal»."
     ]
    }
   ]

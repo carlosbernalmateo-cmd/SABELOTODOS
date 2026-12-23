@@ -1,7 +1,7 @@
 {
  "id": "mov-impresionismo",
  "title": "El impresionismo",
- "minutes": 6,
+ "minutes": 12,
  "cards": [
   {
    "type": "truth",
@@ -136,6 +136,24 @@
     "h": "Después",
     "p": [
      "Degas causó escándalo en 1881 con su «Bailarina de catorce años», de cera. Monet se instaló en Giverny en 1890 y pintó series de almiares, catedrales y nenúfares."
+    ]
+   },
+   {
+    "h": "El almuerzo rechazado",
+    "p": [
+     "En 1863 el jurado del Salón rechazó «Le déjeuner sur l’herbe», de Manet, por mostrar un desnudo junto a hombres vestidos en una merienda. Napoleón III mandó abrir un «Salón de los rechazados». Manet, sin embargo, nunca expuso con el grupo: decía que el Salón era el verdadero campo de batalla."
+    ]
+   },
+   {
+    "h": "Burlas y peleas",
+    "p": [
+     "El crítico Leroy escribió que un papel pintado a medio hacer estaba más acabado que aquella marina de Monet. Monet y Cézanne recibieron los ataques más duros. A Degas no le gustaba nada la palabra «impresionista»."
+    ]
+   },
+   {
+    "h": "El marchante",
+    "p": [
+     "Paul Durand-Ruel vendió sus cuadros y les organizó exposiciones en Londres y Nueva York. Bazille no llegó a verlo: murió en la guerra franco-prusiana, en 1870."
     ]
    }
   ]

@@ -1,7 +1,7 @@
 {
  "id": "composicion",
  "title": "La composición",
- "minutes": 6,
+ "minutes": 12,
  "image": {
   "src": "aprender/img/composicion.jpg",
   "alt": "Campesinos segando y comiendo junto a un árbol, con un gran paisaje",
@@ -200,6 +200,12 @@
     "h": "Prueba tú",
     "p": [
      "Para leer un paisaje, pregúntate tres cosas: desde dónde se mira, qué tamaño tiene cada cosa y qué detalles llevan la vista de lo cercano a lo lejano."
+    ]
+   },
+   {
+    "h": "Otro paisaje famoso",
+    "p": [
+     "La fuente de esta lección compara con «El corazón de los Andes», de Frederic Church, pintado en su estudio a partir de apuntes de viajes a Colombia y Ecuador. En su estreno en Nueva York, en 1859, más de doce mil personas pagaron un cuarto de dólar por verlo, en una sala oscura con luces ocultas y un marco enorme como una ventana."
     ]
    }
   ]
