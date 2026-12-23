@@ -17,12 +17,15 @@ const LISTS = {
 const THEMES = [['paises', 'Países'], ['capitales', 'Capitales'], ['animales', 'Animales'], ['espacio', 'Espacio'], ['deportes', 'Deportes']];
 const LEVELS = { 1: { n: 'Fácil', s: 9, w: 7, d: [[0, 1], [1, 0]] }, 2: { n: 'Medio', s: 11, w: 9, d: [[0, 1], [1, 0], [1, 1], [-1, 1]] }, 3: { n: 'Difícil', s: 12, w: 12, d: [[0, 1], [1, 0], [1, 1], [-1, 1], [0, -1], [-1, 0], [-1, -1], [1, -1]] } };
 const FILL = 'AAAAAAEEEEEEOOOOOIIIISSSSNNNRRRLLTTCCDDUUMMPPBBGGVVYQHFZJX';
+import { markSeen } from './core.js';
+import { freshOrder } from './antirep.js';
+
 const COLORS = ['bg-rose-300 dark:bg-rose-500/60', 'bg-sky-300 dark:bg-sky-500/60', 'bg-emerald-300 dark:bg-emerald-500/60', 'bg-amber-300 dark:bg-amber-500/60', 'bg-violet-300 dark:bg-violet-500/60', 'bg-pink-300 dark:bg-pink-500/60', 'bg-teal-300 dark:bg-teal-500/60', 'bg-orange-300 dark:bg-orange-500/60'];
 
-function build(theme, L) {
+function build(theme, L, seen) {
   const pool = [...new Set(LISTS[theme]())].filter(w => w.length <= L.s);
   const g = Array.from({ length: L.s }, () => Array(L.s).fill('')); const placed = [];
-  for (const w of shuffle(pool).sort(() => 0) ) {
+  for (const w of freshOrder(pool, seen)) {
     if (placed.length >= L.w) break;
     for (let t = 0; t < 120; t++) {
       const [dr, dc] = L.d[rnd(L.d.length)]; const r0 = rnd(L.s), c0 = rnd(L.s);
@@ -49,7 +52,7 @@ export default function SopaGame({ st, set, onExit }) {
   const [fx, say, clearFx] = useFx(); const [shake, doShake] = useShake();
   const combo = useRef({ n: 0, t: 0 });
 
-  const start = () => { setPz(build(theme, L)); setFound([]); setSel([]); setAnchor(null); setWin(false); setHints(0); setIsRec(false); combo.current = { n: 0, t: 0 }; setBurst(0); clearFx(); resetClock(); };
+  const start = () => { const p = build(theme, L, st.seen?.g19); set(x => ({ ...x, seen: { ...x.seen, g19: markSeen(x.seen?.g19, p.words.map(y => y.w)) } })); setPz(p); setFound([]); setSel([]); setAnchor(null); setWin(false); setHints(0); setIsRec(false); combo.current = { n: 0, t: 0 }; setBurst(0); clearFx(); resetClock(); };
   const line = (a, b) => {
     const dr = b[0] - a[0], dc = b[1] - a[1]; if (!dr && !dc) return [a];
     const ang = Math.round(Math.atan2(dr, dc) / (Math.PI / 4)); const sr = Math.round(Math.sin(ang * Math.PI / 4)), sc = Math.round(Math.cos(ang * Math.PI / 4));

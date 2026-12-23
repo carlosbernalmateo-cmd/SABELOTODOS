@@ -1,6 +1,7 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Heart, Lightbulb, Trophy, Flame } from 'lucide-react';
-import { sfx, buzz } from './core.js';
+import { sfx, buzz, markSeen } from './core.js';
+import { freshOrder } from './antirep.js';
 import { Burst } from './ui.jsx';
 import { useFx, useShake } from './juice.jsx';
 import { COUNTRIES } from './world.js';
@@ -42,14 +43,14 @@ export default function AhorcadoGame({ st, set, onExit }) {
   const [tried, setTried] = useState([]); // letras (claves) probadas
   const [extra, setExtra] = useState(0); // fallos por pistas
   const [streak, setStreak] = useState(0);
-  const used = useRef(new Set());
+  const seenRef = useRef(st.seen?.g15 || []);
   const [fx, say, clearFx] = useFx(); const [shake, doShake] = useShake();
   const [boom, setBoom] = useState(0); const combo = useRef(0);
 
   const next = useCallback(() => {
-    const p = pool(mode); let r; let t = 0;
-    do { r = p[rnd(p.length)]; t++; } while (used.current.has(r.w) && t < 200);
-    used.current.add(r.w); if (used.current.size > p.length - 3) used.current.clear();
+    const r = freshOrder(pool(mode), seenRef.current, x => x.w)[0];
+    seenRef.current = markSeen(seenRef.current, [r.w]);
+    set(x => ({ ...x, seen: { ...x.seen, g15: seenRef.current } }));
     setRound(r); setTried([]); setExtra(0); setBoom(0); combo.current = 0; clearFx();
   }, [mode]);
 

@@ -12,7 +12,7 @@ const jac = (a, b) => { let k = 0; for (const w of a) if (b.has(w)) k++; return 
 const nonEmpty = s => typeof s === 'string' && s.trim().length > 0;
 
 // Parejas revisadas a mano: se parecen pero son preguntas distintas y correctas
-const OK_PAIRS = new Set(['g3-f037|g3-e12' /* Kanchenjunga vs K2 */, 'g3-g222|g3-g084' /* Ibiza vs isla de Man: ambas ~572 km² */, 'g4-e160|g4-fb114' /* Balones de Oro de Messi vs Pichichis de Messi: ambas 8 */]);
+const OK_PAIRS = new Set(['g3-f037|g3-e12' /* Kanchenjunga vs K2 */, 'g3-g222|g3-g084' /* Ibiza vs isla de Man: ambas ~572 km² */, 'g4-e160|g4-fb114' /* Balones de Oro de Messi vs Pichichis de Messi: ambas 8 */, 'g3-f083|g3-f087' /* habitantes de México vs Etiopía */]);
 
 function uniqueIds(g, rows) {
   const seen = new Set();
@@ -39,7 +39,7 @@ for (const r of g4) {
   if (r.o.some(o => !nonEmpty(String(o)))) err('g4', r.id, 'opción vacía');
   if (new Set(r.o.map(fold)).size !== 4) err('g4', r.id, `opciones repetidas: ${r.o.join(' / ')}`);
   if (!Number.isInteger(r.a) || r.a < 0 || r.a > 3) err('g4', r.id, 'índice de respuesta no válido');
-  if (!nonEmpty(r.x) && !/^g4-(f?n|m|p)/.test(r.id)) warn('g4', r.id, 'sin explicación');
+  if (!nonEmpty(r.x) && !/^g4-(f?n|m|p|q)/.test(r.id)) warn('g4', r.id, 'sin explicación');
 }
 duplicates('g4', g4, r => fold(r.o?.[r.a]).replace(/^(el|la|los|las|en) /, ''));
 
@@ -101,6 +101,28 @@ for (const r of g2) {
   if (!terms) { warn('g2', r.id, `sin lista de términos para «${ans}»`); continue; }
   const q = fold(r.q), hit = terms.map(fold).filter(t => q.includes(t));
   if (hit.length) err('g2', r.id, `el enunciado delata la respuesta «${ans}» (${hit.join(', ')})`);
+}
+
+// Repetida con otras palabras o a la inversa (vale para lotes futuros): misma respuesta («Goya» = «Francisco de Goya») y enunciado parecido.
+const stems = t => new Set([...words(t)].map(w => w.slice(0, 5)));
+const same = (a, b) => a === b || (Math.min(a.length, b.length) > 3 && (a.endsWith(' ' + b) || b.endsWith(' ' + a)));
+for (const [g, rows, ans] of [['g2', g2, r => r.o[r.a][1]], ['g4', g4, r => fold(r.o[r.a]).replace(/^(el|la|los|las|en|de) /, '')]]) {
+  const S = rows.map(r => stems(r.q)), A = rows.map(ans);
+  for (let i = 0; i < rows.length; i++) for (let j = i + 1; j < rows.length; j++) {
+    if (!same(A[i], A[j]) || OK_PAIRS.has(rows[i].id + '|' + rows[j].id)) continue;
+    const s = jac(S[i], S[j]);
+    if (s >= 0.75) err(g, rows[j].id, `repite a ${rows[i].id} con otras palabras (respuesta «${A[i]}», ${s.toFixed(2)})`);
+    else if (s >= 0.45) warn(g, rows[j].id, `posible repetida de ${rows[i].id} (respuesta «${A[i]}», ${s.toFixed(2)})`);
+  }
+}
+// Datos que caducan: «actual», «a día de hoy»… sin decir hasta qué año.
+for (const [g, rows] of [['g2', g2], ['g3', g3], ['g4', g4]]) for (const r of rows) {
+  if (/(actualmente|a dia de hoy|hoy en dia|hasta ahora|este ano|el ano pasado)/.test(fold(r.q)) && !/\b20\d\d\b/.test(r.q)) err(g, r.id, `dato que caduca sin año: ${r.q}`);
+}
+// Trivia: el enunciado no puede contener la respuesta.
+for (const r of g4) {
+  const a = fold(r.o[r.a]).replace(/^(el|la|los|las|un|una) /, '');
+  if (a.length > 4 && new RegExp(`(^|[^a-z0-9])${a.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}($|[^a-z0-9])`).test(fold(r.q))) warn('g4', r.id, `el enunciado contiene la respuesta («${r.o[r.a]}»)`);
 }
 
 // Equilibrio: ninguna categoría debería ser más de la mitad del juego.

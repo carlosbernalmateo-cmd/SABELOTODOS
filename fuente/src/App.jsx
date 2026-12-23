@@ -3,6 +3,7 @@ import { UpdateNotice, VersionLine } from './Update.jsx';
 import { Trophy, Sun, Moon, Settings2, Users, User, Plus, Pencil, Trash2, Check, X, Zap, Sparkles, ChevronLeft, ChevronRight, Medal, Crown, RotateCcw, ArrowRight, GraduationCap, Skull, Volume2, VolumeX, Play, Timer, Shuffle, Gauge, Target, Loader2, PlugZap, CircleCheck, CircleAlert, Search, Gamepad2, Home } from 'lucide-react';
 import { CATS } from './data4.js';
 import { uid, fmt, PLAYER_COLORS, DEFAULT, load, save, sfx, setBuzz, AI_PROMPTS, normalizeAI, claudeGenerate, topicKey, markSeen, freshCandidates } from './core.js';
+import { spaced, recentRows } from './antirep.js';
 import { Avatar, Modal, Burst, UIProvider, useUI, useClaude, Logo, shareOut, SITE } from './ui.jsx';
 import { BASE, QCOUNT, GAMES, card, AIPanel, KeyHelp, Pick, Steps } from './shared.jsx';
 import { POSTER, PosterArt, HeroCollage } from './art.jsx';
@@ -121,17 +122,6 @@ function SettingsPanel({ st, set, claude }) {
 }
 
 
-/* ¿son dos rondas demasiado parecidas para salir en la misma partida? */
-const FOLD = t => String(t || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
-const STOPW = new Set('cual quien donde como cuando cuantos cuantas cuanto cuanta que para entre este esta estos estas sobre desde hasta tiene tenia nombre llama llamado conocido conocida pais ciudad mayor primer primera primero ultimo ultima tras durante mundo siglo veces cuantas'.split(' '));
-const words = t => new Set(FOLD(t).match(/[a-z0-9]+/g)?.filter(w => w.length > 4 && !STOPW.has(w)) || []);
-const answerOf = (gid, r) => gid === 'g1' ? FOLD(r.iso || r.country) : gid === 'g2' ? FOLD(r.o?.[r.a]?.[1] || r.o?.[r.a]?.[0]) : gid === 'g4' ? FOLD(r.o?.[r.a]).replace(/^(el|la|los|las|en) /, '').trim() : '';
-function tooClose(gid, a, b) {
-  const x = answerOf(gid, a); if (x && x === answerOf(gid, b)) return true;
-  if (gid === 'g1') return false;
-  const wa = words(a.q), wb = words(b.q); let k = 0; for (const w of wa) if (wb.has(w)) k++;
-  return k >= 2 || (k >= 1 && Math.min(wa.size, wb.size) <= 2);
-}
 /* =================== PARTIDA (juegos 1-4) =================== */
 function poolFilter(gid, st) {
   let all = BASE[gid].concat(st.ai[gid] || []);
@@ -246,9 +236,9 @@ function GameShell({ gid, st, set, onExit, claude, duel, onDuelEnd, tour, onTour
   const dailyList = () => BASE[gid].filter(r => r.cat !== 'Fútbol').sort((x, y) => hash(today() + gid + x.id) - hash(today() + gid + y.id)).slice(0, 5);
   const tier = r => gid === 'g4' ? ({ 'Fácil': 0, 'Media': 1, 'Difícil': 2 }[r.d] ?? 1) : (r.difficulty === 'Alta' ? 2 : 1);
   const draw = (prev, idx = 0, tot = 1, d = daily) => {
-    if (dueling.current && duel) return BASE[gid].find(r => r.id === duel.ids[idx]) || null;
+    if (dueling.current && duel) { const r = BASE[gid].find(r => r.id === duel.ids[idx]) || null; if (r) set(s => ({ ...s, seen: { ...s.seen, [gid]: markSeen(s.seen[gid], [r.id]) } })); return r; }
     if (!pool.length) return null;
-    if (d) { const r = dailyList()[idx % 5]; return r; }
+    if (d) { const r = dailyList()[idx % 5]; if (r) set(s => ({ ...s, seen: { ...s.seen, [gid]: markSeen(s.seen[gid], [r.id]) } })); return r; }
     const review = !!st.review?.[gid];
     let cand, newSeen = st.seen[gid] || [];
     if (review) {
@@ -274,7 +264,7 @@ function GameShell({ gid, st, set, onExit, claude, duel, onDuelEnd, tour, onTour
     }
     // que no salgan dos preguntas parecidas en la misma partida (mismo tema o misma respuesta)
     if (idx === 0) inRound.current = [];
-    if (inRound.current.length) { const ok = cand.filter(c => !inRound.current.some(o => tooClose(gid, c, o))); if (ok.length) cand = ok; }
+    if (!review) cand = spaced(gid, cand, inRound.current, recentRows(BASE[gid].concat(st.ai[gid] || []), newSeen));
     const r = cand[Math.floor(Math.random() * cand.length)];
     inRound.current.push(r);
     used.current.add(r.id);

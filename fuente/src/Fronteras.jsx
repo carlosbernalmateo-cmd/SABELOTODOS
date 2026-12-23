@@ -5,6 +5,7 @@ import { COUNTRIES } from './world.js';
 import { BORDERS } from './data_borders.js';
 import { Flag } from './ui.jsx';
 import { Frame, Stat, Chips, EndCard, BTN_MAIN, BTN_SOFT, CARD, useRecord, shuffle, pick, rnd } from './arcade.jsx';
+import { markSeen } from './core.js';
 
 const KNOWN = new Set('ES FR DE IT PT GB IE NL BE CH AT SE NO DK FI PL CZ HU GR TR RU UA RO BG HR RS IS US CA MX BR AR CL CO PE VE CU UY EC BO CN JP KR IN TH VN ID PH MY SG AU NZ EG MA ZA NG KE ET DZ TN SA AE IL IR IQ PK BD LU SK SI LT LV EE BY AF KZ MN PY PA CR GT HN NI SY JO LB LY SD SS CD AO MZ ZW ZM TZ UG'.split(' '));
 const BY = Object.fromEntries(COUNTRIES.map(c => [c.c, c]));
@@ -58,7 +59,7 @@ export default function FronterasGame({ st, set, onExit }) {
   const seen = useRef(new Set());
 
   const fresh = () => {
-    if (mode === 'intruso') { let r; let t = 0; do { r = makeIntruder(poolK); t++; } while (seen.current.has(r.x) && t < 40); seen.current.add(r.x); setQ(r); setAns(null); }
+    if (mode === 'intruso') { let r; let t = 0; do { r = makeIntruder(poolK); t++; } while ((seen.current.has(r.x) || (t < 30 && (st.seen?.g20 || []).includes(r.x))) && t < 60); seen.current.add(r.x); set(x => ({ ...x, seen: { ...x.seen, g20: markSeen(x.seen?.g20, [r.x]).slice(-150) } })); setQ(r); setAns(null); }
     else { const r = makeRoute(poolK); setQ(r); setPath([r.a]); setGave(false); setRoundPts(0); }
   };
   const begin = () => { seen.current.clear(); setRd(0); setScore(0); setRight(0); setIsRec(false); setPhase('play'); fresh(); };

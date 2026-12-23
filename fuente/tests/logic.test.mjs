@@ -143,8 +143,8 @@ test('anti-repetición: si se vio todo, salen las vistas hace más tiempo', () =
   const seen = pool.map(r => r.id); // q0 es la más antigua
   const { cand, exhausted } = freshCandidates(pool, seen, 8);
   assert.equal(exhausted, true);
-  assert.equal(cand.length, 10);
-  assert.ok(cand.every(r => Number(r.id.slice(1)) < 10), 'solo el cuarto más antiguo');
+  assert.equal(cand.length, 8);
+  assert.ok(cand.every(r => Number(r.id.slice(1)) < 8), 'solo las más antiguas');
 });
 test('anti-repetición: markSeen mueve al final sin duplicar', () => {
   assert.deepEqual(markSeen(['a', 'b', 'c'], ['a', 'd']), ['b', 'c', 'a', 'd']);
@@ -284,4 +284,15 @@ test('el resultado de una partida con amigos se pinta sin errores', () => {
   const players = [{ id: 'a', name: 'Ana', color: '#10b981' }, { id: 'b', name: 'Beto', color: '#f43f5e' }];
   const html = renderToStaticMarkup(createElement(Results, { gid: 'g4', players, scores: { a: 300, b: 100 }, onAgain() {}, onExit() {} }));
   assert.match(html, /Gana Ana/);
+});
+
+import { pickFresh, freshOrder } from '../src/antirep.js';
+test('anti-repetición: un mazo no repite hasta agotar el banco y evita la misma respuesta seguida', () => {
+  const pool = Array.from({ length: 60 }, (_, i) => ({ id: 'p' + i, q: 'Pregunta número ' + i, o: ['r' + (i % 30), 'b', 'c', 'd'], a: 0 }));
+  let seen = []; const all = [];
+  for (let j = 0; j < 6; j++) { const d = pickFresh('g4', pool, seen, 10); if (!j) assert.equal(new Set(d.map(r => r.o[0])).size, 10); seen = markSeen(seen, d.map(r => r.id)); all.push(...d.map(r => r.id)); }
+  assert.equal(new Set(all).size, 60);
+});
+test('anti-repetición: las listas sencillas sacan primero lo no visto', () => {
+  assert.deepEqual(freshOrder(['a', 'b', 'c'], ['b', 'a']), ['c', 'b', 'a']);
 });
