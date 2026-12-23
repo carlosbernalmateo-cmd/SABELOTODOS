@@ -1,7 +1,7 @@
 {
  "id": "mito-meso",
  "title": "Mitología mesoamericana",
- "minutes": 4,
+ "minutes": 6,
  "image": {
   "src": "aprender/img/chalchiuhtlicue.jpg",
   "alt": "Busto de piedra rojiza de una diosa con tocado",
@@ -86,6 +86,42 @@
    ],
    "a": 1,
    "x": "En 1325."
+  },
+  {
+   "q": "¿Qué significa Chalchiuhtlicue?",
+   "o": [
+    "La serpiente emplumada",
+    "La de la falda de jade",
+    "La casa del sol",
+    "El señor de la lluvia"
+   ],
+   "a": 1,
+   "x": "«La de la falda de jade».",
+   "n": 1
+  },
+  {
+   "q": "¿En qué año fue la gran ampliación del templo?",
+   "o": [
+    "1454",
+    "1325",
+    "1519",
+    "1810"
+   ],
+   "a": 0,
+   "x": "En 1454.",
+   "n": 1
+  },
+  {
+   "q": "¿Cuántas pirámides formaban el Templo Mayor?",
+   "o": [
+    "Una",
+    "Tres",
+    "Siete",
+    "Dos"
+   ],
+   "a": 3,
+   "x": "Dos, una al lado de la otra.",
+   "n": 1
   }
  ],
  "sources": [
@@ -102,5 +138,59 @@
    "u": "https://www.metmuseum.org/art/collection/search/722156"
   }
  ],
- "checked": "2026-12-23"
+ "checked": "2026-12-23",
+ "article": {
+  "kicker": "Historia · Mitología",
+  "headline": "La lluvia, la guerra y la serpiente emplumada",
+  "standfirst": "En el centro de Tenochtitlan se alzaba una pirámide doble para dos dioses muy distintos.",
+  "facts": [
+   [
+    "Ciudad",
+    "Tenochtitlan, fundada en 1325"
+   ],
+   [
+    "Edificio",
+    "El Templo Mayor, unos 27 m"
+   ],
+   [
+    "Lluvia",
+    "Tláloc"
+   ],
+   [
+    "Guerra",
+    "Huitzilopochtli"
+   ]
+  ],
+  "sections": [
+   {
+    "h": "Dos montañas en una",
+    "p": [
+     "El Templo Mayor eran dos pirámides escalonadas sobre una gran plataforma. Una representaba la montaña del sustento, de Tláloc, dios de la lluvia; la otra, Coatepec, donde nació Huitzilopochtli, dios de la guerra.",
+     "Arriba había un santuario para cada uno y abajo, cabezas de serpiente talladas."
+    ],
+    "card": 0
+   },
+   {
+    "h": "Siete templos, uno sobre otro",
+    "p": [
+     "El primero, sencillo y probablemente para Huitzilopochtli, se levantó en 1325. El suelo inestable del lago y las inundaciones obligaron a rehacerlo, y los reyes lo agrandaban para celebrar su poder. La gran ampliación fue en 1454. Los españoles lo vieron terminado en 1519."
+    ],
+    "card": 3
+   },
+   {
+    "h": "La de la falda de jade",
+    "p": [
+     "Chalchiuhtlicue significa «la de la falda de jade». Era la diosa del agua de manantiales, ríos y lagos con la que se regaban los campos, esposa de Tláloc y diosa de la fertilidad. Se relaciona con Chicomecóatl, la diosa del maíz."
+    ],
+    "card": 1
+   },
+   {
+    "h": "La serpiente emplumada",
+    "p": [
+     "En la ciudad maya de Chichén Itzá, una de las grandes deidades era Quetzalcóatl, en náhuatl, o Kukulkán, en maya yucateco. El Met guarda unos adornos de oro que formaban una máscara, probablemente para rituales."
+    ],
+    "card": 2
+   }
+  ]
+ }
 }

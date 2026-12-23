@@ -121,13 +121,14 @@ function Article({ l, back, test }) {
     <header className="border-b-4 border-double border-[#111] pb-4"><Kicker>{a.kicker} · {l.minutes} min</Kicker>
       <h1 className="text-3xl sm:text-5xl font-black leading-tight my-2" style={SERIF}>{a.headline}</h1>
       <p className="text-lg sm:text-xl italic max-w-3xl" style={SERIF}>{a.standfirst}</p></header>
-    <div className="grid md:grid-cols-2 gap-4 md:gap-6 items-start">
+    <div className={l.image ? 'grid md:grid-cols-2 gap-4 md:gap-6 items-start' : ''}>
       {lead >= 0 ? <LessonCard c={l.cards[lead]} lesson={l} ready={noop} /> : l.image && <Picture image={l.image} />}
       <aside className="rounded-xl bg-[#FFD23F] border-2 border-[#111] p-3"><h2 className="font-black uppercase text-sm border-b-2 border-[#111] pb-1">En datos</h2>
-        <dl className="text-sm">{a.facts.map(([k, v]) => <div key={k} className="py-1.5 border-b border-[#111]/30 last:border-0"><dt className="font-extrabold">{k}</dt><dd>{v}</dd></div>)}</dl></aside></div>
+        <dl className={`text-sm ${l.image ? '' : 'sm:grid sm:grid-cols-2 lg:grid-cols-3 sm:gap-x-4'}`}>{a.facts.map(([k, v]) => <div key={k} className="py-1.5 border-b border-[#111]/30 last:border-0"><dt className="font-extrabold">{k}</dt><dd>{v}</dd></div>)}</dl></aside></div>
     <div className="md:columns-2 gap-8 [column-rule:1px_solid_#1115]">{a.sections.map(sec => <section key={sec.h} className="mb-5">
       <h2 className="text-xl font-black mb-1.5 break-after-avoid" style={SERIF}>{sec.h}</h2>
       {sec.p.map(t => <p key={t} className="mb-2.5 leading-relaxed" style={SERIF}>{t}</p>)}
+      {sec.flags && <div className="flex flex-wrap gap-2 mb-2.5">{sec.flags.map(f => <Flag key={f} iso={f} className="h-12" />)}</div>}
       {sec.card != null && sec.card !== lead && <div className="break-inside-avoid max-w-md"><LessonCard c={l.cards[sec.card]} lesson={l} ready={noop} /></div>}</section>)}</div>
     <button type="button" onClick={test} className={`${BTN} !bg-[#111] !text-white max-w-md mx-auto block`}>Ponte a prueba ({l.quiz.length} preguntas)</button>
     <Sources lesson={l} />
