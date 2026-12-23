@@ -378,8 +378,9 @@ function GameShell({ gid, st, set, onExit, claude, duel, onDuelEnd }) {
   const nextLabel = last ? 'Ver resultados' : nextP ? `Turno de ${nextP.name}` : 'Siguiente';
   const props = { key: q.id + '-' + n, r: q, idx: multi ? Math.floor(n / players.length) : n, total: mode ? n + 2 : roundLen, timed, tlim: mode ? 0 : tlRaw, sound: st.sound, onResult, onNext, nextLabel, claude };
   const round = multi ? Math.floor(n / players.length) + 1 : n + 1;
-  return <div data-playing className={`${gid === 'g7' ? 'max-w-5xl' : gid === 'g3' ? 'max-w-3xl' : 'max-w-2xl'} mx-auto`}>
-    <div className="flex items-center gap-2 mb-3">
+  return <div data-playing className={`${gid === 'g7' ? 'max-w-5xl' : gid === 'g3' ? 'max-w-3xl lg:max-w-4xl' : 'max-w-2xl lg:max-w-4xl'} mx-auto`}>
+    <div className={multi ? 'lg:flex lg:items-center lg:gap-3' : ''}>
+    <div className="flex items-center gap-2 mb-3 lg:flex-1 min-w-0">
       <button type="button" onClick={onExit} className="h-11 w-11 grid place-items-center rounded-2xl glass active:scale-95 transition" aria-label="Salir al inicio" title="Salir (la puntuación se borra)"><X className="w-5 h-5" /></button>
       <div className="flex-1 min-w-0 flex items-center gap-2.5 h-11 px-3 rounded-2xl glass">
         <span className="text-sm font-bold truncate">{meta.title}</span>
@@ -388,6 +389,7 @@ function GameShell({ gid, st, set, onExit, claude, duel, onDuelEnd }) {
       {!multi && <span className="h-11 px-3 grid place-items-center rounded-2xl glass text-sm font-extrabold tabular-nums">{fmt(scores[player.id] || 0)} pts</span>}
     </div>
     {multi && <Scoreboard players={players} scores={scores} current={player.id} gid={gid} />}
+    </div>
     {gid !== 'g3' && !handoff && !mode && <div className="flex gap-1 mb-4">{Array.from({ length: roundLen }, (_, i) => { const r0 = round - 1; return <span key={i} className={`h-1.5 flex-1 rounded-full transition ${i < r0 || (i === r0 && answered) ? `bg-gradient-to-r ${P.bg}` : i === r0 ? 'bg-stone-400/50' : 'bg-stone-300/50 dark:bg-white/10'}`} />; })}</div>}
     {handoff ? <Handoff player={player} gid={gid} onReady={() => setHandoff(false)} label={`Ronda ${round} de ${roundLen}`} /> : <>
       {gid === 'g1' && <RoundG1 {...props} hard={!!st.dosHard} />}
@@ -458,7 +460,7 @@ function Shell() {
 
   return <div className="skin-root min-h-dvh text-stone-900 dark:text-slate-100 bg-[#f5f3ef] dark:bg-[#0B0D14] transition-colors duration-300">
     <div className="fixed inset-0 pointer-events-none mesh-bg" aria-hidden="true" />
-    <header className="sticky top-0 z-40 border-b border-stone-200 dark:border-[#252A40] bg-[#f5f3ef]/90 dark:bg-[#0B0D14]/90 backdrop-blur-md">
+    {!framed && <header className="sticky top-0 z-40 border-b border-stone-200 dark:border-[#252A40] bg-[#f5f3ef]/90 dark:bg-[#0B0D14]/90 backdrop-blur-md">
       <div className="mx-auto max-w-7xl px-4 min-h-[68px] py-2 flex items-center gap-2 sm:gap-3">
         <button type="button" onClick={() => { setQuery(''); window.dispatchEvent(new Event('sbl:reset')); go('home'); }} className="flex items-center gap-3 min-h-11 shrink-0 text-left" aria-label="Sabelotodos, ir al inicio">
           <Logo size={42} />
@@ -485,8 +487,8 @@ function Shell() {
       {view === 'home' && <div className="md:hidden px-4 pb-2.5"><label className="relative block"><span className="sr-only">Buscar juegos</span>
         <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-[18px] h-[18px] text-stone-500 dark:text-slate-400 pointer-events-none" />
         <input type="search" value={query} onChange={e => setQuery(e.target.value)} placeholder="Buscar juegos, categorías, retos..." className="w-full h-11 pl-10 pr-3 rounded-xl bg-white dark:bg-[#141724] border border-stone-300 dark:border-[#252A40] text-base placeholder:text-stone-500 dark:placeholder:text-slate-400 outline-none focus-visible:ring-2 focus-visible:ring-[#3B82F6]" /></label></div>}
-    </header>
-    <main className={`relative mx-auto px-4 ${framed ? 'pt-2 pb-2' : 'pt-6 sm:pt-8 pb-28'} ${view === 'home' ? 'max-w-7xl' : 'max-w-6xl'}`}>
+    </header>}
+    <main className={`relative mx-auto px-4 ${framed ? 'pt-0 pb-0' : 'pt-6 sm:pt-8 pb-28'} ${view === 'home' ? 'max-w-7xl' : framed ? 'max-w-none' : 'max-w-6xl'}`}>
       <Stage framed={framed} id={view}>
       {view === 'home' && <Dashboard st={st} open={go} q={query} />}
       {view === 'aprender' && <Aprender st={st} set={set} />}
@@ -508,7 +510,7 @@ function Shell() {
       </Stage>
     </main>
     {!inGame && (view === 'home' || view === 'aprender') && <NavBar active={modal === 'profile' ? (profTab === 'rank' ? 'rank' : 'perfil') : view === 'aprender' ? 'aprender' : 'inicio'} go={k => { if (k === 'aprender') { setModal(null); go('aprender'); } else if (k === 'inicio') { if (view !== 'home') go('home'); setModal(null); setQuery(''); window.dispatchEvent(new Event('sbl:reset')); window.scrollTo({ top: 0, behavior: 'smooth' }); } else { setProfTab(k); setModal('profile'); } }} />}
-    {!inGame && <footer className="relative max-w-6xl mx-auto px-4 pb-28 text-xs text-stone-600 dark:text-slate-400 flex flex-wrap gap-x-4 gap-y-1 justify-between">
+    {!framed && <footer className="relative max-w-6xl mx-auto px-4 pb-28 text-xs text-stone-600 dark:text-slate-400 flex flex-wrap gap-x-4 gap-y-1 justify-between">
       <span>Sabelotodos · las puntuaciones solo duran lo que dura la partida.</span><span>Contenido revisado a mano; si ves un error, avisa.</span></footer>}
     <Modal open={modal === 'profile'} wide onClose={() => setModal(null)} title="Perfil y ranking" icon={<span className="h-9 w-9 grid place-items-center rounded-xl bg-amber-500/10 text-amber-600"><Trophy className="w-5 h-5" /></span>}><ProfilePanel st={st} set={set} tab={profTab} /></Modal>
     <Modal open={modal === 'settings'} onClose={() => setModal(null)} title="Ajustes" icon={<span className="h-9 w-9 grid place-items-center rounded-xl bg-violet-500/10 text-violet-600"><Settings2 className="w-5 h-5" /></span>}><SettingsPanel st={st} set={set} claude={claude} /></Modal>

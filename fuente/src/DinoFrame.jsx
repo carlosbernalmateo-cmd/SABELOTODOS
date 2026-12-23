@@ -16,7 +16,7 @@ function DinoTop() {
     ev.forEach(n => window.addEventListener(n, move, { passive: true }));
     return () => ev.forEach(n => window.removeEventListener(n, move));
   }, []);
-  return <div className="dino-top pointer-events-none select-none rounded-t-[24px] overflow-hidden" style={{ background: '#B9A7FF', borderBottom: `4px solid ${K}` }} aria-hidden="true">
+  return <div className="dino-top pointer-events-none select-none overflow-hidden" style={{ background: '#B9A7FF', borderBottom: `4px solid ${K}` }} aria-hidden="true">
     <svg viewBox="0 0 390 248" className="dino-head block mx-auto max-w-full" >
       <g fill="#FFF1C9" stroke={K} strokeWidth="9" strokeLinejoin="round">
         <path d="M92 92C66 74 60 40 72 10C102 24 128 46 138 70Z" /><path d="M298 92C324 74 330 40 318 10C288 24 262 46 252 70Z" />
@@ -33,7 +33,7 @@ function DinoTop() {
 }
 
 function DinoBottom() {
-  return <div className="dino-bottom pointer-events-none select-none rounded-b-[24px] overflow-hidden" style={{ background: Y, borderTop: `4px solid ${K}` }} aria-hidden="true">
+  return <div className="dino-bottom pointer-events-none select-none overflow-hidden" style={{ background: Y, borderTop: `4px solid ${K}` }} aria-hidden="true">
     <svg viewBox="0 0 390 130" className="dino-tache block mx-auto w-full max-w-[280px]" >
       <g fill="#FF9F5A"><ellipse cx="44" cy="62" rx="30" ry="17" /><ellipse cx="346" cy="62" rx="30" ry="17" /></g>
       <g fill={K}><ellipse cx="170" cy="24" rx="7" ry="10" transform="rotate(25 170 24)" /><ellipse cx="220" cy="24" rx="7" ry="10" transform="rotate(-25 220 24)" />
@@ -42,25 +42,26 @@ function DinoBottom() {
   </div>;
 }
 
-/* Marco fijo en pantalla: cabeza y bigote se ven siempre. El juego se encoge (como mucho al 60 %) para caber
+/* Marco fijo en pantalla: cabeza y bigote se ven siempre. El juego se encoge (al 55 % jugando, al 75 % en menús) para caber
    entre los dos; si ni así cabe (menús largos), se desplaza por dentro del marco. Tras responder no se reajusta. */
-const MIN_ZOOM = .6;
 export default function DinoStage({ children }) {
-  const top = useRef(null), body = useRef(null), bot = useRef(null);
+  const top = useRef(null), hold = useRef(null), body = useRef(null), bot = useRef(null);
   useLayoutEffect(() => {
     let fits = false, z = 1, raf = 0, size = '';
     const fit = () => {
       raf = 0;
-      const t = top.current, b = body.current, m = bot.current; if (!t || !b || !m) return;
-      const head = document.querySelector('header.sticky'), hh = head ? head.offsetHeight : 0;
-      t.style.top = hh + 'px';
+      const t = top.current, h = hold.current, b = body.current, m = bot.current; if (!t || !h || !b || !m) return;
       const now = innerWidth + 'x' + innerHeight, answered = !!b.querySelector('.quiz-opt:disabled');
       if (!(answered && fits && now === size)) {
         b.style.zoom = 1; t.classList.remove('dino-small'); m.classList.remove('dino-small');
-        const k = () => (innerHeight - hh - t.offsetHeight - m.offsetHeight - 24) / Math.max(1, b.offsetHeight);
+        const room = () => innerHeight - t.offsetHeight - m.offsetHeight - 4;
+        const k = () => (room() - 16) / Math.max(1, b.offsetHeight);
+        // en pantallas anchas el juego también crece para llenar el hueco
+        const max = Math.max(1, Math.min(1.6, innerWidth / 960));
         let r = k();
         if (r < .85) { t.classList.add('dino-small'); m.classList.add('dino-small'); r = k(); }
-        fits = r >= MIN_ZOOM; z = fits ? Math.min(1, Math.floor(r * 100) / 100) : 1; size = now;
+        fits = r >= (b.querySelector("[data-playing]") ? .55 : .75); z = fits ? Math.min(max, Math.floor(r * 100) / 100) : 1; size = now;
+        h.style.minHeight = room() + 'px';
       }
       b.style.zoom = z;
     };
@@ -70,10 +71,10 @@ export default function DinoStage({ children }) {
     window.addEventListener('resize', ask);
     return () => { ro && ro.disconnect(); window.removeEventListener('resize', ask); cancelAnimationFrame(raf); };
   }, []);
-  const band = 'sticky z-30 bg-[#FFF3D6] dark:bg-[#0B0D14]';
+  const band = 'sticky z-30 -mx-4 bg-[#FFF3D6] dark:bg-[#0B0D14]';
   return <>
-    <div ref={top} className={`${band} py-1`}><div className="max-w-3xl mx-auto"><DinoTop /></div></div>
-    <div ref={body} className="flow-root py-2">{children}</div>
-    <div ref={bot} className={`${band} bottom-0 py-1`}><div className="max-w-3xl mx-auto"><DinoBottom /></div></div>
+    <div ref={top} className={`${band} top-0 pb-0.5`}><DinoTop /></div>
+    <div ref={hold} className="flex flex-col justify-center py-2"><div ref={body} className="flow-root">{children}</div></div>
+    <div ref={bot} className={`${band} bottom-0 pt-0.5`}><DinoBottom /></div>
   </>;
 }
