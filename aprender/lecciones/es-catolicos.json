@@ -1,7 +1,7 @@
 {
  "id": "es-catolicos",
  "title": "Los Reyes Católicos",
- "minutes": 6,
+ "minutes": 14,
  "cards": [
   {
    "type": "truth",
@@ -71,6 +71,42 @@
    "a": 0,
    "x": "Los Austrias.",
    "n": 1
+  },
+  {
+   "q": "¿Contra quién luchó Isabel por el trono?",
+   "o": [
+    "Juana la Loca",
+    "Catalina de Aragón",
+    "Juana la Beltraneja",
+    "María de Portugal"
+   ],
+   "a": 2,
+   "x": "Juana la Beltraneja.",
+   "n": 1
+  },
+  {
+   "q": "¿Dónde se rebelaron los moriscos en 1570?",
+   "o": [
+    "En el Maestrazgo",
+    "En los Ancares",
+    "En las Alpujarras",
+    "En las Hurdes"
+   ],
+   "a": 2,
+   "x": "En las Alpujarras.",
+   "n": 1
+  },
+  {
+   "q": "¿Qué rey venía después, nieto de los Reyes Católicos?",
+   "o": [
+    "Carlos I",
+    "Felipe V",
+    "Carlos III",
+    "Fernando VII"
+   ],
+   "a": 0,
+   "x": "Carlos I.",
+   "n": 1
   }
  ],
  "sources": [
@@ -108,28 +144,40 @@
   ],
   "sections": [
    {
-    "h": "Dos coronas",
+    "h": "Una boda que une coronas",
     "p": [
-     "El matrimonio de Isabel y Fernando en 1469 unió las coronas de Castilla y Aragón. Isabel se impuso en la guerra de sucesión castellana (1474–1479). El papa Alejandro VI les dio el título de Reyes Católicos."
+     "En 1469 se casaron Isabel de Castilla y Fernando de Aragón. Suele verse como el comienzo de una España unida, aunque cada territorio conservó sus leyes e instituciones."
+    ]
+   },
+   {
+    "h": "Una guerra por el trono",
+    "p": [
+     "En 1474 murió Enrique IV. Isabel tuvo que ganarse la corona frente a Juana, apodada la Beltraneja, apoyada por Portugal y Francia. La guerra acabó en 1479 con la victoria de Isabel."
     ]
    },
    {
     "h": "1492",
     "p": [
-     "Se completó la conquista de Granada, Colón hizo su primer viaje y Nebrija publicó la primera gramática castellana."
+     "En un mismo año cayó Granada, Colón hizo su primer viaje y Nebrija publicó la primera gramática castellana."
     ],
     "card": 0
    },
    {
-    "h": "La expulsión",
+    "h": "La expulsión de los judíos",
     "p": [
-     "El decreto de 1492 obligó a los judíos a convertirse o marcharse. Las estimaciones de expulsados van de decenas de miles a unos 200 000. Más tarde se forzó a los moriscos a convertirse; fueron expulsados en 1609."
+     "Ya en 1391 hubo matanzas y bautismos forzados. El decreto de 1492 obligó a convertirse o marcharse; las cifras de expulsados van de decenas de miles a unos 200 000."
     ]
    },
    {
-    "h": "Después",
+    "h": "Los moriscos",
     "p": [
-     "Con Carlos I comenzó la dinastía de los Austrias. Sevilla y Cádiz se volvieron puertos clave del comercio con América."
+     "Los musulmanes fueron obligados a convertirse. Sus descendientes, los moriscos, se rebelaron en las Alpujarras (1570–1572) y fueron expulsados en 1609."
+    ]
+   },
+   {
+    "h": "La herencia",
+    "p": [
+     "Con su nieto Carlos I empezaron los Austrias, y con Felipe II llegó una época dorada. Sevilla y Cádiz fueron las puertas de América."
     ]
    }
   ]
