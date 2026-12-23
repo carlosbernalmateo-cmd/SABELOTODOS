@@ -103,12 +103,7 @@ function poolOf(g, n, st) {
   if (st.review?.[g]) { const mm = st.missed?.[g] || []; const only = all.filter(r => mm.includes(r.id)); if (only.length) pool = only; }
   return pool;
 }
-<<<<<<< HEAD
-function makeDeck(g, n, st, set) {
-=======
 function makeDeck(g, n, st, set, others) {
-  const all = BASE[g].concat(st.ai[g] || []);
->>>>>>> origin/main
   const pool = poolOf(g, n, st);
   const all = BASE[g].concat(st.ai[g] || []);
   // anti-repetición: primero lo no visto; si no queda, lo visto hace más tiempo (el orden de st.seen es de antiguo a reciente)
