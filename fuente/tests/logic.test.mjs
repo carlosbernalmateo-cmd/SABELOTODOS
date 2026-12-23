@@ -231,3 +231,18 @@ test('Serie de revancha desde el historial', () => {
   const r = seriesOf(h, 'g4', ['Luis', 'Ana']); assert.equal(r.n, 3); assert.deepEqual(r.wins, { Ana: 2, Luis: 1 });
   assert.match(seriesText(r, ['Ana', 'Luis']), /Ana 2 · Luis 1/); assert.equal(seriesOf(h, 'g8', ['Ana', 'Luis']).n, 0);
 });
+
+/* ---------- Aprender ---------- */
+import { starsFor, applyAnswers, finishLesson, dueKeys, bumpStreak } from '../src/aprender.js';
+test('Aprender: estrellas, repaso espaciado y racha', () => {
+  assert.deepEqual([starsFor(5, 5), starsFor(3, 5), starsFor(0, 5)], [3, 2, 1]);
+  const d = n => new Date(2026, 0, n, 12);
+  let l = applyAnswers({}, [{ key: 'a:0', ok: false }, { key: 'a:1', ok: true }], d(1));
+  assert.deepEqual(dueKeys(l, d(1)), []); assert.deepEqual(dueKeys(l, d(2)), ['a:0']);
+  assert.equal(applyAnswers(l, [{ key: 'a:0', ok: true }], d(1)).rev['a:0'].box, 0);  // antes de tiempo no avanza
+  l = applyAnswers(l, [{ key: 'a:0', ok: true }], d(2)); assert.equal(l.rev['a:0'].due, '2026-01-05');
+  l = applyAnswers(l, [{ key: 'a:0', ok: true }], d(5)); l = applyAnswers(l, [{ key: 'a:0', ok: true }], d(12));
+  assert.deepEqual(l.rev, {});
+  l = finishLesson(finishLesson(l, 'x', 5, 5, d(1)), 'x', 1, 5, d(2)); assert.equal(l.done.x.stars, 3);
+  assert.equal(bumpStreak({ last: '2026-01-01', n: 2, best: 2 }, d(2)).n, 3);
+});
