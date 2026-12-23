@@ -117,8 +117,8 @@ export function RoundG4({ tlim, r, timed, sound, onResult, onNext, nextLabel, cl
   useEffect(() => { if (!done && left <= 5 && left > 0 && Math.abs(left - Math.round(left)) < 0.06) sfx('tick', sound); });
   return <div className={`relative ${c.shake ? 'animate-shake' : ''}`}>
     <Burst k={c.burst} />
-    <div className="relative overflow-clip rounded-[28px] bg-gradient-to-br from-violet-700 via-indigo-800 to-slate-900 text-white shadow-2xl shadow-violet-900/30 p-5 sm:p-8">
-      <div className="absolute inset-0 opacity-40 pointer-events-none bg-[radial-gradient(circle_at_20%_0%,rgba(255,255,255,0.25),transparent_45%),radial-gradient(circle_at_100%_100%,rgba(236,72,153,0.35),transparent_45%)]" />
+    <div data-futbol={r.cat === 'Fútbol' || undefined} className={`relative overflow-clip rounded-[28px] bg-gradient-to-br ${r.cat === 'Fútbol' ? 'fb-pitch from-emerald-600 to-emerald-900' : 'from-violet-700 via-indigo-800 to-slate-900'} text-white shadow-2xl p-5 sm:p-8`}>
+      <div className="fb-deco absolute inset-0 opacity-40 pointer-events-none bg-[radial-gradient(circle_at_20%_0%,rgba(255,255,255,0.25),transparent_45%),radial-gradient(circle_at_100%_100%,rgba(236,72,153,0.35),transparent_45%)]" />
       <div className="relative flex items-start gap-4">
         <div className="flex-1 min-w-0">
           {r.ai && <div className="mb-3"><AiTag /></div>}
@@ -136,7 +136,7 @@ export function RoundG4({ tlim, r, timed, sound, onResult, onNext, nextLabel, cl
           className="quiz-opt" data-st={optSt(done, ok, picked)}>
           <span className="flex-1 leading-snug">{r.o[i]}</span>
         </button>; })}</div>
-      {done && <div className="relative"><Result r={r} gain={c.gain} onNext={onNext} nextLabel={nextLabel} claude={claude} dark btn="bg-white text-violet-800 hover:bg-violet-50"
+      {done && <div className="relative"><Result r={r} gain={c.gain} onNext={onNext} nextLabel={nextLabel} claude={claude} dark btn={r.cat === 'Fútbol' ? 'bg-white text-emerald-900 hover:bg-emerald-50' : 'bg-white text-violet-800 hover:bg-violet-50'}
         head={<div className="font-bold text-white mb-1">{r.o[r.a]}</div>}
         deep={deepPromptFor(`Pregunta: ${r.q}. Respuesta correcta: ${r.o[r.a]}.`, r.x)} /></div>}
     </div>
