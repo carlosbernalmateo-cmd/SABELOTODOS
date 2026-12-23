@@ -6,7 +6,7 @@ import path from 'node:path';
 import { createRequire } from 'node:module';
 const require = createRequire(import.meta.url);
 const targaryen = require('targaryen');
-const rules = JSON.parse(fs.readFileSync(new URL('../../database.rules.json', import.meta.url), 'utf8'));
+const rules = JSON.parse(fs.readFileSync(process.env.RULES || new URL('../../database.rules.json', import.meta.url), 'utf8'));
 const ROOT = process.argv[2] || '/home/claude/hub/dist'; const PORT = Number(process.argv[3] || 8765);
 
 let db = targaryen.database(rules, {}, Date.now());

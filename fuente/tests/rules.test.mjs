@@ -179,3 +179,18 @@ test('ranking: cada uno publica su fila; todos con sesión la leen; el periodo n
   assert.equal(w.w(A, `/ranking/g4/${A.uid}`, row({ nm: 'x'.repeat(17) })), false, 'apodo largo');
   assert.equal(new World().at(0).w(A, `/ranking/g4/${A.uid}`, row({ r: 1500 })), false, 'el primer Elo debe estar cerca de 1000');
 });
+
+test('partidas de 20 y 30 preguntas, y resumen de vistas para no repetir', () => {
+  const w = new World().setup(), gs = `/rooms/ABCD/players/${A.uid}/gs`;
+  for (const n of [20, 30]) assert.ok(w.w(A, gs, gsOf({ n, r: n - 1 })), `${n} preguntas`);
+  assert.ok(!w.w(A, gs, gsOf({ n: 25 })));
+  assert.ok(!w.w(A, gs, gsOf({ n: 30, r: 30 })));
+  assert.ok(!answer(w, B, { r: 0 }), 'una respuesta de otra ronda no vale');
+  assert.ok(w.w(A, gs, gsOf({ n: 30, r: 29 })));
+  assert.ok(answer(w, B, { r: 29 }), 'se puede responder la pregunta 30');
+  assert.ok(w.u(B, `/rooms/ABCD/players/${B.uid}`, { cap: 2 }));
+  assert.ok(w.u(B, `/rooms/ABCD/players/${B.uid}`, { vis: '0abc123'.repeat(4000) }));
+  assert.ok(!w.u(B, `/rooms/ABCD/players/${B.uid}`, { vis: 'a'.repeat(30001) }));
+  assert.ok(!w.u(B, `/rooms/ABCD/players/${B.uid}`, { vis: '<script>' }));
+  assert.ok(!w.u(C, `/rooms/ABCD/players/${B.uid}`, { vis: 'abc' }), 'nadie escribe en el nodo de otro');
+});

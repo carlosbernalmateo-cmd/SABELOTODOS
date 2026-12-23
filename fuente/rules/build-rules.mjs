@@ -46,15 +46,18 @@ const rules = { rules: {
         emo: STR(8, 1),
         col: { '.validate': "newData.isString() && newData.val().matches(/^#[0-9a-fA-F]{6}$/)" },
         v: NUM, online: BOOL, seen: NUM, host: BOOL, hs: NUM,
+        // cap: la web lo escribe para saber si estas reglas están publicadas · vis: resumen de lo ya visto, para no repetir a nadie
+        cap: { '.validate': 'newData.val() === 2' },
+        vis: { '.validate': "newData.isString() && newData.val().length <= 30000 && newData.val().matches(/^[0-9a-z]*$/)" },
         rx: { '.validate': "newData.hasChildren(['e', 'n'])", e: STR(8, 1), n: NUM, $o: NO },
         // 3) «ya ha respondido»: público, sin la opción elegida
-        ansd: { '.validate': `newData.hasChildren(['e', 'r']) && ${ROUND}`, e: NUM, r: { '.validate': INT('newData', 0, 14) }, $o: NO },
+        ansd: { '.validate': `newData.hasChildren(['e', 'r']) && ${ROUND}`, e: NUM, r: { '.validate': INT('newData', 0, 29) }, $o: NO },
         // 4) estado de la partida: solo el anfitrión, con formato y límites de puntos
         gs: {
           '.validate': `newData.hasChildren(['e', 'g', 'n', 'tl', 'ph', 'r']) && ${HOST} === $pid`,
           e: NUM, rs: { '.validate': 'newData.isNumber() && newData.val() <= now + 10000' },
-          g: ONEOF(['g4', 'g3', 'g8', 'g1', 'g2', 'g22']), n: ONEOF([5, 10, 15]), tl: ONEOF([0, 10, 15, 20, 30]), ph: ONEOF(['lobby', 'q', 'rev', 'end']),
-          r: { '.validate': INT('newData', 0, 14) },
+          g: ONEOF(['g4', 'g3', 'g8', 'g1', 'g2', 'g22']), n: ONEOF([5, 10, 15, 20, 30]), tl: ONEOF([0, 10, 15, 20, 30]), ph: ONEOF(['lobby', 'q', 'rev', 'end']),
+          r: { '.validate': INT('newData', 0, 29) },
           q: {
             '.validate': "newData.hasChildren(['p'])",
             id: STR(40), g: ONEOF(['g4', 'g3', 'g8', 'g1', 'g2', 'g22']), p: STR(420), f: ISO, big: BOOL, cat: STR(30), ai: BOOL, sil: BOOL, a: { '.validate': INT('newData', 0, 3) }, x: STR(520), num: BOOL, u: STR(12), v: { '.validate': 'newData.isNumber() && newData.val() > 0 && newData.val() <= 1e15' },
@@ -77,7 +80,7 @@ const rules = { rules: {
         '.read': `auth != null && $pid === ${ME}`,
         '.write': `auth != null && $pid === ${ME} && ${FRESH}`,
         '.validate': `newData.hasChildren(['e', 'r', 'c', 't', 'ts']) && ${ROUND} && ${WINDOW} && ${ONCE}`,
-        e: NUM, r: { '.validate': INT('newData', 0, 14) }, c: { '.validate': INT('newData', 0, 3) }, t: { '.validate': 'newData.isNumber() && newData.val() >= 0 && newData.val() <= 60000' },
+        e: NUM, r: { '.validate': INT('newData', 0, 29) }, c: { '.validate': INT('newData', 0, 3) }, t: { '.validate': 'newData.isNumber() && newData.val() >= 0 && newData.val() <= 60000' },
         ts: { '.validate': 'newData.isNumber() && newData.val() === now' }, v: { '.validate': 'newData.isNumber() && newData.val() > 0 && newData.val() <= 1e15' }, $o: NO,
       },
     },

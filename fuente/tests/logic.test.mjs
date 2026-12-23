@@ -1,3 +1,4 @@
+import { packSeen, mergeSeen } from '../src/antirep.js';
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server.browser';
 import { Results } from '../src/Match.jsx';
@@ -295,4 +296,14 @@ test('anti-repetición: un mazo no repite hasta agotar el banco y evita la misma
 });
 test('anti-repetición: las listas sencillas sacan primero lo no visto', () => {
   assert.deepEqual(freshOrder(['a', 'b', 'c'], ['b', 'a']), ['c', 'b', 'a']);
+});
+
+test('vistas compartidas: lo que vio cualquiera cuenta, y lo más reciente va al final', () => {
+  const ids = ['a', 'b', 'c', 'd', 'e'];
+  const otro = packSeen(['g4'], { g4: ['c', 'b'] });
+  assert.equal(otro.length, 14);
+  assert.deepEqual(mergeSeen('g4', ids, ['a', 'd'], [otro]), ['a', 'c', 'd', 'b']);   // e no la vio nadie
+  assert.deepEqual(mergeSeen('g4', ids, ['a'], []), ['a']);
+  assert.deepEqual(mergeSeen('g1', ids, [], [otro]), [], 'lo de otro juego no cuenta');
+  assert.ok(packSeen(['g4', 'g3'], { g4: Array.from({ length: 6000 }, (_, i) => 'x' + i), g3: ['y'] }).length <= 30000);
 });
