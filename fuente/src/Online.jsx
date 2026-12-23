@@ -561,7 +561,7 @@ function Podium({ series, gs, roster, pid, amHost, onAgain, onLobby, elo }) {
       <div className="font-display text-4xl font-extrabold mt-1">{rows[0] ? `¡${rows[0].pid === pid ? 'Has ganado' : 'Gana ' + rows[0].nm}!` : 'Partida terminada'}</div>
       <div className="mt-6 flex items-end justify-center gap-2 sm:gap-4">{top.map((p, k) => p ? <div key={p.pid} className="flex flex-col items-center w-24 sm:w-28">
         <Avatar p={p} size={k === 1 ? 64 : 48} /><div className="mt-1 font-bold truncate max-w-full text-sm">{p.nm}</div><div className="font-display font-black tabular-nums">{p.score}</div>
-        <div className={`mt-1 w-full rounded-t-xl bg-white/25 grid place-items-center font-display text-2xl font-black ${k === 1 ? 'h-24' : k === 0 ? 'h-16' : 'h-12'}`}>{k === 1 ? 1 : k === 0 ? 2 : 3}</div></div> : <div key={k} className="w-24 sm:w-28" />)}</div>
+        <div className={`mt-1 w-full rounded-t-xl podium-${k === 1 ? 1 : k === 0 ? 2 : 3} grid place-items-center font-display text-2xl font-black ${k === 1 ? 'h-24' : k === 0 ? 'h-16' : 'h-12'}`}>{k === 1 ? 1 : k === 0 ? 2 : 3}</div></div> : <div key={k} className="w-24 sm:w-28" />)}</div>
     </div>
     <button type="button" onClick={() => shareOut(podiumText(GAMES.find(g => g.id === gs.g)?.short || '', rows.map(r => ({ n: r.nm, s: r.score }))))} className="mt-3 w-full h-12 rounded-2xl bg-emerald-600 text-white font-bold flex items-center justify-center gap-2"><Share2 className="w-5 h-5" />Compartir podio</button>
     {series && <div className="mt-3 p-3 rounded-2xl bg-amber-500/10 border border-amber-400/40 text-center font-bold">{series}</div>}

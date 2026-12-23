@@ -56,7 +56,7 @@ export function Results({ gid, players, scores, extra, onAgain, onChange, onExit
             <Avatar p={r.p} size={i === 0 ? 64 : 50} className="ring-2 ring-white/60" />
             <div className="mt-1.5 font-bold text-sm truncate max-w-full">{r.p.name}</div>
             <div className="font-display font-extrabold tabular-nums">{fmt(r.pts)}</div>
-            <div className={`mt-2 w-full ${H} rounded-t-2xl bg-white/20 backdrop-blur grid justify-center pt-2 text-3xl origin-bottom animate-grow`}>{['🥇', '🥈', '🥉'][i]}</div>
+            <div className={`mt-2 w-full ${H} rounded-t-2xl podium-${i + 1} grid justify-center pt-2 text-3xl origin-bottom animate-grow`}>{['🥇', '🥈', '🥉'][i]}</div>
           </div>; })}
       </div>}
     {!solo && rows.length > 3 && <div className="relative mt-3 space-y-1.5 text-left">{rows.slice(3).map((r, i) => <div key={r.p.id} className="flex items-center gap-3 px-3 h-11 rounded-xl bg-white/10"><span className="w-5 font-bold">{i + 4}</span><Avatar p={r.p} size={28} /><span className="flex-1 font-semibold truncate">{r.p.name}</span><span className="font-bold tabular-nums">{fmt(r.pts)}</span></div>)}</div>}

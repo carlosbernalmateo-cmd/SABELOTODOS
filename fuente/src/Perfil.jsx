@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Flag as FlagIcon, Check, Copy, Trash2, Lock, Loader2, Crown } from 'lucide-react';
+import { Flag as FlagIcon, Check, Copy, Trash2, Lock, Loader2 } from 'lucide-react';
 import { GAMES } from './shared.jsx';
 import { useUI } from './ui.jsx';
 import { fmt } from './core.js';
@@ -45,11 +45,15 @@ function RankingPanel({ st }) {
       : data === null ? <p className="p-3 rounded-2xl bg-amber-500/10 text-amber-900 dark:text-amber-200">El ranking necesita el servidor online (Firebase), que aquí no está disponible.</p>
       : data === false ? <p className="p-3 rounded-2xl bg-rose-500/10 text-rose-700 dark:text-rose-300">No se pudo cargar el ranking. Comprueba la conexión e inténtalo de nuevo.</p>
       : rows.length === 0 ? <p className="p-3 rounded-2xl bg-stone-100 dark:bg-white/5 text-stone-600 dark:text-slate-400">{view === 't' ? 'Todavía nadie ha jugado online a este juego.' : `Nadie ha sumado puntos ${view === 'w' ? 'esta semana' : 'este mes'}. Juega una partida online con amigos.`}</p>
-      : <ol className="space-y-1.5">{rows.slice(0, 30).map((e, i) => <li key={e.pid} className={`flex items-center gap-3 px-3 min-h-12 rounded-2xl ${e.pid === me ? 'bg-emerald-500/15 ring-1 ring-emerald-500/40' : 'bg-stone-100 dark:bg-white/5'}`}>
-        <span className="w-6 text-center font-black tabular-nums">{i === 0 ? <Crown className="w-5 h-5 text-amber-500 mx-auto" /> : i + 1}</span>
+      : <><div className="flex items-end justify-center gap-2 pt-2">{[1, 0, 2].filter(i => rows[i]).map(i => <div key={rows[i].pid} className="flex-1 max-w-32 flex flex-col items-center">
+          <div className="font-bold truncate max-w-full">{rows[i].nm}{rows[i].pid === me ? ' (tú)' : ''}</div>
+          <div className="font-display font-extrabold tabular-nums">{view === 't' ? rows[i].score : (rows[i].score > 0 ? '+' : '') + rows[i].score}</div>
+          <div className={`mt-1 w-full rounded-t-2xl grid place-items-center font-display text-3xl font-black podium-${i + 1} ${['h-28', 'h-20', 'h-14'][i]}`}>{i + 1}</div></div>)}</div>
+      <ol className="space-y-1.5">{rows.slice(3, 30).map((e, i) => <li key={e.pid} className={`flex items-center gap-3 px-3 min-h-12 rounded-2xl ${e.pid === me ? 'bg-emerald-500/15 ring-1 ring-emerald-500/40' : 'bg-stone-100 dark:bg-white/5'}`}>
+        <span className="w-6 text-center font-black tabular-nums">{i + 4}</span>
         <span className="flex-1 min-w-0 truncate font-bold">{e.nm}{e.pid === me ? ' (tú)' : ''}</span>
         <span className="text-xs text-stone-600 dark:text-slate-400 tabular-nums">{e.n} {e.n === 1 ? 'partida' : 'partidas'}</span>
-        <span className="font-display text-lg font-extrabold tabular-nums w-16 text-right">{view === 't' ? e.score : (e.score > 0 ? '+' : '') + e.score}</span></li>)}</ol>}
+        <span className="font-display text-lg font-extrabold tabular-nums w-16 text-right">{view === 't' ? e.score : (e.score > 0 ? '+' : '') + e.score}</span></li>)}</ol></>}
     <p className="text-xs text-stone-600 dark:text-slate-400">Semana y mes: puntos de Elo ganados o perdidos en ese periodo. Total: Elo actual (empieza en 1000). Tu apodo es el de tu perfil online y lo ve cualquiera que juegue.</p>
   </div>;
 }

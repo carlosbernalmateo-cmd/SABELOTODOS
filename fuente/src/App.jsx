@@ -1,8 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState, useCallback } from 'react';
-import {
-  Trophy, Sun, Moon, Settings2, Users, User, Plus, Pencil, Trash2, Check, X, Zap, Sparkles, ChevronLeft, Medal, Crown,
-  RotateCcw, ArrowRight, Volume2, VolumeX, Play, Timer, Shuffle, Gauge, Target, Loader2, PlugZap, CircleCheck, CircleAlert, Search, Gamepad2
-} from 'lucide-react';
+import { Trophy, Sun, Moon, Settings2, Users, User, Plus, Pencil, Trash2, Check, X, Zap, Sparkles, ChevronLeft, Medal, Crown, RotateCcw, ArrowRight, Volume2, VolumeX, Play, Timer, Shuffle, Gauge, Target, Loader2, PlugZap, CircleCheck, CircleAlert, Search, Gamepad2, Home } from 'lucide-react';
 import { CATS } from './data4.js';
 import { uid, fmt, PLAYER_COLORS, DEFAULT, load, save, sfx, setBuzz, AI_PROMPTS, normalizeAI, claudeGenerate, topicKey, markSeen, freshCandidates } from './core.js';
 import { Avatar, Modal, Burst, UIProvider, useUI, useClaude, Logo, shareOut, SITE } from './ui.jsx';
@@ -431,7 +428,7 @@ function Shell() {
   useEffect(() => save(st), [st]);
   const [sysDark, setSysDark] = useState(() => window.matchMedia?.('(prefers-color-scheme: dark)').matches);
   useEffect(() => { const m = window.matchMedia?.('(prefers-color-scheme: dark)'); if (!m) return; const h = e => setSysDark(e.matches); m.addEventListener?.('change', h); return () => m.removeEventListener?.('change', h); }, []);
-  const dark = st.theme ? st.theme === 'dark' : true;
+  const dark = st.theme === 'dark';
   useEffect(() => { document.documentElement.classList.toggle('dark', !!dark); document.documentElement.style.colorScheme = dark ? 'dark' : 'light'; }, [dark]);
   const go = (v) => { if (/^g\d+$/.test(v)) set(s => ({ ...s, recent: [v, ...(s.recent || []).filter(x => x !== v)].slice(0, 4), opens: countOpen(s.opens, v) })); setView(v); window.scrollTo({ top: 0, behavior: 'smooth' }); };
   useEffect(() => { const h = () => { set(s => ({ ...s, triviaCat: 'Fútbol' })); go('g4'); }; window.addEventListener('sbl:futbol', h); return () => window.removeEventListener('sbl:futbol', h); });
@@ -441,7 +438,7 @@ function Shell() {
   useEffect(() => { const h = e => { const g = e.detail; set(s => ({ ...s, review: { ...(s.review || {}), [g]: true } })); setModal(null); go(g); }; window.addEventListener('sbl:repasar', h); return () => window.removeEventListener('sbl:repasar', h); });
   const jump = id => { setQuery(''); window.dispatchEvent(new Event('sbl:reset')); if (view !== 'home') setView('home'); setTimeout(() => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 80); };
 
-  return <div className="min-h-dvh text-stone-900 dark:text-slate-100 bg-[#f5f3ef] dark:bg-[#0B0D14] transition-colors duration-300">
+  return <div className="skin-root min-h-dvh text-stone-900 dark:text-slate-100 bg-[#f5f3ef] dark:bg-[#0B0D14] transition-colors duration-300">
     <div className="fixed inset-0 pointer-events-none mesh-bg" aria-hidden="true" />
     <header className="sticky top-0 z-40 border-b border-stone-200 dark:border-[#252A40] bg-[#f5f3ef]/90 dark:bg-[#0B0D14]/90 backdrop-blur-md">
       <div className="mx-auto max-w-7xl px-4 min-h-[68px] py-2 flex items-center gap-2 sm:gap-3">
@@ -471,7 +468,7 @@ function Shell() {
         <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-[18px] h-[18px] text-stone-500 dark:text-slate-400 pointer-events-none" />
         <input type="search" value={query} onChange={e => setQuery(e.target.value)} placeholder="Buscar juegos, categorías, retos..." className="w-full h-11 pl-10 pr-3 rounded-xl bg-white dark:bg-[#141724] border border-stone-300 dark:border-[#252A40] text-base placeholder:text-stone-500 dark:placeholder:text-slate-400 outline-none focus-visible:ring-2 focus-visible:ring-[#3B82F6]" /></label></div>}
     </header>
-    <main className={`relative mx-auto px-4 pt-6 sm:pt-8 pb-14 ${view === 'home' ? 'max-w-7xl' : 'max-w-6xl'}`}>
+    <main className={`relative mx-auto px-4 pt-6 sm:pt-8 pb-28 ${view === 'home' ? 'max-w-7xl' : 'max-w-6xl'}`}>
       {view === 'home' && <Dashboard st={st} open={go} q={query} />}
       {['g1', 'g2', 'g3', 'g4', 'g7', 'g8', 'g10', 'g11', 'g22'].includes(view) && <GameShell key={view + (duel && duel.g === view ? '-duelo' : '')} gid={view} st={st} set={set} onExit={() => { setDuel(null); go('home'); }} claude={claude} duel={duel && duel.g === view ? duel : null} onDuelEnd={() => setDuel(null)} />}
       {view === 'g5' && <WordleGame st={st} set={set} onExit={() => go('home')} claude={claude} />}
@@ -489,10 +486,17 @@ function Shell() {
       {view === 'g9' && <MurdokuGame st={st} set={set} onExit={() => go('home')} />}
       {view === 'online' && <OnlineHub st={st} set={set} claude={claude} onExit={() => go('home')} onTurns={() => { go('home'); setTimeout(() => document.getElementById('modo-fiesta')?.scrollIntoView({ behavior: 'smooth' }), 300); }} />}
     </main>
-    {!inGame && <footer className="relative max-w-6xl mx-auto px-4 pb-10 text-xs text-stone-600 dark:text-slate-400 flex flex-wrap gap-x-4 gap-y-1 justify-between">
+    {!inGame && view === 'home' && <NavBar active={modal === 'profile' ? (profTab === 'rank' ? 'rank' : 'perfil') : 'inicio'} go={k => { if (k === 'inicio') { setModal(null); setQuery(''); window.dispatchEvent(new Event('sbl:reset')); window.scrollTo({ top: 0, behavior: 'smooth' }); } else { setProfTab(k); setModal('profile'); } }} />}
+    {!inGame && <footer className="relative max-w-6xl mx-auto px-4 pb-28 text-xs text-stone-600 dark:text-slate-400 flex flex-wrap gap-x-4 gap-y-1 justify-between">
       <span>Sabelotodos · las puntuaciones solo duran lo que dura la partida.</span><span>Contenido revisado a mano; si ves un error, avisa.</span></footer>}
     <Modal open={modal === 'profile'} wide onClose={() => setModal(null)} title="Perfil y ranking" icon={<span className="h-9 w-9 grid place-items-center rounded-xl bg-amber-500/10 text-amber-600"><Trophy className="w-5 h-5" /></span>}><ProfilePanel st={st} set={set} tab={profTab} /></Modal>
     <Modal open={modal === 'settings'} onClose={() => setModal(null)} title="Ajustes" icon={<span className="h-9 w-9 grid place-items-center rounded-xl bg-violet-500/10 text-violet-600"><Settings2 className="w-5 h-5" /></span>}><SettingsPanel st={st} set={set} claude={claude} /></Modal>
   </div>;
+}
+/* Barra inferior: Inicio, Ranking y Perfil */
+function NavBar({ active, go }) {
+  return <nav className="fixed left-1/2 -translate-x-1/2 z-30 bottom-[calc(12px+env(safe-area-inset-bottom))] w-[min(92vw,420px)] p-1.5 grid grid-cols-3 gap-1 rounded-full bg-[#111] text-white border border-white/15 shadow-2xl" aria-label="Secciones">
+    {[['inicio', 'Inicio', Home], ['rank', 'Ranking', Trophy], ['perfil', 'Perfil', User]].map(([k, t, I]) => <button type="button" key={k} onClick={() => go(k)} aria-current={active === k ? 'page' : undefined} className={`h-11 flex items-center justify-center gap-1.5 text-sm font-bold rounded-full ${active === k ? 'bg-white text-[#111]' : 'hover:bg-white/10'}`}><I className="w-4 h-4" />{t}</button>)}
+  </nav>;
 }
 export default function App() { return <UIProvider><Shell /></UIProvider>; }

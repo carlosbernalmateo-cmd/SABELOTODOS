@@ -38,12 +38,12 @@ export function recordGame() {}
 /* ---------- persistencia ---------- */
 export const DEFAULT = () => {
   const p = { id: uid(), name: 'Jugador 1', color: PLAYER_COLORS[0], streak: 0 };
-  return { v: 2, players: [p], activeId: p.id, seen: {}, ai: {}, theme: null, apiKey: '', rotate: false, timed: {}, sound: true, roundLen: 10, triviaCat: 'Mixto', triviaDiff: 'Todas' };
+  return { v: 2, players: [p], activeId: p.id, seen: {}, ai: {}, theme: null, skin: 1, apiKey: '', rotate: false, timed: {}, sound: true, roundLen: 10, triviaCat: 'Mixto', triviaDiff: 'Todas' };
 };
 export function load() {
   try {
     const s = JSON.parse(localStorage.getItem(KEY));
-    if (s && s.players?.length) { const d = DEFAULT(); const o = { ...d, ...s, ai: s.ai || {}, seen: s.seen || {}, timed: s.timed || {}, v: 3 }; delete o.stats; delete o.wordleDist; delete o.sudokuBest; return o; }
+    if (s && s.players?.length) { const d = DEFAULT(); const o = { ...d, ...s, ai: s.ai || {}, seen: s.seen || {}, timed: s.timed || {}, v: 3 }; if (!s.skin) { o.theme = null; o.skin = 1; } /* estilo nuevo: se estrena una vez, luego manda el botón de tema */ delete o.stats; delete o.wordleDist; delete o.sudokuBest; return o; }
   } catch (e) { }
   return DEFAULT();
 }
