@@ -1,7 +1,7 @@
 {
  "id": "egipto",
  "title": "Egipto: el Reino Antiguo",
- "minutes": 6,
+ "minutes": 18,
  "image": {
   "src": "aprender/img/egipto.jpg",
   "alt": "Panel de azulejos turquesa en filas",
@@ -132,6 +132,102 @@
    "a": 0,
    "x": "Snefru.",
    "n": 1
+  },
+  {
+   "q": "¿Hacia qué año se unieron el Alto y el Bajo Egipto?",
+   "o": [
+    "332 a. C.",
+    "1279 a. C.",
+    "3150 a. C.",
+    "30 a. C."
+   ],
+   "a": 2,
+   "x": "3150 a. C..",
+   "n": 1
+  },
+  {
+   "q": "¿Qué faraona envió expediciones a Punt?",
+   "o": [
+    "Cleopatra",
+    "Nefertiti",
+    "Isis",
+    "Hatshepsut"
+   ],
+   "a": 3,
+   "x": "Hatshepsut.",
+   "n": 1
+  },
+  {
+   "q": "¿Quién impulsó el culto a Atón?",
+   "o": [
+    "Akenatón",
+    "Ramsés II",
+    "Djoser",
+    "Keops"
+   ],
+   "a": 0,
+   "x": "Akenatón.",
+   "n": 1
+  },
+  {
+   "q": "¿Con qué pueblo firmó la paz Ramsés II?",
+   "o": [
+    "Los romanos",
+    "Los griegos",
+    "Los persas",
+    "Los hititas"
+   ],
+   "a": 3,
+   "x": "Los hititas.",
+   "n": 1
+  },
+  {
+   "q": "¿Qué faraón extendió más el imperio?",
+   "o": [
+    "Tutmosis III",
+    "Tutankamón",
+    "Narmer",
+    "Snefru"
+   ],
+   "a": 0,
+   "x": "Tutmosis III.",
+   "n": 1
+  },
+  {
+   "q": "¿Cómo se llama el gran templo de Amón?",
+   "o": [
+    "Partenón",
+    "Dendur",
+    "Saqqara",
+    "Karnak"
+   ],
+   "a": 3,
+   "x": "Karnak.",
+   "n": 1
+  },
+  {
+   "q": "¿En qué batalla fueron vencidos Cleopatra y Marco Antonio?",
+   "o": [
+    "Qadesh",
+    "Maratón",
+    "Accio",
+    "Zama"
+   ],
+   "a": 2,
+   "x": "Accio.",
+   "n": 1
+  },
+  {
+   "q": "¿Quién tomó Egipto en 332 a. C.?",
+   "o": [
+    "Julio César",
+    "Alejandro Magno",
+    "Cambises",
+    "Augusto"
+   ],
+   "a": 1,
+   "x": "Alejandro Magno.",
+   "n": 1
   }
  ],
  "sources": [
@@ -142,69 +238,177 @@
   {
    "t": "The Met: azulejos de la imagen",
    "u": "https://www.metmuseum.org/art/collection/search/543904"
+  },
+  {
+   "t": "Wikipedia: Ancient Egypt",
+   "u": "https://en.wikipedia.org/wiki/Ancient_Egypt"
   }
  ],
  "checked": "2026-12-23",
  "article": {
   "kicker": "Historia · Grandes civilizaciones",
   "headline": "El Egipto que levantó las pirámides",
-  "standfirst": "En el Reino Antiguo los reyes pasaron de tumbas de adobe a montañas de piedra pensadas para durar toda la eternidad.",
+  "standfirst": "Tres mil años junto al Nilo: las pirámides, los faraones uno a uno, sus dioses y el final con Cleopatra.",
   "facts": [
    [
-    "Periodo",
-    "Reino Antiguo, hacia 2649–2130 a. C."
+    "Unificación",
+    "Hacia 3150 a. C."
    ],
    [
-    "Primera pirámide",
-    "La escalonada de Djoser, en Saqqara"
+    "Reino Antiguo",
+    "Hacia 2686–2181 a. C. (las fechas varían según la fuente)"
    ],
    [
-    "La mayor",
-    "La Gran Pirámide de Khufu, en Guiza"
+    "Reino Nuevo",
+    "1549–1077 a. C."
    ],
    [
-    "El rey",
-    "Llamado hijo del dios sol"
+    "La mayor pirámide",
+    "La de Khufu (Keops), en Guiza"
+   ],
+   [
+    "Fin",
+    "30 a. C., provincia romana"
    ]
   ],
   "sections": [
    {
+    "h": "El regalo del Nilo",
+    "p": [
+     "La civilización egipcia creció junto al tramo final del Nilo, en el noreste de África. El río era su línea de vida: sus crecidas, bastante previsibles, y el riego daban cosechas de sobra para alimentar a mucha gente."
+    ]
+   },
+   {
+    "h": "Dos tierras, un reino",
+    "p": [
+     "Hacia 3150 a. C. se unieron el Alto y el Bajo Egipto. La tradición llama al unificador Menes, que la mayoría de los egiptólogos identifica con Narmer, representado con los atributos reales en una paleta famosa.",
+     "Su historia se divide en Reino Antiguo, Medio y Nuevo, separados por «periodos intermedios» de inestabilidad."
+    ]
+   },
+   {
     "h": "Djoser inventa la pirámide",
     "p": [
-     "La Dinastía III empezó con Netjerikhet, más tarde llamado Djoser. Su recinto funerario de Saqqara tiene la construcción de piedra más antigua de Egipto y su primera pirámide, escalonada.",
-     "Sus azulejos de loza imitaban las esteras de caña del palacio: quería una residencia eterna."
+     "La Dinastía III empezó con Netjerikhet, más tarde llamado Djoser. Su recinto funerario de Saqqara tiene la construcción de piedra más antigua de Egipto y su primera pirámide, escalonada. Los azulejos de la imagen de arriba imitaban las esteras de caña del palacio."
     ],
     "card": 0
    },
    {
-    "h": "Escalones que se vuelven lisos",
+    "h": "Keops y las grandes pirámides",
     "p": [
-     "Snefru construyó tres grandes pirámides en Meidum y Dahshur y consiguió las caras lisas. Su hijo Khufu levantó la Gran Pirámide de Guiza. Khafre y Menkaure hicieron las otras dos.",
-     "La pirámide era un símbolo solar. Cada complejo tenía un templo junto a ella, otro en el valle y una calzada que los unía."
+     "Snefru construyó tres grandes pirámides en Meidum y Dahshur y consiguió las caras lisas. Su hijo Khufu, a quien los griegos llamaron Keops, levantó la Gran Pirámide de Guiza. Khafre y Menkaure hicieron las otras dos. Cada complejo tenía templos y una calzada que los unía."
     ],
-    "card": 4
+    "card": 4,
+    "img": {
+     "src": "aprender/img/egi-keops.jpg",
+     "alt": "Relieve con ganado",
+     "credit": "Relieve con el ganado de Khufu, hacia 2551–2528 a. C., The Metropolitan Museum of Art (dominio público)"
+    }
    },
    {
     "h": "Quién mandaba",
     "p": [
-     "La administración estaba muy centralizada: muchos altos cargos eran parientes del rey, a menudo sus hijos. Los funcionarios se enterraban en mastabas, tumbas rectangulares, cerca de la pirámide.",
-     "Con el tiempo llegaron familias ajenas a la casa real y en las tumbas se pintaron escenas diarias: caza, labranza, carnicería. El rey era considerado un dios vivo, con todo el poder."
+     "El rey era considerado un dios vivo. Muchos altos cargos eran parientes suyos; un visir dirigía los impuestos, el riego y las levas de campesinos para construir. Los escribas y sacerdotes completaban la administración."
     ],
     "card": 1
    },
    {
-    "h": "Textos en la piedra",
+    "h": "Escribir con dibujos",
     "p": [
-     "El rey Unis hizo grabar en el interior de su pirámide los llamados Textos de las Pirámides. Por entonces crecía el culto a Osiris."
+     "Los egipcios desarrollaron pronto su propia escritura, los jeroglíficos. El rey Unis hizo grabar en su pirámide los llamados Textos de las Pirámides."
     ],
     "card": 3
    },
    {
-    "h": "El final",
+    "h": "El primer derrumbe",
     "p": [
-     "El poder se fue repartiendo entre las provincias. A eso se sumaron la presión de pueblos de Nubia, al sur, y un clima cada vez más seco. Casi todo lo que sabemos de esta época viene de las tumbas."
+     "El poder se fue repartiendo entre las provincias, y entre 2200 y 2150 a. C. hubo sequías, seguidas de una larga época de hambre y luchas. Mentuhotep II, de Tebas, reunificó el país hacia 2055 a. C.: empezaba el Reino Medio."
     ],
     "card": 2
+   },
+   {
+    "h": "Los hicsos y el Reino Nuevo",
+    "p": [
+     "Hacia 1785 a. C. los hicsos se hicieron con el control, con capital en Avaris. Ahmose I los expulsó y fundó la Dinastía XVIII: comenzaba el Reino Nuevo, la época de mayor poder."
+    ]
+   },
+   {
+    "h": "Hatshepsut, la faraona",
+    "p": [
+     "Hatshepsut se proclamó faraón, levantó muchas construcciones y envió expediciones comerciales a Punt y al Sinaí."
+    ],
+    "img": {
+     "src": "aprender/img/egi-hatshepsut.jpg",
+     "alt": "Estatua sedente de Hatshepsut",
+     "credit": "Estatua de Hatshepsut, hacia 1473–1458 a. C., The Metropolitan Museum of Art (dominio público)"
+    }
+   },
+   {
+    "h": "Tutmosis III, el conquistador",
+    "p": [
+     "Sus campañas llevaron a Egipto a su mayor extensión: a su muerte, en 1425 a. C., llegaba desde el noroeste de Siria hasta la cuarta catarata del Nilo."
+    ],
+    "img": {
+     "src": "aprender/img/egi-tutmosis.jpg",
+     "alt": "Esfinge de Tutmosis III",
+     "credit": "Esfinge de Tutmosis III, hacia 1479–1425 a. C., The Metropolitan Museum of Art (dominio público)"
+    }
+   },
+   {
+    "h": "Akenatón cambia de dios",
+    "p": [
+     "Hacia 1350 a. C. Amenhotep IV tomó el nombre de Akenatón, impulsó el culto al disco solar Atón, apartó a la mayoría de los dioses y trasladó la capital a Amarna. Su reforma se abandonó al morir."
+    ],
+    "img": {
+     "src": "aprender/img/egi-akenaton.jpg",
+     "alt": "Figurilla azul de Akenatón",
+     "credit": "Figurilla funeraria de Akenatón, hacia 1347–1330 a. C., The Metropolitan Museum of Art (dominio público)"
+    }
+   },
+   {
+    "h": "Tutankamón",
+    "p": [
+     "Fue uno de los reyes que, después de Akenatón, se esforzaron en borrar el recuerdo de aquella herejía."
+    ],
+    "img": {
+     "src": "aprender/img/egi-tutankamon.jpg",
+     "alt": "Cabeza de Tutankamón con corona",
+     "credit": "Cabeza de Tutankamón, hacia 1328–1318 a. C., The Metropolitan Museum of Art (dominio público)"
+    }
+   },
+   {
+    "h": "Ramsés II el Grande",
+    "p": [
+     "Subió al trono hacia 1279 a. C. Construyó templos, estatuas y obeliscos. Combatió contra los hititas en Qadesh y hacia 1258 a. C. firmó con ellos el tratado de paz más antiguo que se conoce."
+    ],
+    "img": {
+     "src": "aprender/img/egi-ramses.jpg",
+     "alt": "Relieve con jeroglíficos de Ramsés II",
+     "credit": "Relieve jubilar de Ramsés II, hacia 1290–1224 a. C., The Metropolitan Museum of Art (dominio público)"
+    }
+   },
+   {
+    "h": "Dioses y templos",
+    "p": [
+     "Tenían un sistema religioso muy elaborado, con sacerdotes y con el faraón al frente del culto. En el Reino Nuevo se construyó mucho para Amón, cuyo gran centro era Karnak, el mayor templo levantado en Egipto. También creció el culto a Osiris."
+    ]
+   },
+   {
+    "h": "Saber hacer",
+    "p": [
+     "Dominaban las matemáticas prácticas, la medicina, el riego, la loza y el vidrio, y construyeron los primeros barcos de tablas que se conocen."
+    ]
+   },
+   {
+    "h": "El final",
+    "p": [
+     "En el siglo VII a. C. llegaron los asirios; en 525 a. C., los persas. Alejandro Magno tomó Egipto en 332 a. C. y después gobernaron los Ptolomeos, griegos de origen."
+    ]
+   },
+   {
+    "h": "Cleopatra VII",
+    "p": [
+     "Fue la última reina de los Ptolomeos. Ella y Marco Antonio perdieron la batalla de Accio ante Octavio, y en 30 a. C. Egipto pasó a ser una provincia romana."
+    ]
    }
   ]
  }
