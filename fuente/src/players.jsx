@@ -52,7 +52,7 @@ export function WhoPlays({ st, set, mode, setMode, team, setTeam, single, groupO
 }
 export function useTeam(st, set, single) {
   const [mode, setMode] = useState(st.lastMode || 'solo');
-  const [team, setTeam] = useState(() => (st.lastTeam || []).filter(id => st.players.some(p => p.id === id)).slice(0, single ? 1 : 99));
+  const [team, setTeam] = useState(() => { const last = (st.lastTeam || []).filter(id => st.players.some(p => p.id === id)); return last.length ? last.slice(0, single ? 1 : 99) : st.soloId && !single ? [st.soloId] : []; });
   const ids = mode === 'solo' ? [st.soloId] : team;
   const ok = mode === 'solo' || (single ? team.length === 1 : team.length >= 2);
   const remember = () => set(s => ({ ...s, lastMode: mode, lastTeam: mode === 'grupo' ? team : s.lastTeam }));
