@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState, useCallback } from 'react';
+import { UpdateNotice, VersionLine } from './Update.jsx';
 import { Trophy, Sun, Moon, Settings2, Users, User, Plus, Pencil, Trash2, Check, X, Zap, Sparkles, ChevronLeft, ChevronRight, Medal, Crown, RotateCcw, ArrowRight, GraduationCap, Volume2, VolumeX, Play, Timer, Shuffle, Gauge, Target, Loader2, PlugZap, CircleCheck, CircleAlert, Search, Gamepad2, Home } from 'lucide-react';
 import { CATS } from './data4.js';
 import { uid, fmt, PLAYER_COLORS, DEFAULT, load, save, sfx, setBuzz, AI_PROMPTS, normalizeAI, claudeGenerate, topicKey, markSeen, freshCandidates } from './core.js';
@@ -111,6 +112,7 @@ function SettingsPanel({ st, set, claude }) {
       {aiCount > 0 && <button type="button" onClick={async () => { if (await confirm({ title: 'Borrar rondas de IA', msg: `Se eliminarán las ${aiCount} rondas generadas con IA.`, ok: 'Borrar', danger: true })) set(s => ({ ...s, ai: {} })); }} className="w-full h-11 rounded-2xl border border-stone-300 dark:border-white/10">Borrar {aiCount} rondas generadas con IA</button>}
       <button type="button" onClick={async () => { if (await confirm({ title: 'Reiniciar todo', msg: 'Se borrarán jugadores, puntuaciones, rondas de IA y ajustes de este navegador.', ok: 'Reiniciar', danger: true })) { set(s => withSolo({ ...DEFAULT(), players: [], theme: s.theme })); toast('Todo reiniciado.'); } }} className="w-full h-11 rounded-2xl text-rose-600 hover:bg-rose-500/10 font-medium">Reiniciar todo</button>
     </section>
+    <VersionLine />
   </div>;
 }
 
@@ -509,6 +511,7 @@ function Shell() {
       {view === 'online' && <OnlineHub st={st} set={set} claude={claude} onExit={() => go('home')} onTurns={() => { go('home'); setTimeout(() => document.getElementById('modo-fiesta')?.scrollIntoView({ behavior: 'smooth' }), 300); }} />}
       </Stage>
     </main>
+    <UpdateNotice hidden={framed} />
     {!inGame && (view === 'home' || view === 'aprender') && <NavBar active={modal === 'profile' ? (profTab === 'rank' ? 'rank' : 'perfil') : view === 'aprender' ? 'aprender' : 'inicio'} go={k => { if (k === 'aprender') { setModal(null); go('aprender'); } else if (k === 'inicio') { if (view !== 'home') go('home'); setModal(null); setQuery(''); window.dispatchEvent(new Event('sbl:reset')); window.scrollTo({ top: 0, behavior: 'smooth' }); } else { setProfTab(k); setModal('profile'); } }} />}
     {!framed && <footer className="relative max-w-6xl mx-auto px-4 pb-28 text-xs text-stone-600 dark:text-slate-400 flex flex-wrap gap-x-4 gap-y-1 justify-between">
       <span>Sabelotodos · las puntuaciones solo duran lo que dura la partida.</span><span>Contenido revisado a mano; si ves un error, avisa.</span></footer>}
