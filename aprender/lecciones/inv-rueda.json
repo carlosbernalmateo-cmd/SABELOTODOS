@@ -8,7 +8,7 @@
    "title": "¿Verdadero o falso?",
    "text": "Se sabe quién inventó la rueda.",
    "answer": false,
-   "why": "Falso: ninguna fuente consultada da un inventor ni un único lugar de origen."
+   "why": "Falso: no se conoce a la persona que la inventó, aunque a menudo se atribuye a los mesopotámicos."
   }
  ],
  "quiz": [
@@ -91,7 +91,7 @@
   "facts": [
    [
     "Restos",
-    "Desde hacia 3500 a. C."
+    "Hacia 3500 a. C. o antes"
    ],
    [
     "Rueda de madera famosa",
