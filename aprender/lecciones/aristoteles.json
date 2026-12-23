@@ -1,0 +1,118 @@
+{
+ "id": "aristoteles",
+ "title": "Aristóteles",
+ "minutes": 4,
+ "image": {
+  "src": "aprender/img/aristoteles.jpg",
+  "alt": "Hombre con sombrero y ropajes que apoya la mano en un busto",
+  "credit": "Rembrandt, «Aristóteles con un busto de Homero», 1653 · The Metropolitan Museum of Art (dominio público)"
+ },
+ "cards": [
+  {
+   "type": "text",
+   "title": "Ética, un terreno propio",
+   "text": "Aristóteles (384–322 a. C.) trató la ética como un campo distinto de las ciencias teóricas. Dejó dos tratados: la «Ética a Nicómaco» y la «Ética a Eudemo»."
+  },
+  {
+   "type": "text",
+   "title": "Vivir bien",
+   "text": "Como Sócrates y Platón, puso las virtudes en el centro de una vida buena. La felicidad consiste en la actividad de la razón de acuerdo con la virtud."
+  },
+  {
+   "type": "text",
+   "title": "El término medio",
+   "text": "Cada virtud del carácter está entre un exceso y una falta. Además, no basta con reglas generales: hace falta sabiduría práctica, que se adquiere con educación y hábitos."
+  },
+  {
+   "type": "text",
+   "title": "El cuadro",
+   "text": "Rembrandt lo pintó en 1653 con la mano sobre un busto de Homero. Lleva una medalla con el retrato de Alejandro Magno, su poderoso alumno."
+  },
+  {
+   "type": "choice",
+   "title": "Tu dilema",
+   "text": "Ves una discusión injusta en la calle. ¿Qué sería actuar con valentía?",
+   "options": [
+    "Meterme sin pensarlo",
+    "Irme enseguida",
+    "Ayudar midiendo el riesgo"
+   ],
+   "reply": "Aristóteles buscaría el término medio entre la temeridad y la cobardía, y lo decidiría la sabiduría práctica según el caso. (Es una lectura para pensar, no la única respuesta.)"
+  },
+  {
+   "type": "truth",
+   "title": "¿Verdadero o falso?",
+   "text": "Para Aristóteles la virtud es solo saber cosas.",
+   "answer": false,
+   "why": "Falso: rechazó que la virtud sea solo un tipo de conocimiento."
+  }
+ ],
+ "quiz": [
+  {
+   "q": "¿Entre qué está una virtud del carácter?",
+   "o": [
+    "Entre un exceso y una falta",
+    "Entre dos leyes",
+    "Entre el alma y el cuerpo",
+    "Entre dos dioses"
+   ],
+   "a": 0,
+   "x": "El término medio."
+  },
+  {
+   "q": "¿Qué obra es suya?",
+   "o": [
+    "Discurso del método",
+    "Fedón",
+    "Ética a Nicómaco",
+    "Discursos"
+   ],
+   "a": 2,
+   "x": "La «Ética a Nicómaco»."
+  },
+  {
+   "q": "¿Cómo se llama la capacidad de decidir bien en cada caso?",
+   "o": [
+    "Ironía",
+    "Sabiduría práctica",
+    "Duda metódica",
+    "Apatía"
+   ],
+   "a": 1,
+   "x": "La sabiduría práctica (phronesis)."
+  },
+  {
+   "q": "¿Cómo se adquiere el buen carácter?",
+   "o": [
+    "Por sorteo",
+    "Solo leyendo reglas",
+    "Naciendo rico",
+    "Con educación y hábitos"
+   ],
+   "a": 3,
+   "x": "Educación y hábitos."
+  },
+  {
+   "q": "¿Quién fue su poderoso alumno?",
+   "o": [
+    "Augusto",
+    "Alejandro Magno",
+    "Pericles",
+    "Nerón"
+   ],
+   "a": 1,
+   "x": "Alejandro Magno."
+  }
+ ],
+ "sources": [
+  {
+   "t": "Stanford Encyclopedia of Philosophy: Aristotle’s Ethics",
+   "u": "https://plato.stanford.edu/entries/aristotle-ethics/"
+  },
+  {
+   "t": "The Met: «Aristóteles con un busto de Homero»",
+   "u": "https://www.metmuseum.org/art/collection/search/437394"
+  }
+ ],
+ "checked": "2026-12-23"
+}
