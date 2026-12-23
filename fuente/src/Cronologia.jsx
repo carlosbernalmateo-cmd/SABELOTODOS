@@ -2,19 +2,22 @@ import React, { useMemo, useState } from 'react';
 import { ArrowUp, ArrowDown, Check, Trophy } from 'lucide-react';
 import { sfx } from './core.js';
 import { HIST } from './data_hist.js';
+import { markSeen } from './core.js';
+import { freshOrder } from './antirep.js';
 import { Frame, Stat, Chips, EndCard, BTN_MAIN, CARD, useRecord, shuffle } from './arcade.jsx';
 
 const ROUNDS = 6; const PER = 5;
 const GAPS = { 1: ['Fácil', 120], 2: ['Medio', 35], 3: ['Difícil', 6] };
 const yr = y => (y < 0 ? `${-y} a. C.` : String(y));
 
-function draw(gap, used) {
-  for (let t = 0; t < 300; t++) {
-    const s = shuffle(HIST.filter(e => !used.has(e[0]))).slice(0, PER);
-    const ys = s.map(e => e[1]).sort((a, b) => a - b);
-    if (ys.every((y, i) => i === 0 || y - ys[i - 1] >= gap)) return s;
+// sucesos que aún no han salido primero; después, los que salieron hace más tiempo
+function draw(gap, seen) {
+  const out = [];
+  for (const e of freshOrder(HIST, seen, e => e[0])) {
+    if (out.every(x => Math.abs(x[1] - e[1]) >= gap)) out.push(e);
+    if (out.length === PER) break;
   }
-  return shuffle(HIST).slice(0, PER).filter((e, i, a) => a.findIndex(x => x[1] === e[1]) === i);
+  return shuffle(out);
 }
 
 export default function CronologiaGame({ st, set, onExit }) {
@@ -23,10 +26,14 @@ export default function CronologiaGame({ st, set, onExit }) {
   const [phase, setPhase] = useState('menu'); // menu | play | check | end
   const [rd, setRd] = useState(0); const [items, setItems] = useState([]); const [score, setScore] = useState(0);
   const [hits, setHits] = useState(0); const [burst, setBurst] = useState(0); const [isRec, setIsRec] = useState(false);
-  const used = useMemo(() => new Set(), []);
 
-  const newRound = () => { setItems(draw(GAPS[lvl][1], used).map(e => ({ t: e[0], y: e[1] }))); setPhase('play'); items.forEach(i => used.add(i.t)); };
-  const begin = () => { used.clear(); setRd(0); setScore(0); setHits(0); setIsRec(false); setItems(draw(GAPS[lvl][1], used).map(e => ({ t: e[0], y: e[1] }))); setPhase('play'); };
+  const deal = () => {
+    const d = draw(GAPS[lvl][1], st.seen?.g16);
+    set(x => ({ ...x, seen: { ...x.seen, g16: markSeen(x.seen?.g16, d.map(e => e[0])) } }));
+    setItems(d.map(e => ({ t: e[0], y: e[1] }))); setPhase('play');
+  };
+  const newRound = deal;
+  const begin = () => { setRd(0); setScore(0); setHits(0); setIsRec(false); deal(); };
   const move = (i, d) => { const j = i + d; if (j < 0 || j >= items.length) return; const a = [...items]; [a[i], a[j]] = [a[j], a[i]]; setItems(a); sfx('tick', st.sound); };
   const sorted = useMemo(() => [...items].sort((a, b) => a.y - b.y), [items]);
   const okAt = i => items[i].y === sorted[i].y;

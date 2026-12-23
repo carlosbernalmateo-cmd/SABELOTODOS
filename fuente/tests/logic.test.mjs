@@ -143,8 +143,8 @@ test('anti-repetición: si se vio todo, salen las vistas hace más tiempo', () =
   const seen = pool.map(r => r.id); // q0 es la más antigua
   const { cand, exhausted } = freshCandidates(pool, seen, 8);
   assert.equal(exhausted, true);
-  assert.equal(cand.length, 10);
-  assert.ok(cand.every(r => Number(r.id.slice(1)) < 10), 'solo el cuarto más antiguo');
+  assert.equal(cand.length, 8);
+  assert.ok(cand.every(r => Number(r.id.slice(1)) < 8), 'solo las más antiguas');
 });
 test('anti-repetición: markSeen mueve al final sin duplicar', () => {
   assert.deepEqual(markSeen(['a', 'b', 'c'], ['a', 'd']), ['b', 'c', 'a', 'd']);
