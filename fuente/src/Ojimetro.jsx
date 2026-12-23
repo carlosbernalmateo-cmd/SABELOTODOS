@@ -254,7 +254,7 @@ export function RoundG3({ tlim, r, idx, total, sound, onResult, onNext, nextLabe
     <Burst k={burst} big />
     <div className="flex items-center justify-between text-[11px] font-bold tracking-[0.18em] uppercase text-stone-600 dark:text-slate-400">
       <span>Pregunta {idx + 1} de {total}</span>
-      <span className="flex gap-1.5">{Array.from({ length: total }, (_, i) => <span key={i} className={`h-1.5 w-1.5 rounded-full ${i <= idx ? 'bg-stone-900 dark:bg-white' : 'bg-stone-300 dark:bg-stone-700'}`} />)}</span>
+      <span className="flex flex-wrap justify-end gap-1.5 max-w-[55%]">{Array.from({ length: total }, (_, i) => <span key={i} className={`h-1.5 w-1.5 rounded-full ${i <= idx ? 'bg-stone-900 dark:bg-white' : 'bg-stone-300 dark:bg-stone-700'}`} />)}</span>
     </div>
     <div className={`text-center ${ext ? 'mt-2 sm:mt-3' : 'mt-5'}`}>
       <div className="text-[11px] font-bold tracking-[0.18em] uppercase text-amber-700 dark:text-amber-400 mb-2 flex items-center justify-center gap-2">{r.ai && <AiTag />}</div>
