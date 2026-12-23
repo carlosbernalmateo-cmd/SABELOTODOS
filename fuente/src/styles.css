@@ -198,3 +198,6 @@ html:not(.dark) .hub-card.grain::after{display:none}
 html:not(.dark) main :is(div,section)[class*="bg-gradient-to-"][class*="rounded-["]:not(.hub-card *){border:3px solid #111;box-shadow:5px 5px 0 #111}
 html:not(.dark) main button[class*="rounded-["]{border:3px solid #111}
 html:not(.dark) main :is(div,section,form)[class*="bg-white"]:is([class*="rounded-["],[class*="rounded-3xl"]):not(.hub-card *){border:3px solid #111}
+
+/* marco del dino: en móviles bajos, durante las preguntas se quita la cabeza para que las respuestas quepan */
+@media (max-height:740px){main:has([data-playing]) :is(.dino-top,.dino-gap){display:none}}
