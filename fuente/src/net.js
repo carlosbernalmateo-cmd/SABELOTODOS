@@ -194,6 +194,9 @@ async function joinFirebase(code, prof) {
 
   try { await withTimeout(announce(), 12000, 'offline'); } catch (e) { subs.forEach(stop); throw e; }
   firstDone = true;
+  // ¿están publicadas las reglas nuevas? Las antiguas no admiten «cap»: entonces no hay 20/30 preguntas ni se comparte lo visto
+  let full = false;
+  try { await withTimeout(D.update(meRef, { cap: 2 }), 6000); full = true; } catch (e) { }
 
   // ---- escrituras: una cola, para que «reclamar anfitrión» llegue antes que «publicar estado» ----
   let queue = Promise.resolve();
@@ -213,14 +216,14 @@ async function joinFirebase(code, prof) {
       }
     }
     if ('gs' in o) { try { if (o.gs) await W(D.set(R('players/' + me + '/gs'), o.gs)); else await W(D.remove(R('players/' + me + '/gs'))); } catch (e) { } }
-    for (const k of ['nm', 'emo', 'col', 'rx', 'v']) if (k in o) node[k] = o[k];
+    for (const k of ['nm', 'emo', 'col', 'rx', 'v', 'vis']) if (k in o) node[k] = o[k];
     if ('hs' in o && !('host' in o)) node.hs = o.hs;
     if (Object.keys(node).length) { try { await W(D.update(meRef, node)); } catch (e) { } }
   };
   const presence = (patch) => { if (patch.nm !== undefined || patch.emo !== undefined || patch.col !== undefined) profile = { ...profile, ...patch }; queue = queue.then(() => closed ? null : doPatch(patch)).catch(() => { }); return queue; };
 
   return {
-    presence,
+    presence, full,
     onPeers(cb, onLost) { peerCbs.push(cb); lostCb = onLost || null; emit(); return () => { const i = peerCbs.indexOf(cb); if (i >= 0) peerCbs.splice(i, 1); }; },
     onConnection(cb) { connCbs.push(cb); cb(connected); return () => { const i = connCbs.indexOf(cb); if (i >= 0) connCbs.splice(i, 1); }; },
     connected: () => connected,

@@ -11,7 +11,7 @@ import { recordQ, recordEnd, eloUpdate, eloOf, withPeriods, addMatch, seriesOf, 
 import { ReportButton, sendReportNow } from './Perfil.jsx';
 import { Silhouette, flagOptions } from './Choice.jsx';
 import { sfx, shuffle, buzz, estimateScore, timesOff, fmt, topicKey, markSeen } from './core.js';
-import { pickFresh } from './antirep.js';
+import { pickFresh, packSeen, mergeSeen } from './antirep.js';
 import * as NET from './net.js';
 import { TOUR_MIN, TOUR_MAX, tourE, tourGames, legOf, legRounds, lastOfLeg } from './torneo.js';
 
@@ -27,7 +27,7 @@ export const ONLINE_GAMES = ['g4', 'g3', 'g8', 'g22', 'g1', 'g2'];
 const EMOJIS = ['🦊', '🐼', '🐸', '🦁', '🐙', '🦄', '🐧', '🐯', '🐨', '🦉', '🐳', '🌵'];
 const COLORS = ['#f43f5e', '#f59e0b', '#10b981', '#0ea5e9', '#8b5cf6', '#ec4899', '#14b8a6', '#64748b'];
 const REACTS = ['👏', '😂', '😱', '🔥', '🤯', '😭'];
-const ROUNDS = [5, 10, 15], TIMES = [0, 10, 15, 20, 30];
+const ROUNDS = [5, 10, 15], ALL_ROUNDS = [5, 10, 15, 20, 30], TIMES = [0, 10, 15, 20, 30];
 const ALPH = 'ABCDEFGHJKLMNPQRSTUVWXYZ';
 const REVEAL_MS = 9000, RULER_REVEAL_MS = 12000, LEG_REVEAL_MS = 15000, MAX_PLAYERS = 12;
 
@@ -58,7 +58,7 @@ function readGs(gs) {
   if (gs.sc && typeof gs.sc === 'object') Object.keys(gs.sc).slice(0, 24).forEach(k => { if (PID(k)) sc[k] = Math.round(N(gs.sc[k], 0, 1e6)); });
   if (gs.nm && typeof gs.nm === 'object') Object.keys(gs.nm).slice(0, 24).forEach(k => { if (PID(k)) nm[k] = S(gs.nm[k], 16); });
   if (gs.res && typeof gs.res === 'object') Object.keys(gs.res).slice(0, 24).forEach(k => { const r = gs.res[k]; if (PID(k) && r && typeof r === 'object') res[k] = { c: N(r.c, -1, 3, -1), ok: !!r.ok, p: Math.round(N(r.p, 0, 1000)), v: typeof r.v === 'number' && r.v > 0 ? r.v : 0 }; });
-  return { e: N(gs.e, 0, 1e14), rs: N(gs.rs, 0, 1e14), g: ONLINE_GAMES.includes(gs.g) ? gs.g : 'g4', n: ROUNDS.includes(gs.n) ? gs.n : 10, tl: TIMES.includes(gs.tl) ? gs.tl : 20,
+  return { e: N(gs.e, 0, 1e14), rs: N(gs.rs, 0, 1e14), g: ONLINE_GAMES.includes(gs.g) ? gs.g : 'g4', n: ALL_ROUNDS.includes(gs.n) ? gs.n : 10, tl: TIMES.includes(gs.tl) ? gs.tl : 20,
     ph, r: Math.round(N(gs.r, 0, 30)), q: readPayload(gs.q, ph === 'rev'), sc, nm, res };
 }
 function readPlayer(p) {
@@ -66,7 +66,7 @@ function readPlayer(p) {
   const ans = pr.ans && typeof pr.ans === 'object' ? { e: N(pr.ans.e, 0, 1e14), r: Math.round(N(pr.ans.r, -1, 30, -1)), c: Math.round(N(pr.ans.c, -1, 3, -1)), v: typeof pr.ans.v === 'number' && pr.ans.v > 0 ? pr.ans.v : 0, t: N(pr.ans.t, 0, 60000, 60000), ts: N(pr.ans.ts, 0, 1e14) } : null;
   const rx = pr.rx && typeof pr.rx === 'object' && REACTS.includes(pr.rx.e) ? { e: pr.rx.e, n: Math.round(N(pr.rx.n, 0, 1e9)) } : null;
   return { peer: p.peer, pid, me: p.isMe && p.sameTab, nm: S(pr.nm, 16) || 'Jugador', emo: EMOJIS.includes(pr.emo) ? pr.emo : '🙂', col: COLORS.includes(pr.col) ? pr.col : COLORS[7],
-    host: pr.host === true, hs: N(pr.hs, 0, 1e14, 1e14), gs: pr.host === true ? readGs(pr.gs) : null, ans, rx, at: p.updatedAt };
+    vis: typeof pr.vis === 'string' && /^[0-9a-z]{0,30000}$/.test(pr.vis) ? pr.vis : '', host: pr.host === true, hs: N(pr.hs, 0, 1e14, 1e14), gs: pr.host === true ? readGs(pr.gs) : null, ans, rx, at: p.updatedAt };
 }
 
 /* ---------- rondas: el anfitrión las construye y las reparte ---------- */
@@ -103,11 +103,11 @@ function poolOf(g, n, st) {
   if (st.review?.[g]) { const mm = st.missed?.[g] || []; const only = all.filter(r => mm.includes(r.id)); if (only.length) pool = only; }
   return pool;
 }
-function makeDeck(g, n, st, set) {
+function makeDeck(g, n, st, set, others) {
   const all = BASE[g].concat(st.ai[g] || []);
   const pool = poolOf(g, n, st);
   // anti-repetición: primero lo no visto; si no queda, lo visto hace más tiempo (el orden de st.seen es de antiguo a reciente)
-  const sl = st.seen?.[g] || [];
+  const sl = mergeSeen(g, all.map(r => r.id), st.seen?.[g], others);   // cuenta lo visto por todos los de la sala
   // sin repetidas ni parecidas; cuando se acaban las nuevas, siguen las vistas hace más tiempo
   let deck = pickFresh(g, pool, sl, n, all);
   if (deck.length < n) { const have = new Set(deck.map(r => r.id)); deck = deck.concat(shuffle(all.filter(r => !have.has(r.id))).slice(0, n - deck.length)); } // pocas con ese filtro: se completa con otras
@@ -116,9 +116,9 @@ function makeDeck(g, n, st, set) {
   return deck.map(r => buildRound(g, r, st));
 }
 /* torneo: un mazo por tramo, desde la ronda `from` (las anteriores ya se jugaron) */
-function makeTourDeck(games, n, st, set, from = 0) {
+function makeTourDeck(games, n, st, set, others, from = 0) {
   return games.flatMap((g, leg) => { const rs = legRounds(leg, n, games.length); const todo = rs.filter(r => r >= from).length;
-    return Array(rs.length - todo).fill(null).concat(todo ? makeDeck(g, todo, st, set) : []); });
+    return Array(rs.length - todo).fill(null).concat(todo ? makeDeck(g, todo, st, set, others) : []); });
 }
 const wire = (gs, deckQ) => ({ e: gs.e, rs: gs.rs, g: gs.g, n: gs.n, tl: gs.tl, ph: gs.ph, r: gs.r, sc: gs.sc, nm: gs.nm, res: gs.ph === 'rev' ? gs.res : {},
   q: deckQ ? (gs.ph === 'rev' ? deckQ : { ...deckQ, a: undefined, x: undefined, v: undefined }) : null });
@@ -158,7 +158,9 @@ function useOnlineRoom(code, profile, pid) {
     document.addEventListener('visibilitychange', onVis); return () => document.removeEventListener('visibilitychange', onVis);
   }, [code, status]);
   const say = (patch) => { Object.assign(mine.current, patch); ref.current?.presence(patch).catch(() => { }); };
-  return { status, peers, say, left, conn, errCode, reconnect: () => setRetry(r => r + 1) };
+  // full: las reglas publicadas admiten 20/30 preguntas y compartir lo visto
+  const full = status === 'on' && (NET.backend() === 'claude' || !!ref.current?.full);
+  return { status, peers, say, full, left, conn, errCode, reconnect: () => setRetry(r => r + 1) };
 }
 function useWakeLock(on) {
   useEffect(() => {
@@ -316,7 +318,7 @@ function Room({ st, set, claude, code, pid, R, players, me, hostP, amHost, gs: r
         if (nr >= base.n) publish({ ...base, ph: 'end', res: {} });
         else {
           const games = tourGames(base.e);
-          deck.current = games ? makeTourDeck(games, base.n, st, set, nr) : Array(nr).fill(null).concat(makeDeck(base.g, base.n - nr, st, set));
+          deck.current = games ? makeTourDeck(games, base.n, st, set, othersVis(), nr) : Array(nr).fill(null).concat(makeDeck(base.g, base.n - nr, st, set, othersVis()));
           publish({ ...base, ...(games ? { g: games[legOf(nr, base.n, games.length)], e: tourE(games) } : { e: Date.now() }), ph: 'q', r: nr, rs: NET.now(), res: {} });
         }
       } else publish(base ? { ...base, res: {} } : hgs);
@@ -331,12 +333,17 @@ function Room({ st, set, claude, code, pid, R, players, me, hostP, amHost, gs: r
   useEffect(() => { if (qid) set(s => s.seen?.[gs.g]?.[s.seen[gs.g].length - 1] === qid ? s : { ...s, seen: { ...s.seen, [gs.g]: markSeen(s.seen?.[gs.g], [qid]) } }); }, [qid]);
   const roster = players.map(p => ({ ...p, score: gs?.sc?.[p.pid] || 0 }));
   const inRound = (p) => p.ans && gs && p.ans.e === gs.e && p.ans.r === gs.r;
+  const othersVis = () => playersRef.current.filter(p => !p.me).map(p => p.vis);
+  // antes de empezar, cada invitado manda al anfitrión lo que ya ha visto (solo si las reglas publicadas lo admiten)
+  const shareGames = !amHost && R.full && NET.backend() === 'firebase' && gs && (gs.ph === 'lobby' || gs.ph === 'end') ? (tourGames(gs.e) || [gs.g]) : null;
+  const shareKey = shareGames ? shareGames.map(g => g + (st.seen?.[g]?.length || 0) + st.seen?.[g]?.at?.(-1)).join() : '';
+  useEffect(() => { if (shareKey) R.say({ vis: packSeen(shareGames, st.seen) }); }, [shareKey]);
 
   /* --- lógica del anfitrión --- */
   const start = (g = hgsRef.current.g, n = hgsRef.current.n, tl = hgsRef.current.tl) => {
     const games = tourGames(hgsRef.current.e);
-    if (games) { if (games.length < TOUR_MIN) return; g = games[0]; deck.current = makeTourDeck(games, n, st, set); }
-    else deck.current = makeDeck(g, n, st, set);
+    if (games) { if (games.length < TOUR_MIN) return; g = games[0]; deck.current = makeTourDeck(games, n, st, set, othersVis()); }
+    else deck.current = makeDeck(g, n, st, set, othersVis());
     const sc = {}, nm = {}; players.forEach(p => { sc[p.pid] = 0; nm[p.pid] = p.nm; });
     publish({ e: games ? tourE(games) : Date.now(), rs: NET.now(), g, n, tl, ph: 'q', r: 0, sc, nm, res: {} });
   };
@@ -440,7 +447,7 @@ function Room({ st, set, claude, code, pid, R, players, me, hostP, amHost, gs: r
       {gs && (gs.ph === 'q' || gs.ph === 'rev') && <div className="h-11 px-3 rounded-xl glass flex items-center font-bold text-sm tabular-nums">{gs.r + 1}/{gs.n}</div>}
     </div>
     {!gs ? <div className="py-20 text-center opacity-70"><Loader2 className="w-8 h-8 mx-auto animate-spin" /><div className="mt-3 font-semibold">Esperando al anfitrión…</div></div>
-      : gs.ph === 'lobby' ? <Lobby st={st} set={set} claude={claude} code={code} link={link} gs={gs} amHost={amHost} hostP={hostP} roster={roster} onSet={(p) => publish({ ...hgsRef.current, ...p })} onStart={() => start()} onShare={share} onCopy={copy} />
+      : gs.ph === 'lobby' ? <Lobby st={st} set={set} claude={claude} code={code} link={link} gs={gs} amHost={amHost} hostP={hostP} roster={roster} full={R.full} onSet={(p) => publish({ ...hgsRef.current, ...p })} onStart={() => start()} onShare={share} onCopy={copy} />
       : gs.ph === 'end' ? <Podium series={(() => { const pl = Object.keys(gs.sc || {}).map(k => ({ n: roster.find(r => r.pid === k)?.nm || gs.nm?.[k] || 'Jugador', s: gs.sc[k] })); return seriesText(seriesOf(st.history, tourGames(gs.e) ? 'torneo' : gs.g, pl.map(p => p.n)), pl.sort((a, b) => b.s - a.s).map(p => p.n)); })()} gs={gs} roster={roster} pid={pid} amHost={amHost} elo={eloRes} onAgain={() => start(hgsRef.current.g, hgsRef.current.n, hgsRef.current.tl)} onLobby={() => publish({ ...hgsRef.current, ph: 'lobby', r: 0, res: {} })} />
       : <Question gs={gs} roster={roster} me={me} myAns={myAns} left={left} answer={answer} amHost={amHost} pid={pid} onNext={advance} onReveal={reveal} st={st} onReport={(why, d) => sendReportNow(set, toast, { g: gs.q.g, id: gs.q.id, q: d.q, a: d.a, why })} />}
     {gs && gs.ph !== 'lobby' && <div className="mt-4 flex justify-center gap-1.5">{REACTS.map(e => <button type="button" key={e} onClick={() => react(e)} aria-label={`Reaccionar ${e}`} className="h-11 w-11 grid place-items-center rounded-full glass text-xl active:scale-90 transition">{e}</button>)}</div>}
@@ -455,7 +462,7 @@ function QR({ text }) {
   return <div className="w-40 h-40 bg-white rounded-2xl p-2 shadow-inner [&>svg]:w-full [&>svg]:h-full" dangerouslySetInnerHTML={{ __html: svg }} />;
 }
 
-function Lobby({ st, set, claude, code, link, gs, amHost, hostP, roster, onSet, onStart, onShare, onCopy }) {
+function Lobby({ st, set, claude, code, link, gs, amHost, hostP, roster, onSet, onStart, onShare, onCopy, full }) {
   const [showQR, setShowQR] = useState(false);
   const [step, setStep] = useState(1);
   const tour = tourGames(gs.e);
@@ -499,11 +506,12 @@ function Lobby({ st, set, claude, code, link, gs, amHost, hostP, roster, onSet, 
         return <button type="button" key={id} disabled={!amHost} onClick={() => toggle(id)} className={`relative overflow-clip min-h-[72px] p-3 rounded-2xl text-left text-white bg-gradient-to-br ${POSTER[fb ? 'fb' : id].bg} transition ${on ? 'ring-4 ring-offset-2 ring-emerald-400 ring-offset-white dark:ring-offset-slate-900' : 'opacity-60'} ${amHost ? 'hover:opacity-100' : ''}`}>
           <Icon className="w-5 h-5" /><div className="font-display font-extrabold text-lg leading-tight mt-1">{fb ? 'Trivia de fútbol' : g.title}</div>
           {k >= 0 && <span className="absolute right-2 top-2 h-7 w-7 grid place-items-center rounded-full bg-white text-slate-900 font-black text-sm">{k + 1}</span>}</button>; })}</div>
-      <Pick label={tour ? 'Preguntas en total (se reparten entre los juegos)' : 'Número de rondas'} opts={tour ? [10, 15] : ROUNDS} val={gs.n} on={amHost ? n => onSet({ n }) : null} />
+      <Pick label={tour ? 'Preguntas en total (se reparten entre los juegos)' : 'Número de rondas'} opts={(full ? ALL_ROUNDS : ROUNDS).filter(n => !tour || n >= 10)} val={gs.n} on={amHost ? n => onSet({ n }) : null} />
+      {amHost && !full && <p className="text-xs opacity-60">Las partidas de 20 y 30 preguntas aún no están activadas.</p>}
       <Pick cols label="Tiempo por pregunta" opts={TIMES.map(t => [t, t === 0 ? 'Sin tiempo' : `${t} s`])} val={gs.tl} on={amHost ? tl => onSet({ tl }) : null} />
       <p className="text-xs opacity-70 flex items-start gap-1.5"><Timer className="w-4 h-4 shrink-0 mt-px" />{gs.tl ? (has('g3') ? 'En el Ojímetro, al acabar el tiempo se bloquea tu marca.' : 'Agotar el tiempo no suma puntos.') : 'Sin presión: piensa lo que quieras.'}</p>
       </>}
-      {two && step === 2 && !tour && (() => { const pool = poolOf(gs.g, gs.n, st); const unseen = pool.filter(r => !(st.seen?.[gs.g] || []).includes(r.id)).length;
+      {two && step === 2 && !tour && (() => { const pool = poolOf(gs.g, gs.n, st); const seen = new Set(mergeSeen(gs.g, pool.map(r => r.id), st.seen?.[gs.g], roster.filter(p => !p.me).map(p => p.vis))); const unseen = pool.filter(r => !seen.has(r.id)).length;
         return <div className="grid grid-cols-2 gap-2 text-center">{[[pool.length, 'preguntas disponibles'], [unseen, 'sin jugar']].map(([v, l]) => <div key={l} className="p-3 rounded-2xl bg-stone-100 dark:bg-white/5"><div className="font-display text-3xl font-extrabold tabular-nums">{v}</div><div className="text-xs text-stone-600 dark:text-slate-400">{l}</div></div>)}</div>; })()}
       {two && step === 2 && !tour && (st.missed?.[gs.g] || []).length > 0 && <Pick label="Tipo de preguntas" tone="violet" opts={[[false, 'Todas'], [true, `Mis fallos (${st.missed[gs.g].length})`]]} val={!!st.review?.[gs.g]} on={v => set(x => ({ ...x, review: { ...(x.review || {}), [gs.g]: v } }))} />}
       {has('g4') && (amHost ? step === 2 && <>
