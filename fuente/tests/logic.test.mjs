@@ -2,6 +2,7 @@ import { packSeen, mergeSeen } from '../src/antirep.js';
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server.browser';
 import { Results } from '../src/Match.jsx';
+import { paisesSinSitio } from '../src/Mapa.jsx';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { estimateScore, timesOff } from '../src/core.js';
@@ -306,4 +307,8 @@ test('vistas compartidas: lo que vio cualquiera cuenta, y lo más reciente va al
   assert.deepEqual(mergeSeen('g4', ids, ['a'], []), ['a']);
   assert.deepEqual(mergeSeen('g1', ids, [], [otro]), [], 'lo de otro juego no cuenta');
   assert.ok(packSeen(['g4', 'g3'], { g4: Array.from({ length: 6000 }, (_, i) => 'x' + i), g3: ['y'] }).length <= 30000);
+});
+
+test('Mapamundi: todos los países que puede preguntar tienen sitio en el mapa', () => {
+  assert.deepEqual(paisesSinSitio(), []);
 });

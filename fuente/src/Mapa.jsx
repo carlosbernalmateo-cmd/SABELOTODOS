@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { geoNaturalEarth1, geoPath, geoArea, geoCentroid, geoDistance, geoBounds } from 'd3-geo';
+import { geoNaturalEarth1, geoPath, geoArea, geoCentroid, geoDistance, geoBounds, geoContains } from 'd3-geo';
 import { zoom as d3zoom, zoomIdentity } from 'd3-zoom';
 import { select, pointer } from 'd3-selection';
 import 'd3-transition';
@@ -24,13 +24,16 @@ function initGeo() {
   const TOPO = getTopo();
   FEATURES = feature(TOPO, TOPO.objects.countries).features.map(f => {
     let c = f.id ? BY_N[String(f.id).padStart(3, '0')] : null;
-    if (!c && f.properties?.name === 'Kosovo') c = COUNTRIES.find(x => x.c === 'XK');
+    // Kosovo viene en el mapa sin código ni nombre: se reconoce porque contiene Pristina
+    if (!c && !f.id && geoContains(f, [21.17, 42.66])) c = COUNTRIES.find(x => x.c === 'XK');
     return { f, code: c ? c.c : null, d: pathGen(f), area: geoArea(f) };
   });
   SHAPE = {}; FEATURES.forEach(x => { if (x.code) SHAPE[x.code] = x; });
   CENTER = {}; COUNTRIES.forEach(c => { CENTER[c.c] = MANUAL[c.c] || (SHAPE[c.c] ? geoCentroid(largest(SHAPE[c.c].f.geometry)) : null); });
   MARKERS = COUNTRIES.filter(c => MANUAL[c.c] || (SHAPE[c.c] && SHAPE[c.c].area < 3.5e-4)).map(c => ({ c: c.c, p: proj(CENTER[c.c]) }));
 }
+// Para las pruebas: ningún país preguntable puede quedarse sin sitio en el mapa
+export function paisesSinSitio() { initGeo(); return COUNTRIES.filter(c => !CENTER[c.c]).map(c => c.c); }
 const VERTS = {};
 function vertsOf(code) {
   initGeo();
