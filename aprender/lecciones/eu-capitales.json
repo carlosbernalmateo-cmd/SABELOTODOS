@@ -1,0 +1,187 @@
+{
+ "id": "eu-capitales",
+ "title": "Europa: las capitales",
+ "minutes": 6,
+ "cards": [
+  {
+   "type": "truth",
+   "title": "¿Verdadero o falso?",
+   "text": "La sede del Gobierno de los Países Bajos está en La Haya.",
+   "answer": true,
+   "why": "Verdadero, aunque la capital es Ámsterdam."
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Capital de Suiza",
+   "o": [
+    "Berna",
+    "Zúrich",
+    "Ginebra",
+    "Basilea"
+   ],
+   "a": 0,
+   "x": "Berna.",
+   "n": 1
+  },
+  {
+   "q": "Capital de Lituania",
+   "o": [
+    "Riga",
+    "Tallin",
+    "Minsk",
+    "Vilna"
+   ],
+   "a": 3,
+   "x": "Vilna.",
+   "n": 1
+  },
+  {
+   "q": "Capital de Bulgaria",
+   "o": [
+    "Bucarest",
+    "Belgrado",
+    "Sofía",
+    "Tirana"
+   ],
+   "a": 2,
+   "x": "Sofía.",
+   "n": 1
+  },
+  {
+   "q": "Capital de Islandia",
+   "o": [
+    "Oslo",
+    "Reikiavik",
+    "Helsinki",
+    "Dublín"
+   ],
+   "a": 1,
+   "x": "Reikiavik.",
+   "n": 1
+  },
+  {
+   "q": "Capital de Croacia",
+   "o": [
+    "Zagreb",
+    "Liubliana",
+    "Sarajevo",
+    "Belgrado"
+   ],
+   "a": 0,
+   "x": "Zagreb.",
+   "n": 1
+  },
+  {
+   "q": "Capital de Portugal",
+   "o": [
+    "Oporto",
+    "Madrid",
+    "Coímbra",
+    "Lisboa"
+   ],
+   "a": 3,
+   "x": "Lisboa.",
+   "n": 1
+  }
+ ],
+ "sources": [
+  {
+   "t": "Wikipedia: Estados y territorios de Europa",
+   "u": "https://en.wikipedia.org/wiki/List_of_sovereign_states_and_dependent_territories_in_Europe"
+  }
+ ],
+ "checked": "2026-12-23",
+ "article": {
+  "kicker": "Países · Europa",
+  "headline": "Capitales: del Atlántico al mar Negro",
+  "standfirst": "Un repaso por zonas, con una pregunta trampa en los Países Bajos y otra en Suiza.",
+  "facts": [
+   [
+    "Estados reconocidos",
+    "Unos 50"
+   ],
+   [
+    "Con capital en Europa",
+    "44 países"
+   ],
+   [
+    "En la Unión Europea",
+    "27 (en 2022)"
+   ],
+   [
+    "Dos sedes",
+    "Países Bajos"
+   ]
+  ],
+  "sections": [
+   {
+    "h": "El oeste",
+    "p": [
+     "España: Madrid. Portugal: Lisboa. Francia: París. Reino Unido: Londres. Irlanda: Dublín. Bélgica: Bruselas."
+    ],
+    "flags": [
+     "ES",
+     "PT",
+     "FR",
+     "GB",
+     "IE",
+     "BE"
+    ]
+   },
+   {
+    "h": "El centro",
+    "p": [
+     "Alemania: Berlín. Austria: Viena. Suiza: Berna, no Zúrich ni Ginebra. Chequia: Praga. Polonia: Varsovia. Hungría: Budapest."
+    ],
+    "flags": [
+     "DE",
+     "AT",
+     "CH",
+     "CZ",
+     "PL",
+     "HU"
+    ]
+   },
+   {
+    "h": "El norte",
+    "p": [
+     "Noruega: Oslo. Suecia: Estocolmo. Finlandia: Helsinki. Dinamarca: Copenhague. Islandia: Reikiavik. Estonia: Tallin. Letonia: Riga. Lituania: Vilna."
+    ],
+    "flags": [
+     "NO",
+     "SE",
+     "FI",
+     "DK",
+     "IS",
+     "EE",
+     "LV",
+     "LT"
+    ]
+   },
+   {
+    "h": "El sur y el este",
+    "p": [
+     "Italia: Roma. Grecia: Atenas. Croacia: Zagreb. Serbia: Belgrado. Rumanía: Bucarest. Bulgaria: Sofía. Albania: Tirana. Ucrania: Kiev."
+    ],
+    "flags": [
+     "IT",
+     "GR",
+     "HR",
+     "RS",
+     "RO",
+     "BG",
+     "AL",
+     "UA"
+    ]
+   },
+   {
+    "h": "La trampa",
+    "p": [
+     "En los Países Bajos, Ámsterdam es la capital, pero el Gobierno está en La Haya."
+    ],
+    "card": 0
+   }
+  ]
+ }
+}
