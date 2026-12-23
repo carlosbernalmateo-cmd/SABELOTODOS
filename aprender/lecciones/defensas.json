@@ -1,7 +1,7 @@
 {
  "id": "defensas",
  "title": "Las defensas",
- "minutes": 6,
+ "minutes": 12,
  "cards": [
   {
    "type": "text",
@@ -171,8 +171,7 @@
     "h": "Rápidos y expertos",
     "p": [
      "La respuesta innata actúa de inmediato y causa inflamación. La adaptativa tarda más: los linfocitos B fabrican anticuerpos que neutralizan a los microbios y los T eliminan células infectadas."
-    ],
-    "card": 3
+    ]
    },
    {
     "h": "Memoria",
@@ -180,6 +179,25 @@
      "Cuando todo acaba quedan células de memoria. Las vacunas crean esa memoria sin pasar la infección."
     ],
     "card": 2
+   },
+   {
+    "h": "Los linfocitos",
+    "p": [
+     "Los linfocitos B, los T y las células asesinas naturales forman la familia de los linfocitos. El bazo, detrás del estómago, revisa los microbios que viajan por la sangre, y en el intestino delgado las placas de Peyer permiten a las defensas examinar lo que pasa."
+    ]
+   },
+   {
+    "h": "Puntería",
+    "p": [
+     "Las defensas innatas reconocen rasgos generales y no distinguen una cepa de otra. Las adaptativas son tan precisas que una célula puede reconocer una sola. Las que atacan al propio cuerpo se eliminan."
+    ]
+   },
+   {
+    "h": "Cuando se equivocan",
+    "p": [
+     "Las alergias y las enfermedades autoinmunes aparecen cuando la respuesta salta sin una amenaza real o no se apaga. En las vacunas se pueden añadir sustancias, los adyuvantes, que despiertan la defensa innata y mejoran el resultado."
+    ],
+    "card": 3
    }
   ]
  }

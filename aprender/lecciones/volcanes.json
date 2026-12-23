@@ -1,7 +1,7 @@
 {
  "id": "volcanes",
  "title": "Los volcanes",
- "minutes": 6,
+ "minutes": 12,
  "cards": [
   {
    "type": "truth",
@@ -83,7 +83,7 @@
  "article": {
   "kicker": "Ciencia · La Tierra",
   "headline": "El fuego que casi nunca vemos",
-  "standfirst": "La mayoría de las erupciones ocurre bajo el agua. Las que vemos pueden cambiar el clima.",
+  "standfirst": "Unas tres cuartas partes de la lava de la Tierra sale bajo el agua. Las que vemos pueden cambiar el clima.",
   "facts": [
    [
     "Lava bajo el mar",
@@ -113,7 +113,7 @@
    {
     "h": "Lo más peligroso",
     "p": [
-     "Los flujos piroclásticos, nubes de gas y ceniza ardiente, superan los 150 km/h. En 1902 mataron a unas 30 000 personas en Martinica (monte Pelée). En 1985 el Nevado del Ruiz, en Colombia, provocó coladas de barro que sepultaron Armero."
+     "Los flujos piroclásticos, nubes de gas y ceniza ardiente, superan los 150 km/h. En 1902 mataron a unas 30 000 personas en Martinica (monte Pelée). El Nevado del Ruiz, en Colombia, provocó coladas de barro que sepultaron Armero."
     ]
    },
    {
@@ -126,6 +126,25 @@
     "h": "No todo es malo",
     "p": [
      "En climas tropicales como Hawái la roca volcánica puede convertirse en suelo fértil en unos cientos de años, y muchos metales que usamos están ligados a antiguos volcanes."
+    ]
+   },
+   {
+    "h": "Volcanes tranquilos",
+    "p": [
+     "Los volcanes en escudo, como el Mauna Loa o el Kilauea, suelen soltar lava muy fluida sin explotar. Avanza tan despacio que normalmente da tiempo a marcharse."
+    ]
+   },
+   {
+    "h": "Tragedias históricas",
+    "p": [
+     "En 1783 la erupción del Laki, en Islandia, mató a unas 9000 personas, casi una de cada cinco, sobre todo por hambre tras morir el ganado. En 1792 el Unzen causó más de 15 000 muertes en Japón, y los tsunamis del Krakatoa, en 1883, unas 36 000.",
+     "En Armero murieron unas 25 000 personas cuando el calor derritió la nieve de la cumbre y formó ríos de barro."
+    ]
+   },
+   {
+    "h": "El año sin verano",
+    "p": [
+     "Tras la erupción del Tambora, 1816 se conoció como «el año sin verano» en partes de Europa y Norteamérica. El Pinatubo lanzó unos 22 millones de toneladas de dióxido de azufre, que formaron gotitas que tapaban el sol."
     ]
    }
   ]
