@@ -1,7 +1,7 @@
 {
  "id": "asteroides",
  "title": "Asteroides y cometas",
- "minutes": 6,
+ "minutes": 12,
  "cards": [
   {
    "type": "text",
@@ -131,6 +131,10 @@
   {
    "t": "NASA: About the planets",
    "u": "https://science.nasa.gov/solar-system/planets/"
+  },
+  {
+   "t": "NASA: Moons facts",
+   "u": "https://science.nasa.gov/solar-system/moons/facts/"
   }
  ],
  "checked": "2026-12-23",
@@ -173,13 +177,25 @@
    {
     "h": "Lunas de asteroide",
     "p": [
-     "Algunos asteroides tienen su propia luna. La primera que se vio fue Dactyl, girando alrededor del asteroide Ida."
+     "Algunos asteroides tienen su propia luna. Al fotografiar el asteroide Ida apareció una luna diminuta, llamada después Dactyl."
     ]
    },
    {
     "h": "Misiones",
     "p": [
-     "La sonda Lucy salió en 2021 para visitar asteroides que comparten órbita con Júpiter. Psyche debe llegar en 2029 a un asteroide rico en metal. Las fechas futuras pueden cambiar."
+     "La sonda Lucy salió en 2021 para visitar asteroides troyanos, que comparten órbita con Júpiter. Psyche debe llegar en 2029 a un asteroide rico en metal. Las fechas futuras pueden cambiar."
+    ]
+   },
+   {
+    "h": "Los enanos",
+    "p": [
+     "Hay cinco planetas enanos reconocidos: Ceres, Plutón, Haumea, Makemake y Eris. Ceres es el más cercano al Sol y su anchura es como una treceava parte de la de la Tierra. A Plutón se le consideró mucho tiempo un planeta."
+    ]
+   },
+   {
+    "h": "Vigilar el cielo",
+    "p": [
+     "La misión Lucy visitará un número récord de asteroides y ha encontrado que Dinkinesh tiene un pequeño compañero, Selam. OSIRIS-APEX estudiará Apofis tras su paso cercano a la Tierra en 2029, y NEO Surveyor buscará objetos que puedan ser peligrosos."
     ]
    }
   ]

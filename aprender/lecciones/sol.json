@@ -1,7 +1,7 @@
 {
  "id": "sol",
  "title": "El Sol",
- "minutes": 6,
+ "minutes": 12,
  "cards": [
   {
    "type": "text",
@@ -180,6 +180,18 @@
     "h": "El futuro",
     "p": [
      "Le quedan unos 5000 millones de años. Se hinchará como gigante roja, quizá tragándose Mercurio y Venus, y acabará como enana blanca."
+    ]
+   },
+   {
+    "h": "Nuestra estrella",
+    "p": [
+     "Se formó hace unos 4600 millones de años en una gran nube giratoria de gas y polvo, y se calcula que va algo menos que por la mitad de su vida. Es el mayor objeto del sistema solar y no tiene lunas. Su vecino estelar más cercano es el sistema triple de Alfa Centauri."
+    ]
+   },
+   {
+    "h": "Una superficie revuelta",
+    "p": [
+     "Las manchas solares son zonas algo más frías que lo que las rodea. Las fulguraciones son las explosiones más potentes del sistema solar, y las eyecciones de masa coronal son nubes enormes de partículas magnetizadas."
     ]
    }
   ]

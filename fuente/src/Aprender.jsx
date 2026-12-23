@@ -74,7 +74,7 @@ function Picture({ image, onTap, mark }) {
 }
 function LessonCard({ c, lesson, ready }) {
   const [state, setState] = useState(null);       // look: true/false · truth: respuesta · order: elegidos
-  const shuffled = useMemo(() => c.type === 'order' ? [c.items[1], c.items[2], c.items[0]] : [], [c]);
+  const shuffled = useMemo(() => c.type === 'order' ? [...c.items.slice(1), c.items[0]] : [], [c]);
   useEffect(() => { if (c.type === 'text') ready(); }, []);
   const tap = e => { const r = e.currentTarget.getBoundingClientRect(), x = 100 * (e.clientX - r.left) / r.width, y = 100 * (e.clientY - r.top) / r.height, [hx, hy, w, h] = c.hit;
     const ok = x >= hx && x <= hx + w && y >= hy && y <= hy + h; setState(ok); if (ok) ready(); };
