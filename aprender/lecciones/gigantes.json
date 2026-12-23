@@ -1,7 +1,7 @@
 {
  "id": "gigantes",
  "title": "Los planetas gigantes",
- "minutes": 6,
+ "minutes": 12,
  "cards": [
   {
    "type": "text",
@@ -83,18 +83,6 @@
    "x": "Son anillos de hielo."
   },
   {
-   "q": "¿Cuánto tarda Neptuno en dar la vuelta al Sol?",
-   "o": [
-    "Unos 164 años",
-    "1 año",
-    "12 años",
-    "1000 años"
-   ],
-   "a": 0,
-   "x": "Unos 164 años.",
-   "n": 1
-  },
-  {
    "q": "¿Qué son las lunas pastoras?",
    "o": [
     "Las más grandes",
@@ -104,18 +92,6 @@
    ],
    "a": 3,
    "x": "Ordenan los anillos.",
-   "n": 1
-  },
-  {
-   "q": "¿Cuánto dura un día en Júpiter?",
-   "o": [
-    "24 horas",
-    "100 horas",
-    "Unas 10 horas",
-    "1 mes"
-   ],
-   "a": 2,
-   "x": "9,9 horas.",
    "n": 1
   }
  ],
@@ -131,6 +107,10 @@
   {
    "t": "NASA: tamaños y posiciones",
    "u": "https://science.nasa.gov/solar-system/planets/planet-sizes-and-locations-in-our-solar-system/"
+  },
+  {
+   "t": "NASA: Moons facts",
+   "u": "https://science.nasa.gov/solar-system/moons/facts/"
   }
  ],
  "checked": "2026-12-23",
@@ -142,10 +122,6 @@
    [
     "Más grande",
     "Júpiter, unas 11 veces el ancho de la Tierra"
-   ],
-   [
-    "Día más corto",
-    "Júpiter, unas 10 horas"
    ],
    [
     "Más lejano",
@@ -166,20 +142,32 @@
    {
     "h": "Saturno",
     "p": [
-     "Segundo en tamaño, con unos anillos de hielo que se ven con un telescopio pequeño. Se extienden cientos de miles de kilómetros y, sin embargo, son delgadísimos."
+     "Segundo en tamaño, con unos anillos de hielo que se ven con un telescopio pequeño."
     ],
     "card": 3
    },
    {
     "h": "Urano y Neptuno",
     "p": [
-     "Son los gigantes de hielo, de unas cuatro veces el ancho de la Tierra. Urano gira de lado y tarda unos 84 años en dar la vuelta al Sol. Neptuno, el más lejano, unos 164."
+     "Son los gigantes de hielo, de unas cuatro veces el ancho de la Tierra. Urano gira de lado. Neptuno es el más lejano."
     ]
    },
    {
     "h": "Lo que comparten",
     "p": [
      "Ninguno tiene superficie dura: son gases girando sobre un núcleo. Los cuatro tienen campo magnético, anillos y muchos satélites. Algunas lunas pequeñas, las «pastoras», mantienen los anillos en su sitio."
+    ]
+   },
+   {
+    "h": "Visitantes",
+    "p": [
+     "Dos naves han orbitado Júpiter: Galileo y Juno. Saturno es el planeta más lejano que se ve fácilmente a simple vista y es unas nueve veces más ancho que la Tierra."
+    ]
+   },
+   {
+    "h": "Los gigantes de hielo",
+    "p": [
+     "Urano es el tercer planeta más grande y Neptuno el cuarto. Están hechos sobre todo de roca y distintos hielos, y solo han recibido una visita: la de Voyager 2."
     ]
    }
   ]

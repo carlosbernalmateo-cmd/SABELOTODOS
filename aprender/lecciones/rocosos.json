@@ -1,7 +1,7 @@
 {
  "id": "rocosos",
  "title": "Los planetas rocosos",
- "minutes": 6,
+ "minutes": 12,
  "cards": [
   {
    "type": "text",
@@ -25,6 +25,7 @@
    "items": [
     "Mercurio",
     "Venus",
+    "La Tierra",
     "Marte"
    ]
   }
@@ -195,6 +196,18 @@
      "Desde el Sol hacia fuera: Mercurio, Venus, Tierra y Marte."
     ],
     "card": 3
+   },
+   {
+    "h": "Mercurio y Venus",
+    "p": [
+     "Mercurio lleva el nombre del más veloz de los antiguos dioses romanos, casi no tiene atmósfera y la primera nave que lo visitó fue la Mariner 10. A Venus se le llama a veces el gemelo de la Tierra y lo han visitado más de 40 naves."
+    ]
+   },
+   {
+    "h": "Marte a escala",
+    "p": [
+     "Si la Tierra fuera una moneda de cinco centavos, Marte sería más o menos una frambuesa. Aun así tiene el mayor cañón del sistema solar, Valles Marineris, y un volcán, el monte Olimpo, mucho más alto que el Everest. Sus lunas, Fobos y Deimos, quizá sean asteroides capturados."
+    ]
    }
   ]
  }

@@ -1,7 +1,7 @@
 {
  "id": "cerebro",
  "title": "El cerebro",
- "minutes": 6,
+ "minutes": 12,
  "cards": [
   {
    "type": "text",
@@ -159,7 +159,7 @@
    {
     "h": "El cerebro propiamente dicho",
     "p": [
-     "Es la parte más grande y la fuente de pensamientos y actos conscientes. Tiene dos hemisferios, y cada uno controla el lado contrario del cuerpo.",
+     "Es la mayor parte del cerebro anterior, la zona más grande, y la fuente de pensamientos y actos conscientes. Tiene dos hemisferios, y cada uno controla el lado contrario del cuerpo.",
      "Su capa exterior, la corteza, está plegada para caber más superficie."
     ],
     "card": 1
@@ -177,6 +177,18 @@
      "Cada neurona recibe señales por las dendritas y las envía por el axón. Entre una y otra hay un hueco, la sinapsis, que cruzan los neurotransmisores. Unos activan y otros frenan."
     ],
     "card": 2
+   },
+   {
+    "h": "Dos mitades",
+    "p": [
+     "El cerebro está bañado por un líquido protector y sus dos hemisferios se comunican por un grueso haz de fibras. Cada lado controla el contrario: un ictus en el derecho puede paralizar el brazo y la pierna izquierdos."
+    ]
+   },
+   {
+    "h": "Piezas pequeñas",
+    "p": [
+     "El hipotálamo tiene el tamaño de una perla. La mielina es una grasa que aísla las fibras nerviosas; la corteza se ve gris porque allí los nervios no la tienen. Dañar los lóbulos occipitales, atrás, puede causar ceguera."
+    ]
    }
   ]
  }

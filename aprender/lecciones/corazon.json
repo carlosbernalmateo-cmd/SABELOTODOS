@@ -1,7 +1,7 @@
 {
  "id": "corazon",
  "title": "El corazón",
- "minutes": 6,
+ "minutes": 12,
  "cards": [
   {
    "type": "text",
@@ -186,7 +186,7 @@
    {
     "h": "Lub-dub",
     "p": [
-     "El sonido del latido son las válvulas cerrándose. La señal eléctrica nace en unas células marcapasos de la aurícula derecha, se frena un instante y pasa a los ventrículos. Así marca la velocidad."
+     "El «lub» son las válvulas entre aurículas y ventrículos al cerrarse; el «dub», las válvulas aórtica y pulmonar. La señal eléctrica nace en unas células marcapasos de la aurícula derecha, se frena un instante y pasa a los ventrículos. Así marca la velocidad."
     ]
    },
    {
@@ -195,6 +195,24 @@
      "Cuenta los latidos en la muñeca durante 30 segundos y multiplica por dos."
     ],
     "card": 2
+   },
+   {
+    "h": "Por dentro",
+    "p": [
+     "El corazón está envuelto en una bolsa, el pericardio, y su pared tiene tres capas. Las arterias coronarias lo alimentan. La válvula tricúspide separa la aurícula derecha del ventrículo derecho."
+    ]
+   },
+   {
+    "h": "La chispa",
+    "p": [
+     "La señal eléctrica se frena un poco antes de pasar a los ventrículos, para darles tiempo a llenarse. El ventrículo izquierdo es el que genera la presión alta. Se suele considerar sana una tensión por debajo de 120 sobre 80."
+    ]
+   },
+   {
+    "h": "Cuando falla",
+    "p": [
+     "Una arritmia es un ritmo irregular. La miocardiopatía es un músculo del corazón agrandado, grueso o rígido."
+    ]
    }
   ]
  }

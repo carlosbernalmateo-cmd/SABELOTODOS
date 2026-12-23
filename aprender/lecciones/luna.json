@@ -1,7 +1,7 @@
 {
  "id": "luna",
  "title": "La Luna",
- "minutes": 6,
+ "minutes": 12,
  "cards": [
   {
    "type": "text",
@@ -127,6 +127,10 @@
   {
    "t": "NASA: The Solar System (capítulo 1)",
    "u": "https://science.nasa.gov/learn/basics-of-space-flight/chapter1-2/"
+  },
+  {
+   "t": "NASA: Mars facts",
+   "u": "https://science.nasa.gov/mars/facts/"
   }
  ],
  "checked": "2026-12-23",
@@ -156,7 +160,7 @@
    {
     "h": "Un choque antiguo",
     "p": [
-     "La explicación más aceptada: hace unos 4500 millones de años un cuerpo del tamaño de Marte golpeó la Tierra y con los restos se formó la Luna."
+     "La explicación probable: hace unos 4500 millones de años un cuerpo del tamaño de Marte golpeó la Tierra y con los restos se formó la Luna."
     ]
    },
    {
@@ -176,6 +180,18 @@
     "h": "Otras lunas",
     "p": [
      "Marte tiene dos pequeñas y con forma de patata, Fobos y Deimos. Ganímedes, de Júpiter, es la mayor del sistema solar. Titán, de Saturno, tiene atmósfera espesa y lagos de metano y etano. Ío es el cuerpo con más volcanes activos."
+    ]
+   },
+   {
+    "h": "Nacida de un golpe",
+    "p": [
+     "Los restos de la Tierra primitiva y del cuerpo que chocó con ella se juntaron hasta formar la Luna. Los astronautas del Apolo trajeron rocas que ayudan a estudiar esa historia."
+    ]
+   },
+   {
+    "h": "Lunas curiosas",
+    "p": [
+     "Fobos podría estrellarse contra Marte dentro de 40 o 50 millones de años. Caronte mide cerca de la mitad que Plutón, que tiene cinco lunas. Titán es la segunda luna más grande del sistema solar."
     ]
    }
   ]
