@@ -1,0 +1,139 @@
+{
+ "id": "mov-cubismo",
+ "title": "El cubismo",
+ "minutes": 6,
+ "cards": [
+  {
+   "type": "truth",
+   "title": "¿Verdadero o falso?",
+   "text": "El cubismo nació en París entre 1907 y 1914.",
+   "answer": true,
+   "why": "Verdadero, de la mano de Picasso y Braque."
+  }
+ ],
+ "quiz": [
+  {
+   "q": "¿Quiénes crearon el cubismo?",
+   "o": [
+    "Monet y Renoir",
+    "Dalí y Miró",
+    "Bernini y Borromini",
+    "Picasso y Braque"
+   ],
+   "a": 3,
+   "x": "Picasso y Braque.",
+   "n": 1
+  },
+  {
+   "q": "¿Quién lo bautizó?",
+   "o": [
+    "Louis Leroy",
+    "André Breton",
+    "Louis Vauxcelles",
+    "Vasari"
+   ],
+   "a": 2,
+   "x": "Vauxcelles.",
+   "n": 1
+  },
+  {
+   "q": "¿Qué colores usa el cubismo analítico?",
+   "o": [
+    "Rojos y amarillos puros",
+    "Marrones, grises y negros",
+    "Pasteles",
+    "Dorados"
+   ],
+   "a": 1,
+   "x": "Casi monocromo.",
+   "n": 1
+  },
+  {
+   "q": "¿Qué técnica introdujo el pegado de papeles?",
+   "o": [
+    "El cubismo sintético",
+    "El fresco",
+    "El puntillismo",
+    "El claroscuro"
+   ],
+   "a": 0,
+   "x": "La fase sintética.",
+   "n": 1
+  },
+  {
+   "q": "¿Qué arte inspiró «Las señoritas de Aviñón»?",
+   "o": [
+    "El japonés",
+    "El egipcio solamente",
+    "El gótico",
+    "El africano"
+   ],
+   "a": 3,
+   "x": "El arte africano.",
+   "n": 1
+  }
+ ],
+ "sources": [
+  {
+   "t": "The Met: «Cubism»",
+   "u": "https://www.metmuseum.org/essays/cubism"
+  }
+ ],
+ "checked": "2026-12-23",
+ "article": {
+  "kicker": "Arte y cultura · Movimientos",
+  "headline": "Romper el objeto para verlo entero",
+  "standfirst": "Picasso y Braque dejaron de copiar lo que veían: lo desmontaron y lo pintaron desde varios lados.",
+  "facts": [
+   [
+    "Creadores",
+    "Picasso y Braque"
+   ],
+   [
+    "Lugar",
+    "París"
+   ],
+   [
+    "Fechas",
+    "1907–1914"
+   ],
+   [
+    "Fases",
+    "Analítica y sintética"
+   ]
+  ],
+  "sections": [
+   {
+    "h": "De dónde sale el nombre",
+    "p": [
+     "El crítico Louis Vauxcelles habló de «cubos» ante los paisajes que Braque pintó en 1908, siguiendo a Cézanne."
+    ],
+    "card": 0
+   },
+   {
+    "h": "Una ruptura",
+    "p": [
+     "Los cubistas rechazaron copiar la naturaleza y la perspectiva tradicional. Destacaban que el lienzo es plano, convertían los objetos en formas geométricas y combinaban varios puntos de vista. «Las señoritas de Aviñón» (1907), de Picasso, se inspiró en el arte africano."
+    ]
+   },
+   {
+    "h": "Analítico",
+    "p": [
+     "Entre 1910 y 1912 usaron casi solo marrones, grises y negros, y el tema se volvió difícil de reconocer. Sus motivos favoritos: instrumentos, botellas, periódicos, naipes."
+    ]
+   },
+   {
+    "h": "Sintético",
+    "p": [
+     "En el invierno de 1912 a 1913 Picasso pegó papeles en sus obras. Las formas grandes recortadas sugerían los objetos."
+    ]
+   },
+   {
+    "h": "La herencia",
+    "p": [
+     "Lo siguieron pintores como Juan Gris y Fernand Léger, y escultores como Lipchitz. Influyó en el dadaísmo, el surrealismo y el arte abstracto. No mostramos las obras porque siguen protegidas por derechos en las colecciones consultadas."
+    ]
+   }
+  ]
+ }
+}

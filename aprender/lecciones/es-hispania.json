@@ -1,0 +1,137 @@
+{
+ "id": "es-hispania",
+ "title": "Hispania romana",
+ "minutes": 6,
+ "cards": [
+  {
+   "type": "truth",
+   "title": "¿Verdadero o falso?",
+   "text": "El nombre «España» viene de Hispania.",
+   "answer": true,
+   "why": "Verdadero."
+  }
+ ],
+ "quiz": [
+  {
+   "q": "¿Por dónde desembarcaron los romanos en 218 a. C.?",
+   "o": [
+    "Cádiz",
+    "Santander",
+    "Lisboa",
+    "Ampurias"
+   ],
+   "a": 3,
+   "x": "Por Ampurias.",
+   "n": 1
+  },
+  {
+   "q": "¿Contra quién luchaba Roma entonces?",
+   "o": [
+    "Egipto",
+    "Persia",
+    "Cartago",
+    "Los vikingos"
+   ],
+   "a": 2,
+   "x": "Contra Cartago.",
+   "n": 1
+  },
+  {
+   "q": "¿Cuál fue la capital de la Bética?",
+   "o": [
+    "Sevilla",
+    "Córdoba",
+    "Mérida",
+    "Toledo"
+   ],
+   "a": 1,
+   "x": "Corduba.",
+   "n": 1
+  },
+  {
+   "q": "¿Qué emperadores nacieron en Hispania?",
+   "o": [
+    "Trajano y Adriano",
+    "Nerón y Calígula",
+    "Augusto y Tiberio",
+    "Constantino y Juliano"
+   ],
+   "a": 0,
+   "x": "Trajano y Adriano.",
+   "n": 1
+  },
+  {
+   "q": "¿En qué año entraron suevos, vándalos y alanos?",
+   "o": [
+    "711",
+    "19",
+    "1492",
+    "409"
+   ],
+   "a": 3,
+   "x": "En 409.",
+   "n": 1
+  }
+ ],
+ "sources": [
+  {
+   "t": "Wikipedia: History of Spain",
+   "u": "https://en.wikipedia.org/wiki/History_of_Spain"
+  },
+  {
+   "t": "Wikipedia: History of Andalusia",
+   "u": "https://en.wikipedia.org/wiki/History_of_Andalusia"
+  }
+ ],
+ "checked": "2026-12-23",
+ "article": {
+  "kicker": "Historia · España",
+  "headline": "Cuando la península se llamaba Hispania",
+  "standfirst": "Roma tardó casi dos siglos en dominarla, y de aquí salieron emperadores, aceite y metales.",
+  "facts": [
+   [
+    "Llegada",
+    "218 a. C."
+   ],
+   [
+    "Conquista completada",
+    "19 a. C."
+   ],
+   [
+    "Emperadores de aquí",
+    "Trajano y Adriano"
+   ],
+   [
+    "Fin",
+    "Invasiones desde 409"
+   ]
+  ],
+  "sections": [
+   {
+    "h": "La llegada",
+    "p": [
+     "Roma desembarcó en Ampurias en 218 a. C., durante la guerra contra Cartago, y expulsó a los cartagineses en 206 a. C. Las guerras celtíberas duraron de 181 a 133 a. C. La conquista se completó en 19 a. C."
+    ],
+    "card": 0
+   },
+   {
+    "h": "Ciudades",
+    "p": [
+     "Se fundaron o crecieron Tarragona, Zaragoza, Mérida, Valencia, León y otras. La Bética, hoy Andalucía en su mayor parte, tuvo su capital en Córdoba."
+    ]
+   },
+   {
+    "h": "Lo que se exportaba",
+    "p": [
+     "Alimentos, aceite de oliva, vino y metales viajaban a Roma. Trajano y Adriano nacieron en Hispania."
+    ]
+   },
+   {
+    "h": "El final",
+    "p": [
+     "En 395 el imperio se dividió y Hispania quedó en la parte occidental. En 409 entraron suevos, vándalos y alanos; los suevos se asentaron en Gallaecia."
+    ]
+   }
+  ]
+ }
+}

@@ -1,0 +1,139 @@
+{
+ "id": "mov-surrealismo",
+ "title": "El surrealismo",
+ "minutes": 6,
+ "cards": [
+  {
+   "type": "truth",
+   "title": "¿Verdadero o falso?",
+   "text": "El surrealismo se interesó por los sueños y el inconsciente.",
+   "answer": true,
+   "why": "Verdadero, con Freud como referencia."
+  }
+ ],
+ "quiz": [
+  {
+   "q": "¿Quién escribió el manifiesto de 1924?",
+   "o": [
+    "Dalí",
+    "Freud",
+    "Picasso",
+    "André Breton"
+   ],
+   "a": 3,
+   "x": "Breton.",
+   "n": 1
+  },
+  {
+   "q": "¿Qué película rodaron Buñuel y Dalí en 1929?",
+   "o": [
+    "Metrópolis",
+    "Tiempos modernos",
+    "Un perro andaluz",
+    "El golpe"
+   ],
+   "a": 2,
+   "x": "«Un perro andaluz».",
+   "n": 1
+  },
+  {
+   "q": "¿Quién pintó «Esto no es una pipa»?",
+   "o": [
+    "Miró",
+    "Magritte",
+    "Ernst",
+    "Gris"
+   ],
+   "a": 1,
+   "x": "Magritte.",
+   "n": 1
+  },
+  {
+   "q": "¿Quién acuñó la palabra «surrealismo»?",
+   "o": [
+    "Apollinaire",
+    "Breton",
+    "Leroy",
+    "Alberti"
+   ],
+   "a": 0,
+   "x": "Apollinaire.",
+   "n": 1
+  },
+  {
+   "q": "¿Cómo se llama escribir sin control consciente?",
+   "o": [
+    "Caligrafía",
+    "Taquigrafía",
+    "Criptografía",
+    "Escritura automática"
+   ],
+   "a": 3,
+   "x": "Automática.",
+   "n": 1
+  }
+ ],
+ "sources": [
+  {
+   "t": "Wikipedia: Surrealism",
+   "u": "https://en.wikipedia.org/wiki/Surrealism"
+  }
+ ],
+ "checked": "2026-12-23",
+ "article": {
+  "kicker": "Arte y cultura · Movimientos",
+  "headline": "Los sueños toman el mando",
+  "standfirst": "Tras la Primera Guerra Mundial, un grupo decidió que la razón no lo explicaba todo y abrió la puerta al inconsciente.",
+  "facts": [
+   [
+    "Nacimiento",
+    "1924, con el manifiesto de Breton"
+   ],
+   [
+    "La palabra",
+    "Apollinaire, 1917"
+   ],
+   [
+    "Influencia",
+    "Freud"
+   ],
+   [
+    "Grupo belga",
+    "Bruselas, 1925"
+   ]
+  ],
+  "sections": [
+   {
+    "h": "El manifiesto",
+    "p": [
+     "La palabra la acuñó Apollinaire en 1917. André Breton, que había estudiado medicina y usado métodos de Freud con soldados traumatizados, publicó su Manifiesto surrealista en 1924."
+    ]
+   },
+   {
+    "h": "El objetivo",
+    "p": [
+     "Querían juntar sueño y realidad en una «superrealidad» y dejar hablar al inconsciente."
+    ],
+    "card": 0
+   },
+   {
+    "h": "Juegos y técnicas",
+    "p": [
+     "Practicaban la escritura automática, dibujos colectivos y técnicas como el frottage, frotar para sacar texturas. Les encantaban las combinaciones chocantes."
+    ]
+   },
+   {
+    "h": "Artistas",
+    "p": [
+     "Max Ernst, Miró, Dalí, Magritte, Tanguy, Giacometti u Oppenheim en la pintura y la escultura; Dora Maar o Man Ray en la fotografía."
+    ]
+   },
+   {
+    "h": "Cine y frases",
+    "p": [
+     "Buñuel y Dalí rodaron «Un perro andaluz» en 1929. Magritte pintó una pipa con la frase «Esto no es una pipa». Dalí decía que entre un loco y él solo había una diferencia: que él no estaba loco."
+    ]
+   }
+  ]
+ }
+}

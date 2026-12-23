@@ -1,0 +1,148 @@
+{
+ "id": "mov-renacimiento",
+ "title": "El Renacimiento",
+ "minutes": 6,
+ "cards": [
+  {
+   "type": "truth",
+   "title": "¿Verdadero o falso?",
+   "text": "La palabra «Renacimiento» se empezó a usar en el siglo XIX.",
+   "answer": true,
+   "why": "Verdadero: para el periodo de 1400 a 1650, aproximadamente."
+  }
+ ],
+ "quiz": [
+  {
+   "q": "¿Quién escribió «De la pintura»?",
+   "o": [
+    "Alberti",
+    "Vasari",
+    "Giotto",
+    "Durero"
+   ],
+   "a": 0,
+   "x": "Alberti.",
+   "n": 1
+  },
+  {
+   "q": "¿A quién atribuyó Vasari el renacer de la pintura?",
+   "o": [
+    "A Rafael",
+    "A Goya",
+    "A Monet",
+    "A Giotto"
+   ],
+   "a": 3,
+   "x": "A Giotto.",
+   "n": 1
+  },
+  {
+   "q": "¿Quién encargó el techo de la Sixtina?",
+   "o": [
+    "Felipe II",
+    "Los Médici",
+    "El papa Julio II",
+    "Carlos V"
+   ],
+   "a": 2,
+   "x": "Julio II.",
+   "n": 1
+  },
+  {
+   "q": "¿Qué pintora fue invitada a la corte de Felipe II?",
+   "o": [
+    "Berthe Morisot",
+    "Sofonisba Anguissola",
+    "Frida Kahlo",
+    "Mary Cassatt"
+   ],
+   "a": 1,
+   "x": "Anguissola.",
+   "n": 1
+  },
+  {
+   "q": "¿Sobre qué se pinta al fresco?",
+   "o": [
+    "Yeso húmedo",
+    "Cobre",
+    "Seda",
+    "Tabla seca"
+   ],
+   "a": 0,
+   "x": "Yeso fresco.",
+   "n": 1
+  }
+ ],
+ "sources": [
+  {
+   "t": "The Met: recurso sobre el Renacimiento (PDF)",
+   "u": "https://www.metmuseum.org/-/media/files/learn/for-educators/publications-for-educators/renaissance.pdf"
+  },
+  {
+   "t": "The Met: ficha de la Adoración de los Magos",
+   "u": "https://www.metmuseum.org/art/collection/search/436504"
+  }
+ ],
+ "checked": "2026-12-23",
+ "article": {
+  "kicker": "Arte y cultura · Movimientos",
+  "headline": "Cuando Europa volvió a mirar a Roma",
+  "standfirst": "Entre 1400 y 1650, más o menos, artistas y sabios sintieron que resucitaba el mundo clásico.",
+  "facts": [
+   [
+    "Fechas",
+    "Hacia 1400–1650"
+   ],
+   [
+    "Foco",
+    "Italia, con Florencia al frente"
+   ],
+   [
+    "Libro clave",
+    "De la pintura, de Alberti"
+   ],
+   [
+    "Grandes nombres",
+    "Leonardo, Miguel Ángel, Rafael"
+   ]
+  ],
+  "sections": [
+   {
+    "h": "Volver a nacer",
+    "p": [
+     "Los florentinos creían estar recuperando la Roma clásica, olvidada durante unos mil años. El humanismo consistía en rescatar textos antiguos y crear obras nuevas inspiradas en ellos. La caída de Constantinopla en 1453 llevó a Italia sabios griegos con sus manuscritos."
+    ],
+    "card": 0
+   },
+   {
+    "h": "Giotto, el precursor",
+    "p": [
+     "Vasari, en 1550, atribuyó a Giotto el renacer de la pintura. La Adoración de los Magos de la imagen es suya, de hacia 1320."
+    ]
+   },
+   {
+    "h": "Trucos nuevos",
+    "p": [
+     "Alberti desarrolló la perspectiva lineal y comparó el cuadro con una ventana abierta. Leonardo estudió la perspectiva atmosférica. Las figuras ganaron vida con el contrapposto, una postura que reparte el peso y sugiere movimiento."
+    ]
+   },
+   {
+    "h": "El taller",
+    "p": [
+     "Se entraba de aprendiz entre los 7 y los 15 años, durante al menos cinco. Los gremios ponían las normas. El temple secaba rápido; el óleo permitía difuminar; el fresco se pintaba sobre yeso húmedo."
+    ]
+   },
+   {
+    "h": "Gente",
+    "p": [
+     "Junto a Leonardo, Miguel Ángel y Rafael estuvieron Durero y Holbein, y pintoras como Sofonisba Anguissola, invitada a la corte de Felipe II, o Artemisia Gentileschi. El papa Julio II encargó a Miguel Ángel el techo de la Capilla Sixtina."
+    ]
+   }
+  ]
+ },
+ "image": {
+  "src": "aprender/img/epifania.jpg",
+  "alt": "Tabla de fondo dorado con los Magos adorando al niño",
+  "credit": "Giotto, «La Adoración de los Magos», hacia 1320, The Metropolitan Museum of Art (dominio público)"
+ }
+}
