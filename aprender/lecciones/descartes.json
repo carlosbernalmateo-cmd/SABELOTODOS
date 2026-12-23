@@ -1,0 +1,109 @@
+{
+ "id": "descartes",
+ "title": "Descartes",
+ "minutes": 4,
+ "cards": [
+  {
+   "type": "text",
+   "title": "Empezar de cero",
+   "text": "René Descartes (1596–1650) es considerado una figura clave en el nacimiento de la filosofía moderna. Su gran obra, las «Meditaciones metafísicas», salió en 1641 con objeciones de otros autores y sus respuestas."
+  },
+  {
+   "type": "text",
+   "title": "La duda como herramienta",
+   "text": "Propuso derribarlo todo y volver a empezar desde los cimientos. Comparaba su método con el de un arquitecto: primero se retira lo dudoso."
+  },
+  {
+   "type": "text",
+   "title": "¿Qué es saber?",
+   "text": "Llamó conocimiento a una convicción basada en una razón tan fuerte que ninguna otra más fuerte pueda hacerla tambalear."
+  },
+  {
+   "type": "text",
+   "title": "Dudar para saber, no para vivir",
+   "text": "Él mismo avisó de que, en la conducta de la vida, no pretendía que solo aceptáramos lo percibido con total claridad."
+  },
+  {
+   "type": "choice",
+   "title": "Tu dilema",
+   "text": "¿Puedes estar seguro de que ahora mismo no estás soñando?",
+   "options": [
+    "Sí, se nota",
+    "No del todo",
+    "La pregunta no sirve"
+   ],
+   "reply": "Descartes usó dudas así de radicales para buscar algo que resistiera cualquier duda. (Es una lectura para pensar, no la única respuesta.)"
+  },
+  {
+   "type": "truth",
+   "title": "¿Verdadero o falso?",
+   "text": "Descartes quería que en la vida diaria dudáramos de todo antes de actuar.",
+   "answer": false,
+   "why": "Falso: separó la búsqueda del conocimiento de la conducta de la vida."
+  }
+ ],
+ "quiz": [
+  {
+   "q": "¿Cuál es una obra suya?",
+   "o": [
+    "Meditaciones metafísicas",
+    "La República",
+    "Ética a Eudemo",
+    "Apología"
+   ],
+   "a": 0,
+   "x": "Las «Meditaciones»."
+  },
+  {
+   "q": "¿Con qué oficio comparó su método?",
+   "o": [
+    "Panadero",
+    "Marinero",
+    "Arquitecto",
+    "Pintor"
+   ],
+   "a": 2,
+   "x": "Con el arquitecto."
+  },
+  {
+   "q": "¿Cuál es su herramienta para buscar certeza?",
+   "o": [
+    "El término medio",
+    "La duda",
+    "La votación",
+    "La tradición"
+   ],
+   "a": 1,
+   "x": "La duda metódica."
+  },
+  {
+   "q": "¿En qué siglo nació?",
+   "o": [
+    "V",
+    "XIX",
+    "XII",
+    "XVI"
+   ],
+   "a": 3,
+   "x": "En 1596, siglo XVI."
+  },
+  {
+   "q": "¿Cómo debe ser la razón que sostiene el conocimiento?",
+   "o": [
+    "Aprobada por la mayoría",
+    "Tan fuerte que ninguna mayor la tumbe",
+    "Muy antigua",
+    "Fácil de recordar"
+   ],
+   "a": 1,
+   "x": "Inquebrantable por razones más fuertes."
+  }
+ ],
+ "sources": [
+  {
+   "t": "Stanford Encyclopedia of Philosophy: Descartes’ Epistemology",
+   "u": "https://plato.stanford.edu/entries/descartes-epistemology/"
+  }
+ ],
+ "checked": "2026-12-23"
+}

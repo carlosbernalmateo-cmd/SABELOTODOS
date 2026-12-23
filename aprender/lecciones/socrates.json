@@ -1,0 +1,113 @@
+{
+ "id": "socrates",
+ "title": "Sócrates",
+ "minutes": 4,
+ "image": {
+  "src": "aprender/img/socrates.jpg",
+  "alt": "Sócrates sentado en la cama, rodeado de discípulos, ante una copa",
+  "credit": "Jacques-Louis David, «La muerte de Sócrates», 1787 · The Metropolitan Museum of Art (dominio público)"
+ },
+ "cards": [
+  {
+   "type": "text",
+   "title": "El que no escribió nada",
+   "text": "Sócrates vivió en Atenas entre el 469 y el 399 a. C. No escribió nada: lo que sabemos viene de otros, sobre todo de Platón, Jenofonte y Aristófanes."
+  },
+  {
+   "type": "text",
+   "title": "Preguntar en lugar de enseñar",
+   "text": "Decía que no era maestro y no cobraba. Preguntaba a la gente sobre su vida, para que cada cual pensara por sí mismo. En la «Apología» de Platón dice que una vida sin examen no merece ser vivida."
+  },
+  {
+   "type": "text",
+   "title": "El juicio",
+   "text": "Fue juzgado y condenado en el 399 a. C. El cuadro de David (1787) lo imagina a punto de tomar la copa de cicuta. Es una escena pintada siglos después, no un testimonio."
+  },
+  {
+   "type": "choice",
+   "title": "Tu dilema",
+   "text": "Un amigo está muy seguro de algo que te parece dudoso. ¿Qué haces?",
+   "options": [
+    "Le digo que se equivoca",
+    "Le hago preguntas hasta que lo examine",
+    "Lo dejo estar"
+   ],
+   "reply": "Sócrates habría preguntado: intentaba que los demás pensaran por sí mismos. (Es una lectura para pensar, no la única respuesta.)"
+  },
+  {
+   "type": "truth",
+   "title": "¿Verdadero o falso?",
+   "text": "Conservamos varios libros escritos por Sócrates.",
+   "answer": false,
+   "why": "Falso: no escribió nada."
+  }
+ ],
+ "quiz": [
+  {
+   "q": "¿Cuántas obras escribió Sócrates?",
+   "o": [
+    "Tres",
+    "Ninguna",
+    "Diez",
+    "Una"
+   ],
+   "a": 1,
+   "x": "No escribió nada."
+  },
+  {
+   "q": "¿Quién es una de las principales fuentes sobre él?",
+   "o": [
+    "Platón",
+    "Descartes",
+    "Epicteto",
+    "Homero"
+   ],
+   "a": 0,
+   "x": "Platón, además de Jenofonte y Aristófanes."
+  },
+  {
+   "q": "¿En qué año fue juzgado y ejecutado?",
+   "o": [
+    "469 a. C.",
+    "322 a. C.",
+    "399 a. C.",
+    "44 a. C."
+   ],
+   "a": 2,
+   "x": "En el 399 a. C."
+  },
+  {
+   "q": "¿Cobraba por sus conversaciones?",
+   "o": [
+    "Sí, mucho",
+    "Solo a extranjeros",
+    "Solo en especie",
+    "No"
+   ],
+   "a": 3,
+   "x": "No aceptaba pago."
+  },
+  {
+   "q": "¿Qué es el «problema socrático»?",
+   "o": [
+    "Un acertijo de geometría",
+    "Saber cómo fue el Sócrates histórico",
+    "Una ley de Atenas",
+    "El precio de la cicuta"
+   ],
+   "a": 1,
+   "x": "La duda sobre cómo fue realmente."
+  }
+ ],
+ "sources": [
+  {
+   "t": "Stanford Encyclopedia of Philosophy: Socrates",
+   "u": "https://plato.stanford.edu/entries/socrates/"
+  },
+  {
+   "t": "The Met: «La muerte de Sócrates»",
+   "u": "https://www.metmuseum.org/art/collection/search/436105"
+  }
+ ],
+ "checked": "2026-12-23"
+}

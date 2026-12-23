@@ -1,0 +1,113 @@
+{
+ "id": "estoicos",
+ "title": "Los estoicos",
+ "minutes": 4,
+ "cards": [
+  {
+   "type": "text",
+   "title": "La escuela del pórtico",
+   "text": "Zenón de Citio fundó la escuela estoica en Atenas hacia el 300 a. C. El nombre viene de un pórtico del ágora, la «stoa»."
+  },
+  {
+   "type": "text",
+   "title": "Para qué filosofar",
+   "text": "Dividían la filosofía en física, lógica y ética. El objetivo era hacerse virtuoso, alcanzar la sabiduría y vivir bien."
+  },
+  {
+   "type": "text",
+   "title": "Epicteto",
+   "text": "Nació en los años 50 d. C. en Hierápolis, fue esclavo y después libre, y fundó una escuela en Nicópolis. Sus «Discursos» los puso por escrito Arriano, aunque hay quien discute su papel."
+  },
+  {
+   "type": "text",
+   "title": "Lo que depende de ti",
+   "text": "Para Epicteto, nuestra voluntad no puede ser bloqueada desde fuera. El miedo o la pena vienen, según él, de creer que la felicidad está fuera de uno."
+  },
+  {
+   "type": "choice",
+   "title": "Tu dilema",
+   "text": "Pierdes una partida por mala suerte. ¿En qué te fijas?",
+   "options": [
+    "En el resultado",
+    "En cómo he jugado y cómo me lo tomo",
+    "En quién tiene la culpa"
+   ],
+   "reply": "Un estoico miraría lo que depende de ti: tus decisiones y tu forma de juzgar lo ocurrido. (Es una lectura para pensar, no la única respuesta.)"
+  },
+  {
+   "type": "truth",
+   "title": "¿Verdadero o falso?",
+   "text": "Epicteto fue emperador de Roma.",
+   "answer": false,
+   "why": "Falso: fue esclavo y después maestro."
+  }
+ ],
+ "quiz": [
+  {
+   "q": "¿Quién fundó el estoicismo?",
+   "o": [
+    "Sócrates",
+    "Zenón de Citio",
+    "Epicteto",
+    "Marco Aurelio"
+   ],
+   "a": 1,
+   "x": "Zenón de Citio."
+  },
+  {
+   "q": "¿De dónde viene el nombre?",
+   "o": [
+    "De un pórtico de Atenas",
+    "De un río",
+    "De un dios",
+    "De un apellido"
+   ],
+   "a": 0,
+   "x": "De la stoa."
+  },
+  {
+   "q": "¿Cuáles son las tres partes de su filosofía?",
+   "o": [
+    "Música, gimnasia y retórica",
+    "Álgebra, geometría y astronomía",
+    "Física, lógica y ética",
+    "Poesía, teatro y danza"
+   ],
+   "a": 2,
+   "x": "Física, lógica y ética."
+  },
+  {
+   "q": "¿Quién puso por escrito los «Discursos» de Epicteto?",
+   "o": [
+    "Platón",
+    "Séneca",
+    "Homero",
+    "Arriano"
+   ],
+   "a": 3,
+   "x": "Arriano de Nicomedia."
+  },
+  {
+   "q": "Según Epicteto, ¿qué no se puede bloquear desde fuera?",
+   "o": [
+    "El dinero",
+    "La voluntad",
+    "La fama",
+    "La salud"
+   ],
+   "a": 1,
+   "x": "La voluntad."
+  }
+ ],
+ "sources": [
+  {
+   "t": "Stanford Encyclopedia of Philosophy: Stoicism",
+   "u": "https://plato.stanford.edu/entries/stoicism/"
+  },
+  {
+   "t": "Stanford Encyclopedia of Philosophy: Epictetus",
+   "u": "https://plato.stanford.edu/entries/epictetus/"
+  }
+ ],
+ "checked": "2026-12-23"
+}
