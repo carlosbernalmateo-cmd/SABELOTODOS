@@ -1,6 +1,8 @@
 const fs=require('fs'),{execSync}=require('child_process');
 // control de calidad de los bancos: si falla, no se construye nada
 try{execSync('node --no-warnings check-banks.mjs && node --no-warnings check-aprender.mjs',{stdio:'inherit'})}catch(e){console.error('\nBuild detenido: corrige los errores del banco.');process.exit(1)}
+// fuera la compilación anterior: si algo falla, que no se publique la vieja por error
+fs.rmSync(process.env.FAKE_FB?'dist/test-fake.html':'dist/geo-logic-hub.html',{force:true});
 // nombres sin definir (un import olvidado deja la pantalla en blanco): si hay alguno, no se construye
 try{execSync('npx --no-install eslint src',{stdio:'inherit'})}catch(e){console.error('\nBuild detenido: hay nombres sin definir (o falta "npm ci").');process.exit(1)}
 // bancos de preguntas: se vuelcan como JSON (bloques <script type="application/json">) y se leen al usarlos

@@ -33,7 +33,7 @@ def wait(f, secs=25):
 def answer(pg):
     inp = pg.get_by_label('Tu estimación')
     if inp.count():
-        if inp.is_enabled(): inp.fill('100'); pg.get_by_role('button', name='Enviar').click()
+        if inp.is_enabled(): inp.fill('100'); pg.get_by_role('button', name='Bloquear respuesta').click()
     else:
         o = pg.locator('button.quiz-opt:not([disabled])')
         if o.count(): o.first.click()
@@ -101,6 +101,7 @@ with sync_playwright() as p:
     D.goto(URL + '/'); D.get_by_role('button', name='Torneo con amigos').click()
     for n in ('Lola', 'Pepe'):
         D.get_by_placeholder('Nombre del jugador').fill(n); D.get_by_role('button', name='Añadir').click()
+    D.locator('button', has_text='Tú').first.click()   # quien usa el móvil sale marcado por defecto; aquí no juega
     shot(D, '5-torneo-preparar')
     D.get_by_role('button', name='Crear torneo').click()
     check(wait(lambda: 'juego 1 de 2' in body(D).lower(), 5), 'torneo creado')
