@@ -1,0 +1,133 @@
+{
+ "id": "af-capitales",
+ "title": "África: capitales",
+ "minutes": 6,
+ "cards": [
+  {
+   "type": "truth",
+   "title": "¿Verdadero o falso?",
+   "text": "Sudáfrica tiene tres capitales.",
+   "answer": true,
+   "why": "Verdadero: Pretoria, Ciudad del Cabo y Bloemfontein."
+  }
+ ],
+ "quiz": [
+  {
+   "q": "¿Cuál es la capital de Nigeria?",
+   "o": [
+    "Abuya",
+    "Lagos",
+    "Accra",
+    "Kano"
+   ],
+   "a": 0,
+   "x": "Abuya.",
+   "n": 1
+  },
+  {
+   "q": "¿Cuál es la capital de Marruecos?",
+   "o": [
+    "Casablanca",
+    "Marrakech",
+    "Fez",
+    "Rabat"
+   ],
+   "a": 3,
+   "x": "Rabat.",
+   "n": 1
+  },
+  {
+   "q": "¿Cuál es la capital de Tanzania?",
+   "o": [
+    "Dar es Salaam",
+    "Nairobi",
+    "Dodoma",
+    "Kampala"
+   ],
+   "a": 2,
+   "x": "Dodoma.",
+   "n": 1
+  },
+  {
+   "q": "¿Qué capital sudafricana es la legislativa?",
+   "o": [
+    "Pretoria",
+    "Ciudad del Cabo",
+    "Bloemfontein",
+    "Johannesburgo"
+   ],
+   "a": 1,
+   "x": "Ciudad del Cabo.",
+   "n": 1
+  },
+  {
+   "q": "¿Cuál es la capital de Ghana?",
+   "o": [
+    "Acra",
+    "Lagos",
+    "Dakar",
+    "Abiyán"
+   ],
+   "a": 0,
+   "x": "Acra.",
+   "n": 1
+  }
+ ],
+ "sources": [
+  {
+   "t": "Wikipedia: List of national capitals",
+   "u": "https://en.wikipedia.org/wiki/List_of_national_capitals"
+  }
+ ],
+ "checked": "2026-12-23",
+ "article": {
+  "kicker": "Países y mundo · África",
+  "headline": "Doce capitales que conviene saber",
+  "standfirst": "Algunas sorprenden: no siempre es la ciudad más famosa del país.",
+  "facts": [
+   [
+    "Egipto",
+    "El Cairo"
+   ],
+   [
+    "Nigeria",
+    "Abuya"
+   ],
+   [
+    "Etiopía",
+    "Adís Abeba"
+   ],
+   [
+    "Kenia",
+    "Nairobi"
+   ]
+  ],
+  "sections": [
+   {
+    "h": "El norte",
+    "p": [
+     "Marruecos: Rabat. Argelia: Argel. Túnez: Túnez. Libia: Trípoli. Egipto: El Cairo, aunque está construyendo una nueva capital administrativa."
+    ]
+   },
+   {
+    "h": "Las que confunden",
+    "p": [
+     "Nigeria tiene la capital en Abuya; Lagos lo fue hasta 1991. En Tanzania es Dodoma, aunque Dar es Salaam conserva algunos ministerios."
+    ],
+    "card": 0
+   },
+   {
+    "h": "Tres a la vez",
+    "p": [
+     "Sudáfrica reparte el poder: Pretoria el ejecutivo, Ciudad del Cabo el legislativo y Bloemfontein el judicial."
+    ]
+   },
+   {
+    "h": "Y además",
+    "p": [
+     "Kenia: Nairobi. Etiopía: Adís Abeba. Ghana: Acra. República Democrática del Congo: Kinsasa."
+    ]
+   }
+  ]
+ }
+}
