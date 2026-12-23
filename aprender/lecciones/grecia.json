@@ -1,0 +1,116 @@
+{
+ "id": "grecia",
+ "title": "La Grecia clásica",
+ "minutes": 4,
+ "image": {
+  "src": "aprender/img/grecia.jpg",
+  "alt": "Ánfora negra con la figura roja de un músico",
+  "credit": "Ánfora ática atribuida al Pintor de Berlín, hacia 490 a. C. · The Metropolitan Museum of Art (dominio público)"
+ },
+ "cards": [
+  {
+   "type": "text",
+   "title": "El gran momento de Atenas",
+   "text": "Tras la derrota persa de 479 a. C., Atenas dominó Grecia en la política, la economía y la cultura. Además, había desarrollado la primera democracia."
+  },
+  {
+   "type": "text",
+   "title": "El Partenón",
+   "text": "Dentro del programa de obras de Pericles se construyó el Partenón (447–432 a. C.), todo de mármol. Guardaba una estatua colosal de Atenea, de oro y marfil, obra de Fidias."
+  },
+  {
+   "type": "text",
+   "title": "Dos órdenes principales",
+   "text": "En la arquitectura arcaica y clásica dominan el orden dórico y el jónico. El corintio apareció más tarde, a finales del periodo clásico."
+  },
+  {
+   "type": "truth",
+   "title": "¿Verdadero o falso?",
+   "text": "El orden corintio es anterior al dórico.",
+   "answer": false,
+   "why": "Falso: el corintio se desarrolló al final del periodo clásico."
+  },
+  {
+   "type": "order",
+   "title": "Línea del tiempo",
+   "text": "Ordena de más antiguo a más reciente.",
+   "items": [
+    "Derrota de los persas (479 a. C.)",
+    "El tesoro pasa de Delos a la Acrópolis (hacia 454 a. C.)",
+    "Termina el Partenón (432 a. C.)"
+   ]
+  }
+ ],
+ "quiz": [
+  {
+   "q": "¿Qué ciudad desarrolló la primera democracia?",
+   "o": [
+    "Atenas",
+    "Esparta",
+    "Roma",
+    "Uruk"
+   ],
+   "a": 0,
+   "x": "Atenas."
+  },
+  {
+   "q": "¿De qué material es el Partenón?",
+   "o": [
+    "Ladrillo",
+    "Madera",
+    "Mármol",
+    "Bronce"
+   ],
+   "a": 2,
+   "x": "Se construyó entero de mármol."
+  },
+  {
+   "q": "¿Quién hizo la gran estatua de Atenea?",
+   "o": [
+    "Policleto",
+    "Fidias",
+    "Pericles",
+    "Alejandro"
+   ],
+   "a": 1,
+   "x": "El escultor Fidias."
+  },
+  {
+   "q": "¿Cuáles son los dos órdenes principales?",
+   "o": [
+    "Gótico y románico",
+    "Corintio y toscano",
+    "Barroco y clásico",
+    "Dórico y jónico"
+   ],
+   "a": 3,
+   "x": "Dórico y jónico."
+  },
+  {
+   "q": "¿Quién sometió el imperio persa?",
+   "o": [
+    "Pericles",
+    "Fidias",
+    "Alejandro Magno",
+    "Augusto"
+   ],
+   "a": 2,
+   "x": "Alejandro, en once años."
+  }
+ ],
+ "sources": [
+  {
+   "t": "The Met: «The Art of Classical Greece»",
+   "u": "https://www.metmuseum.org/essays/the-art-of-classical-greece-ca-480-323-b-c"
+  },
+  {
+   "t": "The Met: «Architecture in Ancient Greece»",
+   "u": "https://www.metmuseum.org/essays/architecture-in-ancient-greece"
+  },
+  {
+   "t": "The Met: ánfora de la imagen",
+   "u": "https://www.metmuseum.org/art/collection/search/254896"
+  }
+ ],
+ "checked": "2026-12-23"
+}

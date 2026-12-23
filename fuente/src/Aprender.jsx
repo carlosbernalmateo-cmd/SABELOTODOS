@@ -4,7 +4,7 @@ import { FAMILIAS, LISTAS } from './temas.js';
 import { applyAnswers, finishLesson, dueKeys, bumpStreak, starsFor } from './aprender.js';
 import { addReport, hasReport } from './profile.js';
 import { ReportButton } from './Perfil.jsx';
-import { Mascot } from './ui.jsx';
+import { Mascot, Flag } from './ui.jsx';
 import { sfx } from './core.js';
 
 const fold = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
@@ -27,7 +27,8 @@ function Catalog({ st, q, setQ, openTopic, review, due }) {
     <label className="relative block"><span className="sr-only">Buscar tema</span><Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-[18px] h-[18px] pointer-events-none" />
       <input type="search" value={q} onChange={e => setQ(e.target.value)} placeholder="Buscar tema..." className="w-full h-11 pl-10 pr-3 rounded-xl bg-white text-[#111] border-2 border-[#111] text-base" /></label>
     {due > 0 && <button type="button" onClick={review} className={`${BTN} bg-[#FF9ECB]`}>Repaso: {due} {due === 1 ? 'pregunta te espera' : 'preguntas te esperan'}</button>}
-    {!f && <button type="button" onClick={() => openTopic('Mirar un cuadro')} className={`${CARD} w-full p-4 text-left`}><span className="text-xs font-bold uppercase">Ya disponible</span><span className="block font-display text-xl font-extrabold">La gran ola de Kanagawa</span><span className="text-sm">Arte · 4 min {done['gran-ola'] && <Stars n={done['gran-ola'].stars} />}</span></button>}
+    {!f && <section aria-label="Ya disponibles" className="space-y-2"><h2 className="text-xs font-bold uppercase">Ya disponibles</h2><div className="grid sm:grid-cols-3 gap-3">{['Grandes civilizaciones', 'Sudamérica', 'Mirar un cuadro'].map(n => { const ids = Object.entries(LISTAS).filter(([k]) => k.startsWith(n + '/')).map(([, id]) => id);
+      return <button type="button" key={n} onClick={() => openTopic(n)} className={`${CARD} p-4 text-left`}><span className="block font-display text-lg font-extrabold">{n}</span><span className="text-sm">{ids.filter(id => done[id]).length} de {ids.length} hechas</span></button>; })}</div></section>}
     {fams.map(fam => <section key={fam.n}><h2 className="font-display text-xl font-extrabold mb-3">{fam.n}</h2>
       <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3">{fam.temas.map(t => {
         const ready = t.l.filter(n => LISTAS[t.n + '/' + n]).length;
@@ -65,6 +66,7 @@ function LessonCard({ c, lesson, ready }) {
   return <div className={`${CARD} p-4 space-y-3`}>
     <h2 className="font-display text-xl font-extrabold">{c.title}</h2><p>{c.text}</p>
     {c.type === 'text' && lesson.image && <Picture image={lesson.image} />}
+    {c.flags && <div className="flex flex-wrap gap-2">{c.flags.map(f => <Flag key={f} iso={f} className="h-12" />)}</div>}
     {c.type === 'look' && <><Picture image={lesson.image} onTap={tap} mark={state ? c.hit : null} />
       {state === false && <p className="font-bold">Ahí no. Prueba otra vez.</p>}{state && <p className="font-bold">¡Eso es! {c.done}</p>}
       {!state && <button type="button" onClick={() => { setState(true); ready(); }} className="min-h-11 underline text-sm font-semibold">No lo encuentro: enséñamelo</button>}</>}

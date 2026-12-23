@@ -1,0 +1,114 @@
+{
+ "id": "retrato",
+ "title": "El retrato",
+ "minutes": 4,
+ "image": {
+  "src": "aprender/img/retrato.jpg",
+  "alt": "Retrato de un hombre con barba y cuello blanco sobre fondo oscuro",
+  "credit": "Velázquez, «Juan de Pareja», 1650 · The Metropolitan Museum of Art (dominio público)"
+ },
+ "cards": [
+  {
+   "type": "text",
+   "title": "Juan de Pareja",
+   "text": "Velázquez pintó este retrato en Roma, y en marzo de 1650 se expuso al público en el Panteón. Es un óleo sobre lienzo."
+  },
+  {
+   "type": "text",
+   "title": "Quién era",
+   "text": "Juan de Pareja (hacia 1608–1670) trabajaba para Velázquez como esclavo. Recibió la libertad después de este retrato, y fue también pintor."
+  },
+  {
+   "type": "look",
+   "title": "Un golpe de luz",
+   "text": "Toca la parte más clara de la ropa.",
+   "hit": [
+    24,
+    38,
+    36,
+    18
+   ],
+   "done": "El cuello blanco destaca sobre el fondo oscuro y lleva la mirada a la cara."
+  },
+  {
+   "type": "text",
+   "title": "Más que el parecido",
+   "text": "El museo señala que el retrato transmite también su carácter orgulloso."
+  },
+  {
+   "type": "truth",
+   "title": "¿Verdadero o falso?",
+   "text": "El retrato se pintó en Roma.",
+   "answer": true,
+   "why": "Verdadero."
+  }
+ ],
+ "quiz": [
+  {
+   "q": "¿Quién pintó el retrato?",
+   "o": [
+    "Velázquez",
+    "Goya",
+    "Bruegel",
+    "Van Gogh"
+   ],
+   "a": 0,
+   "x": "Diego Velázquez."
+  },
+  {
+   "q": "¿En qué ciudad?",
+   "o": [
+    "Sevilla",
+    "Madrid",
+    "Roma",
+    "París"
+   ],
+   "a": 2,
+   "x": "En Roma."
+  },
+  {
+   "q": "¿En qué año se expuso en el Panteón?",
+   "o": [
+    "1565",
+    "1650",
+    "1750",
+    "1889"
+   ],
+   "a": 1,
+   "x": "En 1650."
+  },
+  {
+   "q": "¿Qué fue también Juan de Pareja?",
+   "o": [
+    "Arquitecto",
+    "Compositor",
+    "Astrónomo",
+    "Pintor"
+   ],
+   "a": 3,
+   "x": "También pintó."
+  },
+  {
+   "q": "¿Qué soporte usa el cuadro?",
+   "o": [
+    "Tabla de roble",
+    "Lienzo",
+    "Cobre",
+    "Papel"
+   ],
+   "a": 1,
+   "x": "Óleo sobre lienzo."
+  }
+ ],
+ "sources": [
+  {
+   "t": "The Met: ficha del cuadro y audio",
+   "u": "https://www.metmuseum.org/es/art/collection/search/437869"
+  },
+  {
+   "t": "The Met: exposición «Juan de Pareja, Afro-Hispanic Painter»",
+   "u": "https://www.metmuseum.org/exhibitions/juan-de-pareja"
+  }
+ ],
+ "checked": "2026-12-23"
+}

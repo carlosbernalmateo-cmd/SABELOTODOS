@@ -1,0 +1,122 @@
+{
+ "id": "sa-banderas",
+ "title": "Sudamérica: las banderas",
+ "minutes": 4,
+ "cards": [
+  {
+   "type": "text",
+   "title": "Brasil",
+   "text": "Campo verde, gran rombo amarillo y un disco azul estrellado con el lema «Ordem e Progresso». Tiene 27 estrellas, por los estados y el Distrito Federal.",
+   "flags": [
+    "BR"
+   ]
+  },
+  {
+   "type": "text",
+   "title": "Argentina",
+   "text": "Tres franjas horizontales iguales, celeste, blanca y celeste, con el Sol de Mayo en el centro.",
+   "flags": [
+    "AR"
+   ]
+  },
+  {
+   "type": "text",
+   "title": "Uruguay",
+   "text": "Nueve franjas horizontales blancas y azules, y el Sol de Mayo en la esquina.",
+   "flags": [
+    "UY"
+   ]
+  },
+  {
+   "type": "text",
+   "title": "Paraguay",
+   "text": "Franjas roja, blanca y azul. Es especial: cada cara lleva un escudo distinto.",
+   "flags": [
+    "PY"
+   ]
+  },
+  {
+   "type": "truth",
+   "title": "¿Verdadero o falso?",
+   "text": "La bandera de Paraguay es igual por las dos caras.",
+   "answer": false,
+   "why": "Falso: el anverso lleva el escudo nacional y el reverso el sello de Hacienda."
+  }
+ ],
+ "quiz": [
+  {
+   "q": "¿Qué lema lleva la bandera de Brasil?",
+   "o": [
+    "Libertad o muerte",
+    "Paz y Justicia",
+    "Ordem e Progresso",
+    "Unión y Libertad"
+   ],
+   "a": 2,
+   "x": "«Ordem e Progresso»."
+  },
+  {
+   "q": "¿Qué símbolo comparten Argentina y Uruguay?",
+   "o": [
+    "El Sol de Mayo",
+    "Un cóndor",
+    "Una estrella roja",
+    "Una palmera"
+   ],
+   "a": 0,
+   "x": "El Sol de Mayo."
+  },
+  {
+   "q": "¿Cuántas franjas tiene la de Uruguay?",
+   "o": [
+    "3",
+    "9",
+    "5",
+    "13"
+   ],
+   "a": 1,
+   "x": "Nueve."
+  },
+  {
+   "q": "¿Qué bandera tiene un diseño distinto en cada cara?",
+   "o": [
+    "Chile",
+    "Perú",
+    "Colombia",
+    "Paraguay"
+   ],
+   "a": 3,
+   "x": "La de Paraguay."
+  },
+  {
+   "q": "¿Cuántas estrellas tiene la de Brasil?",
+   "o": [
+    "21",
+    "27",
+    "13",
+    "50"
+   ],
+   "a": 1,
+   "x": "27. Al adoptarse en 1889 tenía 21."
+  }
+ ],
+ "sources": [
+  {
+   "t": "Wikipedia: Flag of Brazil",
+   "u": "https://en.wikipedia.org/wiki/Flag_of_Brazil"
+  },
+  {
+   "t": "Wikipedia: Flag of Argentina",
+   "u": "https://en.wikipedia.org/wiki/Flag_of_Argentina"
+  },
+  {
+   "t": "Wikipedia: Flag of Uruguay",
+   "u": "https://en.wikipedia.org/wiki/Flag_of_Uruguay"
+  },
+  {
+   "t": "Wikipedia: Flag of Paraguay",
+   "u": "https://en.wikipedia.org/wiki/Flag_of_Paraguay"
+  }
+ ],
+ "checked": "2026-12-23"
+}

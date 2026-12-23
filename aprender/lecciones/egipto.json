@@ -1,0 +1,112 @@
+{
+ "id": "egipto",
+ "title": "Egipto: el Reino Antiguo",
+ "minutes": 4,
+ "image": {
+  "src": "aprender/img/egipto.jpg",
+  "alt": "Panel de azulejos turquesa en filas",
+  "credit": "Azulejos de las estancias funerarias del rey Djoser, hacia 2630–2611 a. C. · The Metropolitan Museum of Art (dominio público)"
+ },
+ "cards": [
+  {
+   "type": "text",
+   "title": "La época de las pirámides",
+   "text": "El Reino Antiguo se fecha entre 2649 y 2130 a. C. aproximadamente. El rey era considerado un dios vivo con todo el poder."
+  },
+  {
+   "type": "text",
+   "title": "La pirámide escalonada",
+   "text": "El rey Djoser levantó en Saqqara un conjunto con una pirámide escalonada: la primera construcción de piedra de Egipto. Los azulejos de la imagen vienen de sus estancias funerarias."
+  },
+  {
+   "type": "text",
+   "title": "De los escalones a las caras lisas",
+   "text": "Con Snefru, la pirámide escalonada pasó a ser una pirámide de lados lisos. La Gran Pirámide de Giza, la mayor de Egipto, es la de Keops (Khufu)."
+  },
+  {
+   "type": "truth",
+   "title": "¿Verdadero o falso?",
+   "text": "Las tres pirámides de Giza son de un mismo rey.",
+   "answer": false,
+   "why": "Falso: la mayor es de Keops; Kefrén y Micerino construyeron las otras dos."
+  },
+  {
+   "type": "order",
+   "title": "Los constructores",
+   "text": "Ordena a los reyes.",
+   "items": [
+    "Djoser: pirámide escalonada",
+    "Snefru: primera pirámide de lados lisos",
+    "Keops: Gran Pirámide de Giza"
+   ]
+  }
+ ],
+ "quiz": [
+  {
+   "q": "¿Qué rey mandó construir la pirámide escalonada de Saqqara?",
+   "o": [
+    "Keops",
+    "Micerino",
+    "Djoser",
+    "Pepi II"
+   ],
+   "a": 2,
+   "x": "Djoser."
+  },
+  {
+   "q": "¿De quién es la Gran Pirámide de Giza?",
+   "o": [
+    "Keops (Khufu)",
+    "Snefru",
+    "Unis",
+    "Djoser"
+   ],
+   "a": 0,
+   "x": "De Keops."
+  },
+  {
+   "q": "¿Qué cambió Snefru?",
+   "o": [
+    "Abandonó la piedra",
+    "Hizo pirámides de lados lisos",
+    "Construyó la primera muralla de Uruk",
+    "Inventó el papel"
+   ],
+   "a": 1,
+   "x": "Transformó la pirámide escalonada en lisa."
+  },
+  {
+   "q": "¿Qué se grabó en las estancias de la pirámide de Unis?",
+   "o": [
+    "Un mapa del Nilo",
+    "La Ilíada",
+    "Un calendario chino",
+    "Los Textos de las Pirámides"
+   ],
+   "a": 3,
+   "x": "Los llamados Textos de las Pirámides."
+  },
+  {
+   "q": "¿Cómo se consideraba al rey?",
+   "o": [
+    "Un funcionario elegido",
+    "Un dios vivo",
+    "Un comerciante",
+    "Un sacerdote extranjero"
+   ],
+   "a": 1,
+   "x": "Como un dios vivo que tenía todo el poder."
+  }
+ ],
+ "sources": [
+  {
+   "t": "The Met: «Egypt in the Old Kingdom»",
+   "u": "https://www.metmuseum.org/essays/egypt-in-the-old-kingdom-ca-2649-2150-b-c"
+  },
+  {
+   "t": "The Met: azulejos de la imagen",
+   "u": "https://www.metmuseum.org/art/collection/search/543904"
+  }
+ ],
+ "checked": "2026-12-23"
+}

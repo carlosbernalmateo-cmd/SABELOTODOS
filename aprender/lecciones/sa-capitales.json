@@ -1,0 +1,122 @@
+{
+ "id": "sa-capitales",
+ "title": "Sudamérica: las capitales",
+ "minutes": 4,
+ "cards": [
+  {
+   "type": "text",
+   "title": "Costa del Pacífico",
+   "text": "Colombia: Bogotá. Ecuador: Quito. Perú: Lima. Chile: Santiago.",
+   "flags": [
+    "CO",
+    "EC",
+    "PE",
+    "CL"
+   ]
+  },
+  {
+   "type": "text",
+   "title": "Costa del Atlántico",
+   "text": "Brasil: Brasília. Uruguay: Montevideo. Argentina: Buenos Aires.",
+   "flags": [
+    "BR",
+    "UY",
+    "AR"
+   ]
+  },
+  {
+   "type": "text",
+   "title": "El norte",
+   "text": "Venezuela: Caracas. Guyana: Georgetown. Surinam: Paramaribo.",
+   "flags": [
+    "VE",
+    "GY",
+    "SR"
+   ]
+  },
+  {
+   "type": "text",
+   "title": "El interior",
+   "text": "Paraguay: Asunción. Bolivia tiene dos capitales: Sucre y La Paz.",
+   "flags": [
+    "PY",
+    "BO"
+   ]
+  },
+  {
+   "type": "truth",
+   "title": "¿Verdadero o falso?",
+   "text": "La capital de Brasil es Río de Janeiro.",
+   "answer": false,
+   "why": "Falso: es Brasília."
+  }
+ ],
+ "quiz": [
+  {
+   "q": "Capital de Uruguay",
+   "o": [
+    "Asunción",
+    "Santiago",
+    "Montevideo",
+    "Quito"
+   ],
+   "a": 2,
+   "x": "Montevideo."
+  },
+  {
+   "q": "Capital de Surinam",
+   "o": [
+    "Paramaribo",
+    "Georgetown",
+    "Caracas",
+    "Lima"
+   ],
+   "a": 0,
+   "x": "Paramaribo."
+  },
+  {
+   "q": "¿Qué país tiene dos capitales?",
+   "o": [
+    "Paraguay",
+    "Chile",
+    "Perú",
+    "Bolivia"
+   ],
+   "a": 3,
+   "x": "Sucre y La Paz."
+  },
+  {
+   "q": "Capital de Ecuador",
+   "o": [
+    "Bogotá",
+    "Quito",
+    "Lima",
+    "Caracas"
+   ],
+   "a": 1,
+   "x": "Quito."
+  },
+  {
+   "q": "Capital de Guyana",
+   "o": [
+    "Paramaribo",
+    "Montevideo",
+    "Georgetown",
+    "Brasília"
+   ],
+   "a": 2,
+   "x": "Georgetown."
+  }
+ ],
+ "sources": [
+  {
+   "t": "Wikipedia: capitales nacionales de Sudamérica",
+   "u": "https://en.wikipedia.org/wiki/List_of_national_capitals_in_South_America"
+  },
+  {
+   "t": "Wikipedia: South America",
+   "u": "https://en.wikipedia.org/wiki/South_America"
+  }
+ ],
+ "checked": "2026-12-23"
+}
