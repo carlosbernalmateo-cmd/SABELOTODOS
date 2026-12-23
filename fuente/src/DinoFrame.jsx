@@ -49,12 +49,38 @@ function DinoBottom() {
 export default function DinoStage({ children }) {
   const top = useRef(null), hold = useRef(null), body = useRef(null), bot = useRef(null);
   useLayoutEffect(() => {
-    // Móvil: marco fijo y pequeño, sin zoom ni medidas (CSS puro). El zoom por JS solo se ha podido probar
-    // en Chromium; en Safari del iPhone fallaba.
+    // Móvil: marco pequeño y el juego se encoge lo justo para no tener que deslizar (hasta el 60 %; si ni así cabe,
+    // se queda al 100 % y se desplaza). Se mide contra 100svh, que no cambia cuando Safari mueve sus barras:
+    // así el marco no salta al deslizar.
     if (window.matchMedia && matchMedia('(pointer: coarse), (max-width: 899px)').matches) {
-      [top, bot].forEach(x => x.current.classList.add('dino-small'));
-      hold.current.classList.add('dino-phone');
-      return;
+      const t = top.current, h = hold.current, b = body.current, m = bot.current;
+      [t, m].forEach(x => x.classList.add('dino-small'));
+      h.classList.add('dino-phone');
+      const probe = document.createElement('div');
+      probe.style.cssText = 'position:fixed;top:0;width:0;visibility:hidden;height:100vh;height:100svh';
+      document.body.appendChild(probe);
+      let z = 1, raf = 0, width = 0, runs = 0, since = 0;
+      const fit = () => {
+        raf = 0;
+        const turned = width !== innerWidth;
+        if (!turned && b.querySelector('.quiz-opt:disabled')) return; // tras responder no se reajusta
+        // hay juegos que se redimensionan solos según el zoom: tope de ajustes seguidos para que no tiemble
+        if (performance.now() - since > 1000) { since = performance.now(); runs = 0; }
+        if (++runs > 4) return;
+        width = innerWidth;
+        [t, b, m].forEach(e => e.classList.add('dino-measure'));
+        b.style.zoom = 1;
+        const room = probe.offsetHeight - t.offsetHeight - m.offsetHeight - 6, r = room / Math.max(1, b.offsetHeight);
+        // si el contenido crece tanto que ya no cabe (p. ej. al revelar la solución), no salta de golpe al 100 %
+        z = r >= 1 ? 1 : r >= .6 ? Math.floor(r * 100) / 100 : turned ? 1 : z;
+        b.style.zoom = z;
+        void b.offsetHeight; [t, b, m].forEach(e => e.classList.remove('dino-measure'));
+      };
+      const ask = () => { if (!raf) raf = requestAnimationFrame(fit); };
+      fit();
+      const ro = window.ResizeObserver ? new ResizeObserver(ask) : null; ro && ro.observe(b);
+      window.addEventListener('resize', ask);
+      return () => { ro && ro.disconnect(); window.removeEventListener('resize', ask); cancelAnimationFrame(raf); probe.remove(); };
     }
     let fits = false, z = 1, raf = 0, size = '', small = false, prev = null, when = 0;
     const fit = () => {
