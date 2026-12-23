@@ -4,6 +4,7 @@ import { fmt, sfx, buzz } from './core.js';
 import { addMatch, seriesOf, seriesText, podiumText } from './profile.js';
 import { Avatar, Burst, shareOut } from './ui.jsx';
 import { POSTER } from './art.jsx';
+import { GAMES } from './shared.jsx';
 
 /* Marcador en vivo de la partida (solo con amigos) */
 export function Scoreboard({ players, scores, current, gid }) {
