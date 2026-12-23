@@ -414,7 +414,7 @@ function Room({ st, set, claude, code, pid, R, players, me, hostP, amHost, gs: r
   const exit = async () => { if (gs && (gs.ph === 'q' || gs.ph === 'rev') && !(await confirm({ title: '¿Salir de la sala?', body: amHost ? 'Eres el anfitrión: otro jugador tomará el control.' : 'Si vuelves con el mismo código recuperas tus puntos.', ok: 'Salir' }))) return; R.say({ host: false, gs: null }); onLeave(); };
 
   const meta = GAMES.find(g => g.id === (gs?.g || 'g4'));
-  return <div data-playing className="max-w-3xl mx-auto relative">
+  return <div data-playing className="max-w-3xl lg:max-w-4xl mx-auto relative">
     <Burst k={burst} />
     <div className="pointer-events-none fixed inset-0 z-50 overflow-hidden">{floats.map(f => <div key={f.id} className="absolute bottom-24 text-4xl float-up" style={{ left: f.x + '%' }}>{f.e}<div className="text-[10px] font-bold text-center bg-black/50 text-white rounded px-1">{f.nm}</div></div>)}</div>
     <div className="flex items-center gap-2 mb-3">
