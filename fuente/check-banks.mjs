@@ -39,7 +39,7 @@ for (const r of g4) {
   if (r.o.some(o => !nonEmpty(String(o)))) err('g4', r.id, 'opción vacía');
   if (new Set(r.o.map(fold)).size !== 4) err('g4', r.id, `opciones repetidas: ${r.o.join(' / ')}`);
   if (!Number.isInteger(r.a) || r.a < 0 || r.a > 3) err('g4', r.id, 'índice de respuesta no válido');
-  if (!nonEmpty(r.x) && !/^g4-(f?n|m)/.test(r.id)) warn('g4', r.id, 'sin explicación');
+  if (!nonEmpty(r.x) && !/^g4-(f?n|m|p)/.test(r.id)) warn('g4', r.id, 'sin explicación');
 }
 duplicates('g4', g4, r => fold(r.o?.[r.a]).replace(/^(el|la|los|las|en) /, ''));
 

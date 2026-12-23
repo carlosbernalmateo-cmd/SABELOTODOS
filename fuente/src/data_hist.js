@@ -1,3 +1,4 @@
+import { HIST3 } from './data_lote9_crono.js';
 import { HIST2 } from './data_lote_crono.js';
 // Orden cronológico: [suceso, año] (años a. C. en negativo). Solo hechos con fecha comúnmente aceptada.
 export const HIST = [
@@ -41,3 +42,4 @@ export const HIST = [
 ];
 
 HIST.push(...HIST2.filter(([e]) => !HIST.some(h => h[0] === e)));
+HIST.push(...HIST3.filter(([e]) => !HIST.some(h => h[0] === e)));
