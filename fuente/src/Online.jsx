@@ -8,7 +8,7 @@ import { COUNTRIES } from './world.js';
 import { Flag, Burst, useUI, shareOut } from './ui.jsx';
 import { recordQ, recordEnd, eloUpdate, eloOf, withPeriods, addMatch, seriesOf, seriesText, podiumText } from './profile.js';
 import { ReportButton, sendReportNow } from './Perfil.jsx';
-import { Silhouette } from './Choice.jsx';
+import { Silhouette, flagOptions } from './Choice.jsx';
 import { sfx, shuffle, buzz, estimateScore, timesOff, fmt, topicKey, markSeen, freshCandidates } from './core.js';
 import * as NET from './net.js';
 
@@ -67,19 +67,17 @@ function readPlayer(p) {
 }
 
 /* ---------- rondas: el anfitrión las construye y las reparte ---------- */
-function buildRound(g, r) {
+function buildRound(g, r, st) {
   let p = '', f = null, big = false, o = [], a = 0, x = r.x || '', cat = r.cat || '';
   if (g === 'g3') return { id: r.id, g, p: r.q, f: null, big: false, o: [], a: 0, v: r.a, u: r.u || '', num: true, x, cat, ai: !!r.ai };
   if (g === 'g4') { p = r.q; o = r.o.map(t => ({ t })); a = r.a; }
   else if (g === 'g2') { p = r.q; o = r.o.map(([t, iso]) => ({ t, f: iso })); a = r.a; }
-  else if (g === 'g1') { p = `¿Cuál es la mentira sobre ${r.country}?`; f = r.iso; o = r.s.map(t => ({ t })); a = r.lie; cat = r.continent; }
+  else if (g === 'g1') { p = `¿Cuál es la mentira sobre ${r.country}?`; f = r.iso; o = r.s.map(t => ({ t })); a = r.lie; cat = r.continent;
+    if (st?.dosHard) { p = 'País oculto: ¿cuál es la mentira?'; f = null; cat = ''; x = `Era ${r.country}. ${x}`.slice(0, 520); } }
   else if (g === 'g8' && r.ai) { p = r.q; o = r.o.map(t => ({ t })); a = r.a; cat = r.cat || 'Banderas'; }
   else if (g === 'g8') {
     p = '¿De qué país es esta bandera?'; f = r.c; big = true;
-    const same = shuffle(COUNTRIES.filter(c => c.c !== r.c && c.reg[0] === r.reg[0]));
-    const other = shuffle(COUNTRIES.filter(c => c.c !== r.c && c.reg[0] !== r.reg[0]));
-    const picks = same.slice(0, 3); while (picks.length < 3) picks.push(other[picks.length]);
-    o = [{ t: r.es }, ...picks.map(c => ({ t: c.es }))]; a = 0; x = `${r.es} · capital: ${r.cap}.`; cat = r.reg[0];
+    o = flagOptions(r, !!st?.flagHard).map(c => ({ t: c.es })); a = 0; x = `${r.es} · capital: ${r.cap}.`; cat = r.reg[0];
   }
   else if (g === 'g22') {   // la silueta se dibuja en cada dispositivo a partir del código del país (f)
     p = '¿Qué país tiene esta silueta?'; f = r.c; big = true;
@@ -109,7 +107,7 @@ function makeDeck(g, n, st, set) {
   if (deck.length < n) { const have = new Set(deck.map(r => r.id)); deck = deck.concat(shuffle(all.filter(r => !have.has(r.id))).slice(0, n - deck.length)); } // pocas con ese filtro: se completa con otras
   const ids = deck.map(r => r.id);
   set(s => ({ ...s, seen: { ...s.seen, [g]: markSeen(s.seen?.[g], ids) } }));
-  return deck.map(r => buildRound(g, r));
+  return deck.map(r => buildRound(g, r, st));
 }
 const wire = (gs, deckQ) => ({ e: gs.e, rs: gs.rs, g: gs.g, n: gs.n, tl: gs.tl, ph: gs.ph, r: gs.r, sc: gs.sc, nm: gs.nm, res: gs.ph === 'rev' ? gs.res : {},
   q: deckQ ? (gs.ph === 'rev' ? deckQ : { ...deckQ, a: undefined, x: undefined, v: undefined }) : null });
@@ -473,13 +471,15 @@ function Lobby({ st, set, claude, code, link, gs, amHost, hostP, roster, onSet, 
         return <button type="button" key={id} disabled={!amHost} onClick={() => onSet({ g: id })} className={`relative overflow-clip min-h-[72px] p-3 rounded-2xl text-left text-white bg-gradient-to-br ${POSTER[id].bg} transition ${on ? 'ring-4 ring-offset-2 ring-emerald-400 ring-offset-white dark:ring-offset-slate-900' : 'opacity-60'} ${amHost ? 'hover:opacity-100' : ''}`}>
           <Icon className="w-5 h-5" /><div className="font-display font-extrabold text-lg leading-tight mt-1">{g.title}</div></button>; })}</div>
       <Pick label="Número de rondas" opts={ROUNDS} val={gs.n} on={amHost ? n => onSet({ n }) : null} />
-      <Pick label="Tiempo por pregunta" opts={TIMES.map(t => [t, t === 0 ? 'Sin tiempo' : `${t} s`])} val={gs.tl} on={amHost ? tl => onSet({ tl }) : null} />
+      <Pick cols label="Tiempo por pregunta" opts={TIMES.map(t => [t, t === 0 ? 'Sin tiempo' : `${t} s`])} val={gs.tl} on={amHost ? tl => onSet({ tl }) : null} />
       </>}
       {gs.g === 'g4' && (amHost ? step === 2 && <>
         <Pick wrap label="Tema" opts={['Mixto', ...CATS].map(c => [c, c === 'Mixto' ? '🎲 Mixto' : c])} val={st.triviaCat || 'Mixto'} on={c => set(x => ({ ...x, triviaCat: c }))} />
         <Pick wrap label="Dificultad" opts={['Todas', 'Fácil', 'Media', 'Difícil']} val={st.triviaDiff || 'Todas'} on={c => set(x => ({ ...x, triviaDiff: c }))} />
       </> : <p className="text-xs opacity-60">La categoría y la dificultad las elige el anfitrión.</p>)}
-      <p className="text-sm font-semibold opacity-80 text-center">{gs.n} preguntas · {gs.tl ? `${gs.tl} s por pregunta` : 'sin tiempo'}{amHost && st.topicOnly?.[gs.g] ? ` · tema «${st.topicOnly[gs.g]}»` : ''}{gs.g === 'g4' && amHost ? ` · ${st.triviaCat && st.triviaCat !== 'Mixto' ? st.triviaCat : 'todas las categorías'}${st.triviaDiff && st.triviaDiff !== 'Todas' ? ' · ' + st.triviaDiff : ''}` : ''}</p>
+      {two && step === 2 && gs.g === 'g1' && <Pick wrap label="Dificultad" opts={[[false, 'Normal'], [true, 'Difícil · país oculto']]} val={!!st.dosHard} on={v => set(x => ({ ...x, dosHard: v }))} />}
+      {two && step === 2 && gs.g === 'g8' && <Pick wrap label="Dificultad" opts={[[false, 'Normal'], [true, 'Difícil · banderas parecidas']]} val={!!st.flagHard} on={v => set(x => ({ ...x, flagHard: v }))} />}
+      <p className="text-sm font-semibold opacity-80 text-center">{gs.n} preguntas · {gs.tl ? `${gs.tl} s por pregunta` : 'sin tiempo'}{amHost && ((gs.g === 'g1' && st.dosHard) || (gs.g === 'g8' && st.flagHard)) ? ' · difícil' : ''}{amHost && st.topicOnly?.[gs.g] ? ` · tema «${st.topicOnly[gs.g]}»` : ''}{gs.g === 'g4' && amHost ? ` · ${st.triviaCat && st.triviaCat !== 'Mixto' ? st.triviaCat : 'todas las categorías'}${st.triviaDiff && st.triviaDiff !== 'Todas' ? ' · ' + st.triviaDiff : ''}` : ''}</p>
       {two && step === 2 && <AIPanel gid={gs.g} st={st} set={set} claude={claude} />}
       {!amHost && ['g1', 'g2', 'g3', 'g4', 'g8'].includes(gs.g) && <p className="text-xs opacity-60">El modo IA (preguntas nuevas con Gemini) lo activa solo el anfitrión con su clave; tú no necesitas ninguna.</p>}
       {two && step === 2 && <button type="button" onClick={() => go(1)} className="w-full h-12 rounded-2xl border-2 border-stone-300 dark:border-white/15 font-bold flex items-center justify-center gap-1"><ChevronLeft className="w-5 h-5" />Atrás</button>}

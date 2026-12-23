@@ -192,22 +192,24 @@ export const LOOKALIKES = [
   ['MR', 'PK', 'KM', 'DZ', 'TN', 'TR'], ['BF', 'TG', 'SO'], ['PA', 'CL', 'CZ'], ['PY', 'AM', 'NL'], ['UY', 'AR', 'GR', 'HN', 'NI', 'SV'],
   ['GB', 'AU', 'NZ'], ['SS', 'KE', 'AF', 'JO', 'PS'], ['LY', 'AE', 'KW', 'SD', 'OM'], ['MV', 'LB', 'LA'],
 ];
-export function RoundG8({ tlim, r, timed, sound, hard, onResult, onNext, nextLabel, claude }) {
-  const opts = useMemo(() => {
-    if (hard) {
-      const mates = new Set(); LOOKALIKES.forEach(g => { if (g.includes(r.c)) g.forEach(x => x !== r.c && mates.add(x)); });
-      const look = shuffle(ALL_C.filter(c => mates.has(c.c)));
-      if (look.length) {
-        const rest = shuffle(ALL_C.filter(c => c.c !== r.c && !mates.has(c.c) && c.reg[0] === r.reg[0]));
-        const picks = look.slice(0, 3); while (picks.length < 3) picks.push(rest[picks.length]);
-        return [r, ...picks].map(c => ({ c: c.c, es: c.es }));
-      }
+/* Las 4 opciones de una bandera (la buena va primera). En difícil, las otras se parecen a ella. Sirve también para las salas online. */
+export function flagOptions(r, hard) {
+  if (hard) {
+    const mates = new Set(); LOOKALIKES.forEach(g => { if (g.includes(r.c)) g.forEach(x => x !== r.c && mates.add(x)); });
+    const look = shuffle(ALL_C.filter(c => mates.has(c.c)));
+    if (look.length) {
+      const rest = shuffle(ALL_C.filter(c => c.c !== r.c && !mates.has(c.c) && c.reg[0] === r.reg[0]));
+      const picks = look.slice(0, 3); while (picks.length < 3) picks.push(rest[picks.length]);
+      return [r, ...picks].map(c => ({ c: c.c, es: c.es }));
     }
-    const same = shuffle(ALL_C.filter(c => c.c !== r.c && c.reg[0] === r.reg[0]));
-    const other = shuffle(ALL_C.filter(c => c.c !== r.c && c.reg[0] !== r.reg[0]));
-    const picks = same.slice(0, 3); while (picks.length < 3) picks.push(other[picks.length]);
-    return [r, ...picks].map(c => ({ c: c.c, es: c.es }));
-  }, [r.id, hard]);
+  }
+  const same = shuffle(ALL_C.filter(c => c.c !== r.c && c.reg[0] === r.reg[0]));
+  const other = shuffle(ALL_C.filter(c => c.c !== r.c && c.reg[0] !== r.reg[0]));
+  const picks = same.slice(0, 3); while (picks.length < 3) picks.push(other[picks.length]);
+  return [r, ...picks].map(c => ({ c: c.c, es: c.es }));
+}
+export function RoundG8({ tlim, r, timed, sound, hard, onResult, onNext, nextLabel, claude }) {
+  const opts = useMemo(() => flagOptions(r, hard), [r.id, hard]);
   const limit = tlim !== undefined ? tlim : timed ? 15 : 0;
   const c = useChoice({ r, n: 4, correct: 0, limit, timed, sound, onResult });
   const done = c.answer !== null; const frac = limit ? Math.max(0, 1 - c.elapsed / limit) : Math.max(0, 1 - c.elapsed / SPEED_WINDOW);
