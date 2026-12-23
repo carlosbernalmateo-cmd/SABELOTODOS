@@ -1,7 +1,7 @@
 {
  "id": "roma",
  "title": "Roma: de aldea a imperio",
- "minutes": 6,
+ "minutes": 20,
  "image": {
   "src": "aprender/img/roma.jpg",
   "alt": "Copas, cazo y cucharas de plata",
@@ -132,6 +132,126 @@
    "a": 2,
    "x": "Hasta la toma de Constantinopla.",
    "n": 1
+  },
+  {
+   "q": "¿Según la tradición, en qué año se fundó Roma?",
+   "o": [
+    "509 a. C.",
+    "27 a. C.",
+    "1453 a. C.",
+    "753 a. C."
+   ],
+   "a": 3,
+   "x": "La fecha tradicional.",
+   "n": 1
+  },
+  {
+   "q": "¿Cuántos cónsules gobernaban a la vez?",
+   "o": [
+    "Uno",
+    "Dos",
+    "Cuatro",
+    "Diez"
+   ],
+   "a": 1,
+   "x": "Dos, con veto mutuo.",
+   "n": 1
+  },
+  {
+   "q": "¿En qué batalla venció Aníbal a Roma en 216 a. C.?",
+   "o": [
+    "Zama",
+    "Accio",
+    "Cannas",
+    "Farsalia"
+   ],
+   "a": 2,
+   "x": "Cannas.",
+   "n": 1
+  },
+  {
+   "q": "¿Qué río cruzó César en 49 a. C.?",
+   "o": [
+    "Rubicón",
+    "Tíber",
+    "Danubio",
+    "Ebro"
+   ],
+   "a": 0,
+   "x": "El Rubicón.",
+   "n": 1
+  },
+  {
+   "q": "¿Qué emperador empezó el Coliseo?",
+   "o": [
+    "Augusto",
+    "Nerón",
+    "Vespasiano",
+    "Constantino"
+   ],
+   "a": 2,
+   "x": "Vespasiano.",
+   "n": 1
+  },
+  {
+   "q": "¿Con qué emperador alcanzó el imperio su máxima extensión?",
+   "o": [
+    "Adriano",
+    "Claudio",
+    "Trajano",
+    "Diocleciano"
+   ],
+   "a": 2,
+   "x": "Trajano, en 117.",
+   "n": 1
+  },
+  {
+   "q": "¿Quién levantó un muro en Britania?",
+   "o": [
+    "Tiberio",
+    "Cómodo",
+    "Adriano",
+    "Severo"
+   ],
+   "a": 2,
+   "x": "Adriano.",
+   "n": 1
+  },
+  {
+   "q": "¿Qué emperador fue un filósofo estoico?",
+   "o": [
+    "Marco Aurelio",
+    "Calígula",
+    "Caracalla",
+    "Nerón"
+   ],
+   "a": 0,
+   "x": "Marco Aurelio.",
+   "n": 1
+  },
+  {
+   "q": "¿Qué hizo Caracalla en 212?",
+   "o": [
+    "Dar la ciudadanía a todos los libres",
+    "Fundar Constantinopla",
+    "Abdicar",
+    "Conquistar Britania"
+   ],
+   "a": 0,
+   "x": "La ciudadanía.",
+   "n": 1
+  },
+  {
+   "q": "¿Cómo se llamó el gobierno de cuatro de Diocleciano?",
+   "o": [
+    "Triunvirato",
+    "Consulado",
+    "Tetrarquía",
+    "Dictadura"
+   ],
+   "a": 2,
+   "x": "Tetrarquía.",
+   "n": 1
   }
  ],
  "sources": [
@@ -146,25 +266,49 @@
   {
    "t": "The Met: vajilla de la imagen",
    "u": "https://www.metmuseum.org/art/collection/search/698174"
+  },
+  {
+   "t": "Wikipedia: Ancient Rome",
+   "u": "https://en.wikipedia.org/wiki/Ancient_Rome"
+  },
+  {
+   "t": "Wikipedia: Roman Republic",
+   "u": "https://en.wikipedia.org/wiki/Roman_Republic"
+  },
+  {
+   "t": "Wikipedia: Roman Empire",
+   "u": "https://en.wikipedia.org/wiki/Roman_Empire"
+  },
+  {
+   "t": "Wikipedia: List of Roman emperors",
+   "u": "https://en.wikipedia.org/wiki/List_of_Roman_emperors"
+  },
+  {
+   "t": "Wikipedia: Augustus",
+   "u": "https://en.wikipedia.org/wiki/Augustus"
   }
  ],
  "checked": "2026-12-23",
  "article": {
   "kicker": "Historia · Grandes civilizaciones",
   "headline": "Roma, de un puñado de cabañas a un imperio",
-  "standfirst": "Empezó como una aldea, fue república durante casi cinco siglos y acabó gobernando desde Hispania hasta Siria.",
+  "standfirst": "De una aldea junto al Tíber a un imperio de cinco millones de kilómetros cuadrados: los reyes, la república, los emperadores uno a uno y la caída.",
   "facts": [
    [
-    "Orígenes",
-    "Cabañas en el siglo X a. C."
+    "Fundación legendaria",
+    "753 a. C."
    ],
    [
     "República",
-    "Desde 509 a. C."
+    "Hacia 509 – 27 a. C."
    ],
    [
     "Primer emperador",
     "Augusto, 27 a. C."
+   ],
+   [
+    "Máxima extensión",
+    "Año 117, con Trajano"
    ],
    [
     "Fin en Occidente",
@@ -173,26 +317,215 @@
   ],
   "sections": [
    {
-    "h": "Reyes y república",
+    "h": "La leyenda del comienzo",
     "p": [
-     "Roma nació como un pequeño grupo de cabañas. Primero la gobernaron reyes y desde 509 a. C. fue una república. Al principio mandaban los patricios.",
-     "Los plebeyos llegaron a marcharse de la ciudad y crear su propia asamblea. En 287 a. C. los plebeyos ricos lograron la igualdad política."
+     "La tradición dice que Roma se fundó en el año 753 a. C., junto al río Tíber. El mito cuenta que la fundaron Rómulo y Remo, hijos del dios Marte, y que Rómulo mató a su hermano y quedó como único fundador.",
+     "Otra tradición, que recoge Virgilio en la «Eneida», une el origen de Roma con Eneas, un héroe llegado de Troya."
+    ]
+   },
+   {
+    "h": "Los siete reyes",
+    "p": [
+     "Antes de la república hubo reyes: la leyenda habla de siete. El Senado los elegía de por vida.",
+     "Hacia 509 a. C. fue expulsado el último, Tarquinio el Soberbio. La tradición lo relaciona con el ultraje de su hijo a Lucrecia; los historiadores actuales ven más bien un golpe de la aristocracia o el efecto de la ocupación etrusca."
+    ]
+   },
+   {
+    "h": "Cómo funcionaba la república",
+    "p": [
+     "Dos cónsules gobernaban durante un año y cada uno podía vetar al otro. El Senado empezó como un consejo de patricios y fue ganando poder. Había además tribunos, cuestores, ediles, pretores y censores, y asambleas de ciudadanos que votaban.",
+     "Al principio mandaban los patricios. Los plebeyos llegaron a marcharse de la ciudad en señal de protesta, en 494 a. C., y con el tiempo lograron la igualdad política."
     ],
     "card": 0
    },
    {
-    "h": "Conquistas y guerras civiles",
+    "h": "Guerras contra Cartago",
     "p": [
-     "Con conquistas y diplomacia, Roma sumó provincias como Sicilia, Hispania, África o Siria. La desigualdad y la dificultad de gobernar tanto trajeron guerras civiles. Julio César fue asesinado el 15 de marzo del 44 a. C."
+     "Roma se enfrentó a Cartago en las guerras púnicas. La primera empezó en 264 a. C. En la segunda (218–201 a. C.) Aníbal venció en Cannas en 216, pero Roma ganó en Zama en 202. La tercera (149–146 a. C.) acabó con Cartago destruida y sus habitantes esclavizados.",
+     "Con conquistas y diplomacia sumó provincias como Sicilia, Hispania, África o Siria."
     ],
     "card": 1
    },
    {
-    "h": "Los emperadores",
+    "h": "Reformas y generales",
     "p": [
-     "Octaviano recibió el título de Augusto en 27 a. C. Trajano fue el primero nacido fuera de Italia: su familia era de Hispania. Diocleciano dividió el imperio en Oriente y Occidente y Constantino lo reunió y fundó Constantinopla."
+     "La desigualdad creció. Los hermanos Tiberio y Cayo Graco intentaron reformas y acabaron muertos, en 133 y 121 a. C. El general Mario fue cónsul siete veces y reclutó para el ejército a gente muy pobre.",
+     "Sila marchó con sus tropas sobre la propia Roma y en 82 a. C. fue nombrado dictador. Los generales empezaban a mandar más que las instituciones."
+    ]
+   },
+   {
+    "h": "Julio César",
+    "p": [
+     "César se alió con Pompeyo y Craso, conquistó la Galia y en 49 a. C. cruzó el río Rubicón con su ejército, lo que significaba guerra civil. Venció a Pompeyo en Farsalia.",
+     "En 44 a. C. fue nombrado dictador de por vida y el 15 de marzo de ese año fue asesinado."
+    ]
+   },
+   {
+    "h": "Augusto (27 a. C. – 14 d. C.)",
+    "p": [
+     "Octavio, heredero de César, se impuso tras la batalla de Accio, en 31 a. C., contra Marco Antonio y Cleopatra. En 27 a. C. recibió el título de Augusto: empieza el imperio.",
+     "Creó la guardia pretoriana y un cuerpo de vigiles. El mes de agosto lleva su nombre. Al morir fue considerado un dios."
     ],
-    "card": 3
+    "card": 2,
+    "img": {
+     "src": "aprender/img/rom-augusto.jpg",
+     "alt": "Cabeza de mármol de Augusto joven",
+     "credit": "Retrato de Augusto, hacia 14–37 d. C., The Metropolitan Museum of Art (dominio público)"
+    }
+   },
+   {
+    "h": "Tiberio (14–37)",
+    "p": [
+     "Hijastro e hijo adoptivo de Augusto, que acabó eligiéndolo como heredero. Gobernó más de veinte años y murió con 77, probablemente de muerte natural, aunque corrió el rumor de que lo mató Calígula."
+    ],
+    "img": {
+     "src": "aprender/img/rom-tiberio.jpg",
+     "alt": "Anillo de oro con el perfil de Tiberio grabado en una piedra roja",
+     "credit": "Anillo con retrato de Tiberio, hacia 14–37 d. C., The Metropolitan Museum of Art (dominio público)"
+    }
+   },
+   {
+    "h": "Calígula (37–41)",
+    "p": [
+     "Sobrino nieto y heredero de Tiberio. Reinó menos de cuatro años: lo asesinaron guardias pretorianos y senadores cuando tenía 28. Ha quedado en la cultura popular como ejemplo de mal gobernante."
+    ],
+    "img": {
+     "src": "aprender/img/rom-caligula.jpg",
+     "alt": "Busto de mármol de Calígula",
+     "credit": "Busto de Calígula, 37–41 d. C., The Metropolitan Museum of Art (dominio público)"
+    }
+   },
+   {
+    "h": "Claudio (41–54)",
+    "p": [
+     "La guardia pretoriana lo proclamó y el Senado lo aceptó. Con él empezó la conquista de Britania. Se le recuerda como un buen gobernante. Probablemente murió envenenado por Agripina para dejar el trono a Nerón."
+    ]
+   },
+   {
+    "h": "Nerón (54–68)",
+    "p": [
+     "Llegó al poder muy joven. Bajo su mandato se rebajó la calidad de la moneda de plata. Cuando la guardia pretoriana lo abandonó y el Senado lo condenó, se suicidó, con 30 años."
+    ],
+    "img": {
+     "src": "aprender/img/rom-neron.jpg",
+     "alt": "Moneda de oro con el perfil de Nerón",
+     "credit": "Áureo de Nerón, 66–67 d. C., The Metropolitan Museum of Art (dominio público)"
+    }
+   },
+   {
+    "h": "Vespasiano (69–79)",
+    "p": [
+     "Tras un año con cuatro emperadores, las legiones de Oriente lo proclamaron y se impuso. Empezó la construcción del Coliseo. Murió de disentería."
+    ],
+    "img": {
+     "src": "aprender/img/rom-vespasiano.jpg",
+     "alt": "Moneda de oro con el perfil de Vespasiano",
+     "credit": "Áureo de Vespasiano, 70 d. C., The Metropolitan Museum of Art (dominio público)"
+    }
+   },
+   {
+    "h": "Trajano (98–117)",
+    "p": [
+     "Su familia era de Hispania y fue el primer emperador no italiano. Con él el imperio alcanzó su máxima extensión, unos 5 millones de km². Levantó sobre el Danubio un puente que durante más de mil años fue el más largo."
+    ],
+    "img": {
+     "src": "aprender/img/rom-trajano.jpg",
+     "alt": "Moneda de bronce con el perfil de Trajano",
+     "credit": "Sestercio de Trajano, 103–111 d. C., The Metropolitan Museum of Art (dominio público)"
+    }
+   },
+   {
+    "h": "Adriano (117–138)",
+    "p": [
+     "Pariente de Trajano. Dejó de expandir el imperio y reforzó las fronteras: de ahí el muro de Adriano, en Britania. Tras la rebelión judía de Bar Kojba refundó Jerusalén con el nombre de Aelia Capitolina."
+    ],
+    "img": {
+     "src": "aprender/img/rom-hadriano.jpg",
+     "alt": "Moneda de oro con el perfil barbado de Adriano",
+     "credit": "Áureo de Adriano, 134–138 d. C., The Metropolitan Museum of Art (dominio público)"
+    }
+   },
+   {
+    "h": "Marco Aurelio (161–180)",
+    "p": [
+     "Fue un filósofo estoico y se le cuenta como el último de los «cinco buenos emperadores». Compartió el trono con Lucio Vero hasta 169. Murió durante la peste antonina."
+    ],
+    "img": {
+     "src": "aprender/img/rom-marcoaurelio.jpg",
+     "alt": "Moneda de plata con el perfil de Marco Aurelio",
+     "credit": "Denario de Marco Aurelio, 176–177 d. C., The Metropolitan Museum of Art (dominio público)"
+    }
+   },
+   {
+    "h": "Cómodo (180–192)",
+    "p": [
+     "Hijo de Marco Aurelio, fue coemperador desde los 16 años. El historiador Dion Casio escribió que con él se pasó de un reino de oro a uno de hierro oxidado. Murió estrangulado en una conspiración."
+    ]
+   },
+   {
+    "h": "Septimio Severo (193–211)",
+    "p": [
+     "Las legiones de Panonia lo proclamaron. Nacido fuera de Europa, fue el primer emperador no europeo y fundó la dinastía de los Severos. Murió de muerte natural."
+    ],
+    "img": {
+     "src": "aprender/img/rom-severo.jpg",
+     "alt": "Moneda de plata con el perfil de Septimio Severo",
+     "credit": "Denario de Septimio Severo, 202–210 d. C., The Metropolitan Museum of Art (dominio público)"
+    }
+   },
+   {
+    "h": "Caracalla (211–217)",
+    "p": [
+     "Fue coemperador siendo un niño. En 211 mató a su hermano Geta. En 212 dio la ciudadanía romana a todos los habitantes libres del imperio. Murió asesinado por un soldado."
+    ],
+    "img": {
+     "src": "aprender/img/rom-caracalla.jpg",
+     "alt": "Cabeza de mármol de Caracalla con gesto severo",
+     "credit": "Retrato de Caracalla, 212–217 d. C., The Metropolitan Museum of Art (dominio público)"
+    }
+   },
+   {
+    "h": "La crisis del siglo III",
+    "p": [
+     "Entre 235 y 285 hubo guerras civiles, epidemias e invasiones, y partes del imperio se separaron. Aureliano logró reunificarlo."
+    ]
+   },
+   {
+    "h": "Diocleciano (284–305)",
+    "p": [
+     "Puso orden y repartió el gobierno entre cuatro: la tetrarquía. Persiguió duramente a los cristianos. Fue el primer emperador que abdicó por voluntad propia."
+    ],
+    "img": {
+     "src": "aprender/img/rom-diocleciano.jpg",
+     "alt": "Moneda de oro con el perfil de Diocleciano",
+     "credit": "Áureo de Diocleciano, 293 d. C., The Metropolitan Museum of Art (dominio público)"
+    }
+   },
+   {
+    "h": "Constantino (306–337)",
+    "p": [
+     "Venció a Majencio en 312 y a Licinio en 324, y quedó como único emperador. Fue el primer emperador cristiano. En 330 convirtió Bizancio en sede imperial con el nombre de Constantinopla."
+    ],
+    "card": 3,
+    "img": {
+     "src": "aprender/img/rom-constantino.jpg",
+     "alt": "Cabeza de mármol de Constantino",
+     "credit": "Retrato de Constantino, hacia 325–370 d. C., The Metropolitan Museum of Art (dominio público)"
+    }
+   },
+   {
+    "h": "Ingeniería y ejército",
+    "p": [
+     "Los romanos cubrieron el imperio de calzadas y acueductos. La Vía Apia y el primer acueducto, el Aqua Appia, se empezaron en 312 a. C.",
+     "Con Augusto había 28 legiones. En el siglo I el ejército rondaba los 300 000 soldados."
+    ]
+   },
+   {
+    "h": "Gente, ley e idiomas",
+    "p": [
+     "Las mujeres libres eran ciudadanas y podían tener propiedades, pero no votar ni ocupar cargos. Había muchísimos esclavos.",
+     "Una de las primeras leyes escritas fueron las Doce Tablas, hacia 449 a. C. En el oeste se imponía el latín y en el este se usaba mucho el griego. Del latín hablado salieron las lenguas romances, como el español."
+    ]
    },
    {
     "h": "Una cena romana",
@@ -201,9 +534,16 @@
     ]
    },
    {
+    "h": "Dioses",
+    "p": [
+     "Júpiter era el dios principal y a los emperadores también se les rendía culto. El cristianismo, perseguido durante un tiempo, pasó a ser la religión oficial con Teodosio, en 380."
+    ]
+   },
+   {
     "h": "La caída",
     "p": [
-     "En 410 el visigodo Alarico saqueó Roma y en 476 Odoacro depuso a Rómulo Augústulo. La parte oriental siguió como imperio bizantino hasta 1453."
+     "Teodosio I, muerto en 395, fue el último en gobernar Oriente y Occidente juntos. En 410 el visigodo Alarico saqueó Roma y en 476 Odoacro depuso a Rómulo Augústulo.",
+     "La parte oriental siguió como imperio bizantino hasta que cayó en manos del sultán Mehmed II en 1453."
     ],
     "card": 4
    }

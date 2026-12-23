@@ -23,3 +23,10 @@ export const G4N = NIVEL7.concat(NIVEL8).map(([c, d, q, o1, o2, o3, o4], i) => (
 
 import { FUT10 } from './data_lote10_fut.js';
 export const G4F10 = FUT10.map(([t, d, q, o1, o2, o3, o4], i) => ({ id: 'g4-q' + n3(i), cat: 'Fútbol', d: d === 'M' ? 'Media' : 'Difícil', q, o: [o1, o2, o3, o4], a: 0, x: '', t, pv: true }));
+
+import { DONDEREP } from './data_rep_donde.js';
+import { TRIVREP } from './data_rep_triv.js';
+import { OJIREP } from './data_rep_oji.js';
+export const g2Rep = nombres => DONDEREP.map(([t, q, a, b, c, d, x], i) => ({ id: 'g2-r' + n3(i), cat: TIPO[t], difficulty: 'Alta', q, o: [a, b, c, d].map(k => [nombres[k] || es.of(k), k]), a: 0, x: x || '', pv: true }));
+export const G4R = TRIVREP.map(([c, d, q, o1, o2, o3, o4], i) => ({ id: 'g4-r' + n3(i), cat: CAT[c], d: NIV[d] || 'Difícil', q, o: [o1, o2, o3, o4], a: 0, x: '', pv: true }));
+export const G3R = OJIREP.map(([cat, q, u, a], i) => ({ id: 'g3-r' + n3(i), cat, q, u, a: Number(a), x: '', pv: true }));
