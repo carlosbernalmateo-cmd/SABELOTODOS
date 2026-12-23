@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState, useCallback } from 'react';
 import { UpdateNotice, VersionLine } from './Update.jsx';
-import { Trophy, Sun, Moon, Settings2, Users, User, Plus, Pencil, Trash2, Check, X, Zap, Sparkles, ChevronLeft, ChevronRight, Medal, Crown, RotateCcw, ArrowRight, GraduationCap, Volume2, VolumeX, Play, Timer, Shuffle, Gauge, Target, Loader2, PlugZap, CircleCheck, CircleAlert, Search, Gamepad2, Home } from 'lucide-react';
+import { Trophy, Sun, Moon, Settings2, Users, User, Plus, Pencil, Trash2, Check, X, Zap, Sparkles, ChevronLeft, ChevronRight, Medal, Crown, RotateCcw, ArrowRight, GraduationCap, Skull, Volume2, VolumeX, Play, Timer, Shuffle, Gauge, Target, Loader2, PlugZap, CircleCheck, CircleAlert, Search, Gamepad2, Home } from 'lucide-react';
 import { CATS } from './data4.js';
 import { uid, fmt, PLAYER_COLORS, DEFAULT, load, save, sfx, setBuzz, AI_PROMPTS, normalizeAI, claudeGenerate, topicKey, markSeen, freshCandidates } from './core.js';
 import { Avatar, Modal, Burst, UIProvider, useUI, useClaude, Logo, shareOut, SITE } from './ui.jsx';
@@ -84,21 +84,22 @@ function OfflineCopy() {
   return <section className="space-y-2"><h3 className="font-display text-base font-bold">Jugar sin conexión</h3>
     <button type="button" onClick={go} className="w-full min-h-11 px-4 py-2 rounded-2xl bg-stone-100 dark:bg-white/5 text-left font-semibold hover:bg-stone-200 dark:hover:bg-white/10">Descargar una copia de la página<span className="block text-xs font-normal text-stone-600 dark:text-slate-400">Todos los juegos funcionan sin internet. Las salas con amigos y la IA necesitan conexión; tus puntos se guardan en cada dispositivo.</span></button></section>;
 }
+const MODE_ICON = { normal: [Target, 'bg-violet-600'], daily: [Sparkles, 'bg-amber-600'], crono: [Timer, 'bg-sky-600'], muerte: [Skull, 'bg-rose-600'] };
 function SettingsPanel({ st, set, claude }) {
   const { confirm, toast } = useUI();
   const [k, setK] = useState(st.apiKey || '');
   const aiCount = Object.values(st.ai).reduce((a, x) => a + (x?.length || 0), 0);
   const hiddenCount = Object.values(st.hidden || {}).reduce((a, x) => a + (x?.length || 0), 0);
   return <div className="space-y-6 text-sm">
-    <section className="space-y-2"><h3 className="font-display text-base font-bold flex items-center gap-2"><Sparkles className="w-4 h-4 text-violet-500" />Conectar con Claude</h3><ClaudeConnect claude={claude} /></section>
+    {claude !== null && <section className="space-y-2"><h3 className="font-display text-base font-bold flex items-center gap-2"><Sparkles className="w-4 h-4 text-violet-500" />Conectar con Claude</h3><ClaudeConnect claude={claude} /></section>}
     <section className="space-y-2">
       <h3 className="font-display text-base font-bold">Partida</h3>
       <div className="flex items-center justify-between p-3 rounded-2xl bg-stone-100 dark:bg-white/5"><span>Preguntas por partida</span>
         <div className="flex gap-1">{[5, 10, 20].map(n => <button type="button" key={n} onClick={() => set(s => ({ ...s, roundLen: n }))} className={`h-11 w-11 rounded-xl font-semibold ${st.roundLen === n ? 'bg-white dark:bg-white/15 shadow-sm' : 'text-stone-600 dark:text-slate-400'}`}>{n}</button>)}</div></div>
       <label className="flex items-center justify-between p-3 rounded-2xl bg-stone-100 dark:bg-white/5 cursor-pointer"><span className="flex items-center gap-2">{st.sound ? <Volume2 className="w-4 h-4" /> : <VolumeX className="w-4 h-4" />}Efectos de sonido</span>
         <input type="checkbox" className="w-4 h-4 accent-emerald-600" checked={st.sound} onChange={e => set(s => ({ ...s, sound: e.target.checked }))} /></label>
-      <label className="flex items-center justify-between p-3 rounded-2xl bg-stone-100 dark:bg-white/5 cursor-pointer min-h-11"><span>Rellenar preguntas solo con Claude<span className="block text-xs text-stone-600 dark:text-slate-400">Cuando te quedan pocas sin jugar, añade más en segundo plano (llevan etiqueta «IA»)</span></span>
-        <input type="checkbox" className="w-4 h-4 accent-emerald-600" checked={st.autoFill !== false} onChange={e => set(s => ({ ...s, autoFill: e.target.checked }))} /></label>
+      {claude && <label className="flex items-center justify-between p-3 rounded-2xl bg-stone-100 dark:bg-white/5 cursor-pointer min-h-11"><span>Rellenar preguntas solo con Claude<span className="block text-xs text-stone-600 dark:text-slate-400">Cuando te quedan pocas sin jugar, añade más en segundo plano (llevan etiqueta «IA»)</span></span>
+        <input type="checkbox" className="w-4 h-4 accent-emerald-600" checked={st.autoFill !== false} onChange={e => set(s => ({ ...s, autoFill: e.target.checked }))} /></label>}
       <label className="flex items-center justify-between p-3 rounded-2xl bg-stone-100 dark:bg-white/5 cursor-pointer min-h-11"><span>Vibración al fallar o acertar</span>
         <input type="checkbox" className="w-4 h-4 accent-emerald-600" checked={st.vibrate !== false} onChange={e => set(s => ({ ...s, vibrate: e.target.checked }))} /></label>
     </section>
@@ -323,10 +324,10 @@ function GameShell({ gid, st, set, onExit, claude, duel, onDuelEnd, tour, onTour
       {!solo && (tour ? <p className="p-3 rounded-2xl bg-amber-400/20 font-bold text-sm">🏆 Torneo · juegan {tour.ids.map(id => st.players.find(p => p.id === id)?.name).filter(Boolean).join(', ')}</p> : <WhoPlays st={st} set={set} {...T} />)}
       {(DUEL_GAMES.includes(gid) || ['g1', 'g2', 'g3', 'g4', 'g8', 'g10', 'g22'].includes(gid)) && <div>
         <div className="text-xs font-bold uppercase tracking-[0.16em] opacity-60 mb-2">Modo de juego</div>
-        <div className="grid grid-cols-2 gap-2">{[['normal', '🎯 Normal', 'Partida con tus ajustes'],
-          ...(['g1', 'g2', 'g3', 'g4', 'g8', 'g10', 'g22'].includes(gid) ? [['daily', '✨ Reto del día', st.dailyDone?.[gid] === today() ? '¡Hecho hoy! Puedes repetirlo' : '5 rondas, las mismas para todos']] : []),
-          ...(DUEL_GAMES.includes(gid) ? [['crono', '⏱️ Contrarreloj', 'En solitario, 60 s'], ['muerte', '💀 Muerte súbita', 'En solitario, un fallo y fuera']] : [])].map(([m, t, d]) =>
-          <button type="button" key={m} aria-pressed={sel === m} onClick={() => setSel(m)} className={`min-h-14 p-3 rounded-2xl border-2 text-left font-semibold leading-tight active:scale-[.98] transition ${sel === m ? 'border-violet-600 bg-violet-500/15' : 'border-stone-200 dark:border-white/10'}`}>{t}<span className="block text-xs font-normal opacity-70">{d}{st.best?.[`${gid}:${m}`] ? ` · récord ${st.best[`${gid}:${m}`]}` : ''}</span></button>)}
+        <div className="grid grid-cols-2 gap-2">{[['normal', 'Normal', 'Partida con tus ajustes'],
+          ...(['g1', 'g2', 'g3', 'g4', 'g8', 'g10', 'g22'].includes(gid) ? [['daily', 'Reto del día', st.dailyDone?.[gid] === today() ? '¡Hecho hoy! Puedes repetirlo' : '5 rondas, las mismas para todos']] : []),
+          ...(DUEL_GAMES.includes(gid) ? [['crono', 'Contrarreloj', 'En solitario, 60 s'], ['muerte', 'Muerte súbita', 'En solitario, un fallo y fuera']] : [])].map(([m, t, d]) =>
+          <button type="button" key={m} aria-pressed={sel === m} onClick={() => setSel(m)} className={`min-h-14 p-3 rounded-2xl border-2 text-left font-semibold leading-tight active:scale-[.98] transition ${sel === m ? 'border-violet-600 bg-violet-500/15' : 'border-stone-200 dark:border-white/10'}`}>{(([I, bg]) => <span className={`h-8 w-8 mb-1.5 grid place-items-center rounded-xl text-white ${bg}`}><I className="w-[18px] h-[18px]" /></span>)(MODE_ICON[m])}{t}<span className="block text-xs font-normal opacity-70">{d}{st.best?.[`${gid}:${m}`] ? ` · récord ${st.best[`${gid}:${m}`]}` : ''}</span></button>)}
         </div>
       </div>}
       {!solo && <div className="space-y-4 p-4 rounded-2xl bg-stone-100 dark:bg-white/5">
