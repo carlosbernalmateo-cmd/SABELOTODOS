@@ -19,3 +19,6 @@ const TIPO = { L: 'Ley vigente', S: 'Suceso histórico', T: 'Tradición' };
 const es = new Intl.DisplayNames(['es'], { type: 'region' });
 const PAIS = { MM: 'Birmania', PS: 'Palestina', XK: 'Kosovo', BA: 'Bosnia y Herzegovina', CD: 'RD del Congo', QA: 'Catar' };
 export const g2Lote = nombres => DONDE2.map(([t, q, a, b, c, d, x], i) => ({ id: 'g2-n' + n3(i), cat: TIPO[t], difficulty: 'Alta', q, o: [a, b, c, d].map(k => [nombres[k] || PAIS[k] || es.of(k), k]), a: 0, x: x || '', pv: true }));
+
+import { OJI2 } from './data_lote_oji.js';
+export const G3L = OJI2.map(([cat, q, u, a, x], i) => ({ id: 'g3-n' + n3(i), cat, q, u, a: Number(a), x: x || '', pv: true }));
