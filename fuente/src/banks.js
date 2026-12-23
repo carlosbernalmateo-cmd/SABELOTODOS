@@ -33,9 +33,14 @@ import { G1C, G2C, G3C, G4C } from './data_more.js';
 import { G11M } from './data_mm.js';
 import { G1W, G2W, G3W, G4W } from './data_semanal.js';
 import { G4FB } from './data_futbol.js';
-import { G4L, G4LF } from './data_lotes.js';
-const G3ALL = G3.concat(G3C, G3E, G3F, G3G, G3H, G3J, G3I, G3W);
+import { G1M, g2Tanda, G4M } from './data_lotes2.js';
+import { G4L, G4LF, G1L, g2Lote, G3L } from './data_lotes.js';
+const G3ALL = G3.concat(G3C, G3E, G3F, G3G, G3H, G3J, G3I, G3W, G3L);
 const G11 = G11M;
+// nombre de país por ISO, tal como ya se escribe en «¿Dónde ocurre?»
+const NOMBRES = Object.fromEntries([G2, G2B, G2H, G2C, G2E, G2F, G2G, G2I, G2W].flat().flatMap(r => (r.o || []).map(([n, iso]) => [iso, n])));
+const G2L = g2Lote(NOMBRES);
+const G2M = g2Tanda(NOMBRES);
 // preguntas repetidas (misma pregunta con otro id) detectadas al revisar el banco
 const DUP_G4 = new Set(["g4-d23", "g4-d24", "g4-d41", "g4-d43", "g4-d44", "g4-d45", "g4-d55", "g4-d58", "g4-e014", "g4-e100", "g4-f023", "g4-f028", "g4-f034", "g4-f036", "g4-f063", "g4-f098", "g4-f118", "g4-f165", "g4-g036", "g4-g037", "g4-g076", "g4-g095", "g4-g102", "g4-g116", "g4-g123", "g4-g134", "g4-g181", "g4-g240", "g4-h002", "g4-h003", "g4-h009", "g4-h018", "g4-h024", "g4-h026", "g4-h034", "g4-h036", "g4-h077", "g4-h084", "g4-h103", "g4-h105", "g4-h106", "g4-h108", "g4-h110", "g4-h117", "g4-h122", "g4-h129", "g4-h137", "g4-h138", "g4-h139", "g4-h162", "g4-h177", "g4-h179"]);
 // Correcciones tras el control de calidad (check-banks.mjs): duplicados y enunciados que daban la respuesta
@@ -157,6 +162,6 @@ const SHORT_TXT = {
 };
 const trimQ = q => SHORT_TXT[q] || q.replace(/,? (aproximadamente|más o menos|de media)(?=[,?])/g, '').replace(/ (aproximadamente|más o menos) /g, ' ').replace(/\s+\?/g, '?');
 const qc = rows => rows.filter(r => !QC_DROP.has(r.id)).map(r => { const q = G3_SHORT[r.id] || QC_FIX[r.id]; const o = q ? { ...r, q } : r; return /^g3-/.test(o.id) ? { ...o, q: trimQ(o.q) } : o; });
-const RAW = { g11: G11, g1: G1J.concat(G1W), g2: G2.concat(G2B, G2H, G2C, G2E, G2F, G2G, G2I, G2W).filter(r => !G2_DROP.has(r.id)).map(r => G2_FIX[r.id] ? { ...r, q: G2_FIX[r.id] } : r), g3: G3ALL, g4: G4.concat(G4B).filter(r => !DROP_G4.has(r.id)).concat(G4H, G4C, G4D, G4E, G4F, G4G, G4H2, G4I, G4K, G4W).filter(r => !DUP_G4.has(r.id)).concat(G4FB, G4L, G4LF) };
+const RAW = { g11: G11, g1: G1J.concat(G1W, G1L, G1M), g2: G2.concat(G2B, G2H, G2C, G2E, G2F, G2G, G2I, G2W, G2L, G2M).filter(r => !G2_DROP.has(r.id)).map(r => G2_FIX[r.id] ? { ...r, q: G2_FIX[r.id] } : r), g3: G3ALL, g4: G4.concat(G4B).filter(r => !DROP_G4.has(r.id)).concat(G4H, G4C, G4D, G4E, G4F, G4G, G4H2, G4I, G4K, G4W).filter(r => !DUP_G4.has(r.id)).concat(G4FB, G4L, G4LF, G4M) };
 export const QBANK = Object.fromEntries(Object.entries(RAW).map(([g, rows]) => [g, qc(rows)]));
 export const QCOUNT = Object.fromEntries(Object.entries(QBANK).map(([g, rows]) => [g, rows.length]));

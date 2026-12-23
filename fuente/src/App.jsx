@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState, useCallback } from 'react';
 import { UpdateNotice, VersionLine } from './Update.jsx';
-import { Trophy, Sun, Moon, Settings2, Users, User, Plus, Pencil, Trash2, Check, X, Zap, Sparkles, ChevronLeft, ChevronRight, Medal, Crown, RotateCcw, ArrowRight, GraduationCap, Volume2, VolumeX, Play, Timer, Shuffle, Gauge, Target, Loader2, PlugZap, CircleCheck, CircleAlert, Search, Gamepad2, Home } from 'lucide-react';
+import { Trophy, Sun, Moon, Settings2, Users, User, Plus, Pencil, Trash2, Check, X, Zap, Sparkles, ChevronLeft, ChevronRight, Medal, Crown, RotateCcw, ArrowRight, GraduationCap, Skull, Volume2, VolumeX, Play, Timer, Shuffle, Gauge, Target, Loader2, PlugZap, CircleCheck, CircleAlert, Search, Gamepad2, Home } from 'lucide-react';
 import { CATS } from './data4.js';
 import { uid, fmt, PLAYER_COLORS, DEFAULT, load, save, sfx, setBuzz, AI_PROMPTS, normalizeAI, claudeGenerate, topicKey, markSeen, freshCandidates } from './core.js';
 import { Avatar, Modal, Burst, UIProvider, useUI, useClaude, Logo, shareOut, SITE } from './ui.jsx';
@@ -13,6 +13,7 @@ import { RoundG7, MAP_REGIONS, inRegion } from './Mapa.jsx';
 import MurdokuGame from './Murdoku.jsx';
 import Aprender from './Aprender.jsx';
 import DinoStage from './DinoFrame.jsx';
+import { DinoFutbol } from './Futbol.jsx';
 import OnlineHub from './Online.jsx';
 import TorneoView from './Torneo.jsx';
 import { tourAdvance } from './torneo.js';
@@ -83,21 +84,22 @@ function OfflineCopy() {
   return <section className="space-y-2"><h3 className="font-display text-base font-bold">Jugar sin conexión</h3>
     <button type="button" onClick={go} className="w-full min-h-11 px-4 py-2 rounded-2xl bg-stone-100 dark:bg-white/5 text-left font-semibold hover:bg-stone-200 dark:hover:bg-white/10">Descargar una copia de la página<span className="block text-xs font-normal text-stone-600 dark:text-slate-400">Todos los juegos funcionan sin internet. Las salas con amigos y la IA necesitan conexión; tus puntos se guardan en cada dispositivo.</span></button></section>;
 }
+const MODE_ICON = { normal: [Target, 'bg-violet-600'], daily: [Sparkles, 'bg-amber-600'], crono: [Timer, 'bg-sky-600'], muerte: [Skull, 'bg-rose-600'] };
 function SettingsPanel({ st, set, claude }) {
   const { confirm, toast } = useUI();
   const [k, setK] = useState(st.apiKey || '');
   const aiCount = Object.values(st.ai).reduce((a, x) => a + (x?.length || 0), 0);
   const hiddenCount = Object.values(st.hidden || {}).reduce((a, x) => a + (x?.length || 0), 0);
   return <div className="space-y-6 text-sm">
-    <section className="space-y-2"><h3 className="font-display text-base font-bold flex items-center gap-2"><Sparkles className="w-4 h-4 text-violet-500" />Conectar con Claude</h3><ClaudeConnect claude={claude} /></section>
+    {claude !== null && <section className="space-y-2"><h3 className="font-display text-base font-bold flex items-center gap-2"><Sparkles className="w-4 h-4 text-violet-500" />Conectar con Claude</h3><ClaudeConnect claude={claude} /></section>}
     <section className="space-y-2">
       <h3 className="font-display text-base font-bold">Partida</h3>
       <div className="flex items-center justify-between p-3 rounded-2xl bg-stone-100 dark:bg-white/5"><span>Preguntas por partida</span>
         <div className="flex gap-1">{[5, 10, 20].map(n => <button type="button" key={n} onClick={() => set(s => ({ ...s, roundLen: n }))} className={`h-11 w-11 rounded-xl font-semibold ${st.roundLen === n ? 'bg-white dark:bg-white/15 shadow-sm' : 'text-stone-600 dark:text-slate-400'}`}>{n}</button>)}</div></div>
       <label className="flex items-center justify-between p-3 rounded-2xl bg-stone-100 dark:bg-white/5 cursor-pointer"><span className="flex items-center gap-2">{st.sound ? <Volume2 className="w-4 h-4" /> : <VolumeX className="w-4 h-4" />}Efectos de sonido</span>
         <input type="checkbox" className="w-4 h-4 accent-emerald-600" checked={st.sound} onChange={e => set(s => ({ ...s, sound: e.target.checked }))} /></label>
-      <label className="flex items-center justify-between p-3 rounded-2xl bg-stone-100 dark:bg-white/5 cursor-pointer min-h-11"><span>Rellenar preguntas solo con Claude<span className="block text-xs text-stone-600 dark:text-slate-400">Cuando te quedan pocas sin jugar, añade más en segundo plano (llevan etiqueta «IA»)</span></span>
-        <input type="checkbox" className="w-4 h-4 accent-emerald-600" checked={st.autoFill !== false} onChange={e => set(s => ({ ...s, autoFill: e.target.checked }))} /></label>
+      {claude && <label className="flex items-center justify-between p-3 rounded-2xl bg-stone-100 dark:bg-white/5 cursor-pointer min-h-11"><span>Rellenar preguntas solo con Claude<span className="block text-xs text-stone-600 dark:text-slate-400">Cuando te quedan pocas sin jugar, añade más en segundo plano (llevan etiqueta «IA»)</span></span>
+        <input type="checkbox" className="w-4 h-4 accent-emerald-600" checked={st.autoFill !== false} onChange={e => set(s => ({ ...s, autoFill: e.target.checked }))} /></label>}
       <label className="flex items-center justify-between p-3 rounded-2xl bg-stone-100 dark:bg-white/5 cursor-pointer min-h-11"><span>Vibración al fallar o acertar</span>
         <input type="checkbox" className="w-4 h-4 accent-emerald-600" checked={st.vibrate !== false} onChange={e => set(s => ({ ...s, vibrate: e.target.checked }))} /></label>
     </section>
@@ -155,14 +157,15 @@ const RULES = {
   g22: ['Solo ves el contorno de un país. ¿Cuál es? Cuatro opciones del mismo continente.', '100 pts por acierto y hasta 50 más si respondes rápido.'],
   g11: ['Dos elementos del mismo tema (montañas, países, animales, planetas…). Toca el que tenga el valor mayor.', '100 pts por acierto y hasta 50 más si respondes rápido.'],
 };
-function GameHero({ gid, compact }) {
-  const meta = GAMES.find(g => g.id === gid); const P = POSTER[gid]; const Icon = meta.icon;
-  return <div className={`relative overflow-clip rounded-[32px] bg-gradient-to-br ${P.bg} text-white shadow-2xl ${P.glow} ${compact ? 'p-6' : 'p-7 sm:p-10'} grain`}>
-    <PosterArt id={gid} className="absolute -right-4 -bottom-4 w-[40%] sm:w-[44%] max-w-[360px] opacity-95 pointer-events-none" />
-    <div className="relative max-w-[62%] max-[420px]:max-w-[78%] sm:max-w-[54%]">
-      <span className="inline-flex items-center gap-1.5 px-3 h-8 rounded-full bg-white/20 backdrop-blur text-xs font-bold uppercase tracking-[0.16em]"><Icon className="w-3.5 h-3.5" />{meta.sub}</span>
-      <h2 className="font-display mt-3 text-4xl sm:text-6xl font-extrabold tracking-tight leading-[0.95] drop-shadow-sm">{meta.title}</h2>
-      {!compact && <p className="mt-3 text-base sm:text-lg text-white/90 leading-snug">{RULES[gid]?.[0] || meta.blurb}</p>}
+function GameHero({ gid, compact, futbol }) {
+  const meta = GAMES.find(g => g.id === gid); const P = POSTER[futbol ? 'fb' : gid]; const Icon = meta.icon;
+  return <div data-futbol={futbol || undefined} className={`relative overflow-clip rounded-[32px] bg-gradient-to-br ${P.bg} text-white shadow-2xl ${P.glow} ${compact ? 'p-6' : 'p-7 sm:p-10'} grain`}>
+    {futbol ? <DinoFutbol className="absolute right-1 bottom-1 w-[34%] sm:w-[40%] max-w-[260px] pointer-events-none" />
+      : <PosterArt id={gid} className="absolute -right-4 -bottom-4 w-[40%] sm:w-[44%] max-w-[360px] opacity-95 pointer-events-none" />}
+    <div className={`relative ${futbol ? 'max-w-[64%] sm:max-w-[54%]' : 'max-w-[62%] max-[420px]:max-w-[78%] sm:max-w-[54%]'}`}>
+      <span className="inline-flex items-center gap-1.5 px-3 h-8 rounded-full bg-white/20 backdrop-blur text-xs font-bold uppercase tracking-[0.16em]"><Icon className="w-3.5 h-3.5" />{futbol ? 'Para futboleros' : meta.sub}</span>
+      <h2 className="font-display mt-3 text-4xl sm:text-6xl font-extrabold tracking-tight leading-[0.95] drop-shadow-sm">{futbol ? 'Trivia de fútbol' : meta.title}</h2>
+      {!compact && <p className="mt-3 text-base sm:text-lg text-white/90 leading-snug">{futbol ? 'Finales, goles, entrenadores y dorsales, contra el reloj.' : RULES[gid]?.[0] || meta.blurb}</p>}
     </div>
   </div>;
 }
@@ -198,7 +201,8 @@ function useAutoFill(gid, st, set, claude, ready) {
   }, [ready, claude, gid, seen.length, aiLeft, st.autoFill, topic]);
 }
 function GameShell({ gid, st, set, onExit, claude, duel, onDuelEnd, tour, onTourEnd }) {
-  const meta = GAMES.find(g => g.id === gid); const P = POSTER[gid];
+  const futbol = gid === 'g4' && st.triviaCat === 'Fútbol';
+  const meta = GAMES.find(g => g.id === gid); const P = POSTER[futbol ? 'fb' : gid];
   const { toast } = useUI();
   const pool = poolFilter(gid, st);
   const unseen = pool.filter(r => !(st.seen[gid] || []).includes(r.id)).length;
@@ -308,7 +312,7 @@ function GameShell({ gid, st, set, onExit, claude, duel, onDuelEnd, tour, onTour
   const back = <button type="button" onClick={onExit} className="mb-4 h-11 pl-2 pr-4 inline-flex items-center gap-1 rounded-2xl glass font-semibold text-sm hover:scale-[1.02] active:scale-95 transition" aria-label="Volver al inicio"><ChevronLeft className="w-5 h-5" />Inicio</button>;
 
   if (phase === 'intro') return <div className="max-w-3xl mx-auto animate-rise">{back}
-    <GameHero gid={gid} />
+    <GameHero gid={gid} futbol={futbol} />
     <div className={`${card} mt-4 p-6 sm:p-8 space-y-6`}>
       {twoSteps && <Steps step={step} go={goStep} />}
       {step === 1 || !twoSteps ? <>
@@ -320,10 +324,10 @@ function GameShell({ gid, st, set, onExit, claude, duel, onDuelEnd, tour, onTour
       {!solo && (tour ? <p className="p-3 rounded-2xl bg-amber-400/20 font-bold text-sm">🏆 Torneo · juegan {tour.ids.map(id => st.players.find(p => p.id === id)?.name).filter(Boolean).join(', ')}</p> : <WhoPlays st={st} set={set} {...T} />)}
       {(DUEL_GAMES.includes(gid) || ['g1', 'g2', 'g3', 'g4', 'g8', 'g10', 'g22'].includes(gid)) && <div>
         <div className="text-xs font-bold uppercase tracking-[0.16em] opacity-60 mb-2">Modo de juego</div>
-        <div className="grid grid-cols-2 gap-2">{[['normal', '🎯 Normal', 'Partida con tus ajustes'],
-          ...(['g1', 'g2', 'g3', 'g4', 'g8', 'g10', 'g22'].includes(gid) ? [['daily', '✨ Reto del día', st.dailyDone?.[gid] === today() ? '¡Hecho hoy! Puedes repetirlo' : '5 rondas, las mismas para todos']] : []),
-          ...(DUEL_GAMES.includes(gid) ? [['crono', '⏱️ Contrarreloj', 'En solitario, 60 s'], ['muerte', '💀 Muerte súbita', 'En solitario, un fallo y fuera']] : [])].map(([m, t, d]) =>
-          <button type="button" key={m} aria-pressed={sel === m} onClick={() => setSel(m)} className={`min-h-14 p-3 rounded-2xl border-2 text-left font-semibold leading-tight active:scale-[.98] transition ${sel === m ? 'border-violet-600 bg-violet-500/15' : 'border-stone-200 dark:border-white/10'}`}>{t}<span className="block text-xs font-normal opacity-70">{d}{st.best?.[`${gid}:${m}`] ? ` · récord ${st.best[`${gid}:${m}`]}` : ''}</span></button>)}
+        <div className="grid grid-cols-2 gap-2">{[['normal', 'Normal', 'Partida con tus ajustes'],
+          ...(['g1', 'g2', 'g3', 'g4', 'g8', 'g10', 'g22'].includes(gid) ? [['daily', 'Reto del día', st.dailyDone?.[gid] === today() ? '¡Hecho hoy! Puedes repetirlo' : '5 rondas, las mismas para todos']] : []),
+          ...(DUEL_GAMES.includes(gid) ? [['crono', 'Contrarreloj', 'En solitario, 60 s'], ['muerte', 'Muerte súbita', 'En solitario, un fallo y fuera']] : [])].map(([m, t, d]) =>
+          <button type="button" key={m} aria-pressed={sel === m} onClick={() => setSel(m)} className={`min-h-14 p-3 rounded-2xl border-2 text-left font-semibold leading-tight active:scale-[.98] transition ${sel === m ? 'border-violet-600 bg-violet-500/15' : 'border-stone-200 dark:border-white/10'}`}>{(([I, bg]) => <span className={`h-8 w-8 mb-1.5 grid place-items-center rounded-xl text-white ${bg}`}><I className="w-[18px] h-[18px]" /></span>)(MODE_ICON[m])}{t}<span className="block text-xs font-normal opacity-70">{d}{st.best?.[`${gid}:${m}`] ? ` · récord ${st.best[`${gid}:${m}`]}` : ''}</span></button>)}
         </div>
       </div>}
       {!solo && <div className="space-y-4 p-4 rounded-2xl bg-stone-100 dark:bg-white/5">
@@ -389,7 +393,7 @@ function GameShell({ gid, st, set, onExit, claude, duel, onDuelEnd, tour, onTour
     <div className="flex items-center gap-2 mb-3 lg:flex-1 min-w-0">
       <button type="button" onClick={onExit} className="h-11 w-11 grid place-items-center rounded-2xl glass active:scale-95 transition" aria-label="Salir al inicio" title="Salir (la puntuación se borra)"><X className="w-5 h-5" /></button>
       <div className="flex-1 min-w-0 flex items-center gap-2.5 h-11 px-3 rounded-2xl glass">
-        <span className="text-sm font-bold truncate">{meta.title}</span>
+        <span className="text-sm font-bold truncate">{q?.cat === 'Fútbol' ? 'Fútbol' : meta.title}</span>
         <span className="ml-auto text-xs font-bold tabular-nums text-stone-600 dark:text-slate-400">{mode === 'crono' ? `⏱️ ${left} s` : mode === 'muerte' ? `💀 ${hits[player.id] || 0} seguidas` : multi ? `Ronda ${round}/${roundLen}` : `${round}/${roundLen}`}</span>
       </div>
       {!multi && <span className="h-11 px-3 grid place-items-center rounded-2xl glass text-sm font-extrabold tabular-nums">{fmt(scores[player.id] || 0)} pts</span>}

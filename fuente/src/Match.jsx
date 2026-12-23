@@ -4,6 +4,7 @@ import { fmt, sfx, buzz } from './core.js';
 import { addMatch, seriesOf, seriesText, podiumText } from './profile.js';
 import { Avatar, Burst, shareOut } from './ui.jsx';
 import { POSTER } from './art.jsx';
+import { GAMES } from './shared.jsx';
 
 /* Marcador en vivo de la partida (solo con amigos) */
 export function Scoreboard({ players, scores, current, gid }) {
@@ -64,10 +65,10 @@ export function Results({ gid, players, scores, extra, onAgain, onChange, onExit
     {!solo && <div className="relative mt-4 text-sm text-white/75">{rows.map(r => r.x).filter(Boolean).join(' · ')}</div>}
     {banner && <div className="relative mt-5 mx-auto max-w-md">{banner}</div>}
     <div className="relative mt-7 flex flex-col sm:flex-row sm:flex-wrap sm:[&>button]:whitespace-nowrap sm:[&>button]:px-4 gap-2">
-      <button type="button" onClick={onAgain} className="flex-1 h-12 rounded-2xl bg-white text-slate-900 font-bold flex items-center justify-center gap-2 active:scale-[.98] transition"><RotateCcw className="w-4 h-4" />{solo ? 'Otra partida' : 'Revancha'}</button>
-      {share && <button type="button" onClick={() => shareOut(share)} className="flex-1 h-12 rounded-2xl bg-emerald-500 text-white font-bold flex items-center justify-center gap-2"><Share2 className="w-4 h-4" />Compartir</button>}
-      {onChange && <button type="button" onClick={onChange} className="flex-1 h-12 rounded-2xl bg-white/15 font-bold flex items-center justify-center gap-2"><Users className="w-4 h-4" />Cambiar jugadores</button>}
-      <button type="button" onClick={onExit} className="flex-1 h-12 rounded-2xl bg-white/15 font-bold flex items-center justify-center gap-2"><Home className="w-4 h-4" />Inicio</button>
+      <button type="button" onClick={onAgain} className="sm:flex-1 shrink-0 h-12 rounded-2xl bg-white text-slate-900 font-bold flex items-center justify-center gap-2 active:scale-[.98] transition"><RotateCcw className="w-4 h-4" />{solo ? 'Otra partida' : 'Revancha'}</button>
+      {share && <button type="button" onClick={() => shareOut(share)} className="sm:flex-1 shrink-0 h-12 rounded-2xl bg-emerald-500 text-white font-bold flex items-center justify-center gap-2"><Share2 className="w-4 h-4" />Compartir</button>}
+      {onChange && <button type="button" onClick={onChange} className="sm:flex-1 shrink-0 h-12 rounded-2xl bg-white/15 font-bold flex items-center justify-center gap-2"><Users className="w-4 h-4" />Cambiar jugadores</button>}
+      <button type="button" onClick={onExit} className="sm:flex-1 shrink-0 h-12 rounded-2xl bg-white/15 font-bold flex items-center justify-center gap-2"><Home className="w-4 h-4" />Inicio</button>
     </div>
     <p className="relative mt-4 text-xs text-white/60">La serie y el histórico se guardan en este dispositivo (Perfil).</p>
   </div>;
