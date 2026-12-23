@@ -1,7 +1,7 @@
 {
  "id": "inv-telefono",
  "title": "El teléfono",
- "minutes": 6,
+ "minutes": 12,
  "cards": [
   {
    "type": "truth",
@@ -126,6 +126,30 @@
     "h": "Mejoras",
     "p": [
      "En 1876 Tivadar Puskás propuso la centralita. Thomas Edison patentó un micrófono de carbón que sonaba mucho más alto."
+    ]
+   },
+   {
+    "h": "Sueños de voz a distancia",
+    "p": [
+     "En 1796 Gottfried Huth propuso «tubos parlantes» como alternativa al telégrafo óptico. En 1844 Innocenzo Manzetti lanzó la idea de un telégrafo que hablara. Y en 1861 Reis hizo en Fráncfort una demostración con una frase sobre un caballo que no comía ensalada de pepino."
+    ]
+   },
+   {
+    "h": "Carrera de papeles",
+    "p": [
+     "En febrero de 1876 la oficina de patentes avisó de que la solicitud de Bell chocaba con un aviso previo de Elisha Gray, que acabó retirándolo. En 1877 Edison pidió la patente de un transmisor de carbón."
+    ]
+   },
+   {
+    "h": "Los primeros usuarios",
+    "p": [
+     "Los teléfonos se alquilaban por parejas y había que pagar a un instalador para tender el cable entre ambos. Para avisar al otro se silbaba por el aparato."
+    ]
+   },
+   {
+    "h": "Líneas de alambre de espino",
+    "p": [
+     "En zonas rurales de Estados Unidos, algunas comunidades usaron las vallas de alambre de espino de sus campos como línea telefónica. Las teclas con tonos no llegaron hasta 1963."
     ]
    }
   ]

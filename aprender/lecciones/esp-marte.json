@@ -1,7 +1,7 @@
 {
  "id": "esp-marte",
  "title": "Marte",
- "minutes": 6,
+ "minutes": 12,
  "cards": [
   {
    "type": "truth",
@@ -133,13 +133,37 @@
    {
     "h": "Hoy",
     "p": [
-     "Curiosity (aterrizó en 2012) y Perseverance (2021) son los rovers de la NASA. En 2021 el helicóptero Ingenuity hizo el primer vuelo con motor en otro mundo. Esta información puede haber cambiado."
+     "Curiosity (aterrizó en 2012) y Perseverance (2021) son los rovers de la NASA. En 2021 el helicóptero Ingenuity hizo el primer vuelo con motor en otro mundo; su misión terminó en 2024. Esta información puede haber cambiado."
     ]
    },
    {
     "h": "Más países",
     "p": [
-     "India llegó a la órbita en 2014 a la primera. Emiratos Árabes envió la sonda Hope, y China el rover Zhurong."
+     "India llegó a la órbita en 2014 a la primera. Emiratos Árabes envió la sonda Hope, y China el rover Zhurong, que se da por inactivo desde 2022."
+    ]
+   },
+   {
+    "h": "Muchos fracasos",
+    "p": [
+     "Tanto se pierden las sondas que entre los científicos se bromea con un «gran demonio galáctico». El módulo de Mars 2 se estrelló en 1971 y el de Mars 3 logró posarse, pero calló a los 14,5 segundos. El europeo Beagle 2 no desplegó sus paneles; se le encontró entero en 2015."
+    ]
+   },
+   {
+    "h": "El volcán gigante",
+    "p": [
+     "Cuando Mariner 9 llegó, una tormenta de polvo cubría el planeta, así que fotografió Fobos. Al despejarse reveló el volcán más alto conocido del sistema solar, hoy llamado monte Olimpo."
+    ]
+   },
+   {
+    "h": "Los veteranos",
+    "p": [
+     "Las Viking trabajaron años en la superficie y sus orbitadores vieron valles excavados por grandes inundaciones. El rover Spirit acabó atascado en una duna y dejó de enviar datos en 2010."
+    ]
+   },
+   {
+    "h": "Viajeros baratos",
+    "p": [
+     "La misión india costó unos 73 millones de dólares. La sonda Hope de Emiratos salió en julio de 2020 y entró en órbita en febrero de 2021."
     ]
    }
   ]

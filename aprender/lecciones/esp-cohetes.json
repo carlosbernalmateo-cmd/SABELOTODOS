@@ -1,7 +1,7 @@
 {
  "id": "esp-cohetes",
  "title": "Cohetes",
- "minutes": 6,
+ "minutes": 12,
  "cards": [
   {
    "type": "truth",
@@ -17,7 +17,7 @@
    "o": [
     "Von Braun",
     "Tsiolkovski",
-    "Korolev",
+    "Oberth",
     "Robert Goddard"
    ],
    "a": 3,
@@ -114,7 +114,7 @@
    {
     "h": "Pólvora",
     "p": [
-     "El documento más antiguo sobre pólvora y flechas de fuego es un texto chino del siglo XI. Siglos después, el Imperio británico desarrolló el cohete Congreve."
+     "El registro más antiguo de lo que parece ser pólvora y flechas de fuego es un texto chino del siglo XI. Siglos después, el Ejército británico desarrolló en 1801 el cohete Congreve, inspirado en los de Tipu Sultan."
     ]
    },
    {
@@ -127,7 +127,7 @@
    {
     "h": "La guerra",
     "p": [
-     "El cohete alemán V-2 alcanzó en una prueba de 1944 unos 176 km: fue el primer objeto humano en llegar al espacio, sin entrar en órbita."
+     "El cohete alemán V-2 alcanzó en una prueba de 1944 unos 176 km: superó la línea de Kármán, que suele tomarse como límite del espacio, sin entrar en órbita. La NASA atribuye el primer objeto en el espacio al Bumper-WAC, de 1949."
     ]
    },
    {
@@ -140,6 +140,30 @@
     "h": "Reutilizar",
     "p": [
      "En diciembre de 2015 la primera etapa de un Falcon 9 regresó de un lanzamiento orbital y aterrizó en vertical. En 2017 se volvió a usar una."
+    ]
+   },
+   {
+    "h": "Pioneros y temeridades",
+    "p": [
+     "En 1633, en Estambul, Lagâri Hasan Çelebi se lanzó con un cohete de siete alas cargado de pólvora. En 1798 Tipu Sultan, de Mysore, usó cohetes de hierro contra los británicos. Y en 1806 Claude Ruggieri lanzaba animales y los recuperaba con paracaídas; la policía le impidió lanzar a un niño."
+    ]
+   },
+   {
+    "h": "Los teóricos",
+    "p": [
+     "Antes de volar, el espacio se calculó y se soñó. En 1902 Méliès rodó «Viaje a la Luna». Robert Esnault-Pelterie dedujo en 1913 las ecuaciones del cohete sin conocer el trabajo de Tsiolkovski, y Hermann Oberth publicó su libro sobre cohetes a los planetas en 1922."
+    ]
+   },
+   {
+    "h": "De arma a vehículo",
+    "p": [
+     "Von Braun y Dornberger lanzaron el primer V-2 en 1942. Al acabar la guerra, la Operación Paperclip llevó a Estados Unidos a unos 1600 científicos alemanes; otros 2000 fueron a la URSS."
+    ]
+   },
+   {
+    "h": "Personas y animales",
+    "p": [
+     "En 1961 el chimpancé Ham viajó al espacio. En 1963 Valentina Tereshkova fue la primera mujer: dio 48 vueltas en casi tres días. En 2001 Dennis Tito se convirtió en el primer turista espacial."
     ]
    }
   ]

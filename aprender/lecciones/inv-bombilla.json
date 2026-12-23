@@ -1,7 +1,7 @@
 {
  "id": "inv-bombilla",
  "title": "La bombilla",
- "minutes": 6,
+ "minutes": 12,
  "cards": [
   {
    "type": "truth",
@@ -125,13 +125,37 @@
    {
     "h": "Wolframio",
     "p": [
-     "A comienzos del siglo XX llegó el filamento de wolframio, mucho más resistente."
+     "A comienzos del siglo XX llegó el filamento de wolframio, que duraba más y daba más luz que el de carbono."
     ]
    },
    {
     "h": "Hoy",
     "p": [
      "La incandescente convierte menos del 5 % de la energía en luz; por eso ha ido perdiendo terreno frente a las LED y las fluorescentes compactas."
+    ]
+   },
+   {
+    "h": "Antes de la bombilla",
+    "p": [
+     "En 1761 Ebenezer Kinnersley puso un alambre al rojo blanco, pero se quemaba enseguida. En los teatros se usaba la «luz de calcio», cal calentada con una llama muy fuerte. Davy hizo su demostración de 1802 con una batería de 2000 pilas."
+    ]
+   },
+   {
+    "h": "Muchos candidatos",
+    "p": [
+     "En 1835 James Bowman Lindsay mantuvo encendida una luz eléctrica en Dundee y dijo que podía leer con ella a medio metro. El platino funcionaba, pero era demasiado caro."
+    ]
+   },
+   {
+    "h": "Las primeras luces",
+    "p": [
+     "Se dice que la casa de Swan, en Gateshead, fue la primera del mundo iluminada con una bombilla. En 1880 la calle Mosley de Newcastle se alumbró con lámparas incandescentes, y el vapor «Columbia» fue el primer barco con las de Edison."
+    ]
+   },
+   {
+    "h": "Mejoras",
+    "p": [
+     "El italiano Malignani consiguió un vacío mejor usando vapor de fósforo, y Edison compró su patente. En 1897 Nernst ideó una lámpara que no necesitaba vacío y gastaba la mitad que las de carbono."
     ]
    }
   ]

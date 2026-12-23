@@ -1,7 +1,7 @@
 {
  "id": "esp-luna",
  "title": "La llegada a la Luna",
- "minutes": 6,
+ "minutes": 12,
  "cards": [
   {
    "type": "order",
@@ -128,13 +128,37 @@
    {
     "h": "La vuelta",
     "p": [
-     "Estuvieron más de 21 horas en la Luna y trajeron 21,5 kg de muestras, donde se identificaron tres minerales desconocidos. Amerizaron en el Pacífico el 24 de julio."
+     "Estuvieron más de 21 horas en la Luna y trajeron 21,5 kg de muestras, y en ellas se identificaron tres minerales hasta entonces desconocidos. Amerizaron en el Pacífico el 24 de julio."
     ]
    },
    {
     "h": "Hoy",
     "p": [
      "La nave Columbia se conserva como pieza de museo. La parte inferior del Eagle sigue en la Luna."
+    ]
+   },
+   {
+    "h": "«Elegimos ir a la Luna»",
+    "p": [
+     "En 1962 Kennedy lo proclamó ante unas 40 000 personas en la Universidad Rice. No todos aplaudían: el matemático Norbert Wiener llamó al programa un despilfarro. Un año antes, Kennedy había propuesto a Jruschov ir juntos, y este dijo que no."
+    ]
+   },
+   {
+    "h": "Quién pisaba primero",
+    "p": [
+     "Cuentan que Aldrin se enfadó al saber que Armstrong, que era civil, saldría antes. Según el director de vuelo Kraft, se decidió así a propósito. Al bajar, Armstrong dijo la frase famosa: un pequeño paso para un hombre, un salto gigante para la humanidad."
+    ]
+   },
+   {
+    "h": "La sonda soviética",
+    "p": [
+     "El 21 de julio, mientras los astronautas estaban en la superficie, la sonda soviética Luna 15 se estrelló en otra zona de la Luna. Un radiotelescopio inglés grabó sus señales."
+    ]
+   },
+   {
+    "h": "Recuerdos a bordo",
+    "p": [
+     "El nombre «Columbia» viene del cañón de la novela de Julio Verne «De la Tierra a la Luna». Armstrong llevaba un trozo de la hélice del avión de los hermanos Wright y una insignia de las viudas de la tripulación del Apolo 1. Collins diseñó el emblema de la misión."
     ]
    }
   ]
