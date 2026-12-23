@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState, useCallback } from 'react';
-import { Trophy, Sun, Moon, Settings2, Users, User, Plus, Pencil, Trash2, Check, X, Zap, Sparkles, ChevronLeft, ChevronRight, Medal, Crown, RotateCcw, ArrowRight, Volume2, VolumeX, Play, Timer, Shuffle, Gauge, Target, Loader2, PlugZap, CircleCheck, CircleAlert, Search, Gamepad2, Home } from 'lucide-react';
+import { Trophy, Sun, Moon, Settings2, Users, User, Plus, Pencil, Trash2, Check, X, Zap, Sparkles, ChevronLeft, ChevronRight, Medal, Crown, RotateCcw, ArrowRight, GraduationCap, Volume2, VolumeX, Play, Timer, Shuffle, Gauge, Target, Loader2, PlugZap, CircleCheck, CircleAlert, Search, Gamepad2, Home } from 'lucide-react';
 import { CATS } from './data4.js';
 import { uid, fmt, PLAYER_COLORS, DEFAULT, load, save, sfx, setBuzz, AI_PROMPTS, normalizeAI, claudeGenerate, topicKey, markSeen, freshCandidates } from './core.js';
 import { Avatar, Modal, Burst, UIProvider, useUI, useClaude, Logo, shareOut, SITE } from './ui.jsx';
@@ -10,6 +10,7 @@ import { Scoreboard, Handoff, Results } from './Match.jsx';
 import { RoundG1, RoundG2, RoundG4, RoundG8, RoundG10, RoundG11, RoundG22 } from './Choice.jsx';
 import { RoundG7, MAP_REGIONS, inRegion } from './Mapa.jsx';
 import MurdokuGame from './Murdoku.jsx';
+import Aprender from './Aprender.jsx';
 import OnlineHub from './Online.jsx';
 import { RoundG3 } from './Ojimetro.jsx';
 import WordleGame from './Wordle.jsx';
@@ -485,6 +486,7 @@ function Shell() {
     </header>
     <main className={`relative mx-auto px-4 pt-6 sm:pt-8 pb-28 ${view === 'home' ? 'max-w-7xl' : 'max-w-6xl'}`}>
       {view === 'home' && <Dashboard st={st} open={go} q={query} />}
+      {view === 'aprender' && <Aprender st={st} set={set} />}
       {['g1', 'g2', 'g3', 'g4', 'g7', 'g8', 'g10', 'g11', 'g22'].includes(view) && <GameShell key={view + (duel && duel.g === view ? '-duelo' : '')} gid={view} st={st} set={set} onExit={() => { setDuel(null); go('home'); }} claude={claude} duel={duel && duel.g === view ? duel : null} onDuelEnd={() => setDuel(null)} />}
       {view === 'g5' && <WordleGame st={st} set={set} onExit={() => go('home')} claude={claude} />}
       {view === 'g12' && <CalculoGame st={st} set={set} onExit={() => go('home')} />}
@@ -501,17 +503,17 @@ function Shell() {
       {view === 'g9' && <MurdokuGame st={st} set={set} onExit={() => go('home')} />}
       {view === 'online' && <OnlineHub st={st} set={set} claude={claude} onExit={() => go('home')} onTurns={() => { go('home'); setTimeout(() => document.getElementById('modo-fiesta')?.scrollIntoView({ behavior: 'smooth' }), 300); }} />}
     </main>
-    {!inGame && view === 'home' && <NavBar active={modal === 'profile' ? (profTab === 'rank' ? 'rank' : 'perfil') : 'inicio'} go={k => { if (k === 'inicio') { setModal(null); setQuery(''); window.dispatchEvent(new Event('sbl:reset')); window.scrollTo({ top: 0, behavior: 'smooth' }); } else { setProfTab(k); setModal('profile'); } }} />}
+    {!inGame && (view === 'home' || view === 'aprender') && <NavBar active={modal === 'profile' ? (profTab === 'rank' ? 'rank' : 'perfil') : view === 'aprender' ? 'aprender' : 'inicio'} go={k => { if (k === 'aprender') { setModal(null); go('aprender'); } else if (k === 'inicio') { if (view !== 'home') go('home'); setModal(null); setQuery(''); window.dispatchEvent(new Event('sbl:reset')); window.scrollTo({ top: 0, behavior: 'smooth' }); } else { setProfTab(k); setModal('profile'); } }} />}
     {!inGame && <footer className="relative max-w-6xl mx-auto px-4 pb-28 text-xs text-stone-600 dark:text-slate-400 flex flex-wrap gap-x-4 gap-y-1 justify-between">
       <span>Sabelotodos · las puntuaciones solo duran lo que dura la partida.</span><span>Contenido revisado a mano; si ves un error, avisa.</span></footer>}
     <Modal open={modal === 'profile'} wide onClose={() => setModal(null)} title="Perfil y ranking" icon={<span className="h-9 w-9 grid place-items-center rounded-xl bg-amber-500/10 text-amber-600"><Trophy className="w-5 h-5" /></span>}><ProfilePanel st={st} set={set} tab={profTab} /></Modal>
     <Modal open={modal === 'settings'} onClose={() => setModal(null)} title="Ajustes" icon={<span className="h-9 w-9 grid place-items-center rounded-xl bg-violet-500/10 text-violet-600"><Settings2 className="w-5 h-5" /></span>}><SettingsPanel st={st} set={set} claude={claude} /></Modal>
   </div>;
 }
-/* Barra inferior: Inicio, Ranking y Perfil */
+/* Barra inferior: Inicio, Aprender, Ranking y Perfil */
 function NavBar({ active, go }) {
-  return <nav className="fixed left-1/2 -translate-x-1/2 z-30 bottom-[calc(12px+env(safe-area-inset-bottom))] w-[min(92vw,420px)] p-1.5 grid grid-cols-3 gap-1 rounded-full bg-[#111] text-white border border-white/15 shadow-2xl" aria-label="Secciones">
-    {[['inicio', 'Inicio', Home], ['rank', 'Ranking', Trophy], ['perfil', 'Perfil', User]].map(([k, t, I]) => <button type="button" key={k} onClick={() => go(k)} aria-current={active === k ? 'page' : undefined} className={`h-11 flex items-center justify-center gap-1.5 text-sm font-bold rounded-full ${active === k ? 'bg-white text-[#111]' : 'hover:bg-white/10'}`}><I className="w-4 h-4" />{t}</button>)}
+  return <nav className="fixed left-1/2 -translate-x-1/2 z-30 bottom-[calc(12px+env(safe-area-inset-bottom))] w-[min(94vw,440px)] p-1.5 grid grid-cols-4 gap-1 rounded-full bg-[#111] text-white border border-white/15 shadow-2xl" aria-label="Secciones">
+    {[['inicio', 'Inicio', Home], ['aprender', 'Aprender', GraduationCap], ['rank', 'Ranking', Trophy], ['perfil', 'Perfil', User]].map(([k, t, I]) => <button type="button" key={k} onClick={() => go(k)} aria-current={active === k ? 'page' : undefined} className={`h-11 flex items-center justify-center gap-1 sm:gap-1.5 text-xs sm:text-sm font-bold rounded-full ${active === k ? 'bg-white text-[#111]' : 'hover:bg-white/10'}`}><I className="w-4 h-4" />{t}</button>)}
   </nav>;
 }
 export default function App() { return <UIProvider><Shell /></UIProvider>; }
