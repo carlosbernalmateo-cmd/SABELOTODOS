@@ -12,9 +12,9 @@ const bankTags=Object.entries(banks).map(([g,r])=>`<script type="application/jso
 execSync('npx tailwindcss -i src/styles.css -o dist/app.css --minify',{stdio:'pipe'});
 const flagsZ=require('zlib').deflateSync(Buffer.from(JSON.stringify(JSON.parse(fs.readFileSync('/home/claude/build/flags.json','utf8')))),{level:9}).toString('base64');
 const esc=s=>s.replace(/<\/script/gi,'<\\/script');
-const html=`<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0B0D14"><meta name="description" content="Sabelotodos: trivia, banderas, ojímetro y juegos de lógica. Juega solo o con amigos online."><link rel="icon" type="image/png" href="data:image/png;base64,${fs.readFileSync('assets/icon-64.png').toString('base64')}"><title>Sabelotodos · trivia, mapas y lógica</title>
+const html=`<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#FFF3D6"><meta name="description" content="Sabelotodos: trivia, banderas, ojímetro y juegos de lógica. Juega solo o con amigos online."><link rel="icon" type="image/png" href="data:image/png;base64,${fs.readFileSync('assets/icon-64.png').toString('base64')}"><title>Sabelotodos · trivia, mapas y lógica</title>
 <script>try{performance.mark('html-start')}catch(e){}</script>
-<script>try{var t=JSON.parse(localStorage.getItem('geo-logic-hub:v1')||'{}').theme;if(t?t==='dark':true)document.documentElement.classList.add('dark')}catch(e){}</script>
+<script>try{var s=JSON.parse(localStorage.getItem('geo-logic-hub:v1')||'{}');if(s.skin&&s.theme==='dark')document.documentElement.classList.add('dark')}catch(e){}</script>
 <style>${fs.readFileSync('dist/app.css','utf8')}</style><script>try{performance.mark('css-done')}catch(e){}</script></head><body><div id="root"></div>
 ${bankTags}
 <script>window.__FLAGSZ="${flagsZ}";</script>
