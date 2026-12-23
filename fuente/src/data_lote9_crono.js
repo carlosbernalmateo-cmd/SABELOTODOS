@@ -4,7 +4,7 @@ export const HIST3 = [
   ['Fundación de la República romana', -509], ['Batalla de las Termópilas', -480], ['Muerte de Pericles', -429], ['Saqueo de Roma por los galos de Breno', -390],
   ['Qin Shi Huang unifica China', -221], ['Termina la segunda guerra púnica en Zama', -202], ['Batalla de Farsalia', -48], ['Batalla de Teutoburgo', 9],
   ['Comienza el reinado de Trajano', 98], ['Se construye el Muro de Adriano', 122], ['Diocleciano instaura la Tetrarquía', 293], ['Coronación de Clodoveo como rey de los francos', 481],
-  ['Justiniano publica su código de leyes', 529], ['Fundación de Constantinopla por Constantino como nueva Roma', 324], ['Batalla del río Talas', 751], ['Abderramán I toma Córdoba', 756],
+  ['Justiniano publica su código de leyes', 529], ['Batalla del río Talas', 751], ['Abderramán I toma Córdoba', 756],
   ['Los vikingos saquean Lindisfarne', 793], ['Otón I es coronado emperador', 962], ['Almanzor saquea Santiago de Compostela', 997], ['Primera cruzada predicada en Clermont', 1095],
   ['Gengis Kan es proclamado gran kan', 1206], ['Los mongoles saquean Bagdad', 1258], ['Comienza el Cisma de Occidente', 1378], ['Batalla de Aljubarrota', 1385],
   ['Juana de Arco libera Orleans', 1429], ['Batalla de Bosworth', 1485], ['Descubrimiento del cabo de Buena Esperanza', 1488], ['Magallanes zarpa de Sevilla', 1519],
