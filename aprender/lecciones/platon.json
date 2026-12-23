@@ -1,7 +1,7 @@
 {
  "id": "platon",
  "title": "Platón",
- "minutes": 6,
+ "minutes": 12,
  "cards": [
   {
    "type": "text",
@@ -123,7 +123,7 @@
    "n": 1
   },
   {
-   "q": "¿En qué diálogo critica su propia teoría?",
+   "q": "¿En qué diálogo se critica con dureza la teoría de las Formas?",
    "o": [
     "Parménides",
     "Critón",
@@ -194,7 +194,26 @@
    {
     "h": "Contra la letra muerta",
     "p": [
-     "En el «Fedro» avisa: lo escrito sirve para recordar una conversación, no para darle autoridad. Y en el «Parménides» llega a atacar su propia teoría de las Formas."
+     "En el «Fedro» avisa: lo escrito sirve para recordar una conversación, no para darle autoridad. Y en el «Parménides», el personaje que da nombre al diálogo critica con dureza las Formas."
+    ]
+   },
+   {
+    "h": "Teatro de ideas",
+    "p": [
+     "Salvo la «Apología», que es un discurso de defensa, todo lo que escribió son diálogos (y unas cartas discutidas). Él nunca habla: afirman sus personajes. Sócrates aparece en casi todos; en «Las Leyes» no.",
+     "Empiezan en escenas muy vivas: una cárcel, la casa de un rico, una fiesta con bebida, un paseo fuera de las murallas. Varios personajes, como Critón, Gorgias o Trasímaco, existieron de verdad."
+    ]
+   },
+   {
+    "h": "Preguntas sin cerrar",
+    "p": [
+     "Diálogos como «Eutifrón», «Laques», «Cármides» o «Teeteto» terminan sin solución. El «Teeteto» pregunta qué es el conocimiento y deja la respuesta abierta. Incluso las Formas las presenta a veces como hipótesis."
+    ]
+   },
+   {
+    "h": "El mundo y sus modelos",
+    "p": [
+     "En el «Timeo», el mundo visible está hecho tomando las Formas como modelo, con ayuda de patrones de geometría y aritmética. En el «Banquete», en cambio, todo son discursos sobre el mismo asunto, uno tras otro."
     ]
    }
   ]

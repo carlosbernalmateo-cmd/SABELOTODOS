@@ -1,7 +1,7 @@
 {
  "id": "mito-romana",
  "title": "Mitología romana",
- "minutes": 6,
+ "minutes": 12,
  "cards": [
   {
    "type": "text",
@@ -129,7 +129,7 @@
  "article": {
   "kicker": "Historia · Mitología",
   "headline": "La loba, los gemelos y los dioses de Roma",
-  "standfirst": "Roma contaba su propio nacimiento como una leyenda y repartía el poder del cielo entre tres grandes dioses.",
+  "standfirst": "Roma contaba su propio nacimiento como una leyenda y levantó su gran templo a tres dioses supremos del Estado.",
   "facts": [
    [
     "Fundación",
@@ -183,6 +183,24 @@
      "Los templos, las estatuas y los relatos de Roma siguen inspirando edificios y símbolos, como el águila."
     ],
     "card": 2
+   },
+   {
+    "h": "Los vecinos etruscos",
+    "p": [
+     "Los etruscos formaban doce ciudades independientes y hablaban una lengua que no era indoeuropea. Construían tumbas parecidas a casas, pintadas con banquetes y juegos fúnebres."
+    ]
+   },
+   {
+    "h": "Símbolos del poder",
+    "p": [
+     "Las fasces, un haz de varas con un hacha, distinguían a los magistrados y luego a los emperadores. El águila representaba el poder del emperador. En las monedas iba su retrato por una cara y, por la otra, a menudo monumentos."
+    ]
+   },
+   {
+    "h": "Un héroe con arado",
+    "p": [
+     "Cincinato, nombrado dictador con todo el poder, resolvió la crisis y volvió a su arado antes de quince días. Roma lo recordaba como ejemplo de no aferrarse al cargo."
+    ]
    }
   ]
  }

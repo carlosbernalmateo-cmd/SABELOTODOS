@@ -1,7 +1,7 @@
 {
  "id": "mito-nordica",
  "title": "Mitología nórdica",
- "minutes": 6,
+ "minutes": 12,
  "cards": [
   {
    "type": "text",
@@ -178,6 +178,30 @@
      "En el Ragnarök, dioses y enemigos combaten, el mundo arde y renace. Dos humanos, Líf y Lífþrasir, vuelven a poblarlo. Es, en resumen, la gran batalla tras la que el mundo renace."
     ],
     "card": 3
+   },
+   {
+    "h": "El origen",
+    "p": [
+     "El mundo se hizo con la carne de Ymir, un gigante primordial. En los cielos, Sól es la diosa del sol y Máni el dios de la luna."
+    ]
+   },
+   {
+    "h": "La muerte de Baldr",
+    "p": [
+     "Baldr soñó con su propia muerte. Loki se las ingenió para que ocurriera y Baldr acabó en Hel, el mundo de los muertos. Frigg conocía el porvenir, pero no se lo contaba a nadie."
+    ]
+   },
+   {
+    "h": "Amores difíciles",
+    "p": [
+     "Freyja llora a su esposo Óðr, desaparecido, y lo busca por tierras lejanas. Freyr se enamoró de la giganta Gerðr y, por conseguirla, pagó un precio que le costará caro al final de los tiempos. El matrimonio de Njörðr y Skaði fracasó: ella no soportaba dejar sus montañas ni él la orilla del mar."
+    ]
+   },
+   {
+    "h": "Otros habitantes",
+    "p": [
+     "Heimdallr tiene dientes de oro y nació de nueve madres. Iðunn guarda las manzanas y su marido Bragi es el dios poeta. Los elfos son luminosos y bellos; los enanos, a menudo herreros. A los caídos los llevan las valquirias al Valhalla, la sala de Odín, y el mar se queda con los ahogados, que reclama la diosa Rán."
+    ]
    }
   ]
  }

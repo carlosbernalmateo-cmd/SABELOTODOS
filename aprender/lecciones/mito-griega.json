@@ -1,7 +1,7 @@
 {
  "id": "mito-griega",
  "title": "Mitología griega",
- "minutes": 6,
+ "minutes": 12,
  "cards": [
   {
    "type": "text",
@@ -16,7 +16,7 @@
   {
    "type": "text",
    "title": "Atenea y Dioniso",
-   "text": "La lechuza y el olivo estaban consagrados a Atenea. Dioniso, era el dios del vino y del teatro."
+   "text": "La lechuza y el olivo estaban consagrados a Atenea. Dioniso era el dios del vino y del teatro."
   },
   {
    "type": "truth",
@@ -129,7 +129,7 @@
  "article": {
   "kicker": "Historia · Mitología",
   "headline": "Los dioses que vivían en el Olimpo",
-  "standfirst": "Doce grandes dioses, con sus manías y sus animales, ayudaban a los griegos a explicar el mundo.",
+  "standfirst": "Doce grandes dioses, con sus personalidades y sus animales, ayudaban a los griegos a explicar el mundo.",
   "facts": [
    [
     "Dioses principales",
@@ -178,6 +178,24 @@
      "En Olimpia, Delfos, Nemea y el Istmo se celebraban periódicamente grandes fiestas con procesiones, competiciones y sacrificios. La Ilíada y la Odisea, atribuidas a Homero, influyeron mucho, aunque no eran textos sagrados."
     ],
     "card": 3
+   },
+   {
+    "h": "Cómo reconocerlos",
+    "p": [
+     "En el arte cada dios lleva sus señas. Hera, una corona alta llamada polos. Atenea, casco, lanza y la égida, una piel con flecos de serpientes. Apolo, la cítara; Artemisa, arco y carcaj; Hermes, sandalias aladas y el bastón de heraldo. Hefesto, el herrero, era cojo."
+    ]
+   },
+   {
+    "h": "Los santuarios",
+    "p": [
+     "Muchos tenían un árbol o una fuente sagrados. El templo de Poseidón en Sunion mira al mar por tres lados y el Partenón, en la Acrópolis de Atenas, celebra el poder de Atenea. De los santuarios se han desenterrado miles de ofrendas."
+    ]
+   },
+   {
+    "h": "Misterios",
+    "p": [
+     "En Eleusis se celebraba un culto secreto en el que solo participaban los iniciados. Además de los sacrificios, era muy común la libación: derramar una bebida como ofrenda."
+    ]
    }
   ]
  }
