@@ -1,0 +1,97 @@
+{
+ "id": "respiracion",
+ "title": "La respiración",
+ "minutes": 4,
+ "cards": [
+  {
+   "type": "text",
+   "title": "Dos pulmones",
+   "text": "Los pulmones son dos órganos esponjosos del pecho. Al inspirar, el oxígeno pasa del aire a la sangre."
+  },
+  {
+   "type": "text",
+   "title": "El cambio de gases",
+   "text": "El dióxido de carbono, un gas de desecho, pasa de la sangre a los pulmones y se expulsa. Se llama intercambio de gases."
+  },
+  {
+   "type": "text",
+   "title": "Los músculos",
+   "text": "El diafragma es el músculo principal. La respiración suele ser automática: la controla el sistema nervioso autónomo."
+  },
+  {
+   "type": "truth",
+   "title": "¿Verdadero o falso?",
+   "text": "El diafragma es el músculo principal para respirar.",
+   "answer": true,
+   "why": "Verdadero."
+  }
+ ],
+ "quiz": [
+  {
+   "q": "¿Qué gas pasa del aire a la sangre?",
+   "o": [
+    "Dióxido de carbono",
+    "Oxígeno",
+    "Helio",
+    "Metano"
+   ],
+   "a": 1,
+   "x": "El oxígeno."
+  },
+  {
+   "q": "¿Qué gas de desecho expulsamos?",
+   "o": [
+    "Dióxido de carbono",
+    "Oxígeno",
+    "Hidrógeno",
+    "Ozono"
+   ],
+   "a": 0,
+   "x": "CO₂."
+  },
+  {
+   "q": "¿Cuál es el músculo principal?",
+   "o": [
+    "El bíceps",
+    "El cuádriceps",
+    "El diafragma",
+    "El gemelo"
+   ],
+   "a": 2,
+   "x": "El diafragma."
+  },
+  {
+   "q": "¿Quién controla la respiración automática?",
+   "o": [
+    "El hígado",
+    "La piel",
+    "El estómago",
+    "El sistema nervioso autónomo"
+   ],
+   "a": 3,
+   "x": "El sistema autónomo."
+  },
+  {
+   "q": "¿Cómo se llama el paso de gases?",
+   "o": [
+    "Peristalsis",
+    "Intercambio gaseoso",
+    "Digestión",
+    "Coagulación"
+   ],
+   "a": 1,
+   "x": "Intercambio gaseoso."
+  }
+ ],
+ "sources": [
+  {
+   "t": "NHLBI: The lungs",
+   "u": "https://internet-prod.nhlbi.nih.gov/health/lungs"
+  },
+  {
+   "t": "NHLBI: How your body controls breathing",
+   "u": "https://www.nhlbi.nih.gov/health/lungs/body-controls-breathing"
+  }
+ ],
+ "checked": "2026-12-23"
+}

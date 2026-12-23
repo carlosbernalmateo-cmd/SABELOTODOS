@@ -1,0 +1,93 @@
+{
+ "id": "cerebro",
+ "title": "El cerebro",
+ "minutes": 4,
+ "cards": [
+  {
+   "type": "text",
+   "title": "Lo más complejo",
+   "text": "El encéfalo es la parte más compleja del cuerpo humano. Se puede dividir en tres partes: anterior, media y posterior."
+  },
+  {
+   "type": "text",
+   "title": "Quién hace qué",
+   "text": "La parte posterior controla funciones vitales como la respiración y el ritmo cardíaco. El cerebelo coordina el movimiento. El cerebro es la fuente de los pensamientos y actos conscientes."
+  },
+  {
+   "type": "text",
+   "title": "Neuronas",
+   "text": "La neurona es la unidad básica. Las células cerebrales se comunican con sustancias químicas: los neurotransmisores."
+  },
+  {
+   "type": "truth",
+   "title": "¿Verdadero o falso?",
+   "text": "El cerebelo participa en la coordinación del movimiento.",
+   "answer": true,
+   "why": "Verdadero."
+  }
+ ],
+ "quiz": [
+  {
+   "q": "¿Cuál es la célula básica del sistema nervioso?",
+   "o": [
+    "El glóbulo rojo",
+    "El linfocito",
+    "La neurona",
+    "La célula de la piel"
+   ],
+   "a": 2,
+   "x": "La neurona."
+  },
+  {
+   "q": "¿Qué coordina el movimiento?",
+   "o": [
+    "El cerebelo",
+    "El hipotálamo",
+    "El páncreas",
+    "El timo"
+   ],
+   "a": 0,
+   "x": "El cerebelo."
+  },
+  {
+   "q": "¿Con qué se comunican las células del cerebro?",
+   "o": [
+    "Con bilis",
+    "Con neurotransmisores",
+    "Con oxígeno solamente",
+    "Con anticuerpos"
+   ],
+   "a": 1,
+   "x": "Neurotransmisores."
+  },
+  {
+   "q": "¿De dónde salen los pensamientos conscientes?",
+   "o": [
+    "Del cerebelo",
+    "De la médula ósea",
+    "Del corazón",
+    "Del cerebro (corteza incluida)"
+   ],
+   "a": 3,
+   "x": "Del cerebro."
+  },
+  {
+   "q": "¿En cuántas partes básicas se divide el encéfalo?",
+   "o": [
+    "Dos",
+    "Tres",
+    "Cinco",
+    "Diez"
+   ],
+   "a": 1,
+   "x": "Anterior, media y posterior."
+  }
+ ],
+ "sources": [
+  {
+   "t": "NINDS: Brain basics",
+   "u": "https://www.ninds.nih.gov/health-information/public-education/brain-basics/brain-basics-know-your-brain"
+  }
+ ],
+ "checked": "2026-12-23"
+}

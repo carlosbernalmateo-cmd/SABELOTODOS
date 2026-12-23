@@ -1,0 +1,93 @@
+{
+ "id": "sol",
+ "title": "El Sol",
+ "minutes": 4,
+ "cards": [
+  {
+   "type": "text",
+   "title": "Nuestra estrella",
+   "text": "El Sol es la única estrella del sistema solar. Tiene unos 4500 millones de años y es de tipo amarillo."
+  },
+  {
+   "type": "text",
+   "title": "Distancia y tamaño",
+   "text": "Está a unos 150 millones de kilómetros y es unas 100 veces más ancho que la Tierra."
+  },
+  {
+   "type": "text",
+   "title": "Una bola de plasma",
+   "text": "No tiene una superficie sólida. Su núcleo está a unos 15 millones de grados Celsius."
+  },
+  {
+   "type": "truth",
+   "title": "¿Verdadero o falso?",
+   "text": "El Sol tiene una superficie sólida.",
+   "answer": false,
+   "why": "Falso: es una bola de plasma."
+  }
+ ],
+ "quiz": [
+  {
+   "q": "¿Cuántas estrellas hay en el sistema solar?",
+   "o": [
+    "Dos",
+    "Una",
+    "Nueve",
+    "Ninguna"
+   ],
+   "a": 1,
+   "x": "Solo el Sol."
+  },
+  {
+   "q": "¿A qué distancia está el Sol?",
+   "o": [
+    "Unos 150 millones de km",
+    "Unos 150 000 km",
+    "Unos 15 000 millones de km",
+    "Unos 384 400 km"
+   ],
+   "a": 0,
+   "x": "Unos 150 millones de kilómetros."
+  },
+  {
+   "q": "¿Cuántas veces es más ancho que la Tierra?",
+   "o": [
+    "Unas 2",
+    "Unas 10",
+    "Unas 100",
+    "Unas 10 000"
+   ],
+   "a": 2,
+   "x": "Unas 100 veces."
+  },
+  {
+   "q": "¿Qué temperatura tiene el núcleo?",
+   "o": [
+    "Unos 1500 °C",
+    "Unos 5000 °C",
+    "Unos 100 °C",
+    "Unos 15 millones °C"
+   ],
+   "a": 3,
+   "x": "Unos 15 millones de grados."
+  },
+  {
+   "q": "¿Qué edad tiene?",
+   "o": [
+    "Unos 4500 años",
+    "Unos 4500 millones de años",
+    "Unos 45 millones de años",
+    "Unos 450 000 años"
+   ],
+   "a": 1,
+   "x": "Unos 4500 millones."
+  }
+ ],
+ "sources": [
+  {
+   "t": "NASA: Sun facts",
+   "u": "https://science.nasa.gov/sun/facts/"
+  }
+ ],
+ "checked": "2026-12-23"
+}

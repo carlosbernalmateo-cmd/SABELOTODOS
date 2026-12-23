@@ -1,0 +1,93 @@
+{
+ "id": "mito-griega",
+ "title": "Mitología griega",
+ "minutes": 4,
+ "cards": [
+  {
+   "type": "text",
+   "title": "El Olimpo",
+   "text": "Los griegos creían que el monte Olimpo era la morada de los dioses. El panteón tenía doce divinidades principales."
+  },
+  {
+   "type": "text",
+   "title": "Los reyes",
+   "text": "Zeus, dios del cielo, era el primero y padre de los dioses. Hera, su hermana y esposa, era la reina."
+  },
+  {
+   "type": "text",
+   "title": "Atenea y Dioniso",
+   "text": "La lechuza y el olivo estaban consagrados a Atenea. Dioniso, era el dios del vino y del teatro."
+  },
+  {
+   "type": "truth",
+   "title": "¿Verdadero o falso?",
+   "text": "Los mitos griegos explicaban el origen de los dioses.",
+   "answer": true,
+   "why": "Verdadero."
+  }
+ ],
+ "quiz": [
+  {
+   "q": "¿Quién era el dios del cielo?",
+   "o": [
+    "Ares",
+    "Zeus",
+    "Hades",
+    "Apolo"
+   ],
+   "a": 1,
+   "x": "Zeus."
+  },
+  {
+   "q": "¿Qué animal era sagrado para Atenea?",
+   "o": [
+    "La lechuza",
+    "El caballo",
+    "El lobo",
+    "La serpiente"
+   ],
+   "a": 0,
+   "x": "La lechuza."
+  },
+  {
+   "q": "¿Dios del vino y el teatro?",
+   "o": [
+    "Hermes",
+    "Poseidón",
+    "Dioniso",
+    "Apolo"
+   ],
+   "a": 2,
+   "x": "Dioniso."
+  },
+  {
+   "q": "¿Cuántos dioses principales había?",
+   "o": [
+    "Siete",
+    "Veinte",
+    "Tres",
+    "Doce"
+   ],
+   "a": 3,
+   "x": "Doce."
+  },
+  {
+   "q": "¿Quién era la reina de los dioses?",
+   "o": [
+    "Atenea",
+    "Hera",
+    "Afrodita",
+    "Artemisa"
+   ],
+   "a": 1,
+   "x": "Hera."
+  }
+ ],
+ "sources": [
+  {
+   "t": "The Met: «Greek Gods and Religious Practices»",
+   "u": "https://www.metmuseum.org/essays/greek-gods-and-religious-practices"
+  }
+ ],
+ "checked": "2026-12-23"
+}

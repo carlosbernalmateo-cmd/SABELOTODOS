@@ -1,0 +1,97 @@
+{
+ "id": "luna",
+ "title": "La Luna",
+ "minutes": 4,
+ "cards": [
+  {
+   "type": "text",
+   "title": "Un gran choque",
+   "text": "La Luna probablemente se formó cuando un cuerpo del tamaño de Marte chocó con la Tierra, hace unos 4500 millones de años."
+  },
+  {
+   "type": "text",
+   "title": "Su órbita",
+   "text": "Da una vuelta a la Tierra cada 27,3 días, a unos 384 400 km. Se aleja muy despacio: unos 38 metros cada mil años."
+  },
+  {
+   "type": "text",
+   "title": "Gente en la Luna",
+   "text": "Doce astronautas estadounidenses caminaron sobre ella con el programa Apolo, entre 1969 y 1972."
+  },
+  {
+   "type": "truth",
+   "title": "¿Verdadero o falso?",
+   "text": "Desde la Tierra, la Luna y el Sol se ven casi del mismo tamaño.",
+   "answer": true,
+   "why": "Verdadero."
+  }
+ ],
+ "quiz": [
+  {
+   "q": "¿Cada cuánto da la vuelta a la Tierra?",
+   "o": [
+    "24 horas",
+    "365 días",
+    "27,3 días",
+    "7 días"
+   ],
+   "a": 2,
+   "x": "27,3 días."
+  },
+  {
+   "q": "¿Cuántas personas caminaron sobre ella con Apolo?",
+   "o": [
+    "12",
+    "2",
+    "3",
+    "50"
+   ],
+   "a": 0,
+   "x": "Doce."
+  },
+  {
+   "q": "¿Cómo se cree que se formó?",
+   "o": [
+    "Era un cometa apagado",
+    "Por un gran choque con la Tierra",
+    "Salió del Sol ayer",
+    "Es un trozo de Júpiter"
+   ],
+   "a": 1,
+   "x": "Es la explicación probable."
+  },
+  {
+   "q": "¿Qué le pasa a su distancia?",
+   "o": [
+    "Disminuye deprisa",
+    "No cambia nunca",
+    "Se duplica cada año",
+    "Aumenta muy despacio"
+   ],
+   "a": 3,
+   "x": "Se aleja poco a poco."
+  },
+  {
+   "q": "¿A qué distancia media está?",
+   "o": [
+    "Unos 150 millones de km",
+    "Unos 384 400 km",
+    "Unos 3844 km",
+    "Unos 38 millones de km"
+   ],
+   "a": 1,
+   "x": "Unos 384 400 km."
+  }
+ ],
+ "sources": [
+  {
+   "t": "NASA: Moons facts",
+   "u": "https://science.nasa.gov/solar-system/moons/facts/"
+  },
+  {
+   "t": "NASA: The Solar System (capítulo 1)",
+   "u": "https://science.nasa.gov/learn/basics-of-space-flight/chapter1-2/"
+  }
+ ],
+ "checked": "2026-12-23"
+}

@@ -1,0 +1,106 @@
+{
+ "id": "mito-meso",
+ "title": "Mitología mesoamericana",
+ "minutes": 4,
+ "image": {
+  "src": "aprender/img/chalchiuhtlicue.jpg",
+  "alt": "Busto de piedra rojiza de una diosa con tocado",
+  "credit": "Chalchiuhtlicue, escultura mexica, 1325–1521 · The Metropolitan Museum of Art (dominio público)"
+ },
+ "cards": [
+  {
+   "type": "text",
+   "title": "El Templo Mayor",
+   "text": "En Tenochtitlan, el primer templo se dedicó probablemente a Huitzilopochtli, dios de la guerra, en 1325. Tláloc era el antiguo dios de la lluvia."
+  },
+  {
+   "type": "text",
+   "title": "La diosa del agua",
+   "text": "Chalchiuhtlicue, la de la imagen, era la esposa de Tláloc. Simbolizaba la pureza del agua de manantiales, ríos y lagos."
+  },
+  {
+   "type": "text",
+   "title": "La serpiente emplumada",
+   "text": "En la ciudad maya de Chichén Itzá, una de las principales deidades era la serpiente emplumada: Quetzalcóatl en náhuatl, Kukulkán en maya yucateco."
+  },
+  {
+   "type": "truth",
+   "title": "¿Verdadero o falso?",
+   "text": "Tláloc era el dios de la lluvia.",
+   "answer": true,
+   "why": "Verdadero."
+  }
+ ],
+ "quiz": [
+  {
+   "q": "¿Dios azteca de la lluvia?",
+   "o": [
+    "Huitzilopochtli",
+    "Quetzalcóatl",
+    "Tláloc",
+    "Osiris"
+   ],
+   "a": 2,
+   "x": "Tláloc."
+  },
+  {
+   "q": "¿Cómo se llama Quetzalcóatl en maya yucateco?",
+   "o": [
+    "Kukulkán",
+    "Coatepec",
+    "Chicomecóatl",
+    "Chalchiuhtlicue"
+   ],
+   "a": 0,
+   "x": "Kukulkán."
+  },
+  {
+   "q": "¿Qué simbolizaba Chalchiuhtlicue?",
+   "o": [
+    "El fuego",
+    "El agua pura",
+    "La guerra",
+    "La escritura"
+   ],
+   "a": 1,
+   "x": "El agua de manantiales, ríos y lagos."
+  },
+  {
+   "q": "¿Dios de la guerra azteca?",
+   "o": [
+    "Tláloc",
+    "Thot",
+    "Týr",
+    "Huitzilopochtli"
+   ],
+   "a": 3,
+   "x": "Huitzilopochtli."
+  },
+  {
+   "q": "¿En qué año se fundó Tenochtitlan?",
+   "o": [
+    "1492",
+    "1325",
+    "800",
+    "1521"
+   ],
+   "a": 1,
+   "x": "En 1325."
+  }
+ ],
+ "sources": [
+  {
+   "t": "The Met: «Tenochtitlan: Templo Mayor»",
+   "u": "https://www.metmuseum.org/essays/tenochtitlan-templo-mayor"
+  },
+  {
+   "t": "The Met: Chalchiuhtlicue",
+   "u": "https://www.metmuseum.org/art/collection/search/307651"
+  },
+  {
+   "t": "The Met: adornos de Quetzalcóatl",
+   "u": "https://www.metmuseum.org/art/collection/search/722156"
+  }
+ ],
+ "checked": "2026-12-23"
+}
