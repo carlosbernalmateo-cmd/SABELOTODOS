@@ -1,0 +1,142 @@
+{
+ "id": "esp-luna",
+ "title": "La llegada a la Luna",
+ "minutes": 6,
+ "cards": [
+  {
+   "type": "order",
+   "title": "Ordena",
+   "text": "De más antiguo a más reciente.",
+   "items": [
+    "Sputnik 1",
+    "Gagarin en órbita",
+    "Apolo 11"
+   ]
+  }
+ ],
+ "quiz": [
+  {
+   "q": "¿Quién se quedó en órbita?",
+   "o": [
+    "Michael Collins",
+    "Buzz Aldrin",
+    "Neil Armstrong",
+    "Yuri Gagarin"
+   ],
+   "a": 0,
+   "x": "Collins.",
+   "n": 1
+  },
+  {
+   "q": "¿Cómo se llamaba el módulo lunar?",
+   "o": [
+    "Columbia",
+    "Discovery",
+    "Vostok",
+    "Eagle"
+   ],
+   "a": 3,
+   "x": "El Eagle.",
+   "n": 1
+  },
+  {
+   "q": "¿En qué mar lunar alunizaron?",
+   "o": [
+    "El de las Lluvias",
+    "El Muerto",
+    "El de la Tranquilidad",
+    "El de la Serenidad"
+   ],
+   "a": 2,
+   "x": "Tranquilidad.",
+   "n": 1
+  },
+  {
+   "q": "¿Qué cohete usaron?",
+   "o": [
+    "R-7",
+    "Saturno V",
+    "Ariane 5",
+    "V-2"
+   ],
+   "a": 1,
+   "x": "Saturno V.",
+   "n": 1
+  },
+  {
+   "q": "¿Cuántos kilos de muestras trajeron?",
+   "o": [
+    "Unos 21,5",
+    "Unos 2",
+    "Unos 200",
+    "Unos 1000"
+   ],
+   "a": 0,
+   "x": "21,5 kg.",
+   "n": 1
+  }
+ ],
+ "sources": [
+  {
+   "t": "Wikipedia: Apollo 11",
+   "u": "https://en.wikipedia.org/wiki/Apollo_11"
+  }
+ ],
+ "checked": "2026-12-23",
+ "article": {
+  "kicker": "Ciencia · Espacio",
+  "headline": "Julio de 1969",
+  "standfirst": "Tres astronautas, un módulo llamado Águila y unos 600 millones de personas mirando.",
+  "facts": [
+   [
+    "Lanzamiento",
+    "16 de julio de 1969"
+   ],
+   [
+    "Alunizaje",
+    "20 de julio (hora UTC)"
+   ],
+   [
+    "Tripulación",
+    "Armstrong, Aldrin y Collins"
+   ],
+   [
+    "Muestras",
+    "21,5 kg de rocas"
+   ]
+  ],
+  "sections": [
+   {
+    "h": "El reto",
+    "p": [
+     "En 1961, poco después del vuelo de Gagarin, el presidente Kennedy fijó el objetivo de ir a la Luna. En 1967 un incendio en el Apolo 1 costó la vida a su tripulación."
+    ]
+   },
+   {
+    "h": "El viaje",
+    "p": [
+     "Un cohete Saturno V despegó de Florida el 16 de julio de 1969. Collins se quedó en órbita en el Columbia mientras Armstrong y Aldrin bajaban en el Eagle."
+    ],
+    "card": 0
+   },
+   {
+    "h": "El Águila",
+    "p": [
+     "Alunizaron en el Mar de la Tranquilidad. Unas seis horas después Armstrong pisó la superficie; Aldrin le siguió 19 minutos más tarde. Caminaron unas dos horas y media."
+    ]
+   },
+   {
+    "h": "La vuelta",
+    "p": [
+     "Estuvieron más de 21 horas en la Luna y trajeron 21,5 kg de muestras, donde se identificaron tres minerales desconocidos. Amerizaron en el Pacífico el 24 de julio."
+    ]
+   },
+   {
+    "h": "Hoy",
+    "p": [
+     "La nave Columbia se expone en Washington. La parte inferior del Eagle sigue en la Luna."
+    ]
+   }
+  ]
+ }
+}
