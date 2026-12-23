@@ -1,3 +1,6 @@
+import { createElement } from 'react';
+import { renderToStaticMarkup } from 'react-dom/server.browser';
+import { Results } from '../src/Match.jsx';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { estimateScore, timesOff } from '../src/core.js';
@@ -275,4 +278,10 @@ test('torneo con amigos: puntos por puesto y avance', () => {
   t = tourAdvance(t, 'g4', { a: 3, b: 1 }); t = tourAdvance(t, 'g3', { a: 100, b: 900 });
   assert.equal(t.i, 2); assert.deepEqual(t.pts, { a: 3, b: 3 });
   assert.equal(TOUR_GAMES.length, 6);
+});
+
+test('el resultado de una partida con amigos se pinta sin errores', () => {
+  const players = [{ id: 'a', name: 'Ana', color: '#10b981' }, { id: 'b', name: 'Beto', color: '#f43f5e' }];
+  const html = renderToStaticMarkup(createElement(Results, { gid: 'g4', players, scores: { a: 300, b: 100 }, onAgain() {}, onExit() {} }));
+  assert.match(html, /Gana Ana/);
 });

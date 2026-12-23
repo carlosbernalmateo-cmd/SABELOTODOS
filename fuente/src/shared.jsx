@@ -71,7 +71,7 @@ export function DeepDive({ claude, prompt, dark }) {
   useEffect(() => () => ctrl.current?.abort(), []);
   if (!claude) return null;
   const go = async () => {
-    setBusy(true); setErr(''); setKeyHelp(false); setText(''); ctrl.current = new AbortController();
+    setBusy(true); setErr(''); setText(''); ctrl.current = new AbortController();
     try { await claude(prompt, { modelTier: 'quick', signal: ctrl.current.signal, onText: ({ text }) => setText(text) }); }
     catch (e) { if (e?.code !== 'cancelled') setErr(e?.code === 'not_granted' ? 'No has dado permiso para usar Claude.' : e?.code === 'rate_limited' ? 'Demasiadas peticiones: espera un poco.' : 'No se pudo obtener la explicación.'); }
     setBusy(false);
