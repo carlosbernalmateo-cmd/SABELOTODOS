@@ -1,7 +1,7 @@
 {
  "id": "grecia",
  "title": "La Grecia clásica",
- "minutes": 4,
+ "minutes": 6,
  "image": {
   "src": "aprender/img/grecia.jpg",
   "alt": "Ánfora negra con la figura roja de un músico",
@@ -96,6 +96,42 @@
    ],
    "a": 2,
    "x": "Alejandro, en once años."
+  },
+  {
+   "q": "¿Contra quién luchó Atenas en la guerra del Peloponeso?",
+   "o": [
+    "Roma",
+    "Egipto",
+    "Una liga encabezada por Esparta",
+    "Cartago"
+   ],
+   "a": 2,
+   "x": "Contra Esparta y sus aliados.",
+   "n": 1
+  },
+  {
+   "q": "¿Qué columnas no tienen base?",
+   "o": [
+    "Las jónicas",
+    "Las dóricas",
+    "Las dos",
+    "Ninguna"
+   ],
+   "a": 1,
+   "x": "Las dóricas.",
+   "n": 1
+  },
+  {
+   "q": "¿En qué año murió Alejandro?",
+   "o": [
+    "323 a. C.",
+    "479 a. C.",
+    "44 a. C.",
+    "404 a. C."
+   ],
+   "a": 0,
+   "x": "En 323 a. C.",
+   "n": 1
   }
  ],
  "sources": [
@@ -112,5 +148,66 @@
    "u": "https://www.metmuseum.org/art/collection/search/254896"
   }
  ],
- "checked": "2026-12-23"
+ "checked": "2026-12-23",
+ "article": {
+  "kicker": "Historia · Grandes civilizaciones",
+  "headline": "Atenas y la invención de la democracia",
+  "standfirst": "Tras derrotar a los persas, una ciudad mandó sobre Grecia, se gobernó en asamblea y levantó el Partenón.",
+  "facts": [
+   [
+    "Época clásica",
+    "Hacia 480–323 a. C."
+   ],
+   [
+    "Gran líder",
+    "Perikles (hacia 461–429 a. C.)"
+   ],
+   [
+    "Monumento",
+    "El Partenón, 447–432 a. C."
+   ],
+   [
+    "Guerra",
+    "Del Peloponeso, 431–404 a. C."
+   ]
+  ],
+  "sections": [
+   {
+    "h": "Después de los persas",
+    "p": [
+     "Derrotados los persas en 479 a. C., Atenas dominó Grecia en política, economía y cultura. Las ciudades aliadas de la Liga de Delos aportaban barcos o dinero; Atenas acabó tratándolas como súbditas y se llevó el tesoro a la Acrópolis."
+    ],
+    "card": 0
+   },
+   {
+    "h": "Gobernar en asamblea",
+    "p": [
+     "Atenas fue la primera democracia. Todos los ciudadanos varones adultos participaban en la asamblea, que gobernaba y además hacía de tribunal."
+    ],
+    "card": 3
+   },
+   {
+    "h": "El Partenón",
+    "p": [
+     "Perikles impulsó las obras de la Acrópolis. El Partenón, un templo dórico de mármol dedicado a Atenea, guardaba una estatua colosal de oro y marfil hecha por Fidias.",
+     "Los bloques encajaban sin mortero y unas grapas de metal los reforzaban contra los terremotos. Trabajaban canteros, escultores, pintores y muchos más."
+    ],
+    "card": 1
+   },
+   {
+    "h": "Dóricas y jónicas",
+    "p": [
+     "Las columnas dóricas tienen estrías y no tienen base. Las jónicas sí tienen base y un friso con relieve continuo. El estilo dórico era más común en la Grecia continental; el jónico, en Asia Menor y las islas."
+    ],
+    "card": 2
+   },
+   {
+    "h": "De Atenas a Alejandro",
+    "p": [
+     "La guerra contra Esparta y una larga peste hundieron a Atenas. Después creció Macedonia: Alejandro conquistó Persia y Egipto y llegó al Indo. Al morir en 323 a. C., sus sucesores se repartieron el imperio y empezó la época helenística."
+    ],
+    "card": 4
+   }
+  ]
+ }
 }

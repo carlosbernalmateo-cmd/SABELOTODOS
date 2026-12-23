@@ -1,7 +1,7 @@
 {
  "id": "mito-romana",
  "title": "Mitología romana",
- "minutes": 4,
+ "minutes": 6,
  "cards": [
   {
    "type": "text",
@@ -81,6 +81,42 @@
    ],
    "a": 1,
    "x": "En 391."
+  },
+  {
+   "q": "¿En qué monte fundó Rómulo la ciudad?",
+   "o": [
+    "Olimpo",
+    "Sinaí",
+    "Fuji",
+    "Palatino"
+   ],
+   "a": 3,
+   "x": "En el Palatino.",
+   "n": 1
+  },
+  {
+   "q": "¿Qué héroe huyó de Troya con su padre?",
+   "o": [
+    "Aquiles",
+    "Ulises",
+    "Eneas",
+    "Héctor"
+   ],
+   "a": 2,
+   "x": "Eneas.",
+   "n": 1
+  },
+  {
+   "q": "¿De qué pueblo vecino tomaron ritos los romanos?",
+   "o": [
+    "Vikingos",
+    "Etruscos",
+    "Aztecas",
+    "Fenicios"
+   ],
+   "a": 1,
+   "x": "De los etruscos.",
+   "n": 1
   }
  ],
  "sources": [
@@ -89,5 +125,65 @@
    "u": "https://www.metmuseum.org/-/media/files/learn/for-educators/publications-for-educators/roman.pdf"
   }
  ],
- "checked": "2026-12-23"
+ "checked": "2026-12-23",
+ "article": {
+  "kicker": "Historia · Mitología",
+  "headline": "La loba, los gemelos y los dioses de Roma",
+  "standfirst": "Roma contaba su propio nacimiento como una leyenda y repartía el poder del cielo entre tres grandes dioses.",
+  "facts": [
+   [
+    "Fundación",
+    "753 a. C., según la leyenda"
+   ],
+   [
+    "Fundador",
+    "Rómulo"
+   ],
+   [
+    "Tríada",
+    "Júpiter, Juno y Minerva"
+   ],
+   [
+    "Fin de los templos paganos",
+    "391 d. C."
+   ]
+  ],
+  "sections": [
+   {
+    "h": "Un comienzo de cuento",
+    "p": [
+     "Según la tradición, Rómulo fundó Roma hacia 753 a. C. en el monte Palatino. A él y a su gemelo Remo se les representa amamantados por una loba. Otra historia remontaba a los romanos hasta Eneas, que huyó de Troya con su padre a cuestas."
+    ],
+    "card": 0
+   },
+   {
+    "h": "La tríada del Capitolio",
+    "p": [
+     "El Capitolio de Roma era el templo de los tres dioses supremos del Estado: Júpiter, Juno y Minerva. De él toma su nombre el Capitolio de Washington."
+    ],
+    "card": 1
+   },
+   {
+    "h": "Religión prestada",
+    "p": [
+     "Los romanos adoptaron algunos ritos y símbolos de autoridad de sus vecinos etruscos, que usaban la adivinación para conocer la voluntad de los dioses.",
+     "Los pueblos del imperio podían seguir sus propias religiones con poca intervención del Estado."
+    ]
+   },
+   {
+    "h": "De emperador a dios",
+    "p": [
+     "Augusto fue jefe de los sacerdotes, impulsó los ritos antiguos y fue divinizado al morir. Tres siglos después, Constantino dijo haber visto una cruz antes de una batalla, en 312, y en 391 Teodosio I ordenó cerrar los templos paganos."
+    ],
+    "card": 3
+   },
+   {
+    "h": "Para recordar",
+    "p": [
+     "Los templos, las estatuas y los relatos de Roma siguen inspirando edificios y símbolos, como el águila."
+    ],
+    "card": 2
+   }
+  ]
+ }
 }

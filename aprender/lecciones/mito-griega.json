@@ -1,7 +1,7 @@
 {
  "id": "mito-griega",
  "title": "Mitología griega",
- "minutes": 4,
+ "minutes": 6,
  "cards": [
   {
    "type": "text",
@@ -81,6 +81,42 @@
    ],
    "a": 1,
    "x": "Hera."
+  },
+  {
+   "q": "¿Qué dios gobernaba el mar?",
+   "o": [
+    "Hades",
+    "Ares",
+    "Hermes",
+    "Poseidón"
+   ],
+   "a": 3,
+   "x": "Poseidón.",
+   "n": 1
+  },
+  {
+   "q": "¿Dónde estaba el oráculo de Apolo?",
+   "o": [
+    "En Olimpia",
+    "En Creta",
+    "En Delfos",
+    "En Troya"
+   ],
+   "a": 2,
+   "x": "En Delfos.",
+   "n": 1
+  },
+  {
+   "q": "¿Quién era la gemela de Apolo?",
+   "o": [
+    "Atenea",
+    "Artemisa",
+    "Afrodita",
+    "Hera"
+   ],
+   "a": 1,
+   "x": "Artemisa.",
+   "n": 1
   }
  ],
  "sources": [
@@ -89,5 +125,60 @@
    "u": "https://www.metmuseum.org/essays/greek-gods-and-religious-practices"
   }
  ],
- "checked": "2026-12-23"
+ "checked": "2026-12-23",
+ "article": {
+  "kicker": "Historia · Mitología",
+  "headline": "Los dioses que vivían en el Olimpo",
+  "standfirst": "Doce grandes dioses, con sus manías y sus animales, ayudaban a los griegos a explicar el mundo.",
+  "facts": [
+   [
+    "Dioses principales",
+    "Doce"
+   ],
+   [
+    "Rey",
+    "Zeus"
+   ],
+   [
+    "Hogar",
+    "El monte Olimpo"
+   ],
+   [
+    "Oráculo famoso",
+    "Delfos"
+   ]
+  ],
+  "sections": [
+   {
+    "h": "La familia que manda",
+    "p": [
+     "Zeus, dios del cielo, era el padre de los dioses; el roble y el buey le estaban consagrados. Sus hermanos Hades y Poseidón gobernaban el inframundo y el mar. Hera, hermana y esposa de Zeus, era la reina."
+    ],
+    "card": 0
+   },
+   {
+    "h": "Cada uno, lo suyo",
+    "p": [
+     "Atenea, con casco y lanza, protegía Atenas y el tejido; suyos eran la lechuza y el olivo. Apolo era el dios de la música y la profecía y su gemela Artemisa, la de la caza.",
+     "Hermes, el mensajero, llevaba sandalias aladas. Completaban el cuadro Afrodita (amor), Ares (guerra), Hefesto (metales) y Dioniso (vino y teatro)."
+    ],
+    "card": 1
+   },
+   {
+    "h": "Dar para recibir",
+    "p": [
+     "No había un libro sagrado ni una casta sacerdotal estricta. La relación con los dioses era un intercambio: se les ofrecían regalos y sacrificios de animales, y la carne se comía después.",
+     "Un santuario era un recinto con su templo, su altar al aire libre y sus ofrendas. En Delfos, considerado el centro del universo, se consultaba el oráculo."
+    ],
+    "card": 2
+   },
+   {
+    "h": "Fiestas para toda Grecia",
+    "p": [
+     "En Olimpia, Delfos, Nemea y el Istmo se celebraban cada cuatro años grandes fiestas con procesiones, competiciones y sacrificios. La Ilíada y la Odisea, atribuidas a Homero, influyeron mucho, aunque no eran textos sagrados."
+    ],
+    "card": 3
+   }
+  ]
+ }
 }

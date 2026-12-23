@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { ChevronLeft, Search, Star, Check, X } from 'lucide-react';
-import { FAMILIAS, LISTAS } from './temas.js';
+import { FAMILIAS, LISTAS, PORTADA, PUBLICADOS } from './temas.js';
 import { applyAnswers, finishLesson, dueKeys, bumpStreak, starsFor } from './aprender.js';
 import { addReport, hasReport } from './profile.js';
 import { ReportButton } from './Perfil.jsx';
@@ -16,26 +16,42 @@ const loadLesson = async id => cache[id] || (cache[id] = await fetch(`aprender/l
 const Stars = ({ n }) => <span className="inline-flex" aria-label={`${n} de 3 estrellas`}>{[1, 2, 3].map(i => <Star key={i} className="w-4 h-4" fill={i <= n ? '#111' : 'none'} />)}</span>;
 const Back = ({ onClick, children }) => <button type="button" onClick={onClick} className="min-h-11 inline-flex items-center gap-1 font-bold"><ChevronLeft className="w-5 h-5" />{children}</button>;
 
-/* ---------- catálogo ---------- */
-function Catalog({ st, q, setQ, openTopic, review, due }) {
+/* ---------- portada ---------- */
+const PAPER = `rounded-2xl bg-[#FFFDF5] ${INK}`;
+const SERIF = { fontFamily: 'Georgia, "Times New Roman", serif' };
+const lessonsOf = n => FAMILIAS.flatMap(f => f.temas).find(t => t.n === n).l.map(l => [l, LISTAS[n + '/' + l]]).filter(x => x[1]);
+const Kicker = ({ children }) => <p className="text-[11px] font-extrabold uppercase tracking-widest">{children}</p>;
+function Catalog({ st, q, setQ, openTopic, openLesson, review, due }) {
   const f = fold(q.trim());
   const fams = FAMILIAS.map(x => ({ ...x, temas: x.temas.filter(t => !f || fold(t.n + ' ' + t.l.join(' ')).includes(f)) })).filter(x => x.temas.length);
   const done = st.learn?.done || {};
-  return <div className="space-y-6">
-    <div className="flex items-end justify-between gap-3"><div><h1 className="font-display text-3xl font-extrabold">Aprender</h1>
-      <p className="text-sm">Lecciones cortas, con fuentes y un mini test.</p></div><Mascot aims={[-150, -130]} className="w-20 shrink-0" /></div>
-    <label className="relative block"><span className="sr-only">Buscar tema</span><Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-[18px] h-[18px] pointer-events-none" />
-      <input type="search" value={q} onChange={e => setQ(e.target.value)} placeholder="Buscar tema..." className="w-full h-11 pl-10 pr-3 rounded-xl bg-white text-[#111] border-2 border-[#111] text-base" /></label>
-    {due > 0 && <button type="button" onClick={review} className={`${BTN} bg-[#FF9ECB]`}>Repaso: {due} {due === 1 ? 'pregunta te espera' : 'preguntas te esperan'}</button>}
-    {!f && <section aria-label="Ya disponibles" className="space-y-2"><h2 className="text-xs font-bold uppercase">Ya disponibles</h2><div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-3">{['Grandes civilizaciones', 'Sudamérica', 'Mirar un cuadro', 'Filosofía: grandes preguntas', 'Sistema solar', 'Cuerpo humano', 'Mitología'].map(n => { const ids = Object.entries(LISTAS).filter(([k]) => k.startsWith(n + '/')).map(([, id]) => id);
-      return <button type="button" key={n} onClick={() => openTopic(n)} className={`${CARD} p-4 text-left`}><span className="block font-display text-lg font-extrabold">{n}</span><span className="text-sm">{ids.filter(id => done[id]).length} de {ids.length} hechas</span></button>; })}</div></section>}
-    {fams.map(fam => <section key={fam.n}><h2 className="font-display text-xl font-extrabold mb-3">{fam.n}</h2>
-      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3">{fam.temas.map(t => {
-        const ready = t.l.filter(n => LISTAS[t.n + '/' + n]).length;
-        return <button type="button" key={t.n} onClick={() => openTopic(t.n)} style={{ background: fam.c }} className={`rounded-2xl p-3 text-left min-h-24 flex flex-col justify-between gap-2 ${INK}`}>
-          <span className="font-extrabold leading-tight">{t.n}</span><span className="text-xs font-semibold">{ready ? `${ready} de ${t.l.length} listas` : 'Pronto'}</span></button>;
-      })}</div></section>)}
-    {!fams.length && <p>No hay ningún tema con «{q}».</p>}
+  const hoy = new Date().toLocaleDateString('es-ES', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+  return <div className={`${PAPER} p-4 sm:p-7 space-y-6`}>
+    <header className="text-center border-b-4 border-double border-[#111] pb-3">
+      <h1 className="text-4xl sm:text-6xl font-black tracking-tight" style={SERIF}>Aprender</h1>
+      <p className="text-xs font-semibold uppercase mt-1">{hoy} · Lecciones con fuentes y mini test</p></header>
+    <div className="flex flex-col sm:flex-row gap-3">
+      <label className="relative block flex-1"><span className="sr-only">Buscar tema</span><Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-[18px] h-[18px] pointer-events-none" />
+        <input type="search" value={q} onChange={e => setQ(e.target.value)} placeholder="Buscar tema..." className="w-full h-11 pl-10 pr-3 rounded-xl bg-white text-[#111] border-2 border-[#111] text-base" /></label>
+      {due > 0 && <button type="button" onClick={review} className={`${BTN} sm:!w-auto bg-[#FF9ECB]`}>Repaso: {due} {due === 1 ? 'pregunta te espera' : 'preguntas te esperan'}</button>}</div>
+    {!f && <>
+      <button type="button" onClick={() => openLesson(PORTADA.id, PORTADA.tema)} className="grid md:grid-cols-[3fr_2fr] gap-4 md:gap-6 text-left w-full border-b-2 border-[#111] pb-5">
+        <span className="block"><Kicker>{PORTADA.kicker}</Kicker>
+          <span className="block text-3xl sm:text-4xl font-black leading-tight my-1" style={SERIF}>{PORTADA.headline}</span>
+          <span className="block text-base sm:text-lg" style={SERIF}>{PORTADA.standfirst}</span>
+          <span className="inline-block mt-3 font-extrabold underline">Leer el reportaje →</span></span>
+        <img src={PORTADA.img} alt="" className="w-full max-w-sm mx-auto rounded-lg border-2 border-[#111] self-start" /></button>
+      <section aria-label="Ya disponibles" className="sm:columns-2 lg:columns-3 gap-6">{PUBLICADOS.map(([n, thumb]) => { const ls = lessonsOf(n);
+        return <div key={n} className="break-inside-avoid mb-6">
+          <button type="button" onClick={() => openTopic(n)} className="w-full text-left border-y-2 border-[#111] py-1 font-black uppercase text-sm min-h-9">{n}</button>
+          {thumb && <img src={`aprender/img/${thumb}.jpg`} alt="" loading="lazy" className="w-full h-28 object-cover rounded-lg border-2 border-[#111] mt-2" />}
+          <ul>{ls.map(([l, id]) => <li key={id} className="border-b border-[#111]/25"><button type="button" onClick={() => openLesson(id, n)} className="w-full min-h-11 py-1.5 flex items-center justify-between gap-2 text-left font-semibold" style={SERIF}>
+            <span>{l}</span>{done[id] ? <Stars n={done[id].stars} /> : <span aria-hidden="true">→</span>}</button></li>)}</ul></div>; })}</section></>}
+    <details key={f ? 'b' : 'p'} open={!!f} className="border-t-4 border-double border-[#111] pt-3 space-y-3">
+      <summary className="text-2xl font-black cursor-pointer min-h-11" style={SERIF}>{f ? 'Resultados' : 'Próximamente: más temas'}</summary>
+      {fams.map(fam => <div key={fam.n}><Kicker>{fam.n}</Kicker><div className="flex flex-wrap gap-2 mt-1.5">{fam.temas.filter(t => f || !lessonsOf(t.n).length).map(t =>
+        <button type="button" key={t.n} onClick={() => openTopic(t.n)} style={{ background: fam.c }} className="min-h-9 px-3 rounded-full border-2 border-[#111] text-sm font-semibold">{t.n}</button>)}</div></div>)}
+      {!fams.length && <p>No hay ningún tema con «{q}».</p>}</details>
   </div>;
 }
 function Topic({ st, name, back, start }) {
@@ -96,14 +112,37 @@ function Quiz({ items, st, set, done }) {          // items: [{key, q, o, a, x, 
 }
 const Sources = ({ lesson }) => <div className="text-xs space-y-1 pt-3"><p className="font-bold">Fuentes (consultadas el {lesson.checked.split('-').reverse().join('-')})</p>
   {lesson.sources.map(s => <a key={s.u} href={s.u} target="_blank" rel="noreferrer" className="block underline min-h-6">{s.t}</a>)}</div>;
+/* ---------- lección en formato periódico ---------- */
+function Article({ l, back, test }) {
+  const a = l.article, noop = () => {};
+  const lead = l.cards.findIndex(c => c.type === 'look');     // si hay «búscalo», la foto de arriba es la del juego (no se repite)
+  return <article className={`${PAPER} p-4 sm:p-8 space-y-5`}>
+    <Back onClick={back}>Salir</Back>
+    <header className="border-b-4 border-double border-[#111] pb-4"><Kicker>{a.kicker} · {l.minutes} min</Kicker>
+      <h1 className="text-3xl sm:text-5xl font-black leading-tight my-2" style={SERIF}>{a.headline}</h1>
+      <p className="text-lg sm:text-xl italic max-w-3xl" style={SERIF}>{a.standfirst}</p></header>
+    <div className={l.image ? 'grid md:grid-cols-2 gap-4 md:gap-6 items-start' : ''}>
+      {lead >= 0 ? <LessonCard c={l.cards[lead]} lesson={l} ready={noop} /> : l.image && <Picture image={l.image} />}
+      <aside className="rounded-xl bg-[#FFD23F] border-2 border-[#111] p-3"><h2 className="font-black uppercase text-sm border-b-2 border-[#111] pb-1">En datos</h2>
+        <dl className={`text-sm ${l.image ? '' : 'sm:grid sm:grid-cols-2 lg:grid-cols-3 sm:gap-x-4'}`}>{a.facts.map(([k, v]) => <div key={k} className="py-1.5 border-b border-[#111]/30 last:border-0"><dt className="font-extrabold">{k}</dt><dd>{v}</dd></div>)}</dl></aside></div>
+    <div className="md:columns-2 gap-8 [column-rule:1px_solid_#1115]">{a.sections.map(sec => <section key={sec.h} className="mb-5">
+      <h2 className="text-xl font-black mb-1.5 break-after-avoid" style={SERIF}>{sec.h}</h2>
+      {sec.p.map(t => <p key={t} className="mb-2.5 leading-relaxed" style={SERIF}>{t}</p>)}
+      {sec.flags && <div className="flex flex-wrap gap-2 mb-2.5">{sec.flags.map(f => <Flag key={f} iso={f} className="h-12" />)}</div>}
+      {sec.card != null && sec.card !== lead && <div className="break-inside-avoid max-w-md"><LessonCard c={l.cards[sec.card]} lesson={l} ready={noop} /></div>}</section>)}</div>
+    <button type="button" onClick={test} className={`${BTN} !bg-[#111] !text-white max-w-md mx-auto block`}>Ponte a prueba ({l.quiz.length} preguntas)</button>
+    <Sources lesson={l} />
+  </article>;
+}
 function Lesson({ id, st, set, back }) {
   const [l, setL] = useState(null); const [err, setErr] = useState(false); const [i, setI] = useState(0); const [ok, setOk] = useState(false); const [result, setResult] = useState(null);
   useEffect(() => { loadLesson(id).then(setL, () => setErr(true)); }, [id]);
   if (err) return <div className="space-y-3 max-w-md mx-auto"><Back onClick={back}>Volver</Back><p>No se pudo abrir la lección. Comprueba la conexión (la copia descargada de la web no incluye las lecciones).</p></div>;
   if (!l) return <p className="text-center py-10">Cargando…</p>;
-  const n = l.cards.length, testing = i >= n;
+  const art = l.article, n = art ? 1 : l.cards.length, testing = i >= n;
   const finish = res => { const hits = res.filter(r => r.ok).length; setResult(hits);
     set(s => ({ ...s, learn: finishLesson(applyAnswers(s.learn, res), l.id, hits, res.length), streak: bumpStreak(s.streak) })); };
+  if (art && !testing && result === null) return <Article l={l} back={back} test={() => { setI(1); window.scrollTo({ top: 0 }); }} />;
   return <div className="space-y-4 max-w-md mx-auto"><Back onClick={back}>Salir</Back>
     <p className="text-sm font-bold">{l.title} · {result !== null ? 'Resultado' : testing ? 'Mini test' : `${i + 1} de ${n}`}</p>
     {result !== null ? <div className={`${CARD} p-5 text-center space-y-3`}><p className="font-display text-3xl font-extrabold">{result} de {l.quiz.length}</p><Stars n={starsFor(result, l.quiz.length)} />
@@ -131,5 +170,5 @@ export default function Aprender({ st, set }) {
   if (page.k === 'topic') return <Topic st={st} name={page.name} back={() => go({ k: 'home' })} start={id => go({ k: 'lesson', id, name: page.name })} />;
   if (page.k === 'lesson') return <Lesson id={page.id} st={st} set={set} back={() => go({ k: 'topic', name: page.name })} />;
   if (page.k === 'review') return <Review st={st} set={set} back={() => go({ k: 'home' })} />;
-  return <Catalog st={st} q={q} setQ={setQ} due={dueKeys(st.learn).length} openTopic={name => go({ k: 'topic', name })} review={() => go({ k: 'review' })} />;
+  return <Catalog st={st} q={q} setQ={setQ} due={dueKeys(st.learn).length} openLesson={(id, name) => go({ k: 'lesson', id, name })} openTopic={name => go({ k: 'topic', name })} review={() => go({ k: 'review' })} />;
 }

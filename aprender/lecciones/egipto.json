@@ -1,7 +1,7 @@
 {
  "id": "egipto",
  "title": "Egipto: el Reino Antiguo",
- "minutes": 4,
+ "minutes": 6,
  "image": {
   "src": "aprender/img/egipto.jpg",
   "alt": "Panel de azulejos turquesa en filas",
@@ -96,6 +96,42 @@
    ],
    "a": 1,
    "x": "Como un dios vivo que tenía todo el poder."
+  },
+  {
+   "q": "¿Dónde está la pirámide de Djoser?",
+   "o": [
+    "En Guiza",
+    "En Luxor",
+    "En Saqqara",
+    "En Alejandría"
+   ],
+   "a": 2,
+   "x": "En Saqqara.",
+   "n": 1
+  },
+  {
+   "q": "¿Cómo se llaman las tumbas rectangulares de los funcionarios?",
+   "o": [
+    "Zigurats",
+    "Mastabas",
+    "Domus",
+    "Tholos"
+   ],
+   "a": 1,
+   "x": "Mastabas.",
+   "n": 1
+  },
+  {
+   "q": "¿Qué rey consiguió la pirámide de caras lisas?",
+   "o": [
+    "Snefru",
+    "Djoser",
+    "Unis",
+    "Pepi II"
+   ],
+   "a": 0,
+   "x": "Snefru.",
+   "n": 1
   }
  ],
  "sources": [
@@ -108,5 +144,68 @@
    "u": "https://www.metmuseum.org/art/collection/search/543904"
   }
  ],
- "checked": "2026-12-23"
+ "checked": "2026-12-23",
+ "article": {
+  "kicker": "Historia · Grandes civilizaciones",
+  "headline": "El Egipto que levantó las pirámides",
+  "standfirst": "En el Reino Antiguo los reyes pasaron de tumbas de adobe a montañas de piedra pensadas para durar toda la eternidad.",
+  "facts": [
+   [
+    "Periodo",
+    "Reino Antiguo, hacia 2649–2150 a. C."
+   ],
+   [
+    "Primera pirámide",
+    "La escalonada de Djoser, en Saqqara"
+   ],
+   [
+    "La mayor",
+    "La Gran Pirámide de Khufu, en Guiza"
+   ],
+   [
+    "El rey",
+    "Llamado hijo del dios sol"
+   ]
+  ],
+  "sections": [
+   {
+    "h": "Djoser inventa la pirámide",
+    "p": [
+     "La Dinastía III empezó con Netjerikhet, más tarde llamado Djoser. Su recinto funerario de Saqqara tiene la construcción de piedra más antigua de Egipto y su primera pirámide, escalonada.",
+     "Sus azulejos de loza imitaban las esteras de caña del palacio: quería una residencia eterna."
+    ],
+    "card": 0
+   },
+   {
+    "h": "Escalones que se vuelven lisos",
+    "p": [
+     "Snefru construyó tres grandes pirámides en Meidum y Dahshur y consiguió las caras lisas. Su hijo Khufu levantó la Gran Pirámide de Guiza. Khafre y Menkaure hicieron las otras dos.",
+     "La pirámide era un símbolo solar. Cada complejo tenía un templo junto a ella, otro en el valle y una calzada que los unía."
+    ],
+    "card": 4
+   },
+   {
+    "h": "Quién mandaba",
+    "p": [
+     "La administración estaba muy centralizada: muchos altos cargos eran parientes del rey, a menudo sus hijos. Los funcionarios se enterraban en mastabas, tumbas rectangulares, cerca de la pirámide.",
+     "Con el tiempo llegaron familias ajenas a la casa real y en las tumbas se pintaron escenas diarias: caza, labranza, carnicería."
+    ],
+    "card": 1
+   },
+   {
+    "h": "Textos en la piedra",
+    "p": [
+     "El rey Unis hizo grabar en el interior de su pirámide los llamados Textos de las Pirámides. Por entonces crecía el culto a Osiris."
+    ],
+    "card": 3
+   },
+   {
+    "h": "El final",
+    "p": [
+     "El poder se fue repartiendo entre las provincias. A eso se sumaron la presión de pueblos de Nubia, al sur, y un clima cada vez más seco. Casi todo lo que sabemos de esta época viene de las tumbas."
+    ],
+    "card": 2
+   }
+  ]
+ }
 }

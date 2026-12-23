@@ -1,7 +1,7 @@
 {
  "id": "mesopotamia",
  "title": "Mesopotamia",
- "minutes": 4,
+ "minutes": 6,
  "image": {
   "src": "aprender/img/mesopotamia.jpg",
   "alt": "Tablilla de arcilla con signos grabados",
@@ -96,6 +96,42 @@
    ],
    "a": 1,
    "x": "Una gran muralla, que la tradición atribuye a Gilgamesh."
+  },
+  {
+   "q": "¿Cuántas hectáreas tenía Uruk, aproximadamente?",
+   "o": [
+    "25",
+    "2500",
+    "10",
+    "250"
+   ],
+   "a": 3,
+   "x": "Unas 250 hectáreas.",
+   "n": 1
+  },
+  {
+   "q": "¿Qué registra la tablilla del Met?",
+   "o": [
+    "Una batalla",
+    "Un poema",
+    "Un reparto de cebada",
+    "Un mapa"
+   ],
+   "a": 2,
+   "x": "Anota cebada distribuida.",
+   "n": 1
+  },
+  {
+   "q": "¿A qué rey atribuye la tradición la muralla?",
+   "o": [
+    "Djoser",
+    "Gilgamesh",
+    "Perikles",
+    "Augusto"
+   ],
+   "a": 1,
+   "x": "A Gilgamesh.",
+   "n": 1
   }
  ],
  "sources": [
@@ -112,5 +148,69 @@
    "u": "https://www.metmuseum.org/art/collection/search/329081"
   }
  ],
- "checked": "2026-12-23"
+ "checked": "2026-12-23",
+ "article": {
+  "kicker": "Historia · Grandes civilizaciones",
+  "headline": "Uruk, la ciudad donde se empezó a escribir",
+  "standfirst": "Hacia 3200 a. C. había en el sur de Mesopotamia una auténtica ciudad. Para llevar sus cuentas, alguien empezó a marcar tablillas de barro.",
+  "facts": [
+   [
+    "Lugar",
+    "Sur de Mesopotamia, en el actual Irak"
+   ],
+   [
+    "Ciudad",
+    "Uruk, unas 250 hectáreas"
+   ],
+   [
+    "Soporte",
+    "Tablillas de arcilla"
+   ],
+   [
+    "Escritura",
+    "Cuneiforme"
+   ]
+  ],
+  "sections": [
+   {
+    "h": "La primera gran ciudad",
+    "p": [
+     "Hacia 3200 a. C., Uruk era el mayor asentamiento del sur de Mesopotamia y quizá del mundo. Tenía unas 250 hectáreas y otros poblados a su alrededor.",
+     "Antes, aquella tierra fértil y con ríos ya era hogar de cazadores, pescadores y agricultores."
+    ],
+    "card": 0
+   },
+   {
+    "h": "Templos y mosaicos",
+    "p": [
+     "Grandes edificios de adobe se decoraban con mosaicos de conos de arcilla pintados. También aparecieron la escultura exenta, el relieve y la fundición de metal a la cera perdida.",
+     "Una enorme muralla rodeaba la ciudad. La tradición atribuye su construcción al rey Gilgamesh, que quizá existió de verdad hacia 2700 a. C."
+    ],
+    "card": 1
+   },
+   {
+    "h": "Contar antes que contar historias",
+    "p": [
+     "Los grandes templos tenían que controlar sus ingresos. Por eso los primeros signos eran dibujos sencillos que anotaban mercancías y raciones: cereal, pescado, animales.",
+     "La arcilla era abundante, barata y duradera. Primero se marcaba con una caña; luego, con un punzón que dejaba cuñas. De ahí «cuneiforme», del latín «cuña»."
+    ],
+    "card": 3
+   },
+   {
+    "h": "De las cuentas a la literatura",
+    "p": [
+     "Se conocen unas 6000 tablillas protocuneiformes. A mediados del tercer milenio a. C. el cuneiforme ya servía para asuntos económicos, religiosos, políticos y literarios.",
+     "Uno de los textos más antiguos de Uruk es una lista de 120 cargos, desde los jefes de la ciudad hasta los del arado."
+    ],
+    "card": 2
+   },
+   {
+    "h": "Una tablilla de cebada",
+    "p": [
+     "El museo Met conserva una tablilla de hacia 3100–2900 a. C., probablemente de Uruk, que registra un reparto de cebada. Su sello muestra a un personaje, identificado como el «rey-sacerdote», con dos perros entre cañas."
+    ],
+    "card": 4
+   }
+  ]
+ }
 }
