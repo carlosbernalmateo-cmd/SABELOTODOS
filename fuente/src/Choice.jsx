@@ -88,7 +88,7 @@ export function RoundG2({ tlim, r, timed, sound, onResult, onNext, nextLabel, cl
   return <div className={`relative ${c.shake ? 'animate-shake' : ''}`}>
     <Burst k={c.burst} />
     <div className="relative rounded-[6px] bg-[#fbf8f1] dark:bg-[#141a2b] text-[#1d1b16] dark:text-[#e8e4da] shadow-[0_2px_0_rgba(0,0,0,0.04),0_20px_40px_-20px_rgba(30,27,75,0.35)] border border-[#e9e2d0] dark:border-[#26304a] p-5 sm:p-8 paper">
-      <div className="flex items-center justify-between border-b-2 border-double border-current/30 pb-2 mb-4 text-[11px] uppercase tracking-[0.25em] font-semibold opacity-70">
+      <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 border-b-2 border-double border-current/30 pb-2 mb-4 text-[11px] uppercase tracking-[0.25em] font-semibold opacity-70">
         <span className="flex items-center gap-1.5"><Newspaper className="w-3.5 h-3.5" />Gaceta del Mundo</span><span>Expediente nº {num}</span></div>
       {r.ai && <div className="mb-3"><AiTag /></div>}
       <p className="font-serif text-[22px] sm:text-[28px] leading-[1.25] tracking-[-0.01em] mb-2">{r.q}</p>

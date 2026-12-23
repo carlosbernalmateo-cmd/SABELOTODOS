@@ -188,7 +188,7 @@ export function clueText(G, c) {
     case 'in': return `Estaba en ${ART[rn(c.r)]} ${rn(c.r).toLowerCase()}`;
     case 'notin': return `No estaba en ${ART[rn(c.r)]} ${rn(c.r).toLowerCase()}`;
     case 'on': return `Estaba en ${OBJECTS[c.o].n}`;
-    case 'beside': return `Estaba junto a ${OBJECTS[c.o].n}`;
+    case 'beside': { const n = OBJECTS[c.o].n; return `Estaba junto ${n.startsWith('el ') ? 'al ' + n.slice(3) : 'a ' + n}`; }
     case 'row': return `Estaba en la ${ord(c.v === 0 ? 0 : 1)} fila`;
     case 'col': return `Estaba en la ${ord(c.v === 0 ? 0 : 1)} columna`;
     case 'edge': return 'Estaba pegad' + (P.f ? 'a' : 'o') + ' a una pared exterior';
