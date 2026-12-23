@@ -285,3 +285,14 @@ test('el resultado de una partida con amigos se pinta sin errores', () => {
   const html = renderToStaticMarkup(createElement(Results, { gid: 'g4', players, scores: { a: 300, b: 100 }, onAgain() {}, onExit() {} }));
   assert.match(html, /Gana Ana/);
 });
+
+import { pickFresh, freshOrder } from '../src/antirep.js';
+test('anti-repetición: un mazo no repite hasta agotar el banco y evita la misma respuesta seguida', () => {
+  const pool = Array.from({ length: 60 }, (_, i) => ({ id: 'p' + i, q: 'Pregunta número ' + i, o: ['r' + (i % 30), 'b', 'c', 'd'], a: 0 }));
+  let seen = []; const all = [];
+  for (let j = 0; j < 6; j++) { const d = pickFresh('g4', pool, seen, 10); if (!j) assert.equal(new Set(d.map(r => r.o[0])).size, 10); seen = markSeen(seen, d.map(r => r.id)); all.push(...d.map(r => r.id)); }
+  assert.equal(new Set(all).size, 60);
+});
+test('anti-repetición: las listas sencillas sacan primero lo no visto', () => {
+  assert.deepEqual(freshOrder(['a', 'b', 'c'], ['b', 'a']), ['c', 'b', 'a']);
+});

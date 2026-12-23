@@ -5,7 +5,9 @@ import { freshCandidates, shuffle } from './core.js';
 
 const FOLD = t => String(t || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
 const STOPW = new Set('cual quien donde como cuando cuantos cuantas cuanto cuanta que para entre este esta estos estas sobre desde hasta tiene tenia nombre llama llamado conocido conocida pais ciudad mayor primer primera primero ultimo ultima tras durante mundo siglo veces'.split(' '));
-const words = t => new Set(FOLD(t).match(/[a-z0-9]+/g)?.filter(w => w.length > 4 && !STOPW.has(w)) || []);
+// se guardan por texto: cada sorteo compara cientos de enunciados
+const WORDS = new Map();
+const words = t => { let w = WORDS.get(t); if (!w) WORDS.set(t, w = new Set(FOLD(t).match(/[a-z0-9]+/g)?.filter(x => x.length > 4 && !STOPW.has(x)) || [])); return w; };
 export const answerOf = (gid, r) => gid === 'g1' ? FOLD(r.iso || r.country) : gid === 'g2' ? FOLD(r.o?.[r.a]?.[1] || r.o?.[r.a]?.[0]) : gid === 'g4' ? FOLD(r.o?.[r.a]).replace(/^(el|la|los|las|en) /, '').trim() : '';
 const alike = (a, b) => { const wa = words(a.q), wb = words(b.q); let k = 0; for (const w of wa) if (wb.has(w)) k++; return k >= 2 || (k >= 1 && Math.min(wa.size, wb.size) <= 2); };
 // ¿son dos rondas demasiado parecidas para salir en la misma partida?
@@ -21,14 +23,15 @@ export function recentRows(all, seenList) {
   const byId = new Map(all.map(r => [r.id, r]));
   return tail.map(id => byId.get(id)).filter(Boolean);
 }
-// quita los candidatos que chocan con lo ya elegido o con lo visto hace poco; si no quedara ninguno, no filtra
+// filtros suaves, del más al menos importante: cada uno se aplica solo si deja algún candidato
 export function spaced(gid, cand, picked, recent) {
-  const last = recent.slice(-RECENT_ANSWER);
-  const ans = new Set(last.map(r => answerOf(gid, r)).filter(Boolean));
-  const own = cand.filter(c => !picked.some(o => tooClose(gid, c, o)));
-  const base = own.length ? own : cand;
-  const ok = base.filter(c => !ans.has(answerOf(gid, c)) && !(gid !== 'g1' && recent.some(o => alike(c, o))));
-  return ok.length ? ok : base;
+  const mine = new Set(picked.map(r => answerOf(gid, r)).filter(Boolean));
+  const late = new Set(recent.slice(-RECENT_ANSWER).map(r => answerOf(gid, r)).filter(Boolean));
+  const tests = [c => !mine.has(answerOf(gid, c)), c => !picked.some(o => tooClose(gid, c, o)), c => !late.has(answerOf(gid, c))];
+  if (gid !== 'g1') tests.push(c => !recent.some(o => alike(c, o)));
+  let out = cand;
+  for (const t of tests) { const ok = out.filter(t); if (ok.length) out = ok; }
+  return out;
 }
 
 // Mazo de n preguntas (online y torneo).
