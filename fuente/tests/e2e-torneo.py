@@ -33,7 +33,7 @@ def wait(f, secs=25):
 def answer(pg):
     inp = pg.get_by_label('Tu estimación')
     if inp.count():
-        if inp.is_enabled(): inp.fill('100'); pg.get_by_role('button', name='Enviar').click()
+        if inp.is_enabled(): inp.fill('100'); pg.get_by_role('button', name='Bloquear respuesta').click()
     else:
         o = pg.locator('button.quiz-opt:not([disabled])')
         if o.count(): o.first.click()
