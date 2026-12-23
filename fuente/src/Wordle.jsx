@@ -115,7 +115,7 @@ export default function WordleGame({ st, set, onExit, claude }) {
 
   /* ---------- Resultado final (con amigos) ---------- */
   if (phase === 'done') return <div className="max-w-2xl mx-auto">
-    <Results gid="g5" players={players} scores={scores} extra={Object.fromEntries(players.map(p => [p.id, `${p.name}: ${solved[p.id] || 0}/${WORDS_EACH}`]))} onAgain={() => restart(team)} onChange={() => setPhase('setup')} onExit={onExit} /></div>;
+    <Results record gid="g5" st={st} set={set} players={players} scores={scores} extra={Object.fromEntries(players.map(p => [p.id, `${p.name}: ${solved[p.id] || 0}/${WORDS_EACH}`]))} onAgain={() => restart(team)} onChange={() => setPhase('setup')} onExit={onExit} /></div>;
 
   const grid = Array.from({ length: 6 }, (_, ri) => {
     const row = rows[ri]; const isCur = ri === rows.length && status === 'play';

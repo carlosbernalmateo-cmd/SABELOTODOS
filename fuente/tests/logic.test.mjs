@@ -223,3 +223,11 @@ test('Ranking: filas por vista, ordenadas', () => {
   assert.deepEqual(rankRows(list, 'w', now).map(x => x.nm), ['C', 'A']);
   assert.deepEqual(rankRows(list, 'm', now).map(x => x.nm), ['B', 'A']);
 });
+
+import { seriesOf, seriesText } from '../src/profile.js';
+test('Serie de revancha desde el historial', () => {
+  const t = Date.now(), pl = (a, b) => [{ n: 'Ana', s: a }, { n: 'Luis', s: b }];
+  const h = [{ t, g: 'g4', p: pl(6, 1) }, { t: t - 1000, g: 'g4', p: pl(2, 4) }, { t: t - 2000, g: 'g4', p: pl(5, 3) }, { t: t - 9 * 36e5, g: 'g4', p: pl(1, 0) }, { t: t - 50, g: 'g1', p: pl(1, 0) }];
+  const r = seriesOf(h, 'g4', ['Luis', 'Ana']); assert.equal(r.n, 3); assert.deepEqual(r.wins, { Ana: 2, Luis: 1 });
+  assert.match(seriesText(r, ['Ana', 'Luis']), /Ana 2 · Luis 1/); assert.equal(seriesOf(h, 'g8', ['Ana', 'Luis']).n, 0);
+});

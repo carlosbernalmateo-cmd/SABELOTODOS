@@ -328,7 +328,7 @@ function GameShell({ gid, st, set, onExit, claude }) {
   if (phase === 'done') {
     const extra = Object.fromEntries(players.map(p => [p.id, gid === 'g3' ? (multi ? `${p.name}: ${fmt(scores[p.id] || 0)} de ${fmt(roundLen * 1000)}` : `de ${fmt(roundLen * 1000)} pts posibles`) : (multi ? `${p.name}: ${hits[p.id] || 0}/${roundLen}` : `${hits[p.id] || 0} de ${roundLen} aciertos`)]));
     return <div className="max-w-2xl mx-auto">{back}
-      <Results gid={gid} players={players} scores={scores} extra={extra} solo={!multi} onAgain={() => begin(team)} onChange={() => setPhase('intro')} onExit={onExit} /></div>;
+      <Results shareText={daily ? `🧠 Sabelotodos · Reto del día ${today()}\n${GAMES.find(g => g.id === gid)?.short}: ${players.map(p => `${multi ? p.name + ' ' : ''}${gid === 'g3' ? fmt(scores[p.id] || 0) + ' pts' : (hits[p.id] || 0) + '/' + roundLen}`).join(' · ')}\n¿Me superas?` : (multi ? '' : `🧠 Sabelotodos · ${GAMES.find(g => g.id === gid)?.short}: ${gid === 'g3' ? fmt(scores[player?.id] || 0) + ' pts' : (hits[player?.id] || 0) + '/' + roundLen}\n¿Me superas?`)} gid={gid} st={st} set={set} players={players} scores={scores} extra={extra} solo={!multi} onAgain={() => begin(team)} onChange={() => setPhase('intro')} onExit={onExit} /></div>;
   }
   if (!q) return null;
   const last = n + 1 >= total;
