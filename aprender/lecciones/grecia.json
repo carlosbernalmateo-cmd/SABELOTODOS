@@ -1,7 +1,7 @@
 {
  "id": "grecia",
  "title": "La Grecia clásica",
- "minutes": 6,
+ "minutes": 18,
  "image": {
   "src": "aprender/img/grecia.jpg",
   "alt": "Ánfora negra con la figura roja de un músico",
@@ -132,6 +132,102 @@
    "a": 0,
    "x": "En 323 a. C.",
    "n": 1
+  },
+  {
+   "q": "¿Qué ciudad tenía dos reyes a la vez?",
+   "o": [
+    "Atenas",
+    "Esparta",
+    "Corinto",
+    "Tebas"
+   ],
+   "a": 1,
+   "x": "Esparta.",
+   "n": 1
+  },
+  {
+   "q": "¿Quién recibió poderes para reformar Atenas en 594 a. C.?",
+   "o": [
+    "Dracón",
+    "Solón",
+    "Pericles",
+    "Licurgo"
+   ],
+   "a": 1,
+   "x": "Solón.",
+   "n": 1
+  },
+  {
+   "q": "¿En qué batalla vencieron los atenienses en 490 a. C.?",
+   "o": [
+    "Queronea",
+    "Iso",
+    "Accio",
+    "Maratón"
+   ],
+   "a": 3,
+   "x": "Maratón.",
+   "n": 1
+  },
+  {
+   "q": "¿Dónde resistieron los trescientos espartanos?",
+   "o": [
+    "Salamina",
+    "Las Termópilas",
+    "Platea",
+    "Delfos"
+   ],
+   "a": 1,
+   "x": "Las Termópilas.",
+   "n": 1
+  },
+  {
+   "q": "¿Contra quién luchó Atenas en la guerra del Peloponeso?",
+   "o": [
+    "Roma",
+    "Egipto",
+    "Cartago",
+    "Esparta y sus aliados"
+   ],
+   "a": 3,
+   "x": "Esparta y sus aliados.",
+   "n": 1
+  },
+  {
+   "q": "¿Qué rey venció en Queronea?",
+   "o": [
+    "Darío III",
+    "Filipo II",
+    "Jerjes",
+    "Seleuco"
+   ],
+   "a": 1,
+   "x": "Filipo II.",
+   "n": 1
+  },
+  {
+   "q": "¿A quién llaman el padre de la historia?",
+   "o": [
+    "Heródoto",
+    "Homero",
+    "Platón",
+    "Fidias"
+   ],
+   "a": 0,
+   "x": "Heródoto.",
+   "n": 1
+  },
+  {
+   "q": "¿Quién fundó el Liceo?",
+   "o": [
+    "Platón",
+    "Aristóteles",
+    "Sócrates",
+    "Jenofonte"
+   ],
+   "a": 1,
+   "x": "Aristóteles.",
+   "n": 1
   }
  ],
  "sources": [
@@ -146,67 +242,138 @@
   {
    "t": "The Met: ánfora de la imagen",
    "u": "https://www.metmuseum.org/art/collection/search/254896"
+  },
+  {
+   "t": "Wikipedia: Ancient Greece",
+   "u": "https://en.wikipedia.org/wiki/Ancient_Greece"
   }
  ],
  "checked": "2026-12-23",
  "article": {
   "kicker": "Historia · Grandes civilizaciones",
   "headline": "Atenas y la invención de la democracia",
-  "standfirst": "Tras derrotar a los persas, una ciudad mandó sobre Grecia, se gobernó en asamblea y levantó el Partenón.",
+  "standfirst": "Ciudades rivales, la primera democracia, guerras contra Persia y entre griegos, y un rey macedonio que llegó hasta la India.",
   "facts": [
    [
     "Época clásica",
     "Hacia 480–323 a. C."
    ],
    [
-    "Gran líder",
-    "Perikles (hacia 461–429 a. C.)"
+    "Gran líder de Atenas",
+    "Pericles"
    ],
    [
     "Monumento",
     "El Partenón, 447–432 a. C."
    ],
    [
-    "Guerra",
-    "Del Peloponeso, 431–404 a. C."
+    "Guerra del Peloponeso",
+    "431–404 a. C."
+   ],
+   [
+    "Alejandro",
+    "Campañas 334–323 a. C."
    ]
   ],
   "sections": [
    {
-    "h": "Después de los persas",
+    "h": "Antes de la Grecia clásica",
     "p": [
-     "Derrotados los persas en 479 a. C., Atenas dominó Grecia en política, economía y cultura. Las ciudades aliadas de la Liga de Delos aportaban barcos o dinero; Atenas acabó tratándolas como súbditas y se llevó el tesoro a la Acrópolis."
-    ],
-    "card": 0
+     "Tras el mundo micénico vino una «edad oscura», entre 1200 y 800 a. C. aproximadamente. Luego llegó la época arcaica (hasta 500 a. C.), la clásica (480–323 a. C.) y la helenística."
+    ]
+   },
+   {
+    "h": "Un país de ciudades",
+    "p": [
+     "Las montañas separaban a las comunidades, y eso favoreció muchas ciudades-estado independientes, las «polis», que empezaron a formarse en el siglo VIII a. C. En varias gobernaron tiranos. Los griegos fundaron además colonias lejos de casa."
+    ]
+   },
+   {
+    "h": "Esparta",
+    "p": [
+     "Tenía dos reyes a la vez, un consejo de ancianos y cinco éforos. La tradición atribuye sus leyes a Licurgo. Sometió Mesenia y redujo a su población a la servidumbre, y encabezó la Liga del Peloponeso."
+    ]
+   },
+   {
+    "h": "Atenas: de Dracón a Clístenes",
+    "p": [
+     "Dracón dio un código de leyes en 621 a. C. En 594 a. C. Solón recibió poderes para reformar la ciudad y equilibrar a ricos y pobres. Después mandó el tirano Pisístrato; tras caer su hijo, Clístenes hizo reformas democráticas."
+    ]
    },
    {
     "h": "Gobernar en asamblea",
     "p": [
-     "Atenas fue la primera democracia. Todos los ciudadanos varones adultos participaban en la asamblea, que gobernaba y además hacía de tribunal."
+     "Atenas fue la primera democracia. Los ciudadanos varones adultos participaban en la asamblea, que gobernaba y además hacía de tribunal. Las mujeres, los esclavos y los extranjeros quedaban fuera."
     ],
     "card": 3
    },
    {
+    "h": "Contra los persas",
+    "p": [
+     "En 499 a. C. las ciudades griegas de Jonia se rebelaron contra Persia. En 490 los atenienses, con los plateenses, vencieron en Maratón. En 480 Jerjes invadió Grecia: en las Termópilas un pequeño grupo encabezado por trescientos espartanos resistió varios días, y en Salamina venció la flota. En 479, en Platea, los persas fueron derrotados."
+    ]
+   },
+   {
+    "h": "La Atenas dominante",
+    "p": [
+     "Atenas se puso al frente de la Grecia política, económica y cultural. Las ciudades aliadas de la Liga de Delos aportaban barcos o dinero; Atenas acabó tratándolas como súbditas y se llevó el tesoro a la Acrópolis."
+    ],
+    "card": 0
+   },
+   {
     "h": "El Partenón",
     "p": [
-     "Perikles impulsó las obras de la Acrópolis. El Partenón, un templo dórico de mármol dedicado a Atenea, guardaba una estatua colosal de oro y marfil hecha por Fidias.",
-     "Los bloques encajaban sin mortero y unas grapas de metal los reforzaban contra los terremotos. Trabajaban canteros, escultores, pintores y muchos más."
+     "Pericles impulsó las obras de la Acrópolis. El Partenón, un templo dórico de mármol dedicado a Atenea, guardaba una estatua colosal de oro y marfil hecha por Fidias. Los bloques encajaban sin mortero, reforzados con grapas de metal."
     ],
     "card": 1
    },
    {
     "h": "Dóricas y jónicas",
     "p": [
-     "Las columnas dóricas tienen estrías y no tienen base. Las jónicas sí tienen base y un friso con relieve continuo. El estilo dórico era más común en la Grecia continental; el jónico, en Asia Menor y las islas."
+     "Las columnas dóricas tienen estrías y no tienen base. Las jónicas sí tienen base y un friso con relieve continuo. El dórico era más común en la Grecia continental; el jónico, en Asia Menor y las islas."
     ],
     "card": 2
    },
    {
-    "h": "De Atenas a Alejandro",
+    "h": "La guerra del Peloponeso",
     "p": [
-     "La guerra contra Esparta y una larga peste hundieron a Atenas. Después creció Macedonia: Alejandro conquistó Persia y Egipto y llegó al Indo. Al morir en 323 a. C., sus sucesores se repartieron el imperio y empezó la época helenística. Fue Alejandro Magno quien sometió el imperio persa. En la guerra del Peloponeso, Atenas luchó contra una liga encabezada por Esparta."
+     "Desde 431 a. C. Atenas luchó contra la liga encabezada por Esparta. Una peste mató a Pericles. La expedición a Sicilia acabó en desastre y en 405 a. C. Lisandro destrozó la flota en Egospótamos. Atenas se rindió."
     ],
-    "card": 4
+    "img": {
+     "src": "aprender/img/gre-hoplitas.jpg",
+     "alt": "Relieve de mármol con un combate",
+     "credit": "Estela con un combate de hoplitas, hacia 390 a. C., The Metropolitan Museum of Art (dominio público)"
+    }
+   },
+   {
+    "h": "Filipo y Alejandro",
+    "p": [
+     "Debilitadas las ciudades, creció Macedonia. Filipo II venció en Queronea en 338 a. C. y fue asesinado en 336. Su hijo Alejandro invadió Persia en 334, derrotó a Darío III en Iso y Gaugamela, llegó hasta la India y murió en 323 a. C."
+    ],
+    "card": 4,
+    "img": {
+     "src": "aprender/img/gre-alejandro.jpg",
+     "alt": "Camafeo de vidrio azul con un perfil",
+     "credit": "Vidrio con el retrato de Alejandro Magno, entre el siglo I a. C. y el III d. C., The Metropolitan Museum of Art (dominio público)"
+    }
+   },
+   {
+    "h": "El mundo helenístico",
+    "p": [
+     "Sus generales se repartieron el imperio: los Antígonos en Macedonia, Ptolomeo en Egipto, Seleuco en Siria y Persia. Roma fue absorbiendo estos reinos: Grecia perdió su independencia en 146 a. C. y el Egipto ptolemaico cayó en 30 a. C."
+    ]
+   },
+   {
+    "h": "Pensar y contar",
+    "p": [
+     "De entonces son Heródoto, llamado «padre de la historia», Tucídides, Jenofonte, Demóstenes, Sócrates, Platón, que fundó la Academia, y Aristóteles, que fundó el Liceo. En Atenas florecieron la tragedia y la comedia."
+    ]
+   },
+   {
+    "h": "Dioses",
+    "p": [
+     "Adoraban a muchos dioses, con costumbres distintas según el lugar. Para el siglo VI a. C. se iba formando el grupo de los doce olímpicos, y el sacrificio de animales era el rito principal."
+    ]
    }
   ]
  }
