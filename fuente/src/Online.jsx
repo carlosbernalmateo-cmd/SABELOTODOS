@@ -5,8 +5,8 @@ import { BASE, GAMES, Pick, AIPanel } from './shared.jsx';
 import { CATS } from './data4.js';
 import { POSTER } from './art.jsx';
 import { COUNTRIES } from './world.js';
-import { Flag, Burst, useUI } from './ui.jsx';
-import { recordQ, recordEnd, eloUpdate, eloOf, withPeriods, addMatch, seriesOf, seriesText } from './profile.js';
+import { Flag, Burst, useUI, shareOut } from './ui.jsx';
+import { recordQ, recordEnd, eloUpdate, eloOf, withPeriods, addMatch, seriesOf, seriesText, podiumText } from './profile.js';
 import { ReportButton, sendReportNow } from './Perfil.jsx';
 import { Silhouette } from './Choice.jsx';
 import { sfx, shuffle, buzz, estimateScore, timesOff, fmt, topicKey, markSeen, freshCandidates } from './core.js';
@@ -376,7 +376,7 @@ function Room({ st, set, claude, code, pid, R, players, me, hostP, amHost, gs: r
   // estadísticas: cada pregunta revelada cuenta una vez para mi perfil
   const stRef = useRef(st); stRef.current = st;
   const lastQ = useRef('');
-  useEffect(() => { if (gs?.ph !== 'rev' || !gs.q) return; const r = gs.res?.[pid]; const k = `${code}:${gs.e}:${gs.r}`; if (!r || lastQ.current === k) return; lastQ.current = k; set(s => recordQ(s, gs.g, !!r.ok)); }, [qKey]);
+  useEffect(() => { if (gs?.ph !== 'rev' || !gs.q) return; const r = gs.res?.[pid]; const k = `${code}:${gs.e}:${gs.r}`; if (!r || lastQ.current === k) return; lastQ.current = k; set(s => recordQ(s, gs.g, !!r.ok, gs.q.cat)); }, [qKey]);
   // fin de partida: cuenta como partida online y mueve mi Elo (solo si éramos al menos dos jugando)
   const [eloRes, setEloRes] = useState(null);
   const endKey = gs?.ph === 'end' ? `${code}:${gs.e}` : '';
@@ -563,6 +563,7 @@ function Podium({ series, gs, roster, pid, amHost, onAgain, onLobby, elo }) {
         <Avatar p={p} size={k === 1 ? 64 : 48} /><div className="mt-1 font-bold truncate max-w-full text-sm">{p.nm}</div><div className="font-display font-black tabular-nums">{p.score}</div>
         <div className={`mt-1 w-full rounded-t-xl bg-white/25 grid place-items-center font-display text-2xl font-black ${k === 1 ? 'h-24' : k === 0 ? 'h-16' : 'h-12'}`}>{k === 1 ? 1 : k === 0 ? 2 : 3}</div></div> : <div key={k} className="w-24 sm:w-28" />)}</div>
     </div>
+    <button type="button" onClick={() => shareOut(podiumText(GAMES.find(g => g.id === gs.g)?.short || '', rows.map(r => ({ n: r.nm, s: r.score }))))} className="mt-3 w-full h-12 rounded-2xl bg-emerald-600 text-white font-bold flex items-center justify-center gap-2"><Share2 className="w-5 h-5" />Compartir podio</button>
     {series && <div className="mt-3 p-3 rounded-2xl bg-amber-500/10 border border-amber-400/40 text-center font-bold">{series}</div>}
     {elo && <div className="mt-3 p-3 rounded-2xl bg-indigo-500/10 border border-indigo-400/30 text-center font-semibold">Tu Elo en {GAMES.find(g => g.id === gs.g)?.short}: <b className="font-display text-xl tabular-nums">{elo.r}</b> <span className={elo.d >= 0 ? 'text-emerald-700 dark:text-emerald-400' : 'text-rose-600'}>({elo.d >= 0 ? '+' : ''}{elo.d})</span></div>}
     {rows.length > 3 && <div className="mt-3 p-3 rounded-2xl bg-white/80 dark:bg-white/5 border border-black/5 dark:border-white/10 space-y-1">{rows.slice(3).map((p, k) => <div key={p.pid} className="flex items-center gap-2 px-2 h-10"><span className="w-5 text-sm font-black opacity-60">{k + 4}</span><Avatar p={p} size={28} dim={!p.here} /><span className="flex-1 font-bold truncate">{p.nm}</span><span className="font-display font-extrabold tabular-nums">{p.score}</span></div>)}</div>}

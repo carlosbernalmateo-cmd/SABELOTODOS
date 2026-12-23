@@ -4,7 +4,7 @@ import { GAMES } from './shared.jsx';
 import { useUI } from './ui.jsx';
 import { fmt } from './core.js';
 import * as NET from './net.js';
-import { REPORT_WHY, addReport, hasReport, qKey, reportsText, ACHIEVEMENTS, totals, accuracy, emptyS, eloOf, rankRows, RANK_GAMES, matchWinner, headToHead } from './profile.js';
+import { REPORT_WHY, addReport, hasReport, qKey, reportsText, ACHIEVEMENTS, totals, accuracy, emptyS, eloOf, rankRows, RANK_GAMES, matchWinner, headToHead, weakCats } from './profile.js';
 
 /* Guarda el reporte en el dispositivo, oculta la pregunta para quien la reporta y la envía al servidor si hay conexión */
 export function sendReportNow(set, toast, { g, id, q, a, why }) {
@@ -67,7 +67,7 @@ function HistoryPanel({ st, set }) {
     <section className="space-y-2"><h3 className="font-display text-base font-bold">Últimas partidas <span className="font-normal text-stone-600 dark:text-slate-400">({hist.length})</span></h3>
       <div className="space-y-1.5">{hist.map((r, i) => { const w = matchWinner(r);
         return <div key={i} className="p-3 rounded-2xl bg-stone-100 dark:bg-white/5">
-          <div className="flex items-center gap-2"><span className="font-bold">{titleOf(r.g)}</span><span className="text-xs px-2 py-0.5 rounded-full bg-black/10 dark:bg-white/10">{r.m === 'online' ? 'Online' : 'Mismo móvil'}</span><span className="ml-auto text-xs text-stone-600 dark:text-slate-400">{when(r.t)}</span></div>
+          <div className="flex items-center gap-2"><span className="font-bold">{titleOf(r.g)}</span><span className="text-xs px-2 py-0.5 rounded-full bg-black/10 dark:bg-white/10">{r.m === 'online' ? 'Online' : r.m === 'duelo' ? 'Duelo' : 'Mismo móvil'}</span><span className="ml-auto text-xs text-stone-600 dark:text-slate-400">{when(r.t)}</span></div>
           <div className="mt-1 text-stone-700 dark:text-slate-300">{[...r.p].sort((a, b) => b.s - a.s).map((x, k) => <span key={k} className={x === w ? 'font-extrabold' : ''}>{k ? ' · ' : ''}{x === w ? '🏆 ' : ''}{x.n}{x.me ? ' (tú)' : ''} {fmt(x.s)}</span>)}{!w && <span className="opacity-70"> · empate</span>}</div></div>; })}</div></section>
     <button type="button" onClick={async () => { if (await confirm({ title: 'Borrar el historial', msg: 'Se borra el historial de partidas de este dispositivo. Las estadísticas y el Elo no cambian.', ok: 'Borrar', danger: true })) set(s => ({ ...s, history: [] })); }} className="min-h-11 px-4 rounded-2xl bg-stone-100 dark:bg-white/5 font-semibold flex items-center gap-2"><Trash2 className="w-4 h-4" />Borrar historial</button>
   </div>;
@@ -105,6 +105,12 @@ function ProfileBody({ st, set }) {
             <div className="mt-1 text-xs text-stone-600 dark:text-slate-400">{fmt(s.c)} de {fmt(s.q)} preguntas · mejor racha {s.best}{s.g ? ` · ${s.g} partidas` : ''}{s.og ? ` · ${s.ow}/${s.og} online ganadas` : ''}</div></div>; })}</div>}
       <p className="text-xs text-stone-600 dark:text-slate-400">Datos de este dispositivo. El Elo empieza en 1000 y solo cambia al jugar online contra otros jugadores.</p>
     </section>
+    {weakCats(st.stats).length > 0 && <section className="space-y-2">
+      <h3 className="font-display text-base font-bold">En qué fallas más</h3>
+      <div className="space-y-1.5">{weakCats(st.stats).slice(0, 6).map(w => <div key={w.g + w.cat} className="p-3 rounded-2xl bg-stone-100 dark:bg-white/5 flex items-center gap-2">
+        <div className="flex-1 min-w-0"><div className="font-bold truncate">{w.cat}</div><div className="text-xs text-stone-600 dark:text-slate-400">{titleOf(w.g)} · {w.c} de {w.q} ({w.a}%)</div></div>
+        {(st.missed?.[w.g] || []).length > 0 && <button type="button" onClick={() => window.dispatchEvent(new CustomEvent('sbl:repasar', { detail: w.g }))} className="min-h-11 px-3 rounded-xl bg-violet-600 text-white font-bold text-xs">Repasar fallos</button>}</div>)}</div>
+    </section>}
     <section className="space-y-2">
       <h3 className="font-display text-base font-bold">Logros <span className="font-normal text-stone-600 dark:text-slate-400">({got}/{ACHIEVEMENTS.length})</span></h3>
       <div className="grid grid-cols-2 gap-2">{ACHIEVEMENTS.map(a => { const on = !!ach[a.id];
