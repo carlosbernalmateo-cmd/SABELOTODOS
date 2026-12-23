@@ -88,6 +88,15 @@ export function sfx(kind, on) {
     else if (kind === 'great') { tone(660, 0, 0.1); tone(880, 0.07, 0.1); tone(1175, 0.14, 0.25); }
     else if (kind === 'bad') { tone(220, 0, 0.22, 'triangle', 0.07); tone(165, 0.1, 0.25, 'triangle', 0.06); }
     else if (kind === 'tick') tone(1200, 0, 0.04, 'square', 0.015);
+    else if (kind === 'boom' || kind === 'pop') { // explosión: ruido filtrado + golpe grave
+      const big = kind === 'boom', d = big ? 0.7 : 0.16;
+      const buf = ac.createBuffer(1, Math.ceil(ac.sampleRate * d), ac.sampleRate), ch = buf.getChannelData(0);
+      for (let i = 0; i < ch.length; i++) ch[i] = (Math.random() * 2 - 1) * (1 - i / ch.length) ** 2;
+      const n = ac.createBufferSource(), lp = ac.createBiquadFilter(), g = ac.createGain();
+      n.buffer = buf; lp.type = 'lowpass'; lp.frequency.setValueAtTime(big ? 1800 : 2600, t); lp.frequency.exponentialRampToValueAtTime(big ? 80 : 400, t + d);
+      g.gain.value = big ? 0.35 : 0.08; n.connect(lp).connect(g).connect(ac.destination); n.start(t);
+      if (big) tone(90, 0, 0.45, 'sine', 0.2);
+    }
     else if (kind === 'end') { [523, 659, 784, 1047].forEach((f, i) => tone(f, i * 0.09, 0.22)); }
   } catch (e) { }
 }
