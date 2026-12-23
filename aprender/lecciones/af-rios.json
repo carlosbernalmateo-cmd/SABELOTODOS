@@ -1,7 +1,7 @@
 {
  "id": "af-rios",
  "title": "África: ríos y montañas",
- "minutes": 6,
+ "minutes": 12,
  "cards": [
   {
    "type": "truth",
@@ -130,6 +130,18 @@
     "h": "Lagos",
     "p": [
      "El Victoria es el mayor. El Tanganica es el lago de agua dulce más largo del mundo, con más de 640 km. El Chad se está reduciendo."
+    ]
+   },
+   {
+    "h": "Lagos asombrosos",
+    "p": [
+     "Algunos geólogos creen que el lago Tanganica es un antiguo brazo de mar: tiene medusas, gambas y cangrejos. El lago Victoria, el más extenso, no llega a 90 m de profundidad."
+    ]
+   },
+   {
+    "h": "Aguas útiles",
+    "p": [
+     "La cuenca del Congo solo es menor que la del Amazonas. En el río Volta, en Ghana, está la presa de Akosombo."
     ]
    }
   ]

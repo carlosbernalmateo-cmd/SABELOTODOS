@@ -1,7 +1,7 @@
 {
  "id": "as-mapa",
  "title": "Asia en el mapa",
- "minutes": 6,
+ "minutes": 12,
  "cards": [
   {
    "type": "truth",
@@ -12,18 +12,6 @@
   }
  ],
  "quiz": [
-  {
-   "q": "¿Qué país es el más pequeño de Asia?",
-   "o": [
-    "Singapur",
-    "Catar",
-    "Líbano",
-    "Maldivas"
-   ],
-   "a": 3,
-   "x": "Maldivas.",
-   "n": 1
-  },
   {
    "q": "¿Qué estrecho separa Asia de Norteamérica?",
    "o": [
@@ -94,16 +82,8 @@
     "Entre 43,6 y 44,4 millones de km²"
    ],
    [
-    "Estados reconocidos",
-    "49"
-   ],
-   [
     "El mayor solo asiático",
     "China"
-   ],
-   [
-    "El más pequeño",
-    "Maldivas, 298 km²"
    ]
   ],
   "sections": [
@@ -129,7 +109,13 @@
    {
     "h": "Tamaños",
     "p": [
-     "Según la fuente que se consulte, mide entre 43,6 y 44,4 millones de km². China es el mayor país situado por completo en Asia; Maldivas, el más pequeño."
+     "Según la fuente que se consulte, mide entre 43,6 y 44,4 millones de km². China es el mayor país situado por completo en Asia."
+    ]
+   },
+   {
+    "h": "Una división rara",
+    "p": [
+     "A Heródoto ya le extrañaba que se hablara de tres continentes —Libia, Asia y Europa— siendo tan desiguales. Ptolomeo prefería los mares como frontera. La fuente actual cuenta 58 países y territorios en Asia."
     ]
    }
   ]

@@ -1,7 +1,7 @@
 {
  "id": "sa-banderas",
  "title": "Sudamérica: las banderas",
- "minutes": 6,
+ "minutes": 12,
  "cards": [
   {
    "type": "text",
@@ -220,6 +220,18 @@
      "¿Te fijaste en lo de Paraguay?"
     ],
     "card": 4
+   },
+   {
+    "h": "Fechas y símbolos",
+    "p": [
+     "La bandera de Brasil se adoptó el 19 de noviembre de 1889, cuatro días después de proclamarse la República. El Sol de Mayo argentino se basa en el grabado de la primera moneda del país, de 1813, y el Día de la Bandera recuerda la muerte de Belgrano."
+    ]
+   },
+   {
+    "h": "Uruguay y Paraguay",
+    "p": [
+     "En 1825 los Treinta y Tres Orientales alzaron una tricolor con el lema «Libertad o Muerte». La primera bandera de Paraguay, de 1811, era toda azul."
+    ]
    }
   ]
  }

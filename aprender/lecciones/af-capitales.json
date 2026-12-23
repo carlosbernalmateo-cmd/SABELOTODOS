@@ -1,7 +1,7 @@
 {
  "id": "af-capitales",
  "title": "África: capitales",
- "minutes": 6,
+ "minutes": 12,
  "cards": [
   {
    "type": "truth",
@@ -126,6 +126,12 @@
     "h": "Y además",
     "p": [
      "Kenia: Nairobi. Etiopía: Adís Abeba. Ghana: Acra. República Democrática del Congo: Kinsasa."
+    ]
+   },
+   {
+    "h": "Un continente de muchos Estados",
+    "p": [
+     "África tiene 54 Estados reconocidos, además de algunos territorios dependientes o con reconocimiento parcial. La Unión Africana tiene su sede en Adís Abeba, y el país más poblado es Nigeria."
     ]
    }
   ]

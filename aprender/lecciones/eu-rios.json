@@ -1,7 +1,7 @@
 {
  "id": "eu-rios",
  "title": "Europa: ríos y montañas",
- "minutes": 6,
+ "minutes": 12,
  "cards": [
   {
    "type": "truth",
@@ -122,7 +122,7 @@
    {
     "h": "Las montañas",
     "p": [
-     "Alpes, Pirineos, Apeninos, Balcanes y Cárpatos forman el sistema alpino. El Elbrús, en el Cáucaso ruso, mide 5642 metros y se cuenta como el más alto de Europa, aunque está justo en la frontera discutida con Asia.",
+     "Alpes, Pirineos, Apeninos, Balcanes y Cárpatos forman el sistema alpino. El Elbrús, en el Cáucaso ruso, mide 5642 metros y se cuenta como el más alto de Europa.",
      "Más bajos son el Macizo Central francés o la Selva Negra alemana."
     ]
    },
@@ -138,6 +138,12 @@
      "El Etna y el Vesubio recuerdan que el sur de Europa sigue vivo."
     ],
     "card": 0
+   },
+   {
+    "h": "Montes y bosques",
+    "p": [
+     "Las tierras altas del norte tienen rocas moldeadas por los glaciares. Las centrales están poco pobladas salvo en los valles del Rin, el Ródano, el Elba y el Danubio. En la tundra viven renos, y en la taiga alces y osos."
+    ]
    }
   ]
  }

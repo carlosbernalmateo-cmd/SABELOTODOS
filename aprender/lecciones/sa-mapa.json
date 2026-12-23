@@ -1,7 +1,7 @@
 {
  "id": "sa-mapa",
  "title": "Sudamérica: el mapa",
- "minutes": 6,
+ "minutes": 12,
  "cards": [
   {
    "type": "text",
@@ -192,6 +192,18 @@
      "¿Te has quedado con lo de Brasil?"
     ],
     "card": 4
+   },
+   {
+    "h": "Guerras que movieron fronteras",
+    "p": [
+     "La guerra del Paraguay le costó a ese país cerca del 40 % de su territorio y alrededor del 60 % de su población. Chile frenó la confederación de Perú y Bolivia en los años 1830 y volvió a imponerse en la guerra del Pacífico."
+    ]
+   },
+   {
+    "h": "Muy antiguos",
+    "p": [
+     "En Monte Verde, en Chile, hay restos humanos de hace unos 14 500 años. Y en 1494 el Tratado de Tordesillas trazó una línea al oeste de Cabo Verde; no se aplicó con rigor, y Portugal pudo ampliar Brasil hacia el oeste."
+    ]
    }
   ]
  }

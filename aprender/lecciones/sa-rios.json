@@ -1,7 +1,7 @@
 {
  "id": "sa-rios",
  "title": "Sudamérica: ríos y montañas",
- "minutes": 6,
+ "minutes": 12,
  "cards": [
   {
    "type": "text",
@@ -192,6 +192,18 @@
      "Una rápida sobre el techo del continente."
     ],
     "card": 4
+   },
+   {
+    "h": "Cuencas y llanuras",
+    "p": [
+     "La cuenca del Orinoco cubre unos 948 000 km², alrededor del 80 % de Venezuela. Las Pampas son la principal zona de pastos y cultivos del continente."
+    ]
+   },
+   {
+    "h": "Desierto y altura",
+    "p": [
+     "Una corriente fría frente a Perú y Chile crea una capa de nubes bajas que impide la lluvia. El desierto de Atacama es una gran fuente de cobre. Los incas tendieron una red de caminos de unos 25 000 km."
+    ]
    }
   ]
  }

@@ -1,7 +1,7 @@
 {
  "id": "sa-curiosidades",
  "title": "Sudamérica: curiosidades",
- "minutes": 6,
+ "minutes": 12,
  "cards": [
   {
    "type": "text",
@@ -163,7 +163,7 @@
    {
     "h": "La reina de los Andes",
     "p": [
-     "La Puya raimondii, considerada la hierba más grande del mundo, supera los 9 metros y vive alrededor de un siglo. En el Orinoco hay cocodrilos de más de 6 metros."
+     "La Puya raimondii, considerada la hierba más grande del mundo, supera los 9 metros y vive alrededor de un siglo. En el Orinoco hay cocodrilos que pueden superar los 6 metros."
     ],
     "card": 2
    },
@@ -180,6 +180,18 @@
      "Una sobre historia."
     ],
     "card": 4
+   },
+   {
+    "h": "Vida y pueblos",
+    "p": [
+     "En la Amazonia hay más de dos millones de especies de insectos. En los Andes empezaron a domesticar llamas y alpacas hacia 3500 a. C. Los mapuches resistieron durante más de 300 años en la guerra de Arauco."
+    ]
+   },
+   {
+    "h": "La esclavitud",
+    "p": [
+     "Cerca del 40 % de los africanos esclavizados llevados a América fueron a Brasil: unos 4,9 millones entre 1501 y 1866."
+    ]
    }
   ]
  }

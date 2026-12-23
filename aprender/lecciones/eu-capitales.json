@@ -1,7 +1,7 @@
 {
  "id": "eu-capitales",
  "title": "Europa: las capitales",
- "minutes": 6,
+ "minutes": 12,
  "cards": [
   {
    "type": "truth",
@@ -181,6 +181,18 @@
      "En los Países Bajos, Ámsterdam es la capital, pero el Gobierno está en La Haya."
     ],
     "card": 0
+   },
+   {
+    "h": "Casos especiales",
+    "p": [
+     "Kosovo es reconocido como Estado por parte de los miembros de la ONU, no por todos. Ceuta y Melilla son ciudades españolas en la costa africana. Svalbard es un territorio noruego con un tratado propio."
+    ]
+   },
+   {
+    "h": "El más pequeño",
+    "p": [
+     "El Vaticano mide 0,49 km² y tiene unos pocos cientos de habitantes. El Consejo de Europa no lo incluye, como tampoco a Rusia ni a Bielorrusia."
+    ]
    }
   ]
  }

@@ -1,7 +1,7 @@
 {
  "id": "eu-mapa",
  "title": "Europa: el mapa",
- "minutes": 6,
+ "minutes": 12,
  "cards": [
   {
    "type": "truth",
@@ -134,7 +134,19 @@
    {
     "h": "Gigantes y enanos",
     "p": [
-     "Rusia ocupa el 39 % del continente. Otros países grandes son Francia, España o Suecia. En el otro extremo están el Vaticano, Mónaco (2 km²) y San Marino (61 km²)."
+     "Rusia ocupa el 39 % del continente. Otros países grandes son, por ejemplo, Ucrania, Francia, España o Suecia. En el otro extremo están el Vaticano, Mónaco (2 km²) y San Marino (61 km²)."
+    ]
+   },
+   {
+    "h": "¿Dónde acaba Europa?",
+    "p": [
+     "El límite oriental es bastante arbitrario. En 1715 Herman Moll propuso seguir ríos hasta el Ártico, y en 1725 Strahlenberg lo trazó por los Urales. Voltaire llegó a decir que Rusia o Polonia no eran del todo Europa."
+    ]
+   },
+   {
+    "h": "Casos curiosos",
+    "p": [
+     "Turquía está en dos continentes, partida por el agua. Islandia cuenta como Europa, y Groenlandia suele agruparse con Norteamérica. Malta se consideró durante siglos una isla del norte de África."
     ]
    }
   ]
