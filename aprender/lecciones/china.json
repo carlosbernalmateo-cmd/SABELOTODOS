@@ -1,7 +1,7 @@
 {
  "id": "china",
  "title": "China antigua",
- "minutes": 6,
+ "minutes": 18,
  "image": {
   "src": "aprender/img/china.jpg",
   "alt": "Vasija de bronce con forma de animal y relieves",
@@ -132,6 +132,90 @@
    "a": 3,
    "x": "La Shang.",
    "n": 1
+  },
+  {
+   "q": "¿Dónde está la escritura china más antigua conocida?",
+   "o": [
+    "En huesos oraculares",
+    "En rollos de papel",
+    "En tablillas de cera",
+    "En columnas de mármol"
+   ],
+   "a": 0,
+   "x": "En huesos oraculares.",
+   "n": 1
+  },
+  {
+   "q": "¿Cómo se llamaba la idea que justificaba a los Zhou?",
+   "o": [
+    "Ley de las Doce Tablas",
+    "Mandato del Cielo",
+    "Derecho divino de Roma",
+    "Camino de la Seda"
+   ],
+   "a": 1,
+   "x": "Mandato del Cielo.",
+   "n": 1
+  },
+  {
+   "q": "¿Quién vivió en la época de las «Cien Escuelas»?",
+   "o": [
+    "Marco Polo",
+    "Kublai Kan",
+    "Zheng He",
+    "Confucio"
+   ],
+   "a": 3,
+   "x": "Confucio.",
+   "n": 1
+  },
+  {
+   "q": "¿Quién abrió con sus viajes el contacto con Asia Central?",
+   "o": [
+    "Cai Lun",
+    "Zhang Qian",
+    "Liu Bang",
+    "Sun Tzu"
+   ],
+   "a": 1,
+   "x": "Zhang Qian.",
+   "n": 1
+  },
+  {
+   "q": "¿Qué dinastía abrió el Gran Canal?",
+   "o": [
+    "Shang",
+    "Han",
+    "Qing",
+    "Sui"
+   ],
+   "a": 3,
+   "x": "Sui.",
+   "n": 1
+  },
+  {
+   "q": "¿Quién fundó la dinastía Yuan?",
+   "o": [
+    "Qin Shi Huang",
+    "Zhu Yuanzhang",
+    "Wang Mang",
+    "Kublai Kan"
+   ],
+   "a": 3,
+   "x": "Kublai Kan.",
+   "n": 1
+  },
+  {
+   "q": "¿Cuál fue la última dinastía?",
+   "o": [
+    "Ming",
+    "Tang",
+    "Qing",
+    "Song"
+   ],
+   "a": 2,
+   "x": "Qing.",
+   "n": 1
   }
  ],
  "sources": [
@@ -150,13 +234,21 @@
   {
    "t": "The Met: recipiente de la imagen",
    "u": "https://www.metmuseum.org/art/collection/search/44781"
+  },
+  {
+   "t": "Wikipedia: History of China",
+   "u": "https://en.wikipedia.org/wiki/History_of_China"
+  },
+  {
+   "t": "Wikipedia: Han dynasty",
+   "u": "https://en.wikipedia.org/wiki/Han_dynasty"
   }
  ],
  "checked": "2026-12-23",
  "article": {
   "kicker": "Historia · Grandes civilizaciones",
   "headline": "China: bronce, un primer emperador y el papel",
-  "standfirst": "Tres mil años atrás se fundían vasijas de bronce para los rituales. Siglos después, un joven rey unificó el país y otra dinastía inventó el papel.",
+  "standfirst": "De los huesos oraculares a la última dinastía: bronce, filósofos, el primer emperador, la Ruta de la Seda y grandes inventos.",
   "facts": [
    [
     "Shang",
@@ -164,7 +256,7 @@
    ],
    [
     "Zhou",
-    "Desde 1046 a. C."
+    "1046 – hacia 256 a. C."
    ],
    [
     "Qin",
@@ -172,46 +264,129 @@
    ],
    [
     "Han",
-    "206 a. C.–220 d. C."
+    "202 a. C.–220 d. C."
+   ],
+   [
+    "Fin del imperio",
+    "1912"
    ]
   ],
   "sections": [
    {
-    "h": "La edad del bronce",
+    "h": "Entre dos grandes ríos",
     "p": [
-     "La dinastía Shang, en torno al río Amarillo, es la más antigua que documenta la arqueología. Sus bronces se fundían con moldes por piezas y suelen llevar una máscara animal llamada taotie, cuyo significado no se conoce.",
-     "Las vasijas contenían comida y vino para las ofrendas y daban autoridad a la aristocracia. El jade se usaba en sacrificios, entierros y ceremonias."
+     "La civilización china empezó en las cuencas del río Amarillo y del Yangtsé. El arroz más antiguo del Yangtsé tiene unos 8000 años, y en el norte se cultivaba mijo hacia 7000 a. C."
+    ],
+    "img": {
+     "src": "aprender/img/chi-disco.jpg",
+     "alt": "Disco de jade con un agujero en el centro",
+     "credit": "Disco «bi» de jade, cultura Liangzhu, III milenio a. C., The Metropolitan Museum of Art (dominio público)"
+    }
+   },
+   {
+    "h": "Xia, entre la leyenda y la historia",
+    "p": [
+     "La tradición cuenta que el sabio Yu fundó la dinastía Xia, fechada hacia 2070–1600 a. C. Muchos investigadores occidentales la consideran mítica: en el yacimiento de Erlitou, que algunos relacionan con ella, no se ha hallado escritura."
+    ]
+   },
+   {
+    "h": "La edad del bronce: los Shang",
+    "p": [
+     "La dinastía Shang (hacia 1600–1046 a. C.) es la primera bien documentada. Sus huesos oraculares llevan la escritura china más antigua conocida. Su última capital fue Anyang.",
+     "Sus bronces se fundían con moldes por piezas y suelen llevar una máscara animal llamada taotie."
     ],
     "card": 0
    },
    {
-    "h": "Zhou y los Reinos Combatientes",
+    "h": "Los Zhou y el Mandato del Cielo",
     "p": [
-     "Los Zhou conquistaron a los Shang. Con el tiempo su poder se debilitó y siete grandes estados lucharon entre sí hasta 221 a. C. Hacia el final de este periodo apareció el hierro."
+     "El rey Wu venció a los Shang en la batalla de Muye. Los Zhou explicaron que gobernaban por el Mandato del Cielo, que un mal rey podía perder. Fue la dinastía más larga, hasta hacia 256 a. C."
+    ],
+    "img": {
+     "src": "aprender/img/chi-bronce.jpg",
+     "alt": "Copa de bronce de tres patas",
+     "credit": "Copa ritual para vino, finales del siglo XI a. C., The Metropolitan Museum of Art (dominio público)"
+    }
+   },
+   {
+    "h": "Los filósofos",
+    "p": [
+     "En los siglos revueltos de la segunda etapa Zhou vivieron Confucio, Laozi y Sun Tzu, y nacieron el confucianismo, el taoísmo, el legalismo y el moísmo: las «Cien Escuelas»."
+    ],
+    "img": {
+     "src": "aprender/img/chi-campana.jpg",
+     "alt": "Campana de bronce decorada",
+     "credit": "Campana de bronce, principios del siglo V a. C., The Metropolitan Museum of Art (dominio público)"
+    }
+   },
+   {
+    "h": "Los Reinos Combatientes",
+    "p": [
+     "Siete grandes estados lucharon entre sí hasta 221 a. C. Hacia el final de este periodo se extendió el hierro. El estado de Qin acabó imponiéndose."
     ],
     "card": 4
    },
    {
     "h": "El primer emperador",
     "p": [
-     "Ying Zheng, rey de Qin desde los nueve años, venció a los demás y se proclamó primer emperador. Unificó la escritura, la moneda y las medidas, y amplió caminos y canales. De «Qin» se dice que viene la palabra «China».",
-     "Se le atribuye unir antiguas murallas en la Gran Muralla, y se le culpa de quemar libros confucianos. Desde 1974 se han desenterrado más de 7000 guerreros de terracota que guardan su tumba."
+     "En 221 a. C. el rey de Qin, Ying Zheng, se proclamó Qin Shi Huang, «primer emperador». Unificó la escritura, la moneda y las medidas, construyó calzadas y unió murallas en la Gran Muralla. Su tumba la guarda el ejército de terracota. De «Qin» se dice que viene «China»."
     ],
     "card": 1
    },
    {
-    "h": "Los Han",
+    "h": "Los Han llegan al poder",
     "p": [
-     "Los Han volvieron a unir China. Su capital, Chang’an, fue una de las dos mayores ciudades del mundo antiguo, junto con Roma. China intercambiaba seda y oro por vino, especias y uvas."
+     "La dinastía Qin cayó muy pronto. Liu Bang derrotó a su rival Xiang Yu en 202 a. C. y fundó la dinastía Han, con capital en Chang’an."
     ],
     "card": 3
    },
    {
+    "h": "El emperador Wu",
+    "p": [
+     "Gobernó de 141 a 87 a. C. y llevó el imperio a su cumbre. Apoyó el confucianismo, creó universidades imperiales y puso bajo monopolio del Estado la sal, el hierro y la moneda."
+    ]
+   },
+   {
+    "h": "La Ruta de la Seda",
+    "p": [
+     "Los viajes de Zhang Qian (139–125 a. C.) abrieron el contacto con Asia Central. Tras expulsar a los xiongnu de la cuenca del Tarim, los Han abrieron la Ruta de la Seda. Por ella llegó también el budismo."
+    ],
+    "img": {
+     "src": "aprender/img/chi-caballo.jpg",
+     "alt": "Figura de barro vidriado de un jinete a caballo",
+     "credit": "Jinete de la época Han, siglos I–II d. C., The Metropolitan Museum of Art (dominio público)"
+    }
+   },
+   {
     "h": "Inventos",
     "p": [
-     "De la época Han son el papel, los relojes de agua y de sol y, en 132, un sismógrafo."
+     "De la época Han son el papel (Cai Lun fijó el método hacia 105), el timón, los números negativos, los mapas en relieve y un sismógrafo."
     ],
     "card": 2
+   },
+   {
+    "h": "El fin de los Han",
+    "p": [
+     "Un usurpador, Wang Mang, interrumpió la dinastía entre 9 y 23 d. C. Restaurada con capital en Luoyang, acabó entre rebeliones, como la de los Turbantes Amarillos, y señores de la guerra. En 220 cayó."
+    ]
+   },
+   {
+    "h": "Sui y Tang",
+    "p": [
+     "Tras siglos de división, los Sui (581–618) reunificaron China, abrieron el Gran Canal e impulsaron los exámenes para funcionarios. Con los Tang (618–907), Chang’an fue la mayor ciudad del mundo de su época."
+    ]
+   },
+   {
+    "h": "Song y Yuan",
+    "p": [
+     "Con los Song (960–1279) se usaron la pólvora en la guerra, la imprenta de tipos móviles, el papel moneda y la brújula. Los mongoles de Kublai Kan fundaron la dinastía Yuan en 1271, época en la que Marco Polo vivió en China."
+    ]
+   },
+   {
+    "h": "Ming y Qing",
+    "p": [
+     "Los Ming (1368–1644) enviaron las flotas de Zheng He hasta África oriental y llevaron la capital a Pekín. Los Qing (1644–1912), de origen manchú, fueron la última dinastía: la revolución de 1911 trajo la República."
+    ]
    }
   ]
  }
