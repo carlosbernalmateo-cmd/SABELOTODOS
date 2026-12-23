@@ -111,7 +111,7 @@ export function RoundG7({ r, timed, sound, onResult, onNext, nextLabel, claude, 
   useEffect(() => { const el = svgRef.current; if (!el) return; }, []);
 
   const elapsed = clock.elapsed; const frac = limit ? Math.max(0, 1 - elapsed / limit) : Math.max(0, 1 - elapsed / 12);
-  const lineD = answer && answer.ll && !answer.ok ? pathGen({ type: 'LineString', coordinates: [answer.ll, CENTER[r.c]] }) : null;
+  const lineD = answer && answer.ll && !answer.ok && CENTER[r.c] ? pathGen({ type: 'LineString', coordinates: [answer.ll, CENTER[r.c]] }) : null;
   const clickP = answer?.ll ? proj(answer.ll) : null;
   return <div className="relative">
     <Burst k={burst} />
