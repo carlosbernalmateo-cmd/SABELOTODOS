@@ -1,7 +1,7 @@
 {
  "id": "sa-capitales",
  "title": "Sudamérica: las capitales",
- "minutes": 6,
+ "minutes": 12,
  "cards": [
   {
    "type": "text",
@@ -232,6 +232,18 @@
      "Muchos creen que la capital de Brasil es su ciudad más famosa."
     ],
     "card": 4
+   },
+   {
+    "h": "Cómo nacieron algunos países",
+    "p": [
+     "Lima fue la capital del virreinato del Perú. Uruguay, la antigua provincia Cisplatina, se hizo independiente tras la intervención británica de 1825 a 1828. Surinam pasó a ser colonia neerlandesa en 1667."
+    ]
+   },
+   {
+    "h": "A orillas del Plata",
+    "p": [
+     "Buenos Aires y Montevideo se miran desde los dos lados del estuario del Río de la Plata, la zona más poblada tanto de Argentina como de Uruguay."
+    ]
    }
   ]
  }

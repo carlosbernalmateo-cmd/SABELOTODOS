@@ -1,7 +1,7 @@
 {
  "id": "eu-curiosidades",
  "title": "Europa: curiosidades",
- "minutes": 6,
+ "minutes": 12,
  "cards": [
   {
    "type": "truth",
@@ -133,7 +133,19 @@
    {
     "h": "Placas",
     "p": [
-     "Islandia está a caballo entre dos placas tectónicas, la euroasiática y la norteamericana. Malta, en cambio, se asienta sobre la africana. Islandia saca casi toda su electricidad renovable del agua y del calor del subsuelo."
+     "Islandia está a caballo entre dos placas tectónicas, la euroasiática y la norteamericana. Malta, en cambio, se asienta sobre la africana. Casi toda la electricidad de Islandia (99,9 %) es renovable: hidroeléctrica y geotérmica."
+    ]
+   },
+   {
+    "h": "Primeros europeos",
+    "p": [
+     "Los neandertales tuvieron su último refugio en la península ibérica. Nuestra especie pudo llegar a Europa hace unos 54 000 años."
+    ]
+   },
+   {
+    "h": "El nombre y el bisonte",
+    "p": [
+     "Una de las explicaciones hace venir «Europa» de palabras griegas que significan «de mirada amplia». El bisonte europeo es una de las especies más amenazadas."
     ]
    }
   ]

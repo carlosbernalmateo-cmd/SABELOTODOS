@@ -1,7 +1,7 @@
 {
  "id": "as-capitales",
  "title": "Asia: capitales",
- "minutes": 6,
+ "minutes": 12,
  "cards": [
   {
    "type": "truth",
@@ -82,7 +82,7 @@
  "checked": "2026-12-23",
  "article": {
   "kicker": "Países y mundo · Asia",
-  "headline": "Doce capitales asiáticas",
+  "headline": "Capitales asiáticas",
   "standfirst": "Con un par de trampas clásicas y un país que está mudando la suya.",
   "facts": [
    [
@@ -126,6 +126,12 @@
     "h": "Casos especiales",
     "p": [
      "Algunos países reparten la capital: en Malasia, Kuala Lumpur y Putrajaya."
+    ]
+   },
+   {
+    "h": "Entre dos mundos",
+    "p": [
+     "Turquía se considera un país transcontinental, y Estambul tiene barrios en la orilla europea del Bósforo. Indonesia fue llamada antiguamente «las islas de la India»."
     ]
    }
   ]
