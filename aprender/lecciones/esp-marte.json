@@ -25,7 +25,7 @@
    "n": 1
   },
   {
-   "q": "¿Cómo se llamó el primer rover en Marte?",
+   "q": "¿Cómo se llamó el primer rover que funcionó en Marte?",
    "o": [
     "Sojourner",
     "Spirit",
@@ -127,7 +127,7 @@
    {
     "h": "En el suelo",
     "p": [
-     "Las Viking aterrizaron en 1976. En 1997 Sojourner fue el primer rover. Spirit y Opportunity llegaron en 2004, y Phoenix confirmó hielo de agua en 2008."
+     "Las Viking aterrizaron en 1976. En 1997 Sojourner fue el primer rover que funcionó en Marte. Spirit y Opportunity llegaron en 2004, y Phoenix confirmó hielo de agua en 2008."
     ]
    },
    {

@@ -27,9 +27,9 @@
   {
    "q": "¿Qué material vegetal usó Edison en sus filamentos?",
    "o": [
-    "Lino",
+    "Hierro",
     "Corcho",
-    "Algodón crudo",
+    "Cuero",
     "Bambú"
    ],
    "a": 3,
@@ -61,7 +61,7 @@
    "n": 1
   },
   {
-   "q": "¿Qué tecnología la sustituye?",
+   "q": "¿Cuál de estas tecnologías le ha ido quitando terreno?",
    "o": [
     "Las LED",
     "Las velas",
@@ -131,7 +131,7 @@
    {
     "h": "Hoy",
     "p": [
-     "La incandescente convierte menos del 5 % de la energía en luz; por eso se ha sustituido por otras como las LED."
+     "La incandescente convierte menos del 5 % de la energía en luz; por eso ha ido perdiendo terreno frente a las LED y las fluorescentes compactas."
     ]
    }
   ]
