@@ -20,3 +20,6 @@ import { NIVEL7 } from './data_lote7_nivel.js';
 import { NIVEL8 } from './data_lote8_nivel.js';
 const CAT7 = { ...CAT, U: 'Fútbol' }, NIV = { F: 'Fácil', M: 'Media' };
 export const G4N = NIVEL7.concat(NIVEL8).map(([c, d, q, o1, o2, o3, o4], i) => ({ id: 'g4-p' + n3(i), cat: CAT7[c], d: NIV[d], q, o: [o1, o2, o3, o4], a: 0, x: '', ...(c === 'U' ? { t: 'O' } : {}), pv: true }));
+
+import { FUT10 } from './data_lote10_fut.js';
+export const G4F10 = FUT10.map(([t, d, q, o1, o2, o3, o4], i) => ({ id: 'g4-q' + n3(i), cat: 'Fútbol', d: d === 'M' ? 'Media' : 'Difícil', q, o: [o1, o2, o3, o4], a: 0, x: '', t, pv: true }));
