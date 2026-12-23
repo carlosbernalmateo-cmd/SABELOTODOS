@@ -1,0 +1,107 @@
+{
+ "id": "perspectiva",
+ "title": "La perspectiva",
+ "minutes": 4,
+ "image": {
+  "src": "aprender/img/perspectiva.jpg",
+  "alt": "Habitación de madera con armarios fingidos y suelo de baldosas",
+  "credit": "Studiolo del palacio ducal de Gubbio, diseño de Francesco di Giorgio Martini, hacia 1478–82 · The Metropolitan Museum of Art (dominio público)"
+ },
+ "cards": [
+  {
+   "type": "text",
+   "title": "Fingir profundidad",
+   "text": "La perspectiva crea la ilusión de un mundo de tres dimensiones sobre una superficie plana."
+  },
+  {
+   "type": "text",
+   "title": "Un punto de vista fijo",
+   "text": "La perspectiva lineal de un punto se basa en un sistema matemático con un punto de vista fijo. Guía la mirada hacia el punto de fuga."
+  },
+  {
+   "type": "text",
+   "title": "La ventana de Alberti",
+   "text": "Alberti explicó que primero dibujaba un rectángulo y lo trataba como una ventana abierta a lo que iba a pintar."
+  },
+  {
+   "type": "text",
+   "title": "Armarios que no existen",
+   "text": "Esta habitación del palacio ducal de Gubbio (hacia 1478–82) está hecha de maderas encajadas. Las puertas de celosía «abiertas» muestran el interés de la época por la perspectiva."
+  },
+  {
+   "type": "truth",
+   "title": "¿Verdadero o falso?",
+   "text": "En el Studiolo de Gubbio las figuras están pintadas al óleo.",
+   "answer": false,
+   "why": "Falso: es un trabajo de taracea, con maderas de nogal, roble y otras."
+  }
+ ],
+ "quiz": [
+  {
+   "q": "¿Cómo se llama el punto hacia el que se dirige la mirada?",
+   "o": [
+    "Punto muerto",
+    "Punto de fuga",
+    "Punto de cruz",
+    "Punto cardinal"
+   ],
+   "a": 1,
+   "x": "El punto de fuga."
+  },
+  {
+   "q": "¿Qué consigue la perspectiva?",
+   "o": [
+    "Ilusión de profundidad",
+    "Colores más vivos",
+    "Que la pintura seque antes",
+    "Figuras sin sombra"
+   ],
+   "a": 0,
+   "x": "Sensación de tres dimensiones."
+  },
+  {
+   "q": "¿Con qué comparó Alberti el cuadro?",
+   "o": [
+    "Con un espejo roto",
+    "Con un mapa",
+    "Con una ventana abierta",
+    "Con un tambor"
+   ],
+   "a": 2,
+   "x": "Con una ventana abierta."
+  },
+  {
+   "q": "¿De qué está hecho el Studiolo de Gubbio?",
+   "o": [
+    "De mármol",
+    "De mosaico de vidrio",
+    "De tela",
+    "De maderas encajadas"
+   ],
+   "a": 3,
+   "x": "De nogal, haya, palisandro, roble y frutales."
+  },
+  {
+   "q": "¿Qué tipo de perspectiva usa un punto de vista fijo?",
+   "o": [
+    "La caballera sin fugas",
+    "La lineal",
+    "La aérea solamente",
+    "Ninguna"
+   ],
+   "a": 1,
+   "x": "La perspectiva lineal de un punto."
+  }
+ ],
+ "sources": [
+  {
+   "t": "The Met: «The Art of Renaissance Europe» (PDF, p. 12)",
+   "u": "https://www.metmuseum.org/-/media/files/learn/for-educators/publications-for-educators/renaissance.pdf"
+  },
+  {
+   "t": "The Met: Studiolo de Gubbio",
+   "u": "https://www.metmuseum.org/art/collection/search/198556"
+  }
+ ],
+ "checked": "2026-12-23"
+}

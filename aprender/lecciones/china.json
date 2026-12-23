@@ -1,0 +1,120 @@
+{
+ "id": "china",
+ "title": "China antigua",
+ "minutes": 4,
+ "image": {
+  "src": "aprender/img/china.jpg",
+  "alt": "Vasija de bronce con forma de animal y relieves",
+  "credit": "Recipiente para vino (gong), bronce, siglos XIII–XI a. C. · The Metropolitan Museum of Art (dominio público)"
+ },
+ "cards": [
+  {
+   "type": "text",
+   "title": "La Edad del Bronce",
+   "text": "Empezó en China hacia el 2000 a. C. La dinastía Shang (hacia 1600–1046 a. C.) es la primera documentada por la arqueología. El recipiente de la imagen es de bronce."
+  },
+  {
+   "type": "text",
+   "title": "El primer emperador",
+   "text": "Ying Zheng llegó al trono de Qin con nueve años. Los Qin unificaron la escritura, la moneda y las medidas, y de «Qin» viene el nombre «China»."
+  },
+  {
+   "type": "text",
+   "title": "Los Han",
+   "text": "Bajo la dinastía Han (206 a. C.–220 d. C.), China volvió a unirse. Su capital Chang’an fue, junto con Roma, una de las mayores ciudades del mundo antiguo."
+  },
+  {
+   "type": "truth",
+   "title": "¿Verdadero o falso?",
+   "text": "Los guerreros de terracota de Qin son figuras diminutas.",
+   "answer": false,
+   "why": "Falso: las excavaciones iniciadas en 1974 sacaron a la luz más de 7000 figuras de tamaño natural."
+  },
+  {
+   "type": "order",
+   "title": "Dinastías",
+   "text": "Ordena las dinastías.",
+   "items": [
+    "Shang",
+    "Qin",
+    "Han"
+   ]
+  }
+ ],
+ "quiz": [
+  {
+   "q": "¿Cuál es la primera dinastía documentada por la arqueología?",
+   "o": [
+    "Han",
+    "Qin",
+    "Shang",
+    "Ming"
+   ],
+   "a": 2,
+   "x": "La dinastía Shang."
+  },
+  {
+   "q": "¿Qué unificaron los Qin?",
+   "o": [
+    "Escritura, moneda y medidas",
+    "Religión, ropa y comida",
+    "Los calendarios de Roma",
+    "Las lenguas de Europa"
+   ],
+   "a": 0,
+   "x": "Escritura, moneda y sistema de medidas."
+  },
+  {
+   "q": "¿De qué palabra viene «China»?",
+   "o": [
+    "Han",
+    "Qin",
+    "Shang",
+    "Zhou"
+   ],
+   "a": 1,
+   "x": "De Qin."
+  },
+  {
+   "q": "¿Qué aparato se inventó en 132 d. C.?",
+   "o": [
+    "El telescopio",
+    "La brújula solar",
+    "El teléfono",
+    "El sismógrafo"
+   ],
+   "a": 3,
+   "x": "El sismógrafo."
+  },
+  {
+   "q": "¿Cuál fue la capital Han comparada con Roma?",
+   "o": [
+    "Pekín",
+    "Uruk",
+    "Chang’an",
+    "Atenas"
+   ],
+   "a": 2,
+   "x": "Chang’an."
+  }
+ ],
+ "sources": [
+  {
+   "t": "The Met: «Shang and Zhou Dynasties»",
+   "u": "https://www.metmuseum.org/essays/shang-and-zhou-dynasties-the-bronze-age-of-china"
+  },
+  {
+   "t": "The Met: «Qin Dynasty»",
+   "u": "https://www.metmuseum.org/essays/qin-dynasty-221-206-b-c"
+  },
+  {
+   "t": "The Met: «Han Dynasty»",
+   "u": "https://www.metmuseum.org/essays/han-dynasty-206-b-c-220-a-d"
+  },
+  {
+   "t": "The Met: recipiente de la imagen",
+   "u": "https://www.metmuseum.org/art/collection/search/44781"
+  }
+ ],
+ "checked": "2026-12-23"
+}

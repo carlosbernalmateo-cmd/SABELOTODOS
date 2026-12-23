@@ -1,0 +1,102 @@
+{
+ "id": "sa-rios",
+ "title": "Sudamérica: ríos y montañas",
+ "minutes": 4,
+ "cards": [
+  {
+   "type": "text",
+   "title": "Los Andes",
+   "text": "Son la cordillera más larga del mundo: unos 8850 km. Su pico más alto es el Aconcagua, con 6962 m."
+  },
+  {
+   "type": "text",
+   "title": "El Amazonas",
+   "text": "Su cuenca es la mayor del mundo. Vierte unos 209 000 metros cúbicos de agua cada segundo."
+  },
+  {
+   "type": "text",
+   "title": "Más agua",
+   "text": "El Orinoco describe un arco gigante de más de 2700 km. Las cataratas del Iguazú se extienden a lo largo de 2,7 km."
+  },
+  {
+   "type": "text",
+   "title": "Tierras altas",
+   "text": "Además de los Andes hay dos grandes zonas elevadas: el macizo Brasileño y el de las Guayanas."
+  },
+  {
+   "type": "truth",
+   "title": "¿Verdadero o falso?",
+   "text": "El Aconcagua está en los Andes.",
+   "answer": true,
+   "why": "Verdadero: es su pico más alto."
+  }
+ ],
+ "quiz": [
+  {
+   "q": "¿Cuál es la cordillera más larga del mundo?",
+   "o": [
+    "El Himalaya",
+    "Los Andes",
+    "Los Alpes",
+    "Las Rocosas"
+   ],
+   "a": 1,
+   "x": "Los Andes."
+  },
+  {
+   "q": "Altura del Aconcagua",
+   "o": [
+    "6962 m",
+    "8848 m",
+    "4810 m",
+    "5895 m"
+   ],
+   "a": 0,
+   "x": "6962 metros."
+  },
+  {
+   "q": "¿Qué río tiene la mayor cuenca del mundo?",
+   "o": [
+    "Orinoco",
+    "Paraná",
+    "Amazonas",
+    "Nilo"
+   ],
+   "a": 2,
+   "x": "El Amazonas."
+  },
+  {
+   "q": "¿Qué son las cataratas del Iguazú?",
+   "o": [
+    "Un lago de montaña",
+    "Un volcán",
+    "Un desierto",
+    "Una serie enorme de saltos de agua"
+   ],
+   "a": 3,
+   "x": "Una gran serie de cataratas."
+  },
+  {
+   "q": "¿Cuál de estos es una zona elevada del continente?",
+   "o": [
+    "La llanura del Ganges",
+    "El macizo de las Guayanas",
+    "La meseta del Tíbet",
+    "Los Urales"
+   ],
+   "a": 1,
+   "x": "El macizo de las Guayanas."
+  }
+ ],
+ "sources": [
+  {
+   "t": "National Geographic: South America, physical geography",
+   "u": "https://education.nationalgeographic.org/resource/south-america-physical-geography/"
+  },
+  {
+   "t": "Wikipedia: South America",
+   "u": "https://en.wikipedia.org/wiki/South_America"
+  }
+ ],
+ "checked": "2026-12-23"
+}

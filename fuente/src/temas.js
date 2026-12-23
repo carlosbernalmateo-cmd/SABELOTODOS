@@ -85,4 +85,20 @@ export const FAMILIAS = [
   ] },
 ];
 /* lecciones ya escritas: 'Tema/Lección' → id del archivo */
-export const LISTAS = { 'Mirar un cuadro/La gran ola': 'gran-ola' };
+export const LISTAS = {
+  'Grandes civilizaciones/Mesopotamia': 'mesopotamia',
+  'Grandes civilizaciones/Egipto': 'egipto',
+  'Grandes civilizaciones/Grecia': 'grecia',
+  'Grandes civilizaciones/Roma': 'roma',
+  'Grandes civilizaciones/China antigua': 'china',
+  'Sudamérica/El mapa': 'sa-mapa',
+  'Sudamérica/Capitales': 'sa-capitales',
+  'Sudamérica/Ríos y montañas': 'sa-rios',
+  'Sudamérica/Banderas': 'sa-banderas',
+  'Sudamérica/Curiosidades': 'sa-curiosidades',
+  'Mirar un cuadro/Color': 'color',
+  'Mirar un cuadro/Composición': 'composicion',
+  'Mirar un cuadro/La gran ola': 'gran-ola',
+  'Mirar un cuadro/Perspectiva': 'perspectiva',
+  'Mirar un cuadro/Retrato': 'retrato',
+};

@@ -1,0 +1,102 @@
+{
+ "id": "sa-mapa",
+ "title": "Sudamérica: el mapa",
+ "minutes": 4,
+ "cards": [
+  {
+   "type": "text",
+   "title": "El cuarto continente",
+   "text": "Sudamérica es el cuarto continente por superficie, con unos 17,8 millones de km². Solo la superan Asia, África y Norteamérica."
+  },
+  {
+   "type": "text",
+   "title": "Entre dos océanos",
+   "text": "Al oeste tiene el océano Pacífico; al norte y al este, el Atlántico. Va del golfo del Darién hasta Tierra del Fuego."
+  },
+  {
+   "type": "text",
+   "title": "Doce países",
+   "text": "Tiene doce países soberanos. Brasil es el más poblado, con casi la mitad de los habitantes del continente."
+  },
+  {
+   "type": "text",
+   "title": "Sin mar",
+   "text": "Bolivia se quedó sin salida al mar tras la guerra del Pacífico (1879–1883), al anexionarse Chile territorios de la costa."
+  },
+  {
+   "type": "truth",
+   "title": "¿Verdadero o falso?",
+   "text": "Brasil tiene casi la mitad de la población de Sudamérica.",
+   "answer": true,
+   "why": "Verdadero."
+  }
+ ],
+ "quiz": [
+  {
+   "q": "¿Qué puesto ocupa Sudamérica por superficie?",
+   "o": [
+    "Primero",
+    "Cuarto",
+    "Segundo",
+    "Sexto"
+   ],
+   "a": 1,
+   "x": "Es el cuarto."
+  },
+  {
+   "q": "¿Cuántos países soberanos tiene?",
+   "o": [
+    "12",
+    "10",
+    "15",
+    "20"
+   ],
+   "a": 0,
+   "x": "Doce."
+  },
+  {
+   "q": "¿Qué océano baña su costa oeste?",
+   "o": [
+    "Atlántico",
+    "Índico",
+    "Pacífico",
+    "Ártico"
+   ],
+   "a": 2,
+   "x": "El Pacífico."
+  },
+  {
+   "q": "¿Qué país perdió su costa en la guerra del Pacífico?",
+   "o": [
+    "Ecuador",
+    "Uruguay",
+    "Surinam",
+    "Bolivia"
+   ],
+   "a": 3,
+   "x": "Bolivia."
+  },
+  {
+   "q": "¿Cuál es el país más poblado?",
+   "o": [
+    "Argentina",
+    "Colombia",
+    "Brasil",
+    "Perú"
+   ],
+   "a": 2,
+   "x": "Brasil."
+  }
+ ],
+ "sources": [
+  {
+   "t": "Wikipedia: South America",
+   "u": "https://en.wikipedia.org/wiki/South_America"
+  },
+  {
+   "t": "National Geographic: South America, physical geography",
+   "u": "https://education.nationalgeographic.org/resource/south-america-physical-geography/"
+  }
+ ],
+ "checked": "2026-12-23"
+}

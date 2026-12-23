@@ -1,0 +1,114 @@
+{
+ "id": "color",
+ "title": "El color",
+ "minutes": 4,
+ "image": {
+  "src": "aprender/img/color.jpg",
+  "alt": "Campo amarillo, cipreses verdes y cielo con nubes en remolino",
+  "credit": "Vincent van Gogh, «Campo de trigo con cipreses», 1889 · The Metropolitan Museum of Art (dominio público)"
+ },
+ "cards": [
+  {
+   "type": "text",
+   "title": "Un cuadro lleno de viento",
+   "text": "Van Gogh pintó este campo de trigo con cipreses en 1889, al óleo. Las capas gruesas de pintura transmiten el empuje del viento."
+  },
+  {
+   "type": "look",
+   "title": "Busca el ciprés",
+   "text": "Toca el árbol más alto.",
+   "hit": [
+    74,
+    8,
+    15,
+    62
+   ],
+   "done": "El ciprés oscuro contrasta con el trigo amarillo y el cielo claro."
+  },
+  {
+   "type": "text",
+   "title": "Mezclar con los ojos",
+   "text": "Los neoimpresionistas, como Seurat, ponían pinceladas de color separadas. La mezcla se produce en el ojo de quien mira y el color resulta más vibrante."
+  },
+  {
+   "type": "text",
+   "title": "Dos nombres",
+   "text": "A separar el color en pinceladas se le llamó divisionismo; a pintar con puntos precisos, puntillismo."
+  },
+  {
+   "type": "truth",
+   "title": "¿Verdadero o falso?",
+   "text": "El puntillismo consiste en pintar con puntos.",
+   "answer": true,
+   "why": "Verdadero."
+  }
+ ],
+ "quiz": [
+  {
+   "q": "¿Quién pintó «Campo de trigo con cipreses»?",
+   "o": [
+    "Van Gogh",
+    "Seurat",
+    "Velázquez",
+    "Bruegel"
+   ],
+   "a": 0,
+   "x": "Vincent van Gogh."
+  },
+  {
+   "q": "¿En qué año?",
+   "o": [
+    "1565",
+    "1650",
+    "1889",
+    "1965"
+   ],
+   "a": 2,
+   "x": "En 1889."
+  },
+  {
+   "q": "¿Cómo se llama pintar con puntos precisos?",
+   "o": [
+    "Cubismo",
+    "Puntillismo",
+    "Fresco",
+    "Claroscuro"
+   ],
+   "a": 1,
+   "x": "Puntillismo."
+  },
+  {
+   "q": "En la mezcla óptica, ¿dónde se mezclan los colores?",
+   "o": [
+    "En la paleta",
+    "En el barniz",
+    "En el marco",
+    "En el ojo de quien mira"
+   ],
+   "a": 3,
+   "x": "En la percepción del observador."
+  },
+  {
+   "q": "¿Qué pintor es clave del neoimpresionismo?",
+   "o": [
+    "Velázquez",
+    "Seurat",
+    "Hokusai",
+    "Giotto"
+   ],
+   "a": 1,
+   "x": "Georges Seurat."
+  }
+ ],
+ "sources": [
+  {
+   "t": "The Met: ficha del cuadro",
+   "u": "https://www.metmuseum.org/art/collection/search/436535"
+  },
+  {
+   "t": "The Met: «Georges Seurat and Neo-Impressionism»",
+   "u": "https://www.metmuseum.org/essays/georges-seurat-1859-1891-and-neo-impressionism"
+  }
+ ],
+ "checked": "2026-12-23"
+}

@@ -406,7 +406,7 @@ F('O','Difícil','¿Qué selección de unos 330.000 habitantes eliminó a Inglat
 F('O','Difícil','¿Qué selección de la Concacaf llegó a cuartos del Mundial 2014?',['Costa Rica','México','Estados Unidos','Honduras'],'Con Keylor Navas en la portería.'),
 F('O','Difícil','¿Qué selección africana llegó por primera vez a cuartos de un Mundial en 1990?',['Camerún','Nigeria','Marruecos','Senegal'],'Con Roger Milla marcando y bailando.'),
 F('O','Difícil','¿Qué veterano de Camerún bailaba junto al banderín de córner en Italia 90?',['Roger Milla','Samuel Eto\'o','Thomas N\'Kono','Rigobert Song'],'Tenía 38 años.'),
-F('O','Difícil','¿Qué selección eliminó a Francia en el partido inaugural del Mundial 2002?',['Senegal','Uruguay','Dinamarca','Camerún'],'Papa Bouba Diop marcó el gol.'),
+F('O','Difícil','¿Qué selección ganó a Francia en el partido inaugural del Mundial 2002?',['Senegal','Uruguay','Dinamarca','Camerún'],'Papa Bouba Diop marcó el gol.'),
 F('O','Difícil','¿Qué selección eliminó a Alemania en la fase de grupos del Mundial 2018?',['Corea del Sur','México','Suecia','Japón'],'Ganó 2-0 con goles en el descuento.'),
 F('O','Difícil','¿A quién marcó Suárez un mordisco en el Mundial 2014?',['Giorgio Chiellini','Andrea Pirlo','Mario Balotelli','Daniele De Rossi'],'Fue en el Uruguay-Italia; le cayeron cuatro meses de sanción.'),
 F('O','Difícil','¿Qué portero ruso paró dos penaltis a España en los octavos del Mundial 2018?',['Igor Akinfeev','Guilherme Marinato','Vladimir Gabulov','Anton Shunin'],'Koke y Aspas fallaron.'),
@@ -423,5 +423,6 @@ F('O','Difícil','¿Qué entrenador ganó la Libertadores con el Palmeiras en 20
 // Verificadas contra una fuente (Wikipedia, copia leída el 23-dic-2026). El resto sigue pv:true.
 // 1: 2005_UEFA_Champions_League_final · 6,7,8: 2014_UEFA_Champions_League_final
 // 38: 1954_FIFA_World_Cup_final · 64: 2022_FIFA_World_Cup_Group_C
-export const FB_VERIFICADAS = ['g4-fb001','g4-fb006','g4-fb007','g4-fb008','g4-fb038','g4-fb064'];
+// Además, contrastadas con jfjelstul/worldcup y martj42/international_results (datasets en GitHub).
+export const FB_VERIFICADAS = ['g4-fb001','g4-fb006','g4-fb007','g4-fb008','g4-fb021','g4-fb024','g4-fb033','g4-fb036','g4-fb038','g4-fb046','g4-fb052','g4-fb055','g4-fb057','g4-fb064','g4-fb067','g4-fb094','g4-fb095','g4-fb104','g4-fb106','g4-fb109','g4-fb110','g4-fb127','g4-fb176','g4-fb178','g4-fb181','g4-fb183','g4-fb227','g4-fb228','g4-fb230','g4-fb252','g4-fb259','g4-fb343','g4-fb356','g4-fb357','g4-fb363','g4-fb365'];
 for (const q of G4FB) if (FB_VERIFICADAS.includes(q.id)) q.pv = false;

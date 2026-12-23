@@ -1,0 +1,102 @@
+{
+ "id": "sa-curiosidades",
+ "title": "Sudamérica: curiosidades",
+ "minutes": 4,
+ "cards": [
+  {
+   "type": "text",
+   "title": "Sequísimo",
+   "text": "El desierto de Atacama se considera la región más seca del mundo: de media, alrededor de 1 mm de lluvia al año."
+  },
+  {
+   "type": "text",
+   "title": "Selva",
+   "text": "La Amazonia supone cerca de la mitad de la selva tropical de todo el planeta."
+  },
+  {
+   "type": "text",
+   "title": "La reina de los Andes",
+   "text": "La hierba más grande del mundo es la Puya raimondii, que puede superar los 9 metros."
+  },
+  {
+   "type": "text",
+   "title": "Ciudades antiquísimas",
+   "text": "Caral-Supe, en la costa de Perú, es una de las primeras ciudades del mundo: se suele fechar hacia 3500 a. C."
+  },
+  {
+   "type": "truth",
+   "title": "¿Verdadero o falso?",
+   "text": "Chile fue el primer país sudamericano en abolir la esclavitud.",
+   "answer": true,
+   "why": "Verdadero: en 1823. Brasil fue el último, en 1888."
+  }
+ ],
+ "quiz": [
+  {
+   "q": "¿Qué desierto se considera el más seco del mundo?",
+   "o": [
+    "Sahara",
+    "Atacama",
+    "Gobi",
+    "Kalahari"
+   ],
+   "a": 1,
+   "x": "Atacama."
+  },
+  {
+   "q": "¿Qué es la Puya raimondii?",
+   "o": [
+    "Un ave marina",
+    "Un pez del Amazonas",
+    "Una planta gigante de los Andes",
+    "Un volcán"
+   ],
+   "a": 2,
+   "x": "La hierba más grande del mundo."
+  },
+  {
+   "q": "¿Qué parte de la selva tropical del planeta está en la Amazonia?",
+   "o": [
+    "Cerca de la mitad",
+    "Una décima parte",
+    "Casi toda",
+    "Menos del 1 %"
+   ],
+   "a": 0,
+   "x": "Aproximadamente la mitad."
+  },
+  {
+   "q": "¿Qué país fue el último en abolir la esclavitud en Sudamérica?",
+   "o": [
+    "Chile",
+    "Argentina",
+    "Uruguay",
+    "Brasil"
+   ],
+   "a": 3,
+   "x": "Brasil, en 1888."
+  },
+  {
+   "q": "¿Dónde está Caral-Supe?",
+   "o": [
+    "Chile",
+    "Perú",
+    "Venezuela",
+    "Paraguay"
+   ],
+   "a": 1,
+   "x": "En Perú."
+  }
+ ],
+ "sources": [
+  {
+   "t": "National Geographic: South America, physical geography",
+   "u": "https://education.nationalgeographic.org/resource/south-america-physical-geography/"
+  },
+  {
+   "t": "Wikipedia: South America",
+   "u": "https://en.wikipedia.org/wiki/South_America"
+  }
+ ],
+ "checked": "2026-12-23"
+}
