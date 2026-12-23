@@ -252,3 +252,7 @@ html:not(.dark) main :is(div,section,form)[class*="bg-white"]:is([class*="rounde
 .fx-banner.fx-bad{background:#fda4af}
 .fx-banner.fx-good{background:#86efac}
 @media (prefers-reduced-motion:reduce){.fx-float,.fx-banner{animation:none}}
+/* onda al completar fila, columna o caja del sudoku; ola de la fila ganadora */
+@keyframes fxWave{0%,100%{transform:scale(1)}45%{transform:scale(1.35);background-color:#fde047}}
+.fx-wave{animation:fxWave .5s ease-out both;z-index:5}
+@media (prefers-reduced-motion:reduce){.fx-wave{animation:none}}
