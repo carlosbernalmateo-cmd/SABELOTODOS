@@ -101,4 +101,66 @@ T|En el festival Pahiyas las fachadas se cubren de láminas de arroz de colores.
 T|En los «Schemenlaufen» de Imst, hombres con máscaras de madera y grandes cencerros desfilan cada cuatro años.|AT|CH|DE|SI|
 T|Los «Kurentovanje» reúnen figuras cubiertas de piel de oveja con cencerros para espantar el invierno en Ptuj.|SI|HR|AT|HU|
 T|En las fiestas de los «busós» de Mohács, hombres con máscaras de cuernos de carnero despiden el invierno.|HU|HR|RS|SK|
+S|En 1842 una columna británica en retirada fue aniquilada camino de Jalalabad; la leyenda cuenta que solo llegó un médico.|AF|PK|IR|IN|
+S|En 1880 el forajido Ned Kelly fue capturado protegido por una armadura casera.|AU|US|NZ|ZA|
+S|En 1885 fue ejecutado Louis Riel, líder de una rebelión mestiza.|CA|US|AU|HT|
+S|En 1909 comenzó la «Semana Trágica» en una ciudad portuaria, con quema de conventos.|ES|PT|FR|AR|
+S|En 1922 una marcha no armada de campesinos terminó con un incendio en una comisaría de Chauri Chaura.|IN|BD|NP|LK|
+S|En 1912 el último emperador de la dinastía Qing abdicó siendo un niño.|CN|MN|VN|KR|
+S|En 1919 miles de personas salieron a la calle el 1 de marzo leyendo una declaración de independencia frente al dominio japonés.|KR|CN|TW|PH|
+S|En 1945 un joven líder proclamó la independencia en la plaza Ba Dinh.|VN|LA|KH|ID|
+S|En 1930 miles de personas acompañaron a un abogado hasta la costa de Dandi para recoger sal.|IN|PK|LK|BD|
+S|En 1928 el ejército disparó contra trabajadores bananeros en huelga en Ciénaga.|CO|HN|GT|EC|
+S|En 1907 una matanza en la escuela Santa María de Iquique acabó con una huelga del salitre.|CL|PE|BO|AR|
+S|En 1984 millones de personas pidieron elecciones directas en la campaña «Diretas Já».|BR|AR|UY|CL|
+S|En 1988 un plebiscito en el que ganó el «No» cerró el camino a un nuevo mandato del dictador.|CL|AR|PY|UY|
+S|En 1989 un golpe puso fin a los 35 años de Alfredo Stroessner en el poder.|PY|BO|UY|EC|
+S|En 1952 una revolución nacionalizó las minas de estaño.|BO|PE|MY|CD|
+S|En 1945 una multitud exigió en la calle la liberación de un coronel que sería presidente al año siguiente.|AR|BR|CO|VE|
+S|En 1958 una huelga general y un levantamiento militar hicieron huir a Marcos Pérez Jiménez.|VE|CO|PE|DO|
+S|En 1933 un sargento llamado Fulgencio Batista encabezó una revuelta militar.|CU|DO|HT|NI|
+S|En 1848 Lajos Kossuth encabezó una revolución contra los Habsburgo.|HU|CZ|PL|HR|
+S|En 1863 comenzó el levantamiento de Enero contra el Imperio ruso.|PL|LT|UA|FI|
+S|En 1876 la insurrección de abril contra los otomanos fue aplastada con matanzas como la de Batak.|BG|RS|GR|MK|
+S|En 1903 un grupo de oficiales asesinó al rey Alejandro Obrenović y a la reina Draga.|RS|RO|BG|ME|
+S|En 1914 un príncipe alemán, Guillermo de Wied, llegó para reinar apenas seis meses.|AL|RO|BG|GR|
+S|En 1919 una efímera república soviética dirigida por Béla Kun duró 133 días.|HU|AT|SK|DE|
+S|En 1939 comenzó la «guerra de Invierno» al ser atacado por la Unión Soviética.|FI|EE|LV|RO|
+S|En 1943 una resolución del Gran Consejo derribó al Duce.|IT|DE|ES|HR|
+S|En 1946 un referéndum abolió la monarquía y mandó al exilio a Humberto II.|IT|GR|RO|BG|
+S|En 1967 un golpe instauró la «dictadura de los coroneles».|GR|TR|PT|ES|
+S|En 1981 murió asesinado el presidente Anwar el Sadat durante un desfile.|EG|LB|SY|JO|
+S|En 1952 un grupo de «oficiales libres» derrocó al rey Faruq.|EG|IQ|LY|SY|
+S|En 1953 un golpe apoyado por Londres y Washington derribó al primer ministro Mosaddeq.|IR|IQ|EG|SY|
+S|En 1990 se unificaron el norte y el sur, hasta entonces dos repúblicas.|YE|OM|SD|CY|
+S|En 1974 un golpe promovido desde Atenas provocó una invasión turca que dividió la isla.|CY|MT|GR|LB|
+S|En 1954 comenzó con atentados el día de Todos los Santos una guerra de independencia de casi ocho años.|DZ|TN|MA|CM|
+S|En 1987 un primer ministro declaró incapaz por motivos médicos al presidente Burguiba y lo sustituyó.|TN|MA|DZ|MR|
+S|En 1900 la reina madre Yaa Asantewaa lideró una guerra contra los británicos.|GH|NG|CI|SL|
+S|En 1958 fue la única colonia que votó «no» a la comunidad propuesta por De Gaulle y se independizó de inmediato.|GN|SN|ML|CI|
+S|En 1960 un poeta se convirtió en su primer presidente: Léopold Sédar Senghor.|SN|CI|CM|GA|
+S|En 1977 Jean-Bédel Bokassa se coronó emperador en una ceremonia fastuosa.|CF|CD|GA|TD|
+S|En 1979 tropas tanzanas entraron en la capital y expulsaron a Idi Amin.|UG|KE|RW|BI|
+S|En 1968 obtuvo la independencia de España el único país de África subsahariana que habla español como lengua oficial.|GQ|GA|CM|AO|
+T|En la fiesta del Cristo Negro de Esquipulas, en enero, peregrinan cientos de miles de fieles.|GT|HN|SV|PA|
+T|Cada 2 de febrero, en la fiesta de la Candelaria, quien encontró el muñeco en el roscón debe invitar a tamales.|MX|GT|CO|ES|
+T|El «Hari Raya» cierra el mes de ayuno y se celebra con arroz prensado envuelto en hojas de palma llamado «ketupat».|MY|PK|BD|TR|
+T|En la cena de Nochebuena se sirven doce platos sin carne, con «kutia» de trigo y semillas de amapola.|UA|RO|GR|AT|
+T|El 6 de enero, los jóvenes se lanzan a un río helado para recuperar una cruz y bailan en el agua.|BG|UA|RS|RO|
+T|El pan de la fiesta de la «Slava» se comparte en honor del santo protector de cada familia.|RS|GR|BG|RO|
+T|Durante la «Vardavar», en verano, todo el mundo puede arrojar agua a cualquiera por la calle.|AM|GE|AZ|IR|
+T|En los banquetes, un maestro de ceremonias llamado «tamada» dirige largos brindis.|GE|AM|AZ|RU|
+T|Las bodas se celebran con el juego ecuestre «kok boru», en el que se disputa el cuerpo de una cabra.|KG|TR|IR|GE|
+T|En la «Fiesta del Águila», los cazadores muestran sus aves adiestradas en la región de Bayan-Ölgii.|MN|KZ|KG|CN|
+T|El «Tsagaan Sar», mes blanco, se celebra apilando galletas en forma de torre y ofreciendo pañuelos azules.|MN|CN|KZ|BT|
+T|El último miércoles antes del año nuevo se salta por encima de hogueras.|IR|TR|IQ|AZ|
+T|En el festival Thaipusam, devotos cargan estructuras con ganchos y agujas hasta unas cuevas con cientos de escalones.|MY|SG|LK|IN|
+T|En Galungan las calles se llenan de altos postes de bambú curvados y decorados.|ID|TH|MY|PH|
+T|El festival de Thadingyut ilumina casas y pagodas al final de la cuaresma budista.|MM|LA|KH|TH|
+T|La «Fête de l'Igname», fiesta del ñame nuevo, marca que ya se puede comer la cosecha en los pueblos akan y sus vecinos.|CI|SN|ML|MR|
+T|La «Crop Over» celebra el fin de la zafra de la caña con un gran desfile en agosto.|BB|JM|TT|BS|
+T|El «Junkanoo» llena las calles de comparsas con trajes de papel rizado la madrugada del 26 de diciembre.|BS|BB|TT|JM|
+L|El tetun y el portugués son sus lenguas oficiales.|TL|CV|MO|ST|
+L|El dzongkha es su idioma nacional.|BT|NP|MM|LA|
+L|Los conductores circulan por la izquierda en este país sudamericano de habla neerlandesa.|SR|GY|VE|CO|
 `.trim().split('\n').map(l => l.split('|'));
