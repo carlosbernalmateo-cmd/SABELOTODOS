@@ -47,12 +47,22 @@ function DinoBottom() {
 export default function DinoStage({ children }) {
   const top = useRef(null), hold = useRef(null), body = useRef(null), bot = useRef(null);
   useLayoutEffect(() => {
-    let fits = false, z = 1, raf = 0, size = '';
+    // Móvil: marco fijo y pequeño, sin zoom ni medidas (CSS puro). El zoom por JS solo se ha podido probar
+    // en Chromium; en Safari del iPhone fallaba.
+    if (window.matchMedia && matchMedia('(pointer: coarse), (max-width: 899px)').matches) {
+      [top, bot].forEach(x => x.current.classList.add('dino-small'));
+      hold.current.classList.add('dino-phone');
+      return;
+    }
+    let fits = false, z = 1, raf = 0, size = '', small = false, prev = null, when = 0;
     const fit = () => {
       raf = 0;
       const t = top.current, h = hold.current, b = body.current, m = bot.current; if (!t || !h || !b || !m) return;
       const now = innerWidth + 'x' + innerHeight, answered = !!b.querySelector('.quiz-opt:disabled');
       if (!(answered && fits && now === size)) {
+        // sin transiciones mientras se mide: con «reducir movimiento» el CSS pone una de 0,01 ms a todo
+        // y offsetHeight devolvía el tamaño anterior, así que el ajuste no paraba nunca (temblor).
+        [t, b, m].forEach(e => e.classList.add('dino-measure'));
         b.style.zoom = 1; t.classList.remove('dino-small'); m.classList.remove('dino-small');
         const room = () => innerHeight - t.offsetHeight - m.offsetHeight - 4;
         const k = () => (room() - 16) / Math.max(1, b.offsetHeight);
@@ -60,10 +70,19 @@ export default function DinoStage({ children }) {
         const max = Math.max(1, Math.min(1.6, innerWidth / 960));
         let r = k();
         if (r < .85) { t.classList.add('dino-small'); m.classList.add('dino-small'); r = k(); }
+        const before = { fits, z, small, size };
         fits = r >= (b.querySelector("[data-playing]") ? .55 : .75); z = fits ? Math.min(max, Math.floor(r * 100) / 100) : 1; size = now;
+        small = t.classList.contains('dino-small');
+        // hay juegos (Solitario) que se redimensionan solos según el zoom: si el ajuste va y vuelve entre dos
+        // tamaños, se queda con el pequeño en vez de temblar.
+        const back = prev && performance.now() - when < 1000 && prev.size === now && prev.z === z && prev.small === small && (before.z !== z || before.small !== small);
+        if (back && before.z <= z) ({ fits, z, small } = before);
+        if (z !== before.z || small !== before.small) { prev = before; when = performance.now(); }
+        t.classList.toggle('dino-small', small); m.classList.toggle('dino-small', small);
         h.style.minHeight = room() + 'px';
       }
       b.style.zoom = z;
+      void b.offsetHeight; [t, b, m].forEach(e => e.classList.remove('dino-measure'));
     };
     const ask = () => { if (!raf) raf = requestAnimationFrame(fit); };
     fit();
@@ -71,7 +90,7 @@ export default function DinoStage({ children }) {
     window.addEventListener('resize', ask);
     return () => { ro && ro.disconnect(); window.removeEventListener('resize', ask); cancelAnimationFrame(raf); };
   }, []);
-  const band = 'sticky z-30 -mx-4 bg-[#FFF3D6] dark:bg-[#0B0D14]';
+  const band = 'dino-band sticky z-30 -mx-4 bg-[#FFF3D6] dark:bg-[#0B0D14]';
   return <>
     <div ref={top} className={`${band} top-0 pb-0.5`}><DinoTop /></div>
     <div ref={hold} className="flex flex-col justify-center py-2"><div ref={body} className="flow-root">{children}</div></div>
