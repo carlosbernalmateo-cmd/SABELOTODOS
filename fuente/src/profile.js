@@ -9,6 +9,15 @@ const upd = (st, gid, f) => ({ ...st, stats: { ...(st.stats || {}), [gid]: f({ .
 export const recordQ = (st, gid, ok) => upd(st, gid, s => { const run = ok ? s.run + 1 : 0; return { ...s, q: s.q + 1, c: s.c + (ok ? 1 : 0), run, best: Math.max(s.best, run) }; });
 export const recordEnd = (st, gid, { perfect = false, online = false, won = false } = {}) =>
   upd(st, gid, s => ({ ...s, g: s.g + (online ? 0 : 1), p: s.p + (perfect ? 1 : 0), og: s.og + (online ? 1 : 0), ow: s.ow + (online && won ? 1 : 0) }));
+/* ---------- historial de partidas entre amigos ---------- */
+// st.history = [{ t: fecha ms, g: juego, m: 'online'|'local', p: [{ n: nombre, s: puntos, me?: true }] }], las últimas 100, la más reciente primero
+export const addMatch = (st, rec) => ({ ...st, history: [rec, ...(st.history || [])].slice(0, 100) });
+export const matchWinner = rec => { const ps = [...rec.p].sort((a, b) => b.s - a.s); return ps.length > 1 && ps[0].s > ps[1].s ? ps[0] : null; };
+/* Balance contra cada amigo: cuántas veces ganó cada uno cuando coincidisteis (solo cuenta si hay un jugador marcado como yo) */
+export const headToHead = hist => { const m = {};
+  for (const r of hist || []) { const me = r.p.find(x => x.me); if (!me) continue;
+    for (const o of r.p) { if (o.me) continue; const e = m[o.n] || (m[o.n] = { n: o.n, w: 0, l: 0, d: 0 }); me.s > o.s ? e.w++ : me.s < o.s ? e.l++ : e.d++; } }
+  return Object.values(m).sort((a, b) => (b.w + b.l + b.d) - (a.w + a.l + a.d)); };
 export const accuracy = s => s && s.q > 0 ? Math.round(100 * s.c / s.q) : null;
 export const totals = st => Object.values(st.stats || {}).reduce((a, s) => ({ q: a.q + (s.q || 0), c: a.c + (s.c || 0), g: a.g + (s.g || 0), p: a.p + (s.p || 0), best: Math.max(a.best, s.best || 0), ow: a.ow + (s.ow || 0), og: a.og + (s.og || 0) }), { q: 0, c: 0, g: 0, p: 0, best: 0, ow: 0, og: 0 });
 
