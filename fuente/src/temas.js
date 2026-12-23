@@ -116,6 +116,14 @@ export const LISTAS = {
   'Mitología/Nórdica': 'mito-nordica',
   'Mitología/Egipcia': 'mito-egipcia',
   'Mitología/Mesoamericana': 'mito-meso',
+  'Europa/El mapa': 'eu-mapa',
+  'Europa/Capitales': 'eu-capitales',
+  'Europa/Ríos y montañas': 'eu-rios',
+  'Europa/Banderas': 'eu-banderas',
+  'Europa/Curiosidades': 'eu-curiosidades',
+  'La Tierra/Volcanes': 'volcanes',
+  'La Tierra/Terremotos': 'terremotos',
+  'La Tierra/Océanos': 'oceanos',
   'Mirar un cuadro/Color': 'color',
   'Mirar un cuadro/Composición': 'composicion',
   'Mirar un cuadro/La gran ola': 'gran-ola',
@@ -126,4 +134,4 @@ export const LISTAS = {
 export const PORTADA = { id: 'gran-ola', tema: 'Mirar un cuadro', img: 'aprender/img/gran-ola.jpg', kicker: 'Arte y cultura', headline: 'La ola que dio la vuelta al mundo',
   standfirst: 'Es poco más grande que un folio, la imprimieron artesanos anónimos y hoy es una de las imágenes más famosas del arte. Quién la hizo, cómo y el secreto de su azul.' };
 /* temas con lecciones, en el orden de la portada, con su miniatura */
-export const PUBLICADOS = [['Mirar un cuadro', 'color'], ['Grandes civilizaciones', 'egipto'], ['Filosofía: grandes preguntas', 'aristoteles'], ['Mitología', 'chalchiuhtlicue'], ['Sudamérica'], ['Sistema solar'], ['Cuerpo humano']];
+export const PUBLICADOS = [['Mirar un cuadro', 'color'], ['Grandes civilizaciones', 'egipto'], ['Filosofía: grandes preguntas', 'aristoteles'], ['Mitología', 'chalchiuhtlicue'], ['Sudamérica'], ['Sistema solar'], ['Cuerpo humano'], ['Europa'], ['La Tierra']];
