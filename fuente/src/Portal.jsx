@@ -138,7 +138,7 @@ export default function Portal({ st, open, q = '' }) {
                 <div className="font-display text-4xl sm:text-5xl font-extrabold tracking-tight leading-none">Trivia</div>
                 <div className="font-display text-lg sm:text-xl font-bold text-violet-200 mt-1">¿Cuánto sabes?</div>
                 <p className="mt-2 text-sm sm:text-[15px] text-white/90 leading-snug">Preguntas contrarreloj sobre cultura, ciencia, arte y lógica. Juega solo o en salas online con amigos.</p>
-                <span className="mt-4 inline-flex h-12 px-6 items-center gap-2 rounded-xl bg-white text-slate-900 font-extrabold shadow-lg group-hover:scale-105 transition"><Play className="w-4 h-4 fill-current" />Jugar ahora</span>
+                <span className="mt-4 inline-flex h-12 px-6 max-[359px]:px-4 whitespace-nowrap items-center gap-2 rounded-xl bg-white text-slate-900 font-extrabold shadow-lg group-hover:scale-105 transition"><Play className="w-4 h-4 fill-current" />Jugar ahora</span>
               </div>
             </div>
           </Big>
