@@ -1,7 +1,7 @@
 {
  "id": "mito-egipcia",
  "title": "Mitología egipcia",
- "minutes": 6,
+ "minutes": 12,
  "image": {
   "src": "aprender/img/dendur.jpg",
   "alt": "Pequeño templo egipcio de piedra con su portal",
@@ -191,6 +191,30 @@
      "El templo de Dendur se levantó hacia 15 a. C., bajo Augusto, sobre todo para Isis, y honra también a dos hermanos divinizados, Pedesi y Pihor. Iba a quedar inundado por la presa de Asuán y Egipto se lo regaló a Estados Unidos en 1965."
     ],
     "card": 2
+   },
+   {
+    "h": "Cuidar al difunto",
+    "p": [
+     "Al morir, la fuerza vital volvía a su creador y la tumba era su casa, donde se dejaban ofrendas de comida. Cada noche el ba regresaba a la momia para renacer. El cuerpo se secaba con sales y se envolvía en lino empapado en resina. Un escarabajo sobre el corazón pedía que este no declarara en contra."
+    ]
+   },
+   {
+    "h": "Dioses con cabeza de animal",
+    "p": [
+     "No creían que una sola imagen bastara: las cabezas de animales expresaban poderes sobrehumanos. Los babuinos se sientan mirando al amanecer, y por eso Thot en forma de babuino se ligaba al sol. Osiris sostiene el cayado y el mayal de rey."
+    ]
+   },
+   {
+    "h": "El faraón y los templos",
+    "p": [
+     "La palabra «faraón» significaba al principio «casa grande», el palacio, y solo después pasó a designar al rey. En los templos el culto diario lo hacían los sacerdotes; la gente corriente solo veía la estatua en las procesiones."
+    ]
+   },
+   {
+    "h": "Augusto, vestido de egipcio",
+    "p": [
+     "En Dendur, el emperador romano aparece con traje de faraón ofreciendo leche, incienso, vino y coronas a Isis y Osiris. Tras conquistar Egipto mandó levantar al menos 17 templos para dioses locales. El Met construyó un ala entera para albergar este."
+    ]
    }
   ]
  }

@@ -1,10 +1,10 @@
 {
  "id": "mito-meso",
  "title": "Mitología mesoamericana",
- "minutes": 6,
+ "minutes": 12,
  "image": {
   "src": "aprender/img/chalchiuhtlicue.jpg",
-  "alt": "Busto de piedra rojiza de una diosa con tocado",
+  "alt": "Figura arrodillada de piedra rojiza de una diosa con tocado",
   "credit": "Chalchiuhtlicue, escultura mexica, 1325–1521 · The Metropolitan Museum of Art (dominio público)"
  },
  "cards": [
@@ -190,6 +190,30 @@
      "En la ciudad maya de Chichén Itzá, una de las grandes deidades era Quetzalcóatl, en náhuatl, o Kukulkán, en maya yucateco. El Met guarda unos adornos de oro que formaban una máscara, probablemente para rituales."
     ],
     "card": 2
+   },
+   {
+    "h": "Una mole en el centro",
+    "p": [
+     "El Templo Mayor medía unos 27 metros y dominaba el recinto sagrado. Sus escaleras tenían barandas rematadas en la base por parejas de cabezas de serpiente, y arriba unas figuras sostenían estandartes de papel de colores y plumas."
+    ]
+   },
+   {
+    "h": "Agrandar para celebrar",
+    "p": [
+     "Cada ampliación servía a los reyes para celebrar una coronación, honrar a los dioses y mostrar poder. La de 1454, año «1 Conejo», fue obra de Motecuhzoma I."
+    ]
+   },
+   {
+    "h": "Las diosas del agua",
+    "p": [
+     "A Chalchiuhtlicue se la representaba de rodillas, como ideal de mujer joven, con un tocado de bandas, bolas y dos grandes borlas. La diosa del maíz, Chicomecóatl, lleva uno parecido y sostiene mazorcas."
+    ]
+   },
+   {
+    "h": "Oro para la serpiente",
+    "p": [
+     "Los adornos de Chichén Itzá son de oro, de entre 800 y 1100, y muestran serpientes de lengua bífida con plumas sobre los aros de los ojos. Probablemente formaban una máscara ritual. Los desenterró una expedición del museo Peabody, de Harvard, entre 1907 y 1910."
+    ]
    }
   ]
  }

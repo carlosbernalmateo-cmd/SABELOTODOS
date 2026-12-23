@@ -1,7 +1,7 @@
 {
  "id": "aristoteles",
  "title": "Aristóteles",
- "minutes": 6,
+ "minutes": 12,
  "image": {
   "src": "aprender/img/aristoteles.jpg",
   "alt": "Hombre con sombrero y ropajes que apoya la mano en un busto",
@@ -185,7 +185,7 @@
     "h": "El término medio",
     "p": [
      "Cada virtud está entre un exceso y un defecto. El valiente está entre el cobarde, que huye de todo, y el temerario, que no teme nada.",
-     "El punto medio depende de la persona: la comida justa para un atleta no es la de un principiante. Y algunos actos, como robar o asesinar, están mal siempre."
+     "El punto medio depende de la persona: la comida justa para un atleta no es la de un principiante."
     ],
     "card": 4
    },
@@ -205,6 +205,30 @@
     "h": "El retrato de Rembrandt",
     "p": [
      "En 1653 Rembrandt pintó a Aristóteles con la mano sobre un busto de Homero y una medalla de Alejandro al cuello. El Met conserva el cuadro."
+    ]
+   },
+   {
+    "h": "Lo que nos hace humanos",
+    "p": [
+     "Las plantas se nutren y los animales perciben y se mueven. Lo propio del ser humano es además la razón, y por eso su bien consiste en usarla bien. Admite que la suerte cuenta: perder a los hijos o carecer de todo puede empañar una vida, aunque somos responsables de nuestros hábitos."
+    ]
+   },
+   {
+    "h": "Ver cada caso",
+    "p": [
+     "La ética no da una receta: la persona buena «ve» qué pide cada situación. Por eso, decía, sus lecciones solo aprovechan a quien ya ha recibido una buena educación."
+    ]
+   },
+   {
+    "h": "Sentir como es debido",
+    "p": [
+     "La virtud no es saber de memoria, sino una disposición que incluye las emociones. Quien se contiene resiste sus deseos; quien no, cede a ellos. La persona virtuosa hace lo que hace porque es noble. Los estoicos le replicarían que la ira y el miedo sobran siempre."
+    ]
+   },
+   {
+    "h": "Sus libros",
+    "p": [
+     "Aparte de la «Ética a Nicómaco» y la «Ética a Eudemo», se le atribuye una tercera, la «Gran ética», cuya autoría se discute. Varios libros de las dos primeras se repiten casi iguales."
     ]
    }
   ]

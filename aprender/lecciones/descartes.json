@@ -1,7 +1,7 @@
 {
  "id": "descartes",
  "title": "Descartes",
- "minutes": 6,
+ "minutes": 12,
  "cards": [
   {
    "type": "text",
@@ -196,6 +196,30 @@
     "h": "Debate incluido",
     "p": [
      "Las «Meditaciones» se publicaron junto a objeciones de otros pensadores y sus respuestas. Todavía se discute si su argumento se muerde la cola: el llamado «círculo cartesiano»."
+    ]
+   },
+   {
+    "h": "Seis tandas de críticas",
+    "p": [
+     "Antes de publicar, hizo circular las «Meditaciones» para que otros pensadores las atacaran. En 1641 salieron con seis series de objeciones y sus respuestas, y en 1642 con una séptima. Gassendi le reprochó que dudar de todo era excesivo; él contestó que el método necesitaba una duda fuerte."
+    ]
+   },
+   {
+    "h": "Claro y distinto",
+    "p": [
+     "Llamaba clara a una idea presente ante una mente atenta, y distinta a la que no se confunde con ninguna otra. Los errores, decía, nacen de juzgar demasiado deprisa."
+    ]
+   },
+   {
+    "h": "Ejercicios para la mente",
+    "p": [
+     "El libro está escrito como unos ejercicios espirituales, parecidos a los de los colegios jesuitas como La Flèche: el lector debe meditar paso a paso, no solo leer."
+    ]
+   },
+   {
+    "h": "Colores y sonidos",
+    "p": [
+     "Sostenía que los cuerpos no se parecen del todo a lo que sentimos: parte del color o del sonido la pone la mente. Y comparaba las verdades innatas con lo que el esclavo del «Menón» de Platón recuerda al razonar."
     ]
    }
   ]

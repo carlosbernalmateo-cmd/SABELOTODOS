@@ -1,7 +1,7 @@
 {
  "id": "socrates",
  "title": "Sócrates",
- "minutes": 6,
+ "minutes": 12,
  "image": {
   "src": "aprender/img/socrates.jpg",
   "alt": "Sócrates sentado en la cama, rodeado de discípulos, ante una copa",
@@ -196,6 +196,36 @@
     "p": [
      "En 399 a. C. lo acusaron de impiedad y de corromper a los jóvenes. Condenado a muerte, rechazó escapar cuando su amigo Critón se lo propuso, y bebió cicuta.",
      "Jacques-Louis David imaginó la escena en 1787: Sócrates señala hacia el cielo mientras un discípulo, sin atreverse a mirar, le acerca la copa. Critón le propuso escapar de la cárcel."
+    ]
+   },
+   {
+    "h": "Cómo era",
+    "p": [
+     "No se parecía a las estatuas idealizadas: tenía la nariz chata, los ojos saltones y los labios gruesos. Iba descalzo, con el pelo largo y un bastón, y llevaba la misma ropa de día y de noche. Aguantaba el frío y la bebida de un modo que a sus compañeros de armas les resultaba sospechoso."
+    ]
+   },
+   {
+    "h": "Soldado y alumno",
+    "p": [
+     "Combatió como hoplita en Potidea, Delio y Anfípolis. Decía haber aprendido retórica de Aspasia y lo que sabía del amor de una sacerdotisa, Diotima."
+    ]
+   },
+   {
+    "h": "Burlas en el teatro",
+    "p": [
+     "En el año 423 a. C. el comediógrafo Aristófanes se rió de él en «Las nubes», y hasta inventó un verbo: «socratizar». En la «Apología», Sócrates dice que aquella comedia envenenó la opinión del jurado."
+    ]
+   },
+   {
+    "h": "La ironía",
+    "p": [
+     "Decía no saber nada importante y, aun así, solía acabar llevando la conversación. Según Jenofonte, ponía el máximo cuidado en averiguar qué sabía cada uno de sus compañeros."
+    ]
+   },
+   {
+    "h": "No callar",
+    "p": [
+     "Ante el jurado avisó de que, si le ordenaban dejar de filosofar, no obedecería. Platón tenía unos 25 años en el juicio y cuenta en el «Fedón» que no estuvo presente en la ejecución."
     ]
    }
   ]

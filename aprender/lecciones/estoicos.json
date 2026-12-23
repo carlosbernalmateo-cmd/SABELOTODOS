@@ -1,7 +1,7 @@
 {
  "id": "estoicos",
  "title": "Los estoicos",
- "minutes": 6,
+ "minutes": 12,
  "cards": [
   {
    "type": "text",
@@ -149,7 +149,7 @@
  "article": {
   "kicker": "Filosofía · Grandes preguntas",
   "headline": "Los estoicos: distinguir lo que depende de ti",
-  "standfirst": "Nacieron en un pórtico de Atenas y enseñaron a un esclavo y a un emperador.",
+  "standfirst": "Nacieron en un pórtico de Atenas y dieron un maestro que había sido esclavo y un seguidor que fue emperador.",
   "facts": [
    [
     "Fundador",
@@ -187,7 +187,7 @@
    {
     "h": "Epicteto, el esclavo que enseñó",
     "p": [
-     "Nació hacia los años 50 en Hierápolis, fue esclavo y cojeaba. Fundó una escuela en Nicópolis. Su alumno Arriano recogió sus lecciones en los «Discursos» y en un breve «Manual»."
+     "Nació hacia los años 50 en Hierápolis, fue esclavo y cojeaba. Fundó una escuela en Nicópolis. Arriano recogió sus lecciones en los «Discursos», y el «Manual» es un resumen de ellas."
     ]
    },
    {
@@ -195,6 +195,31 @@
     "p": [
      "Para Epicteto, el cuerpo, los bienes y la fama son externos; tu capacidad de decidir no puede bloquearla nadie desde fuera. Su consejo ante una impresión fuerte: «espérame un poco».",
      "Ponía el ejemplo de quienes juegan a la pelota: la pelota no vale nada, pero juegan con toda su energía. La voluntad, según él, no puede bloquearla nadie desde fuera."
+    ]
+   },
+   {
+    "h": "El fundador y sus herederos",
+    "p": [
+     "Zenón leía con pasión los diálogos socráticos y estudió con el cínico Crates. En Atenas tenía competencia: Epicuro había abierto su escuela poco antes. Le sucedieron Cleantes y Crisipo, que ordenó el sistema. De los tres primeros jefes no se conserva ninguna obra completa; sí de Séneca, Epicteto y Marco Aurelio."
+    ]
+   },
+   {
+    "h": "El destino y el cilindro",
+    "p": [
+     "Para los estoicos todo está encadenado, pero eso no anula la responsabilidad. Crisipo ponía un ejemplo: si empujas un cilindro, rueda; si empujas un cono, gira. El empujón viene de fuera, pero cómo se mueve depende de su forma. Del mismo modo, asentir o no depende de ti.",
+     "Tampoco vale decir «si está escrito que me cure, no llamo al médico»: la llamada y la curación van unidas."
+    ]
+   },
+   {
+    "h": "Consejos de Epicteto",
+    "p": [
+     "A un alumno que pedía ayuda a los dioses porque le goteaba la nariz le venía a decir que se limpiara. Recomendaba repasar el día antes de dormir, una costumbre tomada de los pitagóricos."
+    ]
+   },
+   {
+    "h": "Un libro muy leído",
+    "p": [
+     "Su «Manual» resume los «Discursos». Poliziano lo tradujo al latín en 1497 y fue popular en monasterios. El emperador Marco Aurelio, que no llegó a ser su alumno, se consideraba su seguidor."
     ]
    }
   ]
