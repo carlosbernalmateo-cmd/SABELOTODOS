@@ -28,7 +28,7 @@ export function ReportButton({ st, gid, id, q, a, onReport, dark }) {
   </div>;
 }
 
-const titleOf = id => GAMES.find(g => g.id === id)?.short || id;
+const titleOf = id => id === 'torneo' ? 'Torneo' : GAMES.find(g => g.id === id)?.short || id;
 
 /* Perfil: resumen, % de aciertos por juego, Elo, logros y reportes */
 /* Ranking global: apodo y Elo por juego, con vistas de la semana, del mes y total */
