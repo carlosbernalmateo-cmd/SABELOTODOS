@@ -33,17 +33,17 @@ def correct_idx(pg):
     return pg.evaluate("""() => {
       const bank = JSON.parse(document.getElementById('qb-g4').textContent); const t = document.body.innerText;
       const q = bank.find(x => t.includes(x.q)); if (!q) return null;
-      const btns = [...document.querySelectorAll('button[class*="min-h-[64px]"]')].map(b => b.innerText);
+      const btns = [...document.querySelectorAll('button.quiz-opt')].map(b => b.innerText);
       return { idx: btns.findIndex(x => x.includes(q.o[q.a])), n: btns.length, wrong: btns.findIndex(x => !x.includes(q.o[q.a])) };
     }""")
-def click_opt(pg, i): pg.locator('button[class*="min-h-[64px]"]').nth(i).click()
+def click_opt(pg, i): pg.locator('button.quiz-opt').nth(i).click()
 def countdown(pg):
     try: return int(pg.locator('span.font-display.rounded-full').first.inner_text(timeout=1500))
     except Exception: return None
 
 def play_round(pages, host, who_correct, who_wrong, slow=None, label=''):
     """who_correct / who_wrong: listas de páginas que aciertan / fallan. slow: página que espera 2 s antes."""
-    for pg in pages: pg.wait_for_selector('button[class*="min-h-[64px]"]', timeout=20000)
+    for pg in pages: pg.wait_for_selector('button.quiz-opt', timeout=20000)
     time.sleep(0.4)
     for pg in who_wrong:
         c = correct_idx(pg); click_opt(pg, c['wrong'])
@@ -76,7 +76,7 @@ with sync_playwright() as p:
 
     print('2) sincronización de preguntas y temporizador (C con el reloj adelantado 30 s)')
     A.get_by_role('button', name='Siguiente').click(); A.get_by_role('button', name='Empezar').click()
-    for pg in (A, B, C): pg.wait_for_selector('button[class*="min-h-[64px]"]', timeout=20000)
+    for pg in (A, B, C): pg.wait_for_selector('button.quiz-opt', timeout=20000)
     time.sleep(0.5)
     texts = [re.search(r'Trivia[^\n]*\n([^\n]+)', body(x)) for x in (A, B, C)]
     qs = [correct_idx(x) for x in (A, B, C)]
@@ -120,7 +120,7 @@ with sync_playwright() as p:
     check('Reconectando' in body(C), 'C ve «Reconectando…»')
     # la ronda sigue adelante sin C
     A.get_by_role('button', name='Siguiente').click()
-    for pg in (A, B): pg.wait_for_selector('button[class*="min-h-[64px]"]', timeout=20000)
+    for pg in (A, B): pg.wait_for_selector('button.quiz-opt', timeout=20000)
     time.sleep(0.4)
     play_round((A, B), A, [A, B], [])
     for pg in (A, B): wait_text(pg, 'Han respondido', 1) if False else None
@@ -137,7 +137,7 @@ with sync_playwright() as p:
     check(nh in (ids['B'], ids['C']), 'el servidor admite el relevo de anfitrión porque A está desconectado')
     newhost = B if nh == ids['B'] else C; other_pg = C if newhost is B else B
     time.sleep(2.0)
-    for pg in (B, C): pg.wait_for_selector('button[class*="min-h-[64px]"]', timeout=20000)
+    for pg in (B, C): pg.wait_for_selector('button.quiz-opt', timeout=20000)
     check(gs_of(code).get('ph') == 'q', 'la partida continúa con una pregunta nueva bajo el nuevo anfitrión')
     check(gs_of(code).get('sc', {}).get(ids['A'], 0) >= sc2[ids['A']], 'las puntuaciones se mantienen tras el relevo')
     A.evaluate('window.__fake.restore()')
@@ -152,7 +152,7 @@ with sync_playwright() as p:
     for rnd in range(6):
         gsn = gs_of(code)
         if gsn.get('ph') == 'end': break
-        for pg in (A, B, C): pg.wait_for_selector('button[class*="min-h-[64px]"], :text("Fin de la partida")', timeout=20000)
+        for pg in (A, B, C): pg.wait_for_selector('button.quiz-opt, :text("Fin de la partida")', timeout=20000)
         if gs_of(code).get('ph') == 'end': break
         time.sleep(0.5)
         for pg in (A, B, C):
