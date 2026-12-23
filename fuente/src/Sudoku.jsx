@@ -140,7 +140,7 @@ export default function SudokuGame({ st, set, onExit }) {
     <button type="button" onClick={onExit} className="mb-4 h-11 pl-2 pr-4 inline-flex items-center gap-1 rounded-2xl glass font-semibold text-sm" aria-label="Volver al inicio"><ChevronLeft className="w-5 h-5" />Inicio</button>
     <div className={`relative overflow-clip rounded-[32px] bg-gradient-to-br ${P.bg} text-white p-7 sm:p-10 shadow-2xl ${P.glow} grain mb-4`}>
       <PosterArt id="g6" className="absolute -right-6 -bottom-6 w-[58%] sm:w-[44%] max-w-[340px] pointer-events-none" />
-      <div className="relative max-w-[58%]"><span className="inline-flex px-3 h-8 items-center rounded-full bg-white/20 backdrop-blur text-xs font-bold uppercase tracking-[0.16em]">15 niveles · solución única</span>
+      <div className="relative max-w-[58%] max-[420px]:max-w-[72%]"><span className="inline-flex px-3 h-8 items-center rounded-full bg-white/20 backdrop-blur text-xs font-bold uppercase tracking-[0.16em]">15 niveles · solución única</span>
         <h2 className="font-display mt-3 text-5xl sm:text-6xl font-extrabold tracking-tight leading-[0.95]">Sudoku</h2>
         <p className="mt-3 text-white/90 text-lg leading-snug">Del nivel 1 (iniciación) al 15 (diabólico). Desde el 11 hacen falta técnicas avanzadas. Con notas automáticas, deshacer y pistas.</p></div>
     </div>
@@ -155,7 +155,7 @@ export default function SudokuGame({ st, set, onExit }) {
         <div className="relative h-full flex flex-col">
           <span className="text-4xl font-black leading-none">{l}</span>
           <span className="text-xs font-semibold opacity-90 mt-1">{LEVEL_NAME(l)}</span>
-          <span className="mt-auto text-[11px] opacity-80 leading-tight">{cluesForLevel(l)} números{techForLevel(l) === 2 ? ' · avanzado' : ''}</span>
+          <span className="mt-auto text-[11px] opacity-80 leading-tight">{cluesForLevel(l)} números{techForLevel(l) === 2 ? <span className="max-sm:hidden"> · avanzado</span> : ''}</span>
         </div>
       </button>)}
     </div>

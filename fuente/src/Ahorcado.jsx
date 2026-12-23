@@ -117,7 +117,7 @@ export default function AhorcadoGame({ st, set, onExit }) {
     <div className="space-y-1.5 no-select" role="group" aria-label="Teclado">
       {ROWS.map(r => <div key={r} className="flex justify-center gap-1 sm:gap-1.5">{[...r].map(l => { const t = tried.includes(l); const hit = t && letters.includes(l);
         return <button key={l} type="button" disabled={t || over} onClick={() => guess(l)} aria-label={l + (t ? (hit ? ', acierto' : ', fallo') : '')}
-          className={`h-12 w-[8vw] max-w-11 min-w-8 rounded-lg font-bold text-lg transition active:scale-90 ${t ? (hit ? 'bg-emerald-600 text-white' : 'bg-stone-300 text-stone-500 dark:bg-slate-700 dark:text-slate-400 line-through') : 'bg-white dark:bg-slate-800 border border-stone-300 dark:border-white/15 hover:bg-stone-100 dark:hover:bg-slate-700'}`}>{l}</button>; })}</div>)}
+          className={`h-12 flex-1 max-w-11 min-w-0 rounded-lg font-bold text-lg transition active:scale-90 ${t ? (hit ? 'bg-emerald-600 text-white' : 'bg-stone-300 text-stone-500 dark:bg-slate-700 dark:text-slate-400 line-through') : 'bg-white dark:bg-slate-800 border border-stone-300 dark:border-white/15 hover:bg-stone-100 dark:hover:bg-slate-700'}`}>{l}</button>; })}</div>)}
     </div>
     <div className="flex gap-2"><button type="button" onClick={hint} disabled={over || wrong >= MAX - 1} className={BTN_SOFT}><Lightbulb className="w-4 h-4" />Pista (−1 vida)</button></div>
   </Frame>;

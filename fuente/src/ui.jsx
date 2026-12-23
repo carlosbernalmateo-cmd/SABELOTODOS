@@ -67,7 +67,7 @@ export function UIProvider({ children }) {
       </div>
     </Modal>
     <div className="fixed z-[70] left-1/2 -translate-x-1/2 top-[88px] sm:top-auto sm:bottom-6 flex flex-col gap-2 items-center w-[min(92vw,420px)] pointer-events-none">
-      {toasts.map(t => <div key={t.id} className="pointer-events-auto w-full flex items-start gap-2.5 px-4 py-3 rounded-2xl bg-slate-900/95 text-white dark:bg-white/95 dark:text-slate-900 shadow-xl backdrop-blur animate-rise text-sm">
+      {toasts.map(t => <div key={t.id} className="w-full flex items-start gap-2.5 px-4 py-3 rounded-2xl bg-slate-900/95 text-white dark:bg-white/95 dark:text-slate-900 shadow-xl backdrop-blur animate-rise text-sm">
         {t.kind === 'ok' ? <CheckCircle2 className="w-4 h-4 mt-0.5 text-emerald-400 dark:text-emerald-700 dark:text-emerald-400 shrink-0" /> : t.kind === 'bad' ? <AlertTriangle className="w-4 h-4 mt-0.5 text-rose-400 shrink-0" /> : <Info className="w-4 h-4 mt-0.5 shrink-0 opacity-70" />}
         <span>{t.msg}</span></div>)}
     </div>
