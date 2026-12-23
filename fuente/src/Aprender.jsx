@@ -27,7 +27,7 @@ function Catalog({ st, q, setQ, openTopic, review, due }) {
     <label className="relative block"><span className="sr-only">Buscar tema</span><Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-[18px] h-[18px] pointer-events-none" />
       <input type="search" value={q} onChange={e => setQ(e.target.value)} placeholder="Buscar tema..." className="w-full h-11 pl-10 pr-3 rounded-xl bg-white text-[#111] border-2 border-[#111] text-base" /></label>
     {due > 0 && <button type="button" onClick={review} className={`${BTN} bg-[#FF9ECB]`}>Repaso: {due} {due === 1 ? 'pregunta te espera' : 'preguntas te esperan'}</button>}
-    {!f && <section aria-label="Ya disponibles" className="space-y-2"><h2 className="text-xs font-bold uppercase">Ya disponibles</h2><div className="grid sm:grid-cols-3 gap-3">{['Grandes civilizaciones', 'Sudamérica', 'Mirar un cuadro'].map(n => { const ids = Object.entries(LISTAS).filter(([k]) => k.startsWith(n + '/')).map(([, id]) => id);
+    {!f && <section aria-label="Ya disponibles" className="space-y-2"><h2 className="text-xs font-bold uppercase">Ya disponibles</h2><div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-3">{['Grandes civilizaciones', 'Sudamérica', 'Mirar un cuadro', 'Filosofía: grandes preguntas'].map(n => { const ids = Object.entries(LISTAS).filter(([k]) => k.startsWith(n + '/')).map(([, id]) => id);
       return <button type="button" key={n} onClick={() => openTopic(n)} className={`${CARD} p-4 text-left`}><span className="block font-display text-lg font-extrabold">{n}</span><span className="text-sm">{ids.filter(id => done[id]).length} de {ids.length} hechas</span></button>; })}</div></section>}
     {fams.map(fam => <section key={fam.n}><h2 className="font-display text-xl font-extrabold mb-3">{fam.n}</h2>
       <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3">{fam.temas.map(t => {
@@ -70,6 +70,8 @@ function LessonCard({ c, lesson, ready }) {
     {c.type === 'look' && <><Picture image={lesson.image} onTap={tap} mark={state ? c.hit : null} />
       {state === false && <p className="font-bold">Ahí no. Prueba otra vez.</p>}{state && <p className="font-bold">¡Eso es! {c.done}</p>}
       {!state && <button type="button" onClick={() => { setState(true); ready(); }} className="min-h-11 underline text-sm font-semibold">No lo encuentro: enséñamelo</button>}</>}
+    {c.type === 'choice' && <>{c.options.map((o, k) => <button type="button" key={o} aria-pressed={state === k} onClick={() => { setState(k); ready(); }} className={`${BTN} text-left ${state === k ? 'bg-[#C3A6FF]' : 'bg-white'}`}>{o}</button>)}
+      {state !== null && <p className="font-bold">{c.reply}</p>}</>}
     {c.type === 'truth' && <><div className="grid grid-cols-2 gap-3">{[true, false].map(v => <button type="button" key={String(v)} disabled={state !== null} onClick={() => { setState(v); ready(); }} className={`${BTN} ${state === null ? 'bg-white' : v === c.answer ? 'bg-[#9BE38A]' : state === v ? 'bg-[#FF8F6B]' : 'bg-white'}`}>{v ? 'Verdadero' : 'Falso'}</button>)}</div>
       {state !== null && <p className="font-bold">{c.why}</p>}</>}
     {c.type === 'order' && <div className="space-y-2">{shuffled.map(it => { const n = picked.indexOf(it);

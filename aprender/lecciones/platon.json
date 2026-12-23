@@ -1,0 +1,109 @@
+{
+ "id": "platon",
+ "title": "Platón",
+ "minutes": 4,
+ "cards": [
+  {
+   "type": "text",
+   "title": "El que escribía diálogos",
+   "text": "Platón (hacia 429–347 a. C.) no escribió tratados, sino diálogos, y en ellos no habla con voz propia. Algunos son «Fedón», «El banquete», «La República» y «Timeo»."
+  },
+  {
+   "type": "text",
+   "title": "Las Formas",
+   "text": "Defendió que existe aquello que es de verdad la belleza, la justicia o el bien: las Formas. No están en el espacio ni en el tiempo."
+  },
+  {
+   "type": "text",
+   "title": "Aprender es recordar",
+   "text": "En el diálogo «Menón» aparece la idea de que el alma puede recordar lo que alguna vez captó de las Formas."
+  },
+  {
+   "type": "text",
+   "title": "Filosofía y ciudad",
+   "text": "«La República» nace, entre otras cosas, del deseo de transformar, o al menos mejorar, la vida política."
+  },
+  {
+   "type": "choice",
+   "title": "Tu dilema",
+   "text": "¿Existe la justicia aunque nadie la practique?",
+   "options": [
+    "Sí, existe por sí misma",
+    "No, solo son costumbres",
+    "No lo sé"
+   ],
+   "reply": "Platón respondería que sí: para él la Forma de la justicia no depende de que alguien la cumpla. (Es una lectura para pensar, no la única respuesta.)"
+  },
+  {
+   "type": "truth",
+   "title": "¿Verdadero o falso?",
+   "text": "Platón escribió sus ideas en forma de diálogos.",
+   "answer": true,
+   "why": "Verdadero."
+  }
+ ],
+ "quiz": [
+  {
+   "q": "¿Qué forma tienen casi todas sus obras?",
+   "o": [
+    "Poemas épicos",
+    "Tratados numerados",
+    "Diálogos",
+    "Cartas de amor"
+   ],
+   "a": 2,
+   "x": "Diálogos."
+  },
+  {
+   "q": "¿Cómo llamó a aquello que es de verdad la belleza o la justicia?",
+   "o": [
+    "Formas",
+    "Átomos",
+    "Pasiones",
+    "Silogismos"
+   ],
+   "a": 0,
+   "x": "Las Formas."
+  },
+  {
+   "q": "¿Dónde están las Formas?",
+   "o": [
+    "En el Partenón",
+    "Fuera del espacio y del tiempo",
+    "En el cerebro",
+    "En el fondo del mar"
+   ],
+   "a": 1,
+   "x": "No están en el espacio ni en el tiempo."
+  },
+  {
+   "q": "¿Cuál de estas obras es suya?",
+   "o": [
+    "La Odisea",
+    "Meditaciones metafísicas",
+    "El Enquiridión",
+    "La República"
+   ],
+   "a": 3,
+   "x": "«La República»."
+  },
+  {
+   "q": "En el «Menón», aprender se relaciona con…",
+   "o": [
+    "Memorizar listas",
+    "Recordar",
+    "Competir",
+    "Soñar"
+   ],
+   "a": 1,
+   "x": "La idea del recuerdo."
+  }
+ ],
+ "sources": [
+  {
+   "t": "Stanford Encyclopedia of Philosophy: Plato",
+   "u": "https://plato.stanford.edu/entries/plato/"
+  }
+ ],
+ "checked": "2026-12-23"
+}
