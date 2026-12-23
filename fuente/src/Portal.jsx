@@ -97,24 +97,6 @@ function Progress({ st, open, streak }) {
   </section>;
 }
 
-/* barra inferior: retos de hoy, juegos probados y cuenta atrás hasta medianoche (se actualiza sola, sin repintar la portada) */
-function ProgressBar({ st }) {
-  const [now, setNow] = useState(() => new Date());
-  useEffect(() => { const t = setInterval(() => setNow(new Date()), 1000); return () => clearInterval(t); }, []);
-  const daily = dailyStatus(st, now); const doneN = daily.filter(d => d.done).length;
-  const next = new Date(now); next.setHours(24, 0, 0, 0);
-  const ms = Math.max(0, next - now); const pad = n => String(n).padStart(2, '0');
-  const cd = `${pad(Math.floor(ms / 36e5))}:${pad(Math.floor(ms / 6e4) % 60)}:${pad(Math.floor(ms / 1e3) % 60)}`;
-  return <div className="fixed inset-x-0 bottom-0 z-30 border-t border-stone-200 dark:border-[#252A40] bg-white/90 dark:bg-[#0B0D14]/90 backdrop-blur pb-[env(safe-area-inset-bottom)]" role="status" aria-label="Resumen del día">
-    <div className="mx-auto max-w-7xl px-4 h-12 flex items-center justify-center gap-x-3 sm:gap-x-5 text-xs sm:text-sm text-stone-600 dark:text-slate-400 whitespace-nowrap overflow-hidden">
-      <span>Progreso hoy: <b className="text-stone-900 dark:text-white tnum">{doneN}/{daily.length}</b><span className="hidden sm:inline"> retos completados</span></span>
-      <span aria-hidden="true">·</span>
-      <span><b className="text-stone-900 dark:text-white tnum">{triedCount(st)}</b> <span className="hidden min-[400px]:inline">juegos probados</span><span className="min-[400px]:hidden">probados</span></span>
-      <span aria-hidden="true">·</span>
-      <span>Próximo reto<span className="hidden min-[400px]:inline"> en</span> <b className="text-stone-900 dark:text-white tnum">{cd}</b></span>
-    </div></div>;
-}
-
 const PILLS = [{ id: 'inicio', t: 'Todos' }, { id: 'trivia', t: 'Trivia' }, { id: 'puzzle', t: 'Lógica' }, { id: 'geo', t: 'Geografía' }, { id: 'numeros', t: 'Matemáticas' }, { id: 'clasicos', t: 'Clásicos' }];
 const CLASICOS = ['g21', 'g18', 'g13', 'g15', 'g5', 'g19'];
 
@@ -139,7 +121,7 @@ export default function Portal({ st, open, q = '' }) {
     return null;
   }, [q, tab, recent.join()]);
   const active = q ? '' : tab;
-  return <div className="min-w-0 space-y-6 sm:space-y-8 pb-16">
+  return <div className="min-w-0 space-y-6 sm:space-y-8">
     <div id="filtros" className="-mx-1 px-1 flex gap-2 overflow-x-auto no-scrollbar scroll-mt-28" role="group" aria-label="Filtrar juegos por categoría">{PILLS.map(p => <Pill key={p.id} {...p} active={active === p.id} setTab={setTab} />)}</div>
 
     {page ? <section aria-live="polite">
@@ -148,7 +130,7 @@ export default function Portal({ st, open, q = '' }) {
     </section> : <>
       <section id="juegos" aria-label="Juegos destacados" className="scroll-mt-28 space-y-3 sm:space-y-4">
         <div className="grid gap-3 sm:gap-4 lg:grid-cols-[65fr_35fr]">
-          <Big open={open} setTab={setTab} id="g4" glow="rgba(109,40,217,.65)" className="rounded-[24px] p-5 sm:p-8 min-h-[260px] sm:min-h-[340px] bg-gradient-to-br from-[#6D28D9] to-[#312E81]">
+          <Big open={open} setTab={setTab} id="g4" glow="rgba(109,40,217,.65)" className="rounded-[24px] p-5 sm:p-8 min-h-[260px] sm:min-h-[340px] bg-[#7C5CE6]">
             <TriviaScene />
             <div className="relative flex flex-col h-full min-h-[210px] sm:min-h-[276px] max-w-[64%] min-[420px]:max-w-[68%] sm:max-w-[44%]">
               <span className="self-start h-7 px-3 grid place-items-center rounded-full bg-white/15 border border-white/25 text-[11px] font-extrabold tracking-[0.16em]">RETO DEL DÍA</span>
@@ -160,7 +142,7 @@ export default function Portal({ st, open, q = '' }) {
               </div>
             </div>
           </Big>
-          <Big open={open} setTab={setTab} id="g3" glow="rgba(245,158,11,.6)" className="rounded-[24px] p-5 min-h-[300px] sm:min-h-[340px] bg-gradient-to-br from-[#F59E0B] to-[#C2410C]">
+          <Big open={open} setTab={setTab} id="g3" glow="rgba(245,158,11,.6)" className="rounded-[24px] p-5 min-h-[300px] sm:min-h-[340px] bg-[#F5851F]">
             <OjiScene />
             <span className="absolute left-4 top-4 h-7 px-3 grid place-items-center rounded-full bg-white/20 border border-white/30 text-[11px] font-extrabold tracking-[0.16em]">ESTIMACIÓN</span>
             <div className="absolute inset-x-0 bottom-0 p-5 pt-12 bg-gradient-to-t from-[#9A3412]/90 via-[#C2410C]/60 to-transparent">
@@ -171,10 +153,10 @@ export default function Portal({ st, open, q = '' }) {
           </Big>
         </div>
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
-          {[['geo', 'Geografía', 'Mapas, fronteras y capitales', 'from-[#0284C7] to-[#0D9488]', 'rgba(13,148,136,.6)', GeoScene],
-            ['g18', 'Buscaminas', 'Despeja el tablero sin detonar minas', 'from-[#2563EB] to-[#1E3A8A]', 'rgba(37,99,235,.6)', MinesScene],
-            ['g5', 'Wordle', 'Adivina la palabra en 6 intentos', 'from-[#10B981] to-[#047857]', 'rgba(16,185,129,.55)', WordleScene],
-            ['g12', 'Cálculo rápido', 'Retos de agilidad mental matemática', 'from-[#F43F5E] to-[#EA580C]', 'rgba(244,63,94,.55)', CalcScene]].map(([id, t, d, bg, glow, Scene]) =>
+          {[['geo', 'Geografía', 'Mapas, fronteras y capitales', '!bg-none bg-[#1596C4]', 'rgba(13,148,136,.6)', GeoScene],
+            ['g18', 'Buscaminas', 'Despeja el tablero sin detonar minas', '!bg-none bg-[#3C6FE8]', 'rgba(37,99,235,.6)', MinesScene],
+            ['g5', 'Wordle', 'Adivina la palabra en 6 intentos', '!bg-none bg-[#17A673]', 'rgba(16,185,129,.55)', WordleScene],
+            ['g12', 'Cálculo rápido', 'Retos de agilidad mental matemática', '!bg-none bg-[#F4516C]', 'rgba(244,63,94,.55)', CalcScene]].map(([id, t, d, bg, glow, Scene]) =>
             <Big key={id} open={open} setTab={setTab} id={id} glow={glow} className={`rounded-[20px] aspect-[4/5] min-[520px]:aspect-[4/3] bg-gradient-to-br ${bg}`}>
               <Scene />
               <div className="absolute inset-x-0 bottom-0 p-3 sm:p-4 pt-10 bg-gradient-to-t from-black/55 to-transparent">
@@ -198,6 +180,5 @@ export default function Portal({ st, open, q = '' }) {
       {recent.length > 0 && <Row title="Seguir jugando" desc="Lo último que has jugado" ids={recent} open={open} onAll={() => setTab('recientes')} />}
       {ROWS.map((r, i) => <Row key={r.t} title={r.t} desc={r.d} ids={r.ids} open={open} onAll={() => setTab('row:' + i)} />)}
     </>}
-    <ProgressBar st={st} />
   </div>;
 }

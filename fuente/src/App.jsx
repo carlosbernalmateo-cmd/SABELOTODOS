@@ -1,11 +1,8 @@
 import React, { useEffect, useMemo, useRef, useState, useCallback } from 'react';
-import {
-  Trophy, Sun, Moon, Settings2, Users, User, Plus, Pencil, Trash2, Check, X, Zap, Sparkles, ChevronLeft, Medal, Crown,
-  RotateCcw, ArrowRight, Volume2, VolumeX, Play, Timer, Shuffle, Gauge, Target, Loader2, PlugZap, CircleCheck, CircleAlert, Search, Gamepad2
-} from 'lucide-react';
+import { Trophy, Sun, Moon, Settings2, Users, User, Plus, Pencil, Trash2, Check, X, Zap, Sparkles, ChevronLeft, Medal, Crown, RotateCcw, ArrowRight, Volume2, VolumeX, Play, Timer, Shuffle, Gauge, Target, Loader2, PlugZap, CircleCheck, CircleAlert, Search, Gamepad2, Home } from 'lucide-react';
 import { CATS } from './data4.js';
 import { uid, fmt, PLAYER_COLORS, DEFAULT, load, save, sfx, setBuzz, AI_PROMPTS, normalizeAI, claudeGenerate, topicKey, markSeen, freshCandidates } from './core.js';
-import { Avatar, Modal, Burst, UIProvider, useUI, useClaude, Logo } from './ui.jsx';
+import { Avatar, Modal, Burst, UIProvider, useUI, useClaude, Logo, shareOut, SITE } from './ui.jsx';
 import { BASE, QCOUNT, GAMES, card, AIPanel, KeyHelp, Pick } from './shared.jsx';
 import { POSTER, PosterArt, HeroCollage } from './art.jsx';
 import { AddPlayer, WhoPlays, useTeam } from './players.jsx';
@@ -20,7 +17,7 @@ import SudokuGame from './Sudoku.jsx';
 import CalculoGame from './Calculo.jsx';
 import Portal from './Portal.jsx';
 import { countOpen } from './progress.js';
-import { recordQ, recordEnd, newAchievements, describeQ, addMatch } from './profile.js';
+import { recordQ, recordEnd, newAchievements, describeQ, addMatch, DUEL_GAMES, encodeDuel, parseDuel } from './profile.js';
 import { ProfilePanel, ReportButton, sendReportNow } from './Perfil.jsx';
 import Game2048 from './Game2048.jsx';
 import MemoriaGame from './Memoria.jsx';
@@ -194,16 +191,20 @@ function useAutoFill(gid, st, set, claude, ready) {
     })();
   }, [ready, claude, gid, seen.length, aiLeft, st.autoFill, topic]);
 }
-function GameShell({ gid, st, set, onExit, claude }) {
+function GameShell({ gid, st, set, onExit, claude, duel, onDuelEnd }) {
   const meta = GAMES.find(g => g.id === gid); const P = POSTER[gid];
   const { toast } = useUI();
   const pool = poolFilter(gid, st);
   const unseen = pool.filter(r => !(st.seen[gid] || []).includes(r.id)).length;
   const QG = ['g1', 'g2', 'g3', 'g4', 'g8', 'g10', 'g11', 'g22'].includes(gid);
   const tlRaw = QG ? st.tl?.[gid] : undefined;
-  const timed = tlRaw !== undefined ? tlRaw > 0 : !!st.timed[gid];
+  const timedPref = tlRaw !== undefined ? tlRaw > 0 : !!st.timed[gid];
+  const [mode, setMode] = useState(null);            // null | 'crono' (60 s) | 'muerte' (hasta el primer fallo)
+  const timed = mode ? false : timedPref;
+  const [left, setLeft] = useState(60);
+  const roundIds = useRef([]); const dueling = useRef(false); const lastOk = useRef(true);
   const [daily, setDaily] = useState(false);
-  const roundLen = daily ? 5 : (st.roundLen || 10);
+  const roundLen = daily ? 5 : duel ? duel.ids.length : (st.roundLen || 10);
   const used = useRef(new Set()); const warnedAll = useRef(false);
   const inRound = useRef([]);
   const T = useTeam(st, set);
@@ -213,9 +214,12 @@ function GameShell({ gid, st, set, onExit, claude }) {
     if (phase !== 'done') return;
     const t = new Date().toLocaleDateString('sv-SE'); const y = new Date(Date.now() - 864e5).toLocaleDateString('sv-SE');
     set(s => { const last = s.streak?.last; let n = s.streak?.n || 0; if (last !== t) n = last === y ? n + 1 : 1;
-      const base = recordEnd(s, gid, { perfect: !multi && roundLen > 0 && (hits[player?.id] || 0) >= roundLen });
+      const base = recordEnd(s, gid, { perfect: !multi && !mode && roundLen > 0 && (hits[player?.id] || 0) >= roundLen });
       const withHist = multi ? addMatch(base, { t: Date.now(), g: gid, m: 'local', p: players.map(pl => ({ n: pl.name, s: scores[pl.id] || 0, ...(pl.id === s.soloId ? { me: true } : {}) })) }) : base;
-      return { ...withHist, streak: { last: t, n, best: Math.max(n, s.streak?.best || 0) }, ...(daily ? { dailyDone: { ...(s.dailyDone || {}), [gid]: t } } : {}) }; });
+      const mine = gid === 'g3' ? (scores[player?.id] || 0) : (hits[player?.id] || 0);
+      const withDuel = dueling.current && duel ? addMatch(withHist, { t: Date.now(), g: gid, m: 'duelo', p: [{ n: 'Tú', s: mine, me: true }, { n: duel.n, s: duel.s }] }) : withHist;
+      const bk = `${gid}:${mode}`; const withBest = mode ? { ...withDuel, best: { ...(s.best || {}), [bk]: Math.max(s.best?.[bk] || 0, hits[player?.id] || 0) } } : withDuel;
+      return { ...withBest, streak: { last: t, n, best: Math.max(n, s.streak?.best || 0) }, ...(daily ? { dailyDone: { ...(s.dailyDone || {}), [gid]: t } } : {}) }; });
   }, [phase]);
   const [team, setTeamIds] = useState([]); const [turn, setTurn] = useState(0);
   const [q, setQ] = useState(null); const [n, setN] = useState(0);
@@ -230,6 +234,7 @@ function GameShell({ gid, st, set, onExit, claude }) {
   const dailyList = () => BASE[gid].filter(r => r.cat !== 'Fútbol').sort((x, y) => hash(today() + gid + x.id) - hash(today() + gid + y.id)).slice(0, 5);
   const tier = r => gid === 'g4' ? ({ 'Fácil': 0, 'Media': 1, 'Difícil': 2 }[r.d] ?? 1) : (r.difficulty === 'Alta' ? 2 : 1);
   const draw = (prev, idx = 0, tot = 1, d = daily) => {
+    if (dueling.current && duel) return BASE[gid].find(r => r.id === duel.ids[idx]) || null;
     if (!pool.length) return null;
     if (d) { const r = dailyList()[idx % 5]; return r; }
     const review = !!st.review?.[gid];
@@ -264,24 +269,29 @@ function GameShell({ gid, st, set, onExit, claude }) {
     if (!review) set(s => ({ ...s, seen: { ...s.seen, [gid]: markSeen(s.seen[gid], [r.id]) } }));
     return r;
   };
-  const begin = (ids, d = false) => {
-    used.current = new Set(); setDaily(d);
-    const r = draw(q, 0, (d ? 5 : roundLen) * (ids.length > 1 ? ids.length : 1), d); if (!r) { toast('No hay preguntas con esos filtros.'); return; }
+  const begin = (ids, d = false, md = null, du = false) => {
+    used.current = new Set(); setDaily(d); setMode(md); setLeft(60); dueling.current = du; lastOk.current = true;
+    const r = draw(q, 0, (d ? 5 : roundLen) * (ids.length > 1 ? ids.length : 1), d); if (!r) { toast(du ? 'Ese reto usa preguntas que esta versión no tiene. Recarga la página.' : 'No hay preguntas con esos filtros.'); return; }
+    roundIds.current = [r.id];
     setTeamIds(ids); setTurn(0); setN(0); setScores({}); setHits({}); setQ(r); setAnswered(false); setHandoff(ids.length > 1); setPhase('play'); window.scrollTo({ top: 0 });
   };
   const start = () => { if (!T.ok) { toast('Elige al menos dos jugadores, o juega solo.'); return; } T.remember(); begin(T.ids); };
   const startDaily = () => { if (!T.ok) { toast('Elige al menos dos jugadores, o juega solo.'); return; } T.remember(); begin(T.ids, true); };
   const onResult = (ok, pts) => {
-    setAnswered(true);
-    set(s => recordQ(s, gid, ok));
+    setAnswered(true); lastOk.current = ok;
+    set(s => recordQ(s, gid, ok, q?.cat));
     if (q && gid !== 'g11') set(s => { const m = new Set(s.missed?.[gid] || []); if (ok) m.delete(q.id); else m.add(q.id); return { ...s, missed: { ...(s.missed || {}), [gid]: [...m] } }; });
     setScores(s => ({ ...s, [player.id]: Math.max(0, (s[player.id] || 0) + pts) }));
     if (ok) setHits(h => ({ ...h, [player.id]: (h[player.id] || 0) + 1 }));
   };
-  const total = roundLen * (multi ? players.length : 1);
+  const total = mode ? Math.max(1, pool.length) : roundLen * (multi ? players.length : 1);
+  useEffect(() => { if (mode !== 'crono' || phase !== 'play') return; const end = Date.now() + 60000;
+    const t = setInterval(() => { const l = Math.ceil((end - Date.now()) / 1000); setLeft(Math.max(0, l)); if (l <= 0) { clearInterval(t); setPhase('done'); window.scrollTo({ top: 0 }); } }, 250);
+    return () => clearInterval(t); }, [mode, phase]);
   const onNext = () => {
-    if (n + 1 >= total) { setPhase('done'); window.scrollTo({ top: 0, behavior: 'smooth' }); return; }
-    setTurn(t => t + 1); setN(n + 1); setQ(draw(q, n + 1, total)); setAnswered(false); if (multi) setHandoff(true); window.scrollTo({ top: 0, behavior: 'smooth' });
+    if (n + 1 >= total || (mode === 'muerte' && !lastOk.current)) { setPhase('done'); window.scrollTo({ top: 0, behavior: 'smooth' }); return; }
+    const nx = draw(q, n + 1, total); if (!nx) { setPhase('done'); return; }
+    roundIds.current.push(nx.id); setTurn(t => t + 1); setN(n + 1); setQ(nx); setAnswered(false); if (multi) setHandoff(true); window.scrollTo({ top: 0, behavior: 'smooth' });
   };
   const back = <button type="button" onClick={onExit} className="mb-4 h-11 pl-2 pr-4 inline-flex items-center gap-1 rounded-2xl glass font-semibold text-sm hover:scale-[1.02] active:scale-95 transition" aria-label="Volver al inicio"><ChevronLeft className="w-5 h-5" />Inicio</button>;
 
@@ -292,6 +302,13 @@ function GameShell({ gid, st, set, onExit, claude }) {
         {[[pool.length, 'en total'], [unseen, 'sin jugar'], [roundLen, T.mode === 'grupo' ? 'por jugador' : 'por partida']].map(([v, l]) => <div key={l} className="p-3 rounded-2xl bg-stone-100 dark:bg-white/5"><div className="font-display text-3xl font-extrabold tabular-nums">{v}</div><div className="text-xs text-stone-600 dark:text-slate-400">{l}</div></div>)}
       </div>
       <p className="text-sm text-stone-600 dark:text-slate-300 flex gap-2"><Target className="w-4 h-4 mt-0.5 shrink-0" />{RULES[gid][1]}</p>
+      {duel && <div className="p-4 rounded-2xl border-2 border-emerald-500 bg-emerald-500/10 space-y-3">
+        <p className="font-bold">⚔️ {duel.n} te reta: {gid === 'g3' ? `${fmt(duel.s)} puntos` : `${duel.s} de ${duel.ids.length} aciertos`}. Las mismas preguntas para ti.</p>
+        <div className="flex gap-2"><button type="button" onClick={() => begin([st.soloId], false, null, true)} className="flex-1 h-12 rounded-xl bg-emerald-600 text-white font-bold">Aceptar el reto</button>
+          <button type="button" onClick={onDuelEnd} className="h-12 px-4 rounded-xl font-bold opacity-70">No, gracias</button></div></div>}
+      {DUEL_GAMES.includes(gid) && <div className="grid grid-cols-2 gap-2">
+        {[['crono', '⏱️ Contrarreloj', 'Los máximos aciertos en 60 s'], ['muerte', '💀 Muerte súbita', 'Un fallo y se acabó']].map(([m, t, d]) => <button type="button" key={m} onClick={() => begin([st.soloId], false, m)} className="min-h-14 p-3 rounded-2xl border border-stone-300 dark:border-white/15 text-left font-semibold leading-tight active:scale-[.98] transition">{t}<span className="block text-xs font-normal opacity-70">{d}{st.best?.[`${gid}:${m}`] ? ` · récord ${st.best[`${gid}:${m}`]}` : ''}</span></button>)}
+      </div>}
       {['g1', 'g2', 'g3', 'g4', 'g8', 'g10', 'g22'].includes(gid) && <div className="grid sm:grid-cols-2 gap-2">
         <button type="button" onClick={startDaily} className="h-14 px-4 rounded-2xl border border-amber-400/60 bg-amber-400/10 text-left font-semibold flex items-center gap-3 hover:bg-amber-400/20 active:scale-[.98] transition"><Sparkles className="w-5 h-5 text-amber-500 shrink-0" /><span className="leading-tight">Reto del día<span className="block text-xs font-normal opacity-70">{st.dailyDone?.[gid] === today() ? '¡Hecho hoy! Puedes repetirlo' : '5 rondas, las mismas para todos'}</span></span></button>
         {(st.missed?.[gid] || []).length > 0 && <button type="button" onClick={() => set(x => ({ ...x, review: { ...(x.review || {}), [gid]: !x.review?.[gid] } }))} className={`h-14 px-4 rounded-2xl border text-left font-semibold flex items-center gap-3 active:scale-[.98] transition ${st.review?.[gid] ? 'border-violet-500 bg-violet-500/15' : 'border-stone-300 dark:border-white/15 hover:bg-stone-100 dark:hover:bg-white/5'}`}><RotateCcw className="w-5 h-5 text-violet-500 shrink-0" /><span className="leading-tight">{st.review?.[gid] ? 'Repasando fallos' : 'Repasar fallos'}<span className="block text-xs font-normal opacity-70">{(st.missed[gid] || []).length} para repasar · {st.review?.[gid] ? 'toca para volver a todas' : 'toca para activar'}</span></span></button>}
@@ -327,26 +344,34 @@ function GameShell({ gid, st, set, onExit, claude }) {
 
   if (phase === 'done') {
     const extra = Object.fromEntries(players.map(p => [p.id, gid === 'g3' ? (multi ? `${p.name}: ${fmt(scores[p.id] || 0)} de ${fmt(roundLen * 1000)}` : `de ${fmt(roundLen * 1000)} pts posibles`) : (multi ? `${p.name}: ${hits[p.id] || 0}/${roundLen}` : `${hits[p.id] || 0} de ${roundLen} aciertos`)]));
+    const mine = gid === 'g3' ? (scores[player?.id] || 0) : (hits[player?.id] || 0);
+    const du = dueling.current && duel;
+    const challenge = !multi && !mode && !du && DUEL_GAMES.includes(gid) && roundIds.current.every(id => BASE[gid].some(r => r.id === id));
+    const sendDuel = () => { const nm = st.players.find(x => x.id === st.soloId)?.name; shareOut(`⚔️ Te reto en Sabelotodos (${GAMES.find(g => g.id === gid)?.short}): he hecho ${gid === 'g3' ? fmt(mine) + ' puntos' : mine + ' de ' + roundIds.current.length}. ¿Me superas con las mismas preguntas?`, SITE + encodeDuel({ g: gid, s: mine, n: nm && nm !== 'Tú' ? nm : 'Un amigo', ids: roundIds.current })); };
+    const banner = du ? <div className="p-4 rounded-2xl bg-white/15 font-bold">⚔️ {mine > duel.s ? `¡Has ganado a ${duel.n}!` : mine < duel.s ? `Gana ${duel.n}` : `Empate con ${duel.n}`}<div className="text-sm font-semibold opacity-85">Tú {fmt(mine)} · {duel.n} {fmt(duel.s)}</div></div>
+      : challenge ? <button type="button" onClick={sendDuel} className="w-full h-12 rounded-2xl bg-slate-900 text-white font-bold">⚔️ Retar a un amigo con estas preguntas</button> : null;
+    if (mode) return <div className="max-w-2xl mx-auto">{back}
+      <Results gid={gid} st={st} set={set} players={players} scores={{ [player.id]: mine }} solo unit={mine === 1 ? 'acierto' : 'aciertos'} extra={{ [player.id]: mode === 'crono' ? 'Contrarreloj · 60 segundos' : 'Muerte súbita' }} shareText={`🧠 Sabelotodos · ${GAMES.find(g => g.id === gid)?.short} (${mode === 'crono' ? 'contrarreloj' : 'muerte súbita'}): ${mine} aciertos\n¿Me superas?`} onAgain={() => begin([st.soloId], false, mode)} onChange={() => { setMode(null); setPhase('intro'); }} onExit={onExit} /></div>;
     return <div className="max-w-2xl mx-auto">{back}
-      <Results shareText={daily ? `🧠 Sabelotodos · Reto del día ${today()}\n${GAMES.find(g => g.id === gid)?.short}: ${players.map(p => `${multi ? p.name + ' ' : ''}${gid === 'g3' ? fmt(scores[p.id] || 0) + ' pts' : (hits[p.id] || 0) + '/' + roundLen}`).join(' · ')}\n¿Me superas?` : (multi ? '' : `🧠 Sabelotodos · ${GAMES.find(g => g.id === gid)?.short}: ${gid === 'g3' ? fmt(scores[player?.id] || 0) + ' pts' : (hits[player?.id] || 0) + '/' + roundLen}\n¿Me superas?`)} gid={gid} st={st} set={set} players={players} scores={scores} extra={extra} solo={!multi} onAgain={() => begin(team)} onChange={() => setPhase('intro')} onExit={onExit} /></div>;
+      <Results banner={banner} shareText={daily ? `🧠 Sabelotodos · Reto del día ${today()}\n${GAMES.find(g => g.id === gid)?.short}: ${players.map(p => `${multi ? p.name + ' ' : ''}${gid === 'g3' ? fmt(scores[p.id] || 0) + ' pts' : (hits[p.id] || 0) + '/' + roundLen}`).join(' · ')}\n¿Me superas?` : (multi ? undefined : `🧠 Sabelotodos · ${GAMES.find(g => g.id === gid)?.short}: ${gid === 'g3' ? fmt(scores[player?.id] || 0) + ' pts' : (hits[player?.id] || 0) + '/' + roundLen}\n¿Me superas?`)} gid={gid} st={st} set={set} players={players} scores={scores} extra={extra} solo={!multi} onAgain={() => { if (du) onDuelEnd(); begin(team); }} onChange={() => { if (du) onDuelEnd(); setPhase('intro'); }} onExit={onExit} /></div>;
   }
   if (!q) return null;
-  const last = n + 1 >= total;
+  const last = n + 1 >= total || (mode === 'muerte' && answered && !lastOk.current);
   const nextP = multi ? players[(turn + 1) % players.length] : null;
   const nextLabel = last ? 'Ver resultados' : nextP ? `Turno de ${nextP.name}` : 'Siguiente';
-  const props = { key: q.id + '-' + n, r: q, idx: multi ? Math.floor(n / players.length) : n, total: roundLen, timed, tlim: tlRaw, sound: st.sound, onResult, onNext, nextLabel, claude };
+  const props = { key: q.id + '-' + n, r: q, idx: multi ? Math.floor(n / players.length) : n, total: mode ? n + 2 : roundLen, timed, tlim: mode ? 0 : tlRaw, sound: st.sound, onResult, onNext, nextLabel, claude };
   const round = multi ? Math.floor(n / players.length) + 1 : n + 1;
   return <div className={`${gid === 'g7' ? 'max-w-5xl' : gid === 'g3' ? 'max-w-3xl' : 'max-w-2xl'} mx-auto`}>
     <div className="flex items-center gap-2 mb-3">
       <button type="button" onClick={onExit} className="h-11 w-11 grid place-items-center rounded-2xl glass active:scale-95 transition" aria-label="Salir al inicio" title="Salir (la puntuación se borra)"><X className="w-5 h-5" /></button>
       <div className="flex-1 min-w-0 flex items-center gap-2.5 h-11 px-3 rounded-2xl glass">
         <span className="text-sm font-bold truncate">{meta.title}</span>
-        <span className="ml-auto text-xs font-bold tabular-nums text-stone-600 dark:text-slate-400">{multi ? `Ronda ${round}/${roundLen}` : `${round}/${roundLen}`}</span>
+        <span className="ml-auto text-xs font-bold tabular-nums text-stone-600 dark:text-slate-400">{mode === 'crono' ? `⏱️ ${left} s` : mode === 'muerte' ? `💀 ${hits[player.id] || 0} seguidas` : multi ? `Ronda ${round}/${roundLen}` : `${round}/${roundLen}`}</span>
       </div>
       {!multi && <span className="h-11 px-3 grid place-items-center rounded-2xl glass text-sm font-extrabold tabular-nums">{fmt(scores[player.id] || 0)} pts</span>}
     </div>
     {multi && <Scoreboard players={players} scores={scores} current={player.id} gid={gid} />}
-    {gid !== 'g3' && !handoff && <div className="flex gap-1 mb-4">{Array.from({ length: roundLen }, (_, i) => { const r0 = round - 1; return <span key={i} className={`h-1.5 flex-1 rounded-full transition ${i < r0 || (i === r0 && answered) ? `bg-gradient-to-r ${P.bg}` : i === r0 ? 'bg-stone-400/50' : 'bg-stone-300/50 dark:bg-white/10'}`} />; })}</div>}
+    {gid !== 'g3' && !handoff && !mode && <div className="flex gap-1 mb-4">{Array.from({ length: roundLen }, (_, i) => { const r0 = round - 1; return <span key={i} className={`h-1.5 flex-1 rounded-full transition ${i < r0 || (i === r0 && answered) ? `bg-gradient-to-r ${P.bg}` : i === r0 ? 'bg-stone-400/50' : 'bg-stone-300/50 dark:bg-white/10'}`} />; })}</div>}
     {handoff ? <Handoff player={player} gid={gid} onReady={() => setHandoff(false)} label={`Ronda ${round} de ${roundLen}`} /> : <>
       {gid === 'g1' && <RoundG1 {...props} hard={!!st.dosHard} />}
       {gid === 'g2' && <RoundG2 {...props} />}
@@ -403,14 +428,17 @@ function Shell() {
   useEffect(() => save(st), [st]);
   const [sysDark, setSysDark] = useState(() => window.matchMedia?.('(prefers-color-scheme: dark)').matches);
   useEffect(() => { const m = window.matchMedia?.('(prefers-color-scheme: dark)'); if (!m) return; const h = e => setSysDark(e.matches); m.addEventListener?.('change', h); return () => m.removeEventListener?.('change', h); }, []);
-  const dark = st.theme ? st.theme === 'dark' : true;
+  const dark = st.theme === 'dark';
   useEffect(() => { document.documentElement.classList.toggle('dark', !!dark); document.documentElement.style.colorScheme = dark ? 'dark' : 'light'; }, [dark]);
   const go = (v) => { if (/^g\d+$/.test(v)) set(s => ({ ...s, recent: [v, ...(s.recent || []).filter(x => x !== v)].slice(0, 4), opens: countOpen(s.opens, v) })); setView(v); window.scrollTo({ top: 0, behavior: 'smooth' }); };
   useEffect(() => { const h = () => { set(s => ({ ...s, triviaCat: 'Fútbol' })); go('g4'); }; window.addEventListener('sbl:futbol', h); return () => window.removeEventListener('sbl:futbol', h); });
   const inGame = GAMES.some(g => g.id === view);
+  const [duel, setDuel] = useState(null);
+  useEffect(() => { const h = () => { const d = parseDuel(location.hash); if (!d) return; try { history.replaceState(null, '', location.pathname + location.search); } catch (e) { } setDuel(d); go(d.g); }; h(); window.addEventListener('hashchange', h); return () => window.removeEventListener('hashchange', h); }, []);
+  useEffect(() => { const h = e => { const g = e.detail; set(s => ({ ...s, review: { ...(s.review || {}), [g]: true } })); setModal(null); go(g); }; window.addEventListener('sbl:repasar', h); return () => window.removeEventListener('sbl:repasar', h); });
   const jump = id => { setQuery(''); window.dispatchEvent(new Event('sbl:reset')); if (view !== 'home') setView('home'); setTimeout(() => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 80); };
 
-  return <div className="min-h-dvh text-stone-900 dark:text-slate-100 bg-[#f5f3ef] dark:bg-[#0B0D14] transition-colors duration-300">
+  return <div className="skin-root min-h-dvh text-stone-900 dark:text-slate-100 bg-[#f5f3ef] dark:bg-[#0B0D14] transition-colors duration-300">
     <div className="fixed inset-0 pointer-events-none mesh-bg" aria-hidden="true" />
     <header className="sticky top-0 z-40 border-b border-stone-200 dark:border-[#252A40] bg-[#f5f3ef]/90 dark:bg-[#0B0D14]/90 backdrop-blur-md">
       <div className="mx-auto max-w-7xl px-4 min-h-[68px] py-2 flex items-center gap-2 sm:gap-3">
@@ -440,9 +468,9 @@ function Shell() {
         <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-[18px] h-[18px] text-stone-500 dark:text-slate-400 pointer-events-none" />
         <input type="search" value={query} onChange={e => setQuery(e.target.value)} placeholder="Buscar juegos, categorías, retos..." className="w-full h-11 pl-10 pr-3 rounded-xl bg-white dark:bg-[#141724] border border-stone-300 dark:border-[#252A40] text-base placeholder:text-stone-500 dark:placeholder:text-slate-400 outline-none focus-visible:ring-2 focus-visible:ring-[#3B82F6]" /></label></div>}
     </header>
-    <main className={`relative mx-auto px-4 pt-6 sm:pt-8 pb-14 ${view === 'home' ? 'max-w-7xl' : 'max-w-6xl'}`}>
+    <main className={`relative mx-auto px-4 pt-6 sm:pt-8 pb-28 ${view === 'home' ? 'max-w-7xl' : 'max-w-6xl'}`}>
       {view === 'home' && <Dashboard st={st} open={go} q={query} />}
-      {['g1', 'g2', 'g3', 'g4', 'g7', 'g8', 'g10', 'g11', 'g22'].includes(view) && <GameShell key={view} gid={view} st={st} set={set} onExit={() => go('home')} claude={claude} />}
+      {['g1', 'g2', 'g3', 'g4', 'g7', 'g8', 'g10', 'g11', 'g22'].includes(view) && <GameShell key={view + (duel && duel.g === view ? '-duelo' : '')} gid={view} st={st} set={set} onExit={() => { setDuel(null); go('home'); }} claude={claude} duel={duel && duel.g === view ? duel : null} onDuelEnd={() => setDuel(null)} />}
       {view === 'g5' && <WordleGame st={st} set={set} onExit={() => go('home')} claude={claude} />}
       {view === 'g12' && <CalculoGame st={st} set={set} onExit={() => go('home')} />}
       {view === 'g13' && <Game2048 st={st} set={set} onExit={() => go('home')} />}
@@ -458,10 +486,17 @@ function Shell() {
       {view === 'g9' && <MurdokuGame st={st} set={set} onExit={() => go('home')} />}
       {view === 'online' && <OnlineHub st={st} set={set} claude={claude} onExit={() => go('home')} onTurns={() => { go('home'); setTimeout(() => document.getElementById('modo-fiesta')?.scrollIntoView({ behavior: 'smooth' }), 300); }} />}
     </main>
-    {!inGame && <footer className="relative max-w-6xl mx-auto px-4 pb-10 text-xs text-stone-600 dark:text-slate-400 flex flex-wrap gap-x-4 gap-y-1 justify-between">
+    {!inGame && view === 'home' && <NavBar active={modal === 'profile' ? (profTab === 'rank' ? 'rank' : 'perfil') : 'inicio'} go={k => { if (k === 'inicio') { setModal(null); setQuery(''); window.dispatchEvent(new Event('sbl:reset')); window.scrollTo({ top: 0, behavior: 'smooth' }); } else { setProfTab(k); setModal('profile'); } }} />}
+    {!inGame && <footer className="relative max-w-6xl mx-auto px-4 pb-28 text-xs text-stone-600 dark:text-slate-400 flex flex-wrap gap-x-4 gap-y-1 justify-between">
       <span>Sabelotodos · las puntuaciones solo duran lo que dura la partida.</span><span>Contenido revisado a mano; si ves un error, avisa.</span></footer>}
     <Modal open={modal === 'profile'} wide onClose={() => setModal(null)} title="Perfil y ranking" icon={<span className="h-9 w-9 grid place-items-center rounded-xl bg-amber-500/10 text-amber-600"><Trophy className="w-5 h-5" /></span>}><ProfilePanel st={st} set={set} tab={profTab} /></Modal>
     <Modal open={modal === 'settings'} onClose={() => setModal(null)} title="Ajustes" icon={<span className="h-9 w-9 grid place-items-center rounded-xl bg-violet-500/10 text-violet-600"><Settings2 className="w-5 h-5" /></span>}><SettingsPanel st={st} set={set} claude={claude} /></Modal>
   </div>;
+}
+/* Barra inferior: Inicio, Ranking y Perfil */
+function NavBar({ active, go }) {
+  return <nav className="fixed left-1/2 -translate-x-1/2 z-30 bottom-[calc(12px+env(safe-area-inset-bottom))] w-[min(92vw,420px)] p-1.5 grid grid-cols-3 gap-1 rounded-full bg-[#111] text-white border border-white/15 shadow-2xl" aria-label="Secciones">
+    {[['inicio', 'Inicio', Home], ['rank', 'Ranking', Trophy], ['perfil', 'Perfil', User]].map(([k, t, I]) => <button type="button" key={k} onClick={() => go(k)} aria-current={active === k ? 'page' : undefined} className={`h-11 flex items-center justify-center gap-1.5 text-sm font-bold rounded-full ${active === k ? 'bg-white text-[#111]' : 'hover:bg-white/10'}`}><I className="w-4 h-4" />{t}</button>)}
+  </nav>;
 }
 export default function App() { return <UIProvider><Shell /></UIProvider>; }

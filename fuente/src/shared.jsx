@@ -46,7 +46,7 @@ export const ACC = {
   cyan: { text: 'text-cyan-600 dark:text-cyan-400', bg: 'bg-cyan-500', soft: 'bg-cyan-500/10 dark:bg-cyan-400/10', border: 'hover:border-cyan-400/70', grad: 'from-cyan-500/25', btn: 'bg-emerald-700 hover:bg-emerald-500 shadow-emerald-600/25', chip: 'bg-cyan-500/10 text-cyan-700 dark:text-cyan-300', accent: 'accent-cyan-600' },
   rose: { text: 'text-rose-600 dark:text-rose-400', bg: 'bg-rose-500', soft: 'bg-rose-500/10 dark:bg-rose-400/10', border: 'hover:border-rose-400/70', grad: 'from-rose-500/25', btn: 'bg-rose-600 hover:bg-rose-500 shadow-rose-600/25', chip: 'bg-rose-500/10 text-rose-700 dark:text-rose-300', accent: 'accent-rose-600' },
 };
-export const card = 'rounded-[24px] border border-stone-200/80 dark:border-white/10 bg-white/80 dark:bg-white/[0.04] shadow-[0_1px_2px_rgba(0,0,0,0.03),0_8px_24px_-12px_rgba(0,0,0,0.08)] backdrop-blur';
+export const card = 'skin-card rounded-[24px] border border-stone-200/80 dark:border-white/10 bg-white/80 dark:bg-white/[0.04] shadow-[0_1px_2px_rgba(0,0,0,0.03),0_8px_24px_-12px_rgba(0,0,0,0.08)] backdrop-blur';
 
 /* Temporizador de pregunta: devuelve segundos transcurridos y llama onTimeout una vez */
 export function useClock(active, limit, onTimeout) {

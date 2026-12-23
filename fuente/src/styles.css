@@ -174,3 +174,27 @@ button{touch-action:manipulation}
 @keyframes dinoWave{0%,100%{transform:rotate(-28deg)}50%{transform:rotate(-58deg)}}
 @keyframes hopOnce{0%,100%{transform:translateY(0)}40%{transform:translateY(-9px)}}
 @media (prefers-reduced-motion:reduce){.animate-hop-once,.animate-waddle,.animate-leg-a,.animate-leg-b,.dino-eyes,.dino-wave,.mascot-idle{animation:none}}
+
+/* ---------- estilo «colores con borde negro» (tema claro, el de por defecto) ---------- */
+html:not(.dark){--ink:#111}
+html:not(.dark) body{background:#FFF3D6}
+html:not(.dark) .skin-root{background:#FFF3D6;color:#111}
+html:not(.dark) .mesh-bg{display:none}
+html:not(.dark) header.sticky{background:#FFF3D6;border-bottom:3px solid var(--ink);backdrop-filter:none}
+/* superficies: tarjetas, paneles y ventanas */
+html:not(.dark) .glass,html:not(.dark) .glass-strong,html:not(.dark) .skin-card{background:#fff;border:3px solid var(--ink);box-shadow:4px 4px 0 var(--ink);backdrop-filter:none;-webkit-backdrop-filter:none}
+html:not(.dark) :is(div,li,section)[class*="bg-stone-100"][class*="rounded-2xl"]{border:2px solid var(--ink);background-color:#fff}
+/* botones, campos y pestañas */
+html:not(.dark) :is(button,a,input[type=search],input[type=text],input:not([type]),select,textarea):is([class*="rounded-xl"],[class*="rounded-2xl"],[class*="rounded-full"],[class*="rounded-lg"]):not([class*="hover:bg-black/5"]):not(.hub-card){border:2px solid var(--ink)}
+html:not(.dark) button:is([class*="h-14"],[class*="h-16"]):is([class*="rounded-2xl"]):not(:disabled){box-shadow:4px 4px 0 var(--ink)}
+html:not(.dark) button:is([class*="h-14"],[class*="h-16"]):active{translate:2px 2px}
+html:not(.dark) .pill[aria-pressed=true]{background:#C8F56A;color:#111}
+/* juegos de la portada: color plano, borde negro y sombra dura */
+html:not(.dark) .hub-card{border:3px solid var(--ink);box-shadow:5px 5px 0 var(--ink)}
+html:not(.dark) .hub-card.grain::after{display:none}
+/* podio */
+.podium-1{background:#FFD23F;color:#111}.podium-2{background:#9BE3FF;color:#111}.podium-3{background:#FF8F6B;color:#111}
+.podium-1,.podium-2,.podium-3{border:3px solid #111;border-bottom:0}
+html:not(.dark) main :is(div,section)[class*="bg-gradient-to-"][class*="rounded-["]:not(.hub-card *){border:3px solid #111;box-shadow:5px 5px 0 #111}
+html:not(.dark) main button[class*="rounded-["]{border:3px solid #111}
+html:not(.dark) main :is(div,section,form)[class*="bg-white"]:is([class*="rounded-["],[class*="rounded-3xl"]):not(.hub-card *){border:3px solid #111}

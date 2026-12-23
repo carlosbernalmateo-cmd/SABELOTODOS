@@ -6,7 +6,8 @@ import { DAILY_GAMES, dayKey } from './progress.js';
 // st.stats[gid] = { q: preguntas respondidas, c: aciertos, g: partidas terminadas, p: partidas perfectas, run: racha actual, best: mejor racha, ow: victorias online, og: partidas online }
 export const emptyS = () => ({ q: 0, c: 0, g: 0, p: 0, run: 0, best: 0, ow: 0, og: 0 });
 const upd = (st, gid, f) => ({ ...st, stats: { ...(st.stats || {}), [gid]: f({ ...emptyS(), ...((st.stats || {})[gid] || {}) }) } });
-export const recordQ = (st, gid, ok) => upd(st, gid, s => { const run = ok ? s.run + 1 : 0; return { ...s, q: s.q + 1, c: s.c + (ok ? 1 : 0), run, best: Math.max(s.best, run) }; });
+export const recordQ = (st, gid, ok, cat) => upd(st, gid, s => { const run = ok ? s.run + 1 : 0; const k = cat && s.cats?.[cat] || { q: 0, c: 0 };
+  return { ...s, ...(cat ? { cats: { ...(s.cats || {}), [cat]: { q: k.q + 1, c: k.c + (ok ? 1 : 0) } } } : {}), q: s.q + 1, c: s.c + (ok ? 1 : 0), run, best: Math.max(s.best, run) }; });
 export const recordEnd = (st, gid, { perfect = false, online = false, won = false } = {}) =>
   upd(st, gid, s => ({ ...s, g: s.g + (online ? 0 : 1), p: s.p + (perfect ? 1 : 0), og: s.og + (online ? 1 : 0), ow: s.ow + (online && won ? 1 : 0) }));
 /* ---------- historial de partidas entre amigos ---------- */
@@ -111,3 +112,16 @@ export const seriesOf = (hist, g, names) => {
   return { n, wins };
 };
 export const seriesText = (s, names) => s.n < 2 ? '' : `Serie (${s.n} partidas): ` + names.map(x => `${x} ${s.wins[x] || 0}`).join(' · ');
+
+/* Categorías en las que más se falla (mínimo 3 respuestas), de peor a mejor */
+export const weakCats = (stats, min = 3) => Object.entries(stats || {}).flatMap(([g, s]) => Object.entries(s.cats || {}).filter(([, k]) => k.q >= min && k.c < k.q).map(([cat, k]) => ({ g, cat, q: k.q, c: k.c, a: Math.round(100 * k.c / k.q) }))).sort((a, b) => a.a - b.a || b.q - a.q);
+
+/* Texto del podio para compartir */
+export const podiumText = (game, rows) => `🏆 Sabelotodos · ${game}\n` + [...rows].sort((a, b) => b.s - a.s).slice(0, 8).map((r, i) => `${['🥇', '🥈', '🥉'][i] || `${i + 1}.`} ${r.n}: ${r.s}`).join('\n') + '\n¿Quién se apunta a la revancha?';
+
+/* Duelo por enlace: las mismas preguntas y la marca a superar viajan en la propia dirección (no hay servidor) */
+export const DUEL_GAMES = ['g1', 'g2', 'g3', 'g4', 'g8', 'g10', 'g22'];
+export const encodeDuel = ({ g, s, n, ids }) => '#duelo=' + encodeURIComponent(JSON.stringify([g, s, n, ids]));
+export const parseDuel = hash => { try { const m = /[#&]duelo=([^&]+)/.exec(hash || ''); if (!m) return null; const [g, s, n, ids] = JSON.parse(decodeURIComponent(m[1]));
+  if (!DUEL_GAMES.includes(g) || !Number.isFinite(s) || s < 0 || !Array.isArray(ids) || !ids.length || ids.length > 30 || !ids.every(i => typeof i === 'string' || typeof i === 'number')) return null;
+  return { g, s, n: String(n || 'Un amigo').slice(0, 16), ids }; } catch (e) { return null; } };
