@@ -10,13 +10,13 @@ const add = (...r) => G4FB.push(...r);
 
 // ---------- A · Partidos míticos ----------
 add(
-F('A','Difícil','¿Quién marcó en el primer minuto de la final de la Champions 2005 en Estambul, con 36 años?',['Paolo Maldini','Hernán Crespo','Andriy Shevchenko','Kaká'],'Maldini adelantó al Milan a los 50 segundos; el Liverpool remontó un 3-0 y ganó en los penaltis.'),
-F('A','Difícil','¿Qué portero del Liverpool detuvo el penalti decisivo a Shevchenko en la final de 2005?',['Jerzy Dudek','Pepe Reina','Chris Kirkland','Scott Carson'],'Dudek ya había parado antes con el pie en la prórroga un doble remate del ucraniano.'),
+F('A','Difícil','¿Quién marcó en el primer minuto de la final de la Champions 2005 en Estambul, con 36 años?',['Paolo Maldini','Hernán Crespo','Andriy Shevchenko','Kaká'],'Maldini adelantó al Milan en el primer minuto; el Liverpool remontó un 3-0 y ganó en los penaltis.'),
+F('A','Difícil','¿Qué portero del Liverpool detuvo el penalti decisivo a Shevchenko en la final de 2005?',['Jerzy Dudek','Pepe Reina','Chris Kirkland','Scott Carson'],'Dudek paró el penalti de Shevchenko y el Liverpool ganó 3-2 la tanda.'),
 F('A','Difícil','¿Qué jugador checo entró por el lesionado Kewell en 2005 y marcó el segundo gol del Liverpool?',['Vladimír Šmicer','Milan Baroš','Dietmar Hamann','Djibril Cissé'],'Šmicer marcó el 3-2 en la remontada; Gerrard y Xabi Alonso marcaron los otros dos.'),
 F('A','Difícil','¿Quién marcó el gol de la victoria del Manchester United en la final de 1999 en el Camp Nou, en el descuento?',['Ole Gunnar Solskjær','Teddy Sheringham','Dwight Yorke','Andy Cole'],'Sheringham empató en el 91 y Solskjær marcó el 2-1 en el 93, ante el Bayern.'),
 F('A','Difícil','¿Quién empató de cabeza en el minuto 88 de la final de la Champions 2012 para el Chelsea?',['Didier Drogba','Frank Lampard','Juan Mata','Fernando Torres'],'Drogba remató un córner de Mata en el Allianz Arena; después marcó el penalti decisivo.'),
 F('A','Difícil','¿Quién marcó el 1-1 en el minuto 93 de la final de Lisboa 2014 entre Real Madrid y Atlético?',['Sergio Ramos','Gareth Bale','Cristiano Ronaldo','Karim Benzema'],'Cabezazo a córner de Modrić; el Madrid ganó 4-1 en la prórroga.'),
-F('A','Difícil','¿Quién marcó el primer gol de la final de la Champions 2014, adelantando al Atlético?',['Diego Godín','Diego Costa','Juanfran','Gabi'],'Godín marcó de cabeza en el minuto 36, tras un fallo de Casillas en la salida.'),
+F('A','Difícil','¿Quién marcó el primer gol de la final de la Champions 2014, adelantando al Atlético?',['Diego Godín','Diego Costa','Juanfran','Gabi'],'Godín marcó de cabeza en el minuto 36, tras un córner, con Casillas fuera de su línea.'),
 F('A','Difícil','¿Quién marcó el 2-1 del Real Madrid en la prórroga de la final de 2014?',['Gareth Bale','Marcelo','Cristiano Ronaldo','Ángel Di María'],'Bale marcó en el minuto 110; luego marcaron Marcelo y Cristiano (de penalti).'),
 F('A','Difícil','¿Qué capitán del Chelsea resbaló al lanzar el penalti que podía darle la Champions en Moscú 2008?',['John Terry','Frank Lampard','Michael Essien','Ashley Cole'],'Terry falló; después Anelka lanzó el siguiente y Van der Sar se lo paró.'),
 F('A','Difícil','¿Qué portero del Bayern detuvo tres penaltis al Valencia en la final de la Champions 2001?',['Oliver Kahn','Bernd Dreher','Jens Lehmann','Claudio Pizarro'],'La final de Milán acabó 1-1 y el Bayern ganó 5-4 en los penaltis.'),
@@ -30,7 +30,7 @@ F('A','Difícil','¿Qué jugador del Liverpool se lesionó en el minuto 30 de la
 F('A','Difícil','¿Quién marcó el 4-0 del Liverpool al Barcelona en la semifinal de 2019 tras un córner sacado rápido?',['Divock Origi','Georginio Wijnaldum','Mohamed Salah','Sadio Mané'],'Origi marcó el primero y el cuarto; Wijnaldum marcó los otros dos.'),
 F('A','Difícil','¿Qué jugador marcó un hat-trick al Ajax en la semifinal de 2019, con el tercero en el minuto 96?',['Lucas Moura','Harry Kane','Dele Alli','Son Heung-min'],'El Tottenham remontó en Ámsterdam y llegó a su primera final.'),
 F('A','Difícil','¿Quién marcó el 6-1 en el minuto 95 de la remontada del Barcelona al PSG en 2017?',['Sergi Roberto','Luis Suárez','Neymar','Lionel Messi'],'El PSG había ganado 4-0 en la ida, con dos goles de Di María.'),
-F('A','Difícil','¿Qué jugador superó a Ronaldo Nazário como máximo goleador de la historia de los Mundiales en el 7-1 a Brasil de 2014?',['Miroslav Klose','Thomas Müller','Toni Kroos','André Schürrle'],'Klose llegó a 16 goles y sigue siendo el máximo goleador mundialista.'),
+F('A','Difícil','¿Qué jugador superó a Ronaldo Nazário como máximo goleador de la historia de los Mundiales en el 7-1 a Brasil de 2014?',['Miroslav Klose','Thomas Müller','Toni Kroos','André Schürrle'],'Klose llegó a 16 goles en 2014, récord histórico durante años (después fue superado).'),
 F('A','Difícil','¿Qué jugador brasileño se perdió la semifinal de 2014 contra Alemania por sanción?',['Thiago Silva','Neymar','David Luiz','Dani Alves'],'Neymar se perdió el partido por lesión; Thiago Silva, por acumulación de amarillas.'),
 F('A','Difícil','¿Quién dio la asistencia del gol de Götze en la final del Mundial 2014?',['André Schürrle','Thomas Müller','Toni Kroos','Mesut Özil'],'Schürrle centró desde la izquierda; Götze controló de pecho y marcó en el minuto 113.'),
 F('A','Difícil','¿A quién sustituyó Mario Götze en la final del Mundial 2014?',['Miroslav Klose','Thomas Müller','Mesut Özil','Per Mertesacker'],'Klose salió en el 88; Götze marcó el 1-0 en la prórroga.'),
@@ -73,7 +73,7 @@ F('A','Difícil','¿Qué jugador marcó un doblete en la final del Mundial 2002,
 F('A','Difícil','¿Quién marcó el 2-0 de Argentina en la final del Mundial 2022 antes de que Mbappé se activara?',['Ángel Di María','Julián Álvarez','Alexis Mac Allister','Rodrigo De Paul'],'Di María marcó tras un contraataque; Mbappé marcó dos goles en dos minutos.'),
 F('A','Difícil','¿Qué portero paró un mano a mano a Kolo Muani en el minuto 123 de la final del Mundial 2022?',['Emiliano Martínez','Franco Armani','Gerónimo Rulli','Hugo Lloris'],'Sin esa parada, Francia habría ganado; Argentina ganó en los penaltis 4-2.'),
 F('A','Difícil','¿Qué jugador francés falló un penalti en la tanda de la final del Mundial 2022 junto a Tchouaméni?',['Kingsley Coman','Antoine Griezmann','Olivier Giroud','Randal Kolo Muani'],'Coman fue parado por Dibu Martínez; Tchouaméni lanzó fuera.'),
-F('A','Difícil','¿Quién marcó el gol de la victoria de Arabia Saudí contra Argentina en el Mundial 2022?',['Salem Al-Dawsari','Saleh Al-Shehri','Mohammed Al-Owais','Salman Al-Faraj'],'Al-Shehri marcó el 0-1 y Al-Dawsari el 1-2, ya en la segunda parte.'),
+F('A','Difícil','¿Quién marcó el gol de la victoria de Arabia Saudí contra Argentina en el Mundial 2022?',['Salem Al-Dawsari','Saleh Al-Shehri','Mohammed Al-Owais','Salman Al-Faraj'],'Messi adelantó a Argentina de penalti; Al-Shehri empató (48\') y Al-Dawsari marcó el 2-1 (53\').'),
 F('A','Difícil','¿Qué portero fue el héroe de Marruecos en los penaltis de octavos del Mundial 2022 contra España?',['Yassine Bounou','Munir Mohamedi','Achraf Hakimi','Hakim Ziyech'],'Bounou detuvo los penaltis de Soler y Busquets; Sarabia estrelló el suyo en el poste. Marruecos ganó 3-0 en la tanda.'),
 F('A','Difícil','¿Quién marcó el gol en propia puerta en la final del Mundial 2018 entre Francia y Croacia?',['Mario Mandžukić','Ivan Perišić','Domagoj Vida','Luka Modrić'],'Mandžukić desvió una falta de Griezmann; Francia ganó 4-2.'),
 F('A','Difícil','¿Qué jugador ganó el Balón de Oro del Mundial de Rusia 2018?',['Luka Modrić','Kylian Mbappé','Antoine Griezmann','Eden Hazard'],'Mbappé fue mejor jugador joven y Harry Kane fue Bota de Oro con seis goles.'),
@@ -419,3 +419,9 @@ F('O','Difícil','¿Quién marcó el gol de España en la final del Mundial feme
 F('O','Difícil','¿Qué jugadora ganó el Balón de Oro femenino en 2023 y 2024?',['Aitana Bonmatí','Alexia Putellas','Caroline Graham Hansen','Mapi León'],'Alexia lo había ganado en 2021 y 2022.'),
 F('O','Difícil','¿Qué entrenador ganó la Libertadores con el Palmeiras en 2020 y 2021 en Brasil?',['Abel Ferreira','Luiz Felipe Scolari','Vanderlei Luxemburgo','Tite'],'Es portugués.'),
 );
+
+// Verificadas contra una fuente (Wikipedia, copia leída el 23-dic-2026). El resto sigue pv:true.
+// 1: 2005_UEFA_Champions_League_final · 6,7,8: 2014_UEFA_Champions_League_final
+// 38: 1954_FIFA_World_Cup_final · 64: 2022_FIFA_World_Cup_Group_C
+export const FB_VERIFICADAS = ['g4-fb001','g4-fb006','g4-fb007','g4-fb008','g4-fb038','g4-fb064'];
+for (const q of G4FB) if (FB_VERIFICADAS.includes(q.id)) q.pv = false;
