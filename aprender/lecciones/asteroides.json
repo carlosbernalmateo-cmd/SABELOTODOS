@@ -1,0 +1,101 @@
+{
+ "id": "asteroides",
+ "title": "Asteroides y cometas",
+ "minutes": 4,
+ "cards": [
+  {
+   "type": "text",
+   "title": "Las sobras",
+   "text": "Asteroides y cometas son restos de roca, hielo y metal de la formación del sistema solar, hace unos 4600 millones de años."
+  },
+  {
+   "type": "text",
+   "title": "Rocas y bolas de hielo",
+   "text": "Los asteroides son restos rocosos de la formación de los planetas. Los cometas se describen como bolas de nieve de gas y polvo."
+  },
+  {
+   "type": "text",
+   "title": "El cinturón",
+   "text": "La mayoría de los asteroides del cinturón principal orbita entre Marte y Júpiter. El objeto más grande de ese cinturón es Ceres."
+  },
+  {
+   "type": "truth",
+   "title": "¿Verdadero o falso?",
+   "text": "El cinturón de asteroides está entre Marte y Júpiter.",
+   "answer": true,
+   "why": "Verdadero."
+  }
+ ],
+ "quiz": [
+  {
+   "q": "¿Dónde está el cinturón principal?",
+   "o": [
+    "Entre la Tierra y la Luna",
+    "Entre Marte y Júpiter",
+    "Entre Venus y la Tierra",
+    "Más allá de Neptuno"
+   ],
+   "a": 1,
+   "x": "Entre Marte y Júpiter."
+  },
+  {
+   "q": "¿Cuál es el objeto más grande del cinturón?",
+   "o": [
+    "Ceres",
+    "Plutón",
+    "Titán",
+    "Fobos"
+   ],
+   "a": 0,
+   "x": "Ceres."
+  },
+  {
+   "q": "¿Qué es un cometa?",
+   "o": [
+    "Una estrella pequeña",
+    "Un planeta gaseoso",
+    "Una bola de hielo, gas y polvo",
+    "Un satélite artificial"
+   ],
+   "a": 2,
+   "x": "Una «bola de nieve» cósmica."
+  },
+  {
+   "q": "¿Cómo se llama también a los asteroides?",
+   "o": [
+    "Estrellas fugaces",
+    "Lunas libres",
+    "Soles enanos",
+    "Planetas menores"
+   ],
+   "a": 3,
+   "x": "Planetas menores."
+  },
+  {
+   "q": "¿De cuándo son estos restos?",
+   "o": [
+    "Del siglo pasado",
+    "De la formación del sistema solar",
+    "De la época romana",
+    "De hace mil años"
+   ],
+   "a": 1,
+   "x": "Hace unos 4600 millones de años."
+  }
+ ],
+ "sources": [
+  {
+   "t": "NASA: Asteroids, comets and meteors",
+   "u": "https://science.nasa.gov/asteroids-comets-meteors/"
+  },
+  {
+   "t": "NASA: The Solar System (capítulo 1)",
+   "u": "https://science.nasa.gov/learn/basics-of-space-flight/chapter1-2/"
+  },
+  {
+   "t": "NASA: About the planets",
+   "u": "https://science.nasa.gov/solar-system/planets/"
+  }
+ ],
+ "checked": "2026-12-23"
+}

@@ -1,0 +1,93 @@
+{
+ "id": "mito-nordica",
+ "title": "Mitología nórdica",
+ "minutes": 4,
+ "cards": [
+  {
+   "type": "text",
+   "title": "Odín y Frigg",
+   "text": "Odín se presenta como el gobernante de Asgard, y su esposa es la diosa Frigg."
+  },
+  {
+   "type": "text",
+   "title": "Thor y Týr",
+   "text": "El dios más popular en la época vikinga era Thor, el del trueno. Týr perdió la mano derecha al atar al gran lobo Fenrir."
+  },
+  {
+   "type": "text",
+   "title": "El árbol del mundo",
+   "text": "El cosmos tiene nueve mundos en torno al árbol Yggdrasil. La primera pareja humana fue Ask y Embla."
+  },
+  {
+   "type": "truth",
+   "title": "¿Verdadero o falso?",
+   "text": "Thor era el dios del trueno.",
+   "answer": true,
+   "why": "Verdadero."
+  }
+ ],
+ "quiz": [
+  {
+   "q": "¿Quién gobierna Asgard?",
+   "o": [
+    "Loki",
+    "Thor",
+    "Odín",
+    "Baldr"
+   ],
+   "a": 2,
+   "x": "Odín."
+  },
+  {
+   "q": "¿Cómo se llama el árbol cósmico?",
+   "o": [
+    "Yggdrasil",
+    "Fenrir",
+    "Embla",
+    "Asgard"
+   ],
+   "a": 0,
+   "x": "Yggdrasil."
+  },
+  {
+   "q": "¿Quién perdió una mano atando a Fenrir?",
+   "o": [
+    "Odín",
+    "Týr",
+    "Thor",
+    "Loki"
+   ],
+   "a": 1,
+   "x": "Týr."
+  },
+  {
+   "q": "¿Quién está detrás de la muerte de Baldr?",
+   "o": [
+    "Frigg",
+    "Týr",
+    "Ask",
+    "Loki"
+   ],
+   "a": 3,
+   "x": "Loki la maquina."
+  },
+  {
+   "q": "¿Cuántos mundos rodean el árbol?",
+   "o": [
+    "Tres",
+    "Nueve",
+    "Doce",
+    "Siete"
+   ],
+   "a": 1,
+   "x": "Nueve."
+  }
+ ],
+ "sources": [
+  {
+   "t": "Wikipedia: Norse mythology",
+   "u": "https://en.wikipedia.org/wiki/Norse_mythology"
+  }
+ ],
+ "checked": "2026-12-23"
+}

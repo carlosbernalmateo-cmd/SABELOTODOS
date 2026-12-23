@@ -1,0 +1,106 @@
+{
+ "id": "mito-egipcia",
+ "title": "Mitología egipcia",
+ "minutes": 4,
+ "image": {
+  "src": "aprender/img/dendur.jpg",
+  "alt": "Pequeño templo egipcio de piedra con su portal",
+  "credit": "El templo de Dendur, terminado antes del 10 d. C. · The Metropolitan Museum of Art (dominio público)"
+ },
+ "cards": [
+  {
+   "type": "text",
+   "title": "Un universo de dioses",
+   "text": "Los egipcios creían que la voluntad de los dioses gobernaba el universo. Thot, dios de la escritura, solía simbolizarse con un babuino."
+  },
+  {
+   "type": "text",
+   "title": "Osiris y Maat",
+   "text": "Osiris era el rey del inframundo. La diosa Maat personificaba el equilibrio del mundo: el corazón del difunto se pesaba contra su símbolo, una pluma."
+  },
+  {
+   "type": "text",
+   "title": "El templo de Dendur",
+   "text": "El templo de la imagen estaba dedicado sobre todo a la diosa Isis. Hoy se conserva en el Met."
+  },
+  {
+   "type": "truth",
+   "title": "¿Verdadero o falso?",
+   "text": "En el juicio, el corazón se pesaba contra una pluma.",
+   "answer": true,
+   "why": "Verdadero: la pluma de Maat."
+  }
+ ],
+ "quiz": [
+  {
+   "q": "¿Quién era el rey del inframundo?",
+   "o": [
+    "Ra",
+    "Osiris",
+    "Thot",
+    "Horus"
+   ],
+   "a": 1,
+   "x": "Osiris."
+  },
+  {
+   "q": "¿Qué dios era el de la escritura?",
+   "o": [
+    "Thot",
+    "Osiris",
+    "Seth",
+    "Amón"
+   ],
+   "a": 0,
+   "x": "Thot."
+  },
+  {
+   "q": "¿Qué representaba Maat?",
+   "o": [
+    "La guerra",
+    "El vino",
+    "El equilibrio",
+    "El mar"
+   ],
+   "a": 2,
+   "x": "El equilibrio del mundo."
+  },
+  {
+   "q": "¿A quién se dedicó sobre todo el templo de Dendur?",
+   "o": [
+    "Atenea",
+    "Juno",
+    "Frigg",
+    "Isis"
+   ],
+   "a": 3,
+   "x": "A Isis."
+  },
+  {
+   "q": "¿Con qué animal se simbolizaba a menudo a Thot?",
+   "o": [
+    "Un lobo",
+    "Un babuino",
+    "Un caballo",
+    "Una lechuza"
+   ],
+   "a": 1,
+   "x": "Un babuino."
+  }
+ ],
+ "sources": [
+  {
+   "t": "The Met: «The Art of Ancient Egypt», recurso para educadores (PDF)",
+   "u": "https://www.metmuseum.org/-/media/files/learn/for-educators/publications-for-educators/the-art-of-ancient-egypt.pdf"
+  },
+  {
+   "t": "The Met: Temple of Dendur",
+   "u": "https://www.metmuseum.org/essays/temple-of-dendur-cult-and-decoration"
+  },
+  {
+   "t": "The Met: ficha del templo",
+   "u": "https://www.metmuseum.org/art/collection/search/547802"
+  }
+ ],
+ "checked": "2026-12-23"
+}

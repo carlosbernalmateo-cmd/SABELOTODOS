@@ -1,0 +1,97 @@
+{
+ "id": "defensas",
+ "title": "Las defensas",
+ "minutes": 4,
+ "cards": [
+  {
+   "type": "text",
+   "title": "Para qué sirven",
+   "text": "El sistema inmunitario previene o limita las infecciones. La piel suele ser la primera barrera contra los microbios."
+  },
+  {
+   "type": "text",
+   "title": "De dónde salen",
+   "text": "Las células defensivas nacen a partir de precursoras de la médula ósea. Los linfocitos T maduran en el timo, un pequeño órgano del pecho."
+  },
+  {
+   "type": "text",
+   "title": "Rápida y con memoria",
+   "text": "La respuesta innata actúa de inmediato. La adaptativa llega después y es la que guarda memoria."
+  },
+  {
+   "type": "truth",
+   "title": "¿Verdadero o falso?",
+   "text": "La respuesta adaptativa es la primera en actuar.",
+   "answer": false,
+   "why": "Falso: la innata actúa de inmediato."
+  }
+ ],
+ "quiz": [
+  {
+   "q": "¿Cuál suele ser la primera barrera?",
+   "o": [
+    "La piel",
+    "El cerebro",
+    "Los huesos",
+    "El pelo"
+   ],
+   "a": 0,
+   "x": "La piel."
+  },
+  {
+   "q": "¿Dónde maduran los linfocitos T?",
+   "o": [
+    "En el estómago",
+    "En los pulmones",
+    "En el timo",
+    "En el corazón"
+   ],
+   "a": 2,
+   "x": "En el timo."
+  },
+  {
+   "q": "¿Qué respuesta guarda memoria?",
+   "o": [
+    "La innata",
+    "La adaptativa",
+    "La digestiva",
+    "La eléctrica"
+   ],
+   "a": 1,
+   "x": "La adaptativa."
+  },
+  {
+   "q": "¿De dónde proceden las células inmunitarias?",
+   "o": [
+    "De la piel",
+    "Del hígado solamente",
+    "De la saliva",
+    "De la médula ósea"
+   ],
+   "a": 3,
+   "x": "De la médula ósea."
+  },
+  {
+   "q": "¿Qué actúa de inmediato?",
+   "o": [
+    "La adaptativa",
+    "La inmunidad innata",
+    "La memoria",
+    "Los anticuerpos nuevos"
+   ],
+   "a": 1,
+   "x": "La innata."
+  }
+ ],
+ "sources": [
+  {
+   "t": "NIAID: Overview of the immune system",
+   "u": "https://www.niaid.nih.gov/research/immune-system-overview"
+  },
+  {
+   "t": "NIAID: Features of an immune response",
+   "u": "https://www.niaid.nih.gov/research/immune-response-features"
+  }
+ ],
+ "checked": "2026-12-23"
+}
