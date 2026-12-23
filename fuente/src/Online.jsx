@@ -6,7 +6,7 @@ import { CATS } from './data4.js';
 import { POSTER } from './art.jsx';
 import { COUNTRIES } from './world.js';
 import { Flag, Burst, useUI } from './ui.jsx';
-import { recordQ, recordEnd, eloUpdate, eloOf, withPeriods, addMatch } from './profile.js';
+import { recordQ, recordEnd, eloUpdate, eloOf, withPeriods, addMatch, seriesOf, seriesText } from './profile.js';
 import { ReportButton, sendReportNow } from './Perfil.jsx';
 import { Silhouette } from './Choice.jsx';
 import { sfx, shuffle, buzz, estimateScore, timesOff, fmt, topicKey, markSeen, freshCandidates } from './core.js';
@@ -426,7 +426,7 @@ function Room({ st, set, claude, code, pid, R, players, me, hostP, amHost, gs: r
     </div>
     {!gs ? <div className="py-20 text-center opacity-70"><Loader2 className="w-8 h-8 mx-auto animate-spin" /><div className="mt-3 font-semibold">Esperando al anfitrión…</div></div>
       : gs.ph === 'lobby' ? <Lobby st={st} set={set} claude={claude} code={code} link={link} gs={gs} amHost={amHost} hostP={hostP} roster={roster} onSet={(p) => publish({ ...hgsRef.current, ...p })} onStart={() => start()} onShare={share} onCopy={copy} />
-      : gs.ph === 'end' ? <Podium gs={gs} roster={roster} pid={pid} amHost={amHost} elo={eloRes} onAgain={() => start(hgsRef.current.g, hgsRef.current.n, hgsRef.current.tl)} onLobby={() => publish({ ...hgsRef.current, ph: 'lobby', r: 0, res: {} })} />
+      : gs.ph === 'end' ? <Podium series={(() => { const pl = Object.keys(gs.sc || {}).map(k => ({ n: roster.find(r => r.pid === k)?.nm || gs.nm?.[k] || 'Jugador', s: gs.sc[k] })); return seriesText(seriesOf(st.history, gs.g, pl.map(p => p.n)), pl.sort((a, b) => b.s - a.s).map(p => p.n)); })()} gs={gs} roster={roster} pid={pid} amHost={amHost} elo={eloRes} onAgain={() => start(hgsRef.current.g, hgsRef.current.n, hgsRef.current.tl)} onLobby={() => publish({ ...hgsRef.current, ph: 'lobby', r: 0, res: {} })} />
       : <Question gs={gs} roster={roster} me={me} myAns={myAns} left={left} answer={answer} amHost={amHost} pid={pid} onNext={advance} onReveal={reveal} st={st} onReport={(why, d) => sendReportNow(set, toast, { g: gs.q.g, id: gs.q.id, q: d.q, a: d.a, why })} />}
     {gs && gs.ph !== 'lobby' && <div className="mt-4 flex justify-center gap-1.5">{REACTS.map(e => <button type="button" key={e} onClick={() => react(e)} aria-label={`Reaccionar ${e}`} className="h-11 w-11 grid place-items-center rounded-full glass text-xl active:scale-90 transition">{e}</button>)}</div>}
   </div>;
@@ -552,7 +552,7 @@ function NumAnswer({ q, gs, rev, myAns, myRes, left, answer, roster }) {
     <button type="submit" disabled={!valid || !!myAns || left <= 0} className="h-14 px-5 rounded-2xl bg-amber-500 text-white font-bold disabled:opacity-40">Enviar</button></form>;
 }
 
-function Podium({ gs, roster, pid, amHost, onAgain, onLobby, elo }) {
+function Podium({ series, gs, roster, pid, amHost, onAgain, onLobby, elo }) {
   const rows = Object.keys(gs.sc).map(k => { const p = roster.find(r => r.pid === k); return { pid: k, nm: p?.nm || gs.nm[k] || 'Jugador', emo: p?.emo || '👋', col: p?.col || COLORS[7], score: gs.sc[k], here: !!p }; }).sort((a, b) => b.score - a.score);
   const top = [rows[1], rows[0], rows[2]];
   return <div className="animate-rise">
@@ -563,6 +563,7 @@ function Podium({ gs, roster, pid, amHost, onAgain, onLobby, elo }) {
         <Avatar p={p} size={k === 1 ? 64 : 48} /><div className="mt-1 font-bold truncate max-w-full text-sm">{p.nm}</div><div className="font-display font-black tabular-nums">{p.score}</div>
         <div className={`mt-1 w-full rounded-t-xl bg-white/25 grid place-items-center font-display text-2xl font-black ${k === 1 ? 'h-24' : k === 0 ? 'h-16' : 'h-12'}`}>{k === 1 ? 1 : k === 0 ? 2 : 3}</div></div> : <div key={k} className="w-24 sm:w-28" />)}</div>
     </div>
+    {series && <div className="mt-3 p-3 rounded-2xl bg-amber-500/10 border border-amber-400/40 text-center font-bold">{series}</div>}
     {elo && <div className="mt-3 p-3 rounded-2xl bg-indigo-500/10 border border-indigo-400/30 text-center font-semibold">Tu Elo en {GAMES.find(g => g.id === gs.g)?.short}: <b className="font-display text-xl tabular-nums">{elo.r}</b> <span className={elo.d >= 0 ? 'text-emerald-700 dark:text-emerald-400' : 'text-rose-600'}>({elo.d >= 0 ? '+' : ''}{elo.d})</span></div>}
     {rows.length > 3 && <div className="mt-3 p-3 rounded-2xl bg-white/80 dark:bg-white/5 border border-black/5 dark:border-white/10 space-y-1">{rows.slice(3).map((p, k) => <div key={p.pid} className="flex items-center gap-2 px-2 h-10"><span className="w-5 text-sm font-black opacity-60">{k + 4}</span><Avatar p={p} size={28} dim={!p.here} /><span className="flex-1 font-bold truncate">{p.nm}</span><span className="font-display font-extrabold tabular-nums">{p.score}</span></div>)}</div>}
     {amHost ? <div className="mt-4 grid sm:grid-cols-2 gap-2">
