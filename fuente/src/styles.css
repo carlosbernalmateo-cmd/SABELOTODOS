@@ -264,3 +264,12 @@ html:not(.dark) main :is(div,section,form)[class*="bg-white"]:is([class*="rounde
 @media (prefers-reduced-motion:reduce){.fx-land,.fx-turn{animation:none}}
 /* memoria: pareja fallada */
 .fx-miss{animation:shake .45s ease}
+.dino-measure,.dino-measure *{transition:none!important}
+/* móvil: el marco respeta las zonas seguras del iPhone y el bigote queda abajo aunque el juego sea corto */
+.dino-band:has(.dino-top){padding-top:env(safe-area-inset-top)}
+.dino-band:has(.dino-bottom){padding-bottom:env(safe-area-inset-bottom)}
+.dino-phone{min-height:calc(100vh - 110px);min-height:calc(100dvh - 110px - env(safe-area-inset-top) - env(safe-area-inset-bottom))}
+.dino-small.dino-band .dino-head{height:64px}.dino-small.dino-band .dino-tache{height:32px}
+/* móvil, fuera de la partida (menús y juegos largos): el bigote va al final del contenido. Pegado abajo, la barra de
+   Safari lo arrastraba al deslizar y saltaba. En la partida sigue siempre a la vista. */
+.dino-phone:not(:has([data-playing]))+.dino-band{position:static}
