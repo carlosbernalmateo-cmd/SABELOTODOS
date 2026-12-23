@@ -83,13 +83,13 @@ function LiveBuddy({ lv, dragging, dirRef, minL, maxL, worry, W }) {
 }
 
 /* La regla logarítmica */
-function Ruler({ lv, setLv, minL, maxL, ppd, done, guessL, realL, realLabel, dragging, setDragging, dirRef, mood, onWidth, buddyL, walking, reaction, bubble, showReal, unit, onTick, worry }) {
+function Ruler({ lv, setLv, minL, maxL, ppd, done, guessL, realL, realLabel, dragging, setDragging, dirRef, mood, onWidth, buddyL, walking, reaction, bubble, showReal, unit, onTick, worry, frozen }) {
   const box = useRef(null); const [W, setW] = useState(600);
   useLayoutEffect(() => { const el = box.current; if (!el) return; const upd = () => { setW(el.clientWidth); onWidth?.(el.clientWidth); }; const ro = new ResizeObserver(upd); ro.observe(el); upd(); return () => ro.disconnect(); }, []);
   const drag = useRef(null); const inertia = useRef(0);
   const X = (l) => W / 2 + (l - lv) * ppd;
   const onDown = (e) => {
-    if (done) return; cancelAnimationFrame(inertia.current);
+    if (done || frozen) return; cancelAnimationFrame(inertia.current);
     drag.current = { x: e.clientX, lv, t: performance.now(), v: 0 }; setDragging(true);
     e.currentTarget.setPointerCapture?.(e.pointerId);
   };
@@ -109,7 +109,7 @@ function Ruler({ lv, setLv, minL, maxL, ppd, done, guessL, realL, realLabel, dra
     if (Math.abs(v) > 0.002) inertia.current = requestAnimationFrame(step); else setDragging(false);
   };
   useEffect(() => () => cancelAnimationFrame(inertia.current), []);
-  const onWheel = (e) => { if (done) return; const d = (Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY) / ppd * 0.8; dirRef.current = d > 0 ? 1 : -1; setLv(clamp(lv + d, minL, maxL)); };
+  const onWheel = (e) => { if (done || frozen) return; const d = (Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY) / ppd * 0.8; dirRef.current = d > 0 ? 1 : -1; setLv(clamp(lv + d, minL, maxL)); };
   // marcas visibles
   const from = Math.floor(lv - W / 2 / ppd) - 1, to = Math.ceil(lv + W / 2 / ppd) + 1;
   const ticks = [];
@@ -136,7 +136,7 @@ function Ruler({ lv, setLv, minL, maxL, ppd, done, guessL, realL, realLabel, dra
       <div className="w-1 rounded-full bg-stone-900 dark:bg-white" style={{ height: 52 + 104 - 28 }} /></div>}
     <div className="relative h-[104px] overflow-clip text-stone-900 dark:text-stone-100"
       role="slider" aria-label="Arrastra la regla para estimar" aria-valuenow={nice(Math.pow(10, lv))} tabIndex={0}
-      onKeyDown={e => { if (done) return; if (e.key === 'ArrowRight') { dirRef.current = 1; setLv(clamp(Math.log10(stepNice(Math.pow(10, lv), 1)), minL, maxL)); } if (e.key === 'ArrowLeft') { dirRef.current = -1; setLv(clamp(Math.log10(stepNice(Math.pow(10, lv), -1)), minL, maxL)); } }}>
+      onKeyDown={e => { if (done || frozen) return; if (e.key === 'ArrowRight') { dirRef.current = 1; setLv(clamp(Math.log10(stepNice(Math.pow(10, lv), 1)), minL, maxL)); } if (e.key === 'ArrowLeft') { dirRef.current = -1; setLv(clamp(Math.log10(stepNice(Math.pow(10, lv), -1)), minL, maxL)); } }}>
       {xMin > 0 && <div className="absolute inset-y-0 left-0 bg-stone-200/70 dark:bg-stone-800/70" style={{ width: xMin }} />}
       {xMax < W && <div className="absolute inset-y-0 right-0 bg-stone-200/70 dark:bg-stone-800/70" style={{ left: xMax }} />}
       <svg width={W} height={104} className="absolute inset-0"><text x="10" y="16" fontSize="10" fontWeight="800" letterSpacing="1.5" fill="currentColor" opacity=".28">{String(unit || '').toUpperCase()}</text>{ticks}
@@ -157,12 +157,15 @@ function Ruler({ lv, setLv, minL, maxL, ppd, done, guessL, realL, realLabel, dra
   </div>;
 }
 
-/* Ronda completa del Ojímetro */
+/* Ronda completa del Ojímetro. Con `ext` se juega online: el valor real no se conoce hasta que lo revela el anfitrión.
+   ext = { locked: mi respuesta enviada (o 0), left, tl, real (0 hasta revelar), onLock(v), onShown() } */
 const REDUCED = () => typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
 const REACT = [[1000, 'flip', '¡CLAVADO!'], [800, 'hop', '¡Casi!'], [500, 'hop', 'Nada mal'], [250, 'shrug', 'Mmm…'], [0, 'faint', '¡Ouch!']];
-export function RoundG3({ tlim, r, idx, total, sound, onResult, onNext, nextLabel, claude, timed }) {
-  const L = Math.log10(r.a);
+export function RoundG3({ tlim, r, idx, total, sound, onResult, onNext, nextLabel, claude, timed, ext }) {
+  const real = ext ? ext.real : r.a;
+  const L = Math.log10(real || 1);
   const { minL, maxL, startL } = useMemo(() => {
+    if (ext) return { minL: -3, maxL: 15, startL: 0 };   // online: el mismo rango para todas, para no dar pistas
     // como en Ojímetro: la regla siempre empieza en 1 y abarca de sobra el valor real
     const h = hash(r.id); const base = Math.floor(L);
     const minL = Math.min(0, base) - 2 - (h % 2), maxL = Math.max(0, base) + 3 + ((h >> 2) % 2);
@@ -183,27 +186,39 @@ export function RoundG3({ tlim, r, idx, total, sound, onResult, onNext, nextLabe
   const timers = useRef([]); const raf = useRef(0); const widthRef = useRef(600);
   useEffect(() => () => { timers.current.forEach(clearTimeout); cancelAnimationFrame(raf.current); }, [r.id]);
   const guess = nice(Math.pow(10, lv));
-  const limit = tlim !== undefined ? tlim : timed ? 30 : 0;
+  const limit = ext ? 0 : tlim !== undefined ? tlim : timed ? 30 : 0;
+  const sent = ext?.locked > 0 ? ext.locked : 0, frozen = !!ext && (!!sent || ext.real > 0 || (ext.tl > 0 && ext.left <= 0));
+  const worry = ext ? !result && !sent && ext.tl > 0 && ext.left < ext.tl * 0.3 : limit > 0 && !result && secs > limit * 0.7;
+  const touched = useRef(false);
+  useEffect(() => { if (lv !== startL) touched.current = true; }, [lv]);
+  useEffect(() => { if (sent && !result) setLv(Math.log10(sent)); }, [sent]);
+  // online: al acabar el tiempo se bloquea tu marca (si la has movido)
+  useEffect(() => { if (ext && ext.tl > 0 && !frozen && ext.left < 0.6 && touched.current) ext.onLock(guess); }, [ext?.left]);
+  useEffect(() => { if (ext?.real > 0 && sent && !result) reveal(sent); }, [ext?.real, sent]);
   useEffect(() => { if (result || !limit) return; const t0 = Date.now(); const t = setInterval(() => setSecs((Date.now() - t0) / 1000), 200); return () => clearInterval(t); }, [result, limit]);
   useEffect(() => { if (limit && !result && secs >= limit) lock(); });
 
   function lock() {
     if (result) return;
-    const g = guess; const pts = estimateScore(g, r.a); const f = timesOff(g, r.a);
-    const gl = Math.log10(g); const res = { g, pts, f, under: g < r.a };
+    if (ext) { if (!frozen) ext.onLock(guess); return; }
+    reveal(guess);
+  }
+  function reveal(g) {
+    const pts = estimateScore(g, real); const f = timesOff(g, real);
+    const gl = Math.log10(g); const res = { g, pts, f, under: g < real };
     setResult(res); setBuddyL(gl); dirRef.current = L >= gl ? 1 : -1;
     try { navigator.vibrate?.(18); } catch (e) { /* sin vibración */ }
     setStage(1);
     // alejar la regla para ver tu marca y el valor real
     const lo = Math.min(gl, L), hi = Math.max(gl, L);
     const span = Math.max(0.35, hi - lo); const targetPpd = clamp((widthRef.current - 90) / (span + 0.5), 18, 420);
-    const c0 = lv, c1 = (lo + hi) / 2, p0 = PPD, t0 = performance.now();
+    const c0 = gl, c1 = (lo + hi) / 2, p0 = PPD, t0 = performance.now();
     const anim = (t) => { const k = Math.min(1, (t - t0) / 1100); const e = 1 - Math.pow(1 - k, 3);
       setView({ ppd: p0 + (targetPpd - p0) * e, center: c0 + (c1 - c0) * e }); if (k < 1) raf.current = requestAnimationFrame(anim); };
     raf.current = requestAnimationFrame(anim);
     const fast = REDUCED(); const T = (ms, fn) => timers.current.push(setTimeout(fn, fast ? 0 : ms));
     const finish = () => {
-      setStage(4); onResult(pts >= 700, pts);
+      setStage(4); onResult?.(pts >= 700, pts); ext?.onShown();
       const t1 = performance.now(); const up = (t) => { const k = Math.min(1, (t - t1) / 800); setShown(Math.round(pts * (1 - Math.pow(1 - k, 3)))); if (k < 1) raf.current = requestAnimationFrame(up); };
       raf.current = requestAnimationFrame(up);
     };
@@ -223,7 +238,7 @@ export function RoundG3({ tlim, r, idx, total, sound, onResult, onNext, nextLabe
       raf.current = requestAnimationFrame(step);
     });
   }
-  const skip = () => { if (stage > 0 && stage < 4) { timers.current.forEach(clearTimeout); timers.current = []; cancelAnimationFrame(raf.current); setBuddyL(L); setReact(x => x || (() => { const [, kind, phrase] = REACT.find(y => result.pts >= y[0]); return { kind, phrase }; })()); setStage(4); onResult(result.pts >= 700, result.pts); setShown(result.pts); } };
+  const skip = () => { if (stage > 0 && stage < 4) { timers.current.forEach(clearTimeout); timers.current = []; cancelAnimationFrame(raf.current); setBuddyL(L); setReact(x => x || (() => { const [, kind, phrase] = REACT.find(y => result.pts >= y[0]); return { kind, phrase }; })()); setStage(4); onResult?.(result.pts >= 700, result.pts); ext?.onShown(); setShown(result.pts); } };
   useEffect(() => { const k = e => { if (!result && e.key === 'Enter' && e.target.tagName !== 'INPUT') { e.preventDefault(); lock(); } }; window.addEventListener('keydown', k); return () => window.removeEventListener('keydown', k); });
   const mood = stage < 3 ? 'idle' : result.pts >= 800 ? 'happy' : result.pts >= 350 ? 'meh' : 'sad';
   const shownLv = result && view.center != null ? view.center : lv;
@@ -235,46 +250,46 @@ export function RoundG3({ tlim, r, idx, total, sound, onResult, onNext, nextLabe
   };
   const verdict = result && (result.f <= 1.05 ? '¡Clavado!' : `te has quedado ×${fmt(result.f, result.f < 10 ? 1 : 0)} ${result.under ? 'por debajo' : 'por encima'}`);
   const narr = stage === 1 ? 'Alejando la regla…' : stage === 2 ? 'Vamos a ver dónde está de verdad…' : '';
-  return <div className={`oji relative rounded-[20px] bg-white dark:bg-stone-950 text-stone-900 dark:text-stone-100 border border-stone-200 dark:border-stone-800 shadow-sm px-5 sm:px-10 pt-5 pb-7 sm:pb-9 ${stage === 3 && react?.kind === 'faint' ? 'oji-shake' : ''}`} onClick={skip}>
+  return <div className={`oji relative rounded-[20px] bg-white dark:bg-stone-950 text-stone-900 dark:text-stone-100 border border-stone-200 dark:border-stone-800 shadow-sm px-5 sm:px-10 ${ext ? 'pt-3 pb-4 sm:pt-5 sm:pb-6' : 'pt-5 pb-7 sm:pb-9'} ${stage === 3 && react?.kind === 'faint' ? 'oji-shake' : ''}`} onClick={skip}>
     <Burst k={burst} big />
     <div className="flex items-center justify-between text-[11px] font-bold tracking-[0.18em] uppercase text-stone-600 dark:text-slate-400">
       <span>Pregunta {idx + 1} de {total}</span>
       <span className="flex gap-1.5">{Array.from({ length: total }, (_, i) => <span key={i} className={`h-1.5 w-1.5 rounded-full ${i <= idx ? 'bg-stone-900 dark:bg-white' : 'bg-stone-300 dark:bg-stone-700'}`} />)}</span>
     </div>
-    <div className="text-center mt-5">
+    <div className={`text-center ${ext ? 'mt-2 sm:mt-3' : 'mt-5'}`}>
       <div className="text-[11px] font-bold tracking-[0.18em] uppercase text-amber-700 dark:text-amber-400 mb-2 flex items-center justify-center gap-2">{r.ai && <AiTag />}</div>
-      <h2 className="text-[26px] sm:text-[34px] font-extrabold tracking-tight leading-[1.12] max-w-xl mx-auto">{r.q}</h2>
+      <h2 className={`${ext ? 'text-[22px] sm:text-[30px]' : 'text-[26px] sm:text-[34px]'} font-extrabold tracking-tight leading-[1.12] max-w-xl mx-auto`}>{r.q}</h2>
     </div>
-    <div className="flex flex-col items-center mt-7 mb-14">
+    <div className={`flex flex-col items-center mb-14 ${ext ? 'mt-3' : 'mt-7'}`}>
       <div className="flex items-baseline gap-2">
-        <input value={typed ?? full(result ? result.g : guess)} onChange={e => setFromTyped(e.target.value)} onBlur={() => setTyped(null)} onFocus={e => { setTyped(full(guess)); setTimeout(() => e.target.select(), 0); }}
-          onKeyDown={e => { if (e.key === 'Enter') { e.target.blur(); lock(); } }} disabled={!!result} inputMode="decimal" aria-label="Tu estimación (también puedes escribirla)"
+        <input value={typed ?? full(result ? result.g : guess)} onChange={e => !frozen && setFromTyped(e.target.value)} onBlur={() => setTyped(null)} onFocus={e => { setTyped(full(guess)); setTimeout(() => e.target.select(), 0); }}
+          onKeyDown={e => { if (e.key === 'Enter') { e.target.blur(); lock(); } }} disabled={!!result || frozen} inputMode="decimal" aria-label="Tu estimación (también puedes escribirla)"
           className="text-center bg-transparent text-5xl sm:text-6xl font-black tabular-nums tracking-tight border-b-2 border-stone-300 dark:border-stone-700 focus:border-stone-900 dark:focus:border-white focus:outline-none pb-1 disabled:border-transparent"
           style={{ width: `${Math.max(3, String(typed ?? full(result ? result.g : guess)).length + 0.5)}ch` }} />
         <span className="text-base font-semibold text-stone-600 dark:text-slate-400">{r.u}</span>
       </div>
       <div className="h-5 mt-1 text-sm text-stone-600 dark:text-slate-400">{hv ? `≈ ${hv}` : ''}</div>
-      {limit > 0 && !result && <div className="mt-2 text-xs font-bold tabular-nums text-stone-600 dark:text-slate-400">{Math.max(0, Math.ceil(limit - secs))} s</div>}
+      {(ext ? ext.tl > 0 : limit > 0) && !result && <div className="mt-2 text-xs font-bold tabular-nums text-stone-600 dark:text-slate-400">{ext ? Math.ceil(Math.max(0, ext.left)) : Math.max(0, Math.ceil(limit - secs))} s</div>}
     </div>
-    <Ruler worry={limit > 0 && !result && secs > limit * 0.7} lv={shownLv} setLv={setLv} minL={result ? -99 : minL} maxL={result ? 99 : maxL} ppd={result ? view.ppd : PPD} done={!!result} unit={r.u} showReal={stage >= 3}
+    <Ruler frozen={frozen} worry={worry} lv={shownLv} setLv={setLv} minL={result ? -99 : minL} maxL={result ? 99 : maxL} ppd={result ? view.ppd : PPD} done={!!result} unit={r.u} showReal={stage >= 3}
       buddyL={buddyL} walking={stage === 2} reaction={stage >= 3 ? react?.kind : null} bubble={stage >= 3 ? react?.phrase : null}
-      guessL={result ? Math.log10(result.g) : null} realL={L} realLabel={`${full(r.a)} ${r.u}`} dragging={dragging} setDragging={setDragging} dirRef={dirRef} mood={mood} onWidth={w => { widthRef.current = w; }} onTick={() => sfx('tick', sound)} />
+      guessL={result ? Math.log10(result.g) : null} realL={L} realLabel={`${full(real)} ${r.u}`} dragging={dragging} setDragging={setDragging} dirRef={dirRef} mood={mood} onWidth={w => { widthRef.current = w; }} onTick={() => sfx('tick', sound)} />
     {!result ? <>
-      <div className="flex items-center justify-center gap-3 mt-6">
+      <div className={`flex items-center justify-center gap-3 ${ext ? 'mt-4' : 'mt-6'}`}>
         <span className="text-[11px] font-bold tracking-[0.18em] uppercase text-stone-600 dark:text-slate-400 mr-1">Arrastra la regla</span>
-        <button type="button" aria-label="Un paso menos" onClick={() => { dirRef.current = -1; setLv(clamp(Math.log10(stepNice(guess, -1)), minL, maxL)); }} className="h-12 w-12 grid place-items-center rounded-md border border-stone-300 dark:border-stone-700 hover:bg-stone-100 dark:hover:bg-stone-900 active:scale-95"><Minus className="w-5 h-5" /></button>
-        <button type="button" aria-label="Un paso más" onClick={() => { dirRef.current = 1; setLv(clamp(Math.log10(stepNice(guess, 1)), minL, maxL)); }} className="h-12 w-12 grid place-items-center rounded-md border border-stone-300 dark:border-stone-700 hover:bg-stone-100 dark:hover:bg-stone-900 active:scale-95"><Plus className="w-5 h-5" /></button>
+        <button type="button" aria-label="Un paso menos" disabled={frozen} onClick={() => { dirRef.current = -1; setLv(clamp(Math.log10(stepNice(guess, -1)), minL, maxL)); }} className="h-12 w-12 grid place-items-center rounded-md border border-stone-300 dark:border-stone-700 hover:bg-stone-100 dark:hover:bg-stone-900 active:scale-95 disabled:opacity-30"><Minus className="w-5 h-5" /></button>
+        <button type="button" aria-label="Un paso más" disabled={frozen} onClick={() => { dirRef.current = 1; setLv(clamp(Math.log10(stepNice(guess, 1)), minL, maxL)); }} className="h-12 w-12 grid place-items-center rounded-md border border-stone-300 dark:border-stone-700 hover:bg-stone-100 dark:hover:bg-stone-900 active:scale-95 disabled:opacity-30"><Plus className="w-5 h-5" /></button>
       </div>
-      <button type="button" onClick={lock} className="mt-6 w-full h-16 rounded-md bg-stone-900 text-white dark:bg-white dark:text-stone-900 font-extrabold tracking-[0.15em] uppercase text-sm flex items-center justify-center gap-2 active:scale-[.99] transition"><Lock className="w-4 h-4" />Bloquear respuesta</button>
+      <button type="button" onClick={lock} disabled={frozen} className={`disabled:opacity-60 ${ext ? 'mt-4 h-14' : 'mt-6 h-16'} w-full rounded-md bg-stone-900 text-white dark:bg-white dark:text-stone-900 font-extrabold tracking-[0.15em] uppercase text-sm flex items-center justify-center gap-2 active:scale-[.99] transition`}><Lock className="w-4 h-4" />{sent ? '¡Respuesta enviada!' : frozen ? 'Tiempo' : 'Bloquear respuesta'}</button>
     </> : stage < 4 ? <div className="mt-10 space-y-3" aria-live="polite">
       <p className="text-center text-sm font-semibold text-stone-600 dark:text-slate-400 h-5">{narr}</p>
       <button type="button" disabled className="w-full h-16 rounded-md bg-stone-400 dark:bg-stone-700 text-white font-extrabold tracking-[0.15em] uppercase text-sm">Bloqueando…</button>
       <p className="text-center text-[11px] text-stone-600 dark:text-slate-400">Toca para saltar la animación</p>
     </div> : <div className="mt-10 space-y-4 animate-rise" onClick={e => e.stopPropagation()}>
-      <div className="text-center"><span className="text-5xl font-black tabular-nums">+{fmt(shown)}</span> <span className="block sm:inline text-stone-700 dark:text-slate-300 sm:ml-2">{verdict}</span></div>
+      <div className="text-center"><span className="text-5xl font-black tabular-nums">+{fmt(ext ? Math.round(shown / 5) : shown)}</span> <span className="block sm:inline text-stone-700 dark:text-slate-300 sm:ml-2">{verdict}</span></div>
       <p className="border-l-2 border-stone-300 dark:border-stone-700 pl-4 text-[15px] leading-relaxed text-stone-600 dark:text-stone-300">{r.x}</p>
-      <DeepDive key={r.id} claude={claude} prompt={`Eres un divulgador riguroso. En español de España y en 4 a 6 frases, da contexto interesante y verificable sobre este dato y ofrece trucos para estimarlo a ojo (comparaciones, órdenes de magnitud). Si el dato es aproximado o discutido, dilo. Sin markdown.\nPregunta: ${r.q}. Valor: ${full(r.a)} ${r.u}. Nota: ${r.x}`} />
-      <NextButton onClick={onNext} label={nextLabel} className="!rounded-md bg-stone-900 text-white dark:bg-white dark:text-stone-900 !shadow-none uppercase tracking-[0.12em] text-sm font-extrabold" />
+      {!ext && <><DeepDive key={r.id} claude={claude} prompt={`Eres un divulgador riguroso. En español de España y en 4 a 6 frases, da contexto interesante y verificable sobre este dato y ofrece trucos para estimarlo a ojo (comparaciones, órdenes de magnitud). Si el dato es aproximado o discutido, dilo. Sin markdown.\nPregunta: ${r.q}. Valor: ${full(r.a)} ${r.u}. Nota: ${r.x}`} />
+      <NextButton onClick={onNext} label={nextLabel} className="!rounded-md bg-stone-900 text-white dark:bg-white dark:text-stone-900 !shadow-none uppercase tracking-[0.12em] text-sm font-extrabold" /></>}
     </div>}
   </div>;
 }
