@@ -1,26 +1,229 @@
 {
-  "id": "gran-ola",
-  "title": "La gran ola de Kanagawa",
-  "minutes": 4,
-  "image": { "src": "aprender/img/gran-ola.jpg", "alt": "Estampa japonesa: una ola enorme sobre unas barcas, con un monte al fondo", "credit": "Katsushika Hokusai, The Metropolitan Museum of Art (dominio público)" },
-  "cards": [
-    { "type": "text", "title": "Una estampa pequeña y famosísima", "text": "Es una de las imágenes más conocidas del mundo, y mide unos 26 × 38 cm." },
-    { "type": "look", "title": "Busca el monte Fuji", "text": "Toca donde creas que está.", "hit": [54, 63, 16, 13], "done": "El monte se ve pequeño, dentro del hueco de la ola: Hokusai jugó con la perspectiva." },
-    { "type": "order", "title": "Quién y cuándo", "text": "Ordena de más antiguo a más reciente.", "items": ["Nace Katsushika Hokusai (1760)", "Se publica La gran ola (hacia 1830–32)", "Muere Hokusai (1849)"] },
-    { "type": "text", "title": "Cómo se hizo", "text": "Es un grabado en madera: tinta y color sobre papel. Al ser una estampa, se imprimían muchos ejemplares, y en ella trabajaron más personas además de Hokusai." },
-    { "type": "truth", "title": "El azul", "text": "Los impresores combinaron el índigo tradicional con azul de Prusia, un pigmento importado.", "answer": true, "why": "Verdadero: mezclaron los dos e imprimieron uno encima del otro." },
-    { "type": "text", "title": "Para recordar", "text": "Autor: Katsushika Hokusai (1760–1849). Fecha: hacia 1830–32. Serie: Treinta y seis vistas del monte Fuji." }
+ "id": "gran-ola",
+ "title": "La gran ola de Kanagawa",
+ "minutes": 6,
+ "image": {
+  "src": "aprender/img/gran-ola.jpg",
+  "alt": "Estampa japonesa: una ola enorme sobre unas barcas, con un monte al fondo",
+  "credit": "Katsushika Hokusai, The Metropolitan Museum of Art (dominio público)"
+ },
+ "cards": [
+  {
+   "type": "text",
+   "title": "Una estampa pequeña y famosísima",
+   "text": "Es una de las imágenes más conocidas del mundo, y mide unos 26 × 38 cm."
+  },
+  {
+   "type": "look",
+   "title": "Busca el monte Fuji",
+   "text": "Toca donde creas que está.",
+   "hit": [
+    54,
+    63,
+    16,
+    13
+   ],
+   "done": "El monte se ve pequeño, dentro del hueco de la ola: Hokusai jugó con la perspectiva."
+  },
+  {
+   "type": "order",
+   "title": "Quién y cuándo",
+   "text": "Ordena de más antiguo a más reciente.",
+   "items": [
+    "Nace Katsushika Hokusai (1760)",
+    "Se publica La gran ola (hacia 1830–32)",
+    "Muere Hokusai (1849)"
+   ]
+  },
+  {
+   "type": "text",
+   "title": "Cómo se hizo",
+   "text": "Es un grabado en madera: tinta y color sobre papel. Al ser una estampa, se imprimían muchos ejemplares, y en ella trabajaron más personas además de Hokusai."
+  },
+  {
+   "type": "truth",
+   "title": "El azul",
+   "text": "Los impresores combinaron el índigo tradicional con azul de Prusia, un pigmento importado.",
+   "answer": true,
+   "why": "Verdadero: mezclaron los dos e imprimieron uno encima del otro."
+  },
+  {
+   "type": "text",
+   "title": "Para recordar",
+   "text": "Autor: Katsushika Hokusai (1760–1849). Fecha: hacia 1830–32. Serie: Treinta y seis vistas del monte Fuji."
+  }
+ ],
+ "quiz": [
+  {
+   "q": "¿Qué monte aparece al fondo?",
+   "o": [
+    "El Fuji",
+    "El Everest",
+    "El Kilimanjaro",
+    "El Etna"
+   ],
+   "a": 0,
+   "x": "Es el monte Fuji, que da nombre a la serie."
+  },
+  {
+   "q": "¿Con qué técnica se hizo?",
+   "o": [
+    "Óleo sobre lienzo",
+    "Grabado en madera",
+    "Fresco",
+    "Acuarela sobre seda"
+   ],
+   "a": 1,
+   "x": "Es una xilografía: se graba en madera y se imprime sobre papel."
+  },
+  {
+   "q": "¿A qué serie pertenece?",
+   "o": [
+    "Cien vistas de Edo",
+    "Las estaciones del Tōkaidō",
+    "Treinta y seis vistas del monte Fuji",
+    "Cascadas de Japón"
+   ],
+   "a": 2,
+   "x": "Forma parte de «Treinta y seis vistas del monte Fuji»."
+  },
+  {
+   "q": "¿Qué pigmento importado se usó en el azul?",
+   "o": [
+    "Azul ultramar",
+    "Azul cobalto",
+    "Azul egipcio",
+    "Azul de Prusia"
+   ],
+   "a": 3,
+   "x": "El azul de Prusia, combinado con índigo."
+  },
+  {
+   "q": "¿Hacia qué años se fecha?",
+   "o": [
+    "1630–32",
+    "1830–32",
+    "1900–02",
+    "1730–32"
+   ],
+   "a": 1,
+   "x": "Hacia 1830–32, en el periodo Edo."
+  },
+  {
+   "q": "¿Cómo se llama hoy la ciudad de Edo, donde nació Hokusai?",
+   "o": [
+    "Kioto",
+    "Tokio",
+    "Osaka",
+    "Nagoya"
+   ],
+   "a": 1,
+   "x": "Edo es la actual Tokio."
+  },
+  {
+   "q": "¿Qué compositor se dice que se inspiró en la estampa para «La mer»?",
+   "o": [
+    "Ravel",
+    "Falla",
+    "Debussy",
+    "Chopin"
+   ],
+   "a": 2,
+   "x": "Debussy."
+  },
+  {
+   "q": "¿Quién imprimió la estampa?",
+   "o": [
+    "Impresores del taller, de nombre desconocido",
+    "El propio Hokusai, él solo",
+    "Una imprenta europea",
+    "Un monje pintor"
+   ],
+   "a": 0,
+   "x": "Trabajaron artesanos anónimos de Eijudo."
+  }
+ ],
+ "sources": [
+  {
+   "t": "The Met: ficha de la obra (JP1847)",
+   "u": "https://www.metmuseum.org/art/collection/search/45434"
+  },
+  {
+   "t": "The Met: «The Great Wave: Anatomy of an Icon»",
+   "u": "https://www.metmuseum.org/essays/hokusai-great-wave"
+  }
+ ],
+ "checked": "2026-12-23",
+ "article": {
+  "kicker": "Arte y cultura · Mirar un cuadro",
+  "headline": "La ola que dio la vuelta al mundo",
+  "standfirst": "Es poco más grande que un folio, la imprimieron artesanos cuyo nombre no conocemos y hoy es una de las imágenes más famosas de la historia del arte. Así se hizo La gran ola de Kanagawa.",
+  "facts": [
+   [
+    "Autor",
+    "Katsushika Hokusai (1760–1849)"
+   ],
+   [
+    "Fecha",
+    "Hacia 1830–32, periodo Edo"
+   ],
+   [
+    "Técnica",
+    "Grabado en madera: tinta y color sobre papel"
+   ],
+   [
+    "Tamaño",
+    "25,7 × 37,9 cm"
+   ],
+   [
+    "Serie",
+    "Treinta y seis vistas del monte Fuji"
+   ]
   ],
-  "quiz": [
-    { "q": "¿Qué monte aparece al fondo?", "o": ["El Fuji", "El Everest", "El Kilimanjaro", "El Etna"], "a": 0, "x": "Es el monte Fuji, que da nombre a la serie." },
-    { "q": "¿Con qué técnica se hizo?", "o": ["Óleo sobre lienzo", "Grabado en madera", "Fresco", "Acuarela sobre seda"], "a": 1, "x": "Es una xilografía: se graba en madera y se imprime sobre papel." },
-    { "q": "¿A qué serie pertenece?", "o": ["Cien vistas de Edo", "Las estaciones del Tōkaidō", "Treinta y seis vistas del monte Fuji", "Cascadas de Japón"], "a": 2, "x": "Forma parte de «Treinta y seis vistas del monte Fuji»." },
-    { "q": "¿Qué pigmento importado se usó en el azul?", "o": ["Azul ultramar", "Azul cobalto", "Azul egipcio", "Azul de Prusia"], "a": 3, "x": "El azul de Prusia, combinado con índigo." },
-    { "q": "¿Hacia qué años se fecha?", "o": ["1630–32", "1830–32", "1900–02", "1730–32"], "a": 1, "x": "Hacia 1830–32, en el periodo Edo." }
-  ],
-  "sources": [
-    { "t": "The Met: ficha de la obra (JP1847)", "u": "https://www.metmuseum.org/art/collection/search/45434" },
-    { "t": "The Met: «The Great Wave: Anatomy of an Icon»", "u": "https://www.metmuseum.org/essays/hokusai-great-wave" }
-  ],
-  "checked": "2026-12-23"
+  "sections": [
+   {
+    "h": "Un artista y una serie",
+    "p": [
+     "Katsushika Hokusai nació y murió en Edo, la ciudad que hoy se llama Tokio. Vivió de 1760 a 1849.",
+     "La gran ola forma parte de las «Treinta y seis vistas del monte Fuji». La editorial Eijudo anunció la serie justo a tiempo para las fiestas de Año Nuevo de 1831. Su título completo en español sería algo así como «Bajo la ola, frente a Kanagawa»."
+    ]
+   },
+   {
+    "h": "Qué se ve",
+    "p": [
+     "Una ola enorme se levanta y rompe sobre las barcas de pesca, en especial sobre la de la izquierda.",
+     "El monte más grandioso de Japón está ahí, pero cuesta verlo: Hokusai jugó con la perspectiva para que parezca un pequeño triángulo dentro del hueco de la ola."
+    ],
+    "card": 1
+   },
+   {
+    "h": "No la hizo una sola persona",
+    "p": [
+     "Es una xilografía, es decir, un grabado en madera: se talla la madera, se entinta y se imprime sobre papel. En el periodo Edo era un arte enormemente popular y la técnica de reproducción en color más avanzada del mundo.",
+     "Además de Hokusai trabajaron grabadores e impresores del taller de Eijudo. No sabemos cómo se llamaban: el único nombre que ha llegado es el del artista."
+    ]
+   },
+   {
+    "h": "El secreto del azul",
+    "p": [
+     "La serie usó un pigmento exótico que acababa de estar disponible para las estampas: el azul de Prusia. Los impresores lo mezclaron con el índigo tradicional para el dibujo de los contornos.",
+     "Los científicos del museo Met estudiaron su copia con espectroscopia y un microscopio 3D. Primero se imprimieron unas franjas oscuras, con la mezcla de los dos azules, y encima azul de Prusia puro en el hueco de la ola. Por eso ese azul intenso está impreso dos veces."
+    ],
+    "card": 4
+   },
+   {
+    "h": "Una estampa, muchas copias",
+    "p": [
+     "Al ser una estampa, se podían imprimir muchos ejemplares. La copia del Met, en Nueva York, probablemente es una de las primeras que se imprimieron. Llegó al museo en 1929, con el legado de la coleccionista H. O. Havemeyer."
+    ]
+   },
+   {
+    "h": "Música y poesía",
+    "p": [
+     "Su fuerza no se quedó en el papel. Se dice que la composición inspiró «La mer» (El mar), del compositor Claude Debussy, y «Der Berg» (La montaña), un poema de Rainer Maria Rilke."
+    ],
+    "card": 2
+   }
+  ]
+ }
 }
