@@ -63,7 +63,7 @@ export function Results({ gid, players, scores, extra, onAgain, onChange, onExit
     {ser && <div className="relative mt-4 mx-auto max-w-md px-4 py-2 rounded-2xl bg-white/15 text-sm font-bold">{ser}</div>}
     {!solo && <div className="relative mt-4 text-sm text-white/75">{rows.map(r => r.x).filter(Boolean).join(' · ')}</div>}
     {banner && <div className="relative mt-5 mx-auto max-w-md">{banner}</div>}
-    <div className="relative mt-7 flex flex-col sm:flex-row gap-2">
+    <div className="relative mt-7 flex flex-col sm:flex-row sm:flex-wrap sm:[&>button]:whitespace-nowrap sm:[&>button]:px-4 gap-2">
       <button type="button" onClick={onAgain} className="flex-1 h-12 rounded-2xl bg-white text-slate-900 font-bold flex items-center justify-center gap-2 active:scale-[.98] transition"><RotateCcw className="w-4 h-4" />{solo ? 'Otra partida' : 'Revancha'}</button>
       {share && <button type="button" onClick={() => shareOut(share)} className="flex-1 h-12 rounded-2xl bg-emerald-500 text-white font-bold flex items-center justify-center gap-2"><Share2 className="w-4 h-4" />Compartir</button>}
       {onChange && <button type="button" onClick={onChange} className="flex-1 h-12 rounded-2xl bg-white/15 font-bold flex items-center justify-center gap-2"><Users className="w-4 h-4" />Cambiar jugadores</button>}

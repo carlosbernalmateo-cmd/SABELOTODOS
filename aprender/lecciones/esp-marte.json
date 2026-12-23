@@ -1,0 +1,147 @@
+{
+ "id": "esp-marte",
+ "title": "Marte",
+ "minutes": 6,
+ "cards": [
+  {
+   "type": "truth",
+   "title": "¿Verdadero o falso?",
+   "text": "Todas las misiones a Marte han salido bien.",
+   "answer": false,
+   "why": "Falso: más de la mitad ha fallado; las fuentes hablan de un 60 % o de dos tercios."
+  }
+ ],
+ "quiz": [
+  {
+   "q": "¿Qué sonda hizo las primeras fotos cercanas?",
+   "o": [
+    "Voyager 2",
+    "Mariner 4",
+    "Viking 2",
+    "Sputnik 1"
+   ],
+   "a": 1,
+   "x": "Mariner 4.",
+   "n": 1
+  },
+  {
+   "q": "¿Cómo se llamó el primer rover en Marte?",
+   "o": [
+    "Sojourner",
+    "Spirit",
+    "Curiosity",
+    "Zhurong"
+   ],
+   "a": 0,
+   "x": "Sojourner.",
+   "n": 1
+  },
+  {
+   "q": "¿Qué confirmó Phoenix en 2008?",
+   "o": [
+    "Vida",
+    "Oro",
+    "Océanos líquidos",
+    "Hielo de agua"
+   ],
+   "a": 3,
+   "x": "Hielo.",
+   "n": 1
+  },
+  {
+   "q": "¿Cómo se llama el helicóptero marciano?",
+   "o": [
+    "Hope",
+    "Eagle",
+    "Ingenuity",
+    "Huygens"
+   ],
+   "a": 2,
+   "x": "Ingenuity.",
+   "n": 1
+  },
+  {
+   "q": "¿Qué país llegó a la órbita a la primera en 2014?",
+   "o": [
+    "Japón",
+    "India",
+    "Brasil",
+    "España"
+   ],
+   "a": 1,
+   "x": "India.",
+   "n": 1
+  }
+ ],
+ "sources": [
+  {
+   "t": "Wikipedia: Exploration of Mars",
+   "u": "https://en.wikipedia.org/wiki/Exploration_of_Mars"
+  },
+  {
+   "t": "Wikipedia: Space exploration",
+   "u": "https://en.wikipedia.org/wiki/Space_exploration"
+  },
+  {
+   "t": "Wikipedia: Timeline of space exploration",
+   "u": "https://en.wikipedia.org/wiki/Timeline_of_space_exploration"
+  }
+ ],
+ "checked": "2026-12-23",
+ "article": {
+  "kicker": "Ciencia · Espacio",
+  "headline": "El planeta más visitado por robots",
+  "standfirst": "Muchos fracasos, unos cuantos éxitos y todavía ningún ser humano.",
+  "facts": [
+   [
+    "Primeras fotos de cerca",
+    "Mariner 4, 1965"
+   ],
+   [
+    "Viking",
+    "1976"
+   ],
+   [
+    "Primer rover",
+    "Sojourner, 1997"
+   ],
+   [
+    "Ventana de viaje",
+    "Cada 780 días aprox."
+   ]
+  ],
+  "sections": [
+   {
+    "h": "Difícil",
+    "p": [
+     "Una parte grande de las naves enviadas a Marte ha fallado: una fuente dice un 60 % y otra cerca de dos tercios. Se suele lanzar cada 780 días, cuando el viaje gasta menos."
+    ]
+   },
+   {
+    "h": "Primeras miradas",
+    "p": [
+     "La Mariner 4 envió en 1965 las primeras fotos cercanas de otro planeta. En 1971 la Mariner 9 entró en órbita de Marte."
+    ],
+    "card": 0
+   },
+   {
+    "h": "En el suelo",
+    "p": [
+     "Las Viking aterrizaron en 1976. En 1997 Sojourner fue el primer rover. Spirit y Opportunity llegaron en 2004, y Phoenix confirmó hielo de agua en 2008."
+    ]
+   },
+   {
+    "h": "Hoy",
+    "p": [
+     "Curiosity (aterrizó en 2012) y Perseverance (2021) son los rovers de la NASA. En 2021 el helicóptero Ingenuity hizo el primer vuelo con motor en otro mundo. Esta información puede haber cambiado."
+    ]
+   },
+   {
+    "h": "Más países",
+    "p": [
+     "India llegó a la órbita en 2014 a la primera. Emiratos Árabes envió la sonda Hope, y China el rover Zhurong."
+    ]
+   }
+  ]
+ }
+}

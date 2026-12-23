@@ -1,0 +1,143 @@
+{
+ "id": "inv-rueda",
+ "title": "La rueda",
+ "minutes": 6,
+ "cards": [
+  {
+   "type": "truth",
+   "title": "¿Verdadero o falso?",
+   "text": "Se sabe quién inventó la rueda.",
+   "answer": false,
+   "why": "Falso: ninguna fuente consultada da un inventor ni un único lugar de origen."
+  }
+ ],
+ "quiz": [
+  {
+   "q": "¿En qué país actual está Liubliana?",
+   "o": [
+    "Irak",
+    "Eslovenia",
+    "Egipto",
+    "China"
+   ],
+   "a": 1,
+   "x": "En Eslovenia.",
+   "n": 1
+  },
+  {
+   "q": "¿Qué mejora aligeró las ruedas hacia 2000 a. C.?",
+   "o": [
+    "Los radios",
+    "El neumático",
+    "El caucho",
+    "El hierro fundido"
+   ],
+   "a": 0,
+   "x": "Los radios.",
+   "n": 1
+  },
+  {
+   "q": "¿Para qué oficio se usó la rueda además del transporte?",
+   "o": [
+    "La imprenta",
+    "La pesca",
+    "El vidrio soplado",
+    "La alfarería"
+   ],
+   "a": 3,
+   "x": "El torno.",
+   "n": 1
+  },
+  {
+   "q": "¿Cuándo llegaron los neumáticos?",
+   "o": [
+    "En la Edad Media",
+    "En 1440",
+    "En los años 1870",
+    "En 1969"
+   ],
+   "a": 2,
+   "x": "Década de 1870.",
+   "n": 1
+  },
+  {
+   "q": "¿Qué pueblo suele recibir el crédito?",
+   "o": [
+    "Los vikingos",
+    "Los mesopotámicos",
+    "Los mayas",
+    "Los romanos"
+   ],
+   "a": 1,
+   "x": "Mesopotamia.",
+   "n": 1
+  }
+ ],
+ "sources": [
+  {
+   "t": "Wikipedia: Wheel",
+   "u": "https://en.wikipedia.org/wiki/Wheel"
+  },
+  {
+   "t": "Wikipedia: History of technology",
+   "u": "https://en.wikipedia.org/wiki/History_of_technology"
+  }
+ ],
+ "checked": "2026-12-23",
+ "article": {
+  "kicker": "Sociedad · Inventos",
+  "headline": "Redonda, genial y sin autor conocido",
+  "standfirst": "Los restos más antiguos tienen más de cinco mil años y aparecen en varios sitios.",
+  "facts": [
+   [
+    "Restos",
+    "Desde hacia 3500 a. C."
+   ],
+   [
+    "Rueda de madera famosa",
+    "Pantanos de Liubliana, Eslovenia"
+   ],
+   [
+    "Radios",
+    "Hacia 2000 a. C."
+   ],
+   [
+    "Neumático",
+    "Década de 1870"
+   ]
+  ],
+  "sections": [
+   {
+    "h": "¿Dónde empezó?",
+    "p": [
+     "No se sabe. En Europa hay indicios de 4000 a 3400 a. C. en Alemania y Polonia, y en Mesopotamia aparecen vehículos dibujados en Uruk por las mismas fechas. A menudo se ha atribuido a los mesopotámicos."
+    ],
+    "card": 0
+   },
+   {
+    "h": "La de Liubliana",
+    "p": [
+     "En los pantanos de Liubliana, en Eslovenia, se halló una rueda de madera con su eje, de más de 5000 años."
+    ]
+   },
+   {
+    "h": "El torno",
+    "p": [
+     "La rueda también sirvió para la cerámica: el torno de alfarero es muy antiguo."
+    ]
+   },
+   {
+    "h": "Radios y ligereza",
+    "p": [
+     "Las primeras ruedas con radios de madera que se conservan son de la cultura de Sintashta, hacia 2000 a. C. Eran más ligeras y se usaron en carros."
+    ]
+   },
+   {
+    "h": "Aire dentro",
+    "p": [
+     "En los años 1870 llegaron las ruedas de radios de alambre y los neumáticos."
+    ]
+   }
+  ]
+ }
+}

@@ -78,7 +78,8 @@ export const buzz = p => { if (!buzzOn) return; try { navigator.vibrate?.(p); } 
 
 /* ---------- sonido (WebAudio, sin archivos) ---------- */
 let ac = null;
-export function sfx(kind, on) {
+// n: escalón de la racha; la nota sube un semitono o dos por escalón
+export function sfx(kind, on, n = 0) {
   if (!on) return;
   try {
     ac = ac || new (window.AudioContext || window.webkitAudioContext)();
@@ -97,6 +98,7 @@ export function sfx(kind, on) {
       g.gain.value = big ? 0.35 : 0.08; n.connect(lp).connect(g).connect(ac.destination); n.start(t);
       if (big) tone(90, 0, 0.45, 'sine', 0.2);
     }
+    else if (kind === 'combo') { const f = 520 * Math.pow(2, Math.min(n, 12) * 2 / 12); tone(f, 0, 0.09, 'triangle', 0.07); tone(f * 1.5, 0.06, 0.14, 'triangle', 0.05); }
     else if (kind === 'end') { [523, 659, 784, 1047].forEach((f, i) => tone(f, i * 0.09, 0.22)); }
   } catch (e) { }
 }

@@ -159,7 +159,7 @@ function GameHero({ gid, compact }) {
   const meta = GAMES.find(g => g.id === gid); const P = POSTER[gid]; const Icon = meta.icon;
   return <div className={`relative overflow-clip rounded-[32px] bg-gradient-to-br ${P.bg} text-white shadow-2xl ${P.glow} ${compact ? 'p-6' : 'p-7 sm:p-10'} grain`}>
     <PosterArt id={gid} className="absolute -right-4 -bottom-4 w-[40%] sm:w-[44%] max-w-[360px] opacity-95 pointer-events-none" />
-    <div className="relative max-w-[62%] sm:max-w-[54%]">
+    <div className="relative max-w-[62%] max-[420px]:max-w-[78%] sm:max-w-[54%]">
       <span className="inline-flex items-center gap-1.5 px-3 h-8 rounded-full bg-white/20 backdrop-blur text-xs font-bold uppercase tracking-[0.16em]"><Icon className="w-3.5 h-3.5" />{meta.sub}</span>
       <h2 className="font-display mt-3 text-4xl sm:text-6xl font-extrabold tracking-tight leading-[0.95] drop-shadow-sm">{meta.title}</h2>
       {!compact && <p className="mt-3 text-base sm:text-lg text-white/90 leading-snug">{RULES[gid]?.[0] || meta.blurb}</p>}
@@ -474,8 +474,8 @@ function Shell() {
   return <div className="skin-root min-h-dvh text-stone-900 dark:text-slate-100 bg-[#f5f3ef] dark:bg-[#0B0D14] transition-colors duration-300">
     <div className="fixed inset-0 pointer-events-none mesh-bg" aria-hidden="true" />
     {!framed && <header className="sticky top-0 z-40 border-b border-stone-200 dark:border-[#252A40] bg-[#f5f3ef]/90 dark:bg-[#0B0D14]/90 backdrop-blur-md">
-      <div className="mx-auto max-w-7xl px-4 min-h-[68px] py-2 flex items-center gap-2 sm:gap-3">
-        <button type="button" onClick={() => { setQuery(''); window.dispatchEvent(new Event('sbl:reset')); go('home'); }} className="flex items-center gap-3 min-h-11 shrink-0 text-left" aria-label="Sabelotodos, ir al inicio">
+      <div className="mx-auto max-w-7xl px-4 min-h-[68px] py-2 flex items-center gap-2 sm:gap-3 max-[359px]:px-2.5">
+        <button type="button" onClick={() => { setQuery(''); window.dispatchEvent(new Event('sbl:reset')); go('home'); }} className="flex items-center gap-3 max-[359px]:gap-1.5 min-h-11 shrink-0 text-left" aria-label="Sabelotodos, ir al inicio">
           <Logo size={42} />
           <span className="leading-none"><span className="block font-display text-[19px] sm:text-[22px] font-extrabold tracking-[0.02em]"><span className="text-stone-900 dark:text-white">SABELO</span><span className="text-[#3B82F6]">TODOS</span></span>
             <span className="hidden sm:block mt-1 text-[10px] font-medium tracking-[0.16em] text-stone-500 dark:text-slate-400">HUB DE JUEGOS MENTALES</span></span></button>
@@ -490,7 +490,7 @@ function Shell() {
           <button type="button" onClick={() => { const g = GAMES[Math.floor(Math.random() * GAMES.length)]; go(g.id); }} className="absolute right-1.5 top-1/2 -translate-y-1/2 h-8 px-3 rounded-lg bg-stone-100 dark:bg-[#1E2338] border border-stone-300 dark:border-[#252A40] text-xs font-semibold hover:bg-stone-200 dark:hover:bg-[#262C47] transition">Sorpréndeme</button>
         </label>}
         <div className={`flex items-center gap-1.5 sm:gap-2 ${view === 'home' ? '' : 'ml-auto'} shrink-0`}>
-          <button type="button" onClick={() => go('online')} className="h-11 px-3.5 sm:px-4 rounded-xl bg-[#10B981] hover:bg-[#34D399] text-[#04231a] font-bold text-sm inline-flex items-center gap-2 shadow-lg shadow-emerald-500/20 transition active:scale-95 whitespace-nowrap"><Gamepad2 className="w-[18px] h-[18px]" /><span className="hidden min-[420px]:inline">Jugar online</span><span className="min-[420px]:hidden">Online</span></button>
+          <button type="button" onClick={() => go('online')} className="h-11 px-3 sm:px-4 rounded-xl bg-[#10B981] hover:bg-[#34D399] text-[#04231a] font-bold text-sm inline-flex items-center gap-2 shadow-lg shadow-emerald-500/20 transition active:scale-95 whitespace-nowrap"><Gamepad2 className="w-[18px] h-[18px]" /><span className="hidden min-[420px]:inline">Jugar online</span><span className="max-[379px]:sr-only min-[420px]:hidden">Online</span></button>
           <button type="button" onClick={() => set(s => ({ ...s, sound: !s.sound }))} className="hidden sm:grid h-11 w-11 place-items-center rounded-xl hover:bg-black/5 dark:hover:bg-white/10 transition" aria-label={st.sound ? 'Silenciar' : 'Activar sonido'} title={st.sound ? 'Silenciar' : 'Activar sonido'}>{st.sound ? <Volume2 className="w-5 h-5" /> : <VolumeX className="w-5 h-5" />}</button>
           <button type="button" onClick={() => set(s => ({ ...s, theme: dark ? 'light' : 'dark' }))} className="hidden sm:grid h-11 w-11 place-items-center rounded-xl hover:bg-black/5 dark:hover:bg-white/10 transition" aria-label="Cambiar tema" title="Cambiar tema">{dark ? <Sun className="w-5 h-5" /> : <Moon className="w-5 h-5" />}</button>
           <button type="button" onClick={() => { setProfTab('perfil'); setModal('profile'); }} className="hidden sm:grid h-11 w-11 place-items-center rounded-xl hover:bg-black/5 dark:hover:bg-white/10 transition" aria-label="Mi perfil: logros y estadísticas" title="Mi perfil"><Trophy className="w-5 h-5" /></button>
@@ -535,7 +535,7 @@ const Stage = ({ framed, id, children }) => framed ? <DinoStage key={id}>{childr
 /* Barra inferior: Inicio, Aprender, Ranking y Perfil */
 function NavBar({ active, go }) {
   return <nav className="fixed left-1/2 -translate-x-1/2 z-30 bottom-[calc(12px+env(safe-area-inset-bottom))] w-[min(94vw,440px)] p-1.5 grid grid-cols-4 gap-1 rounded-full bg-[#111] text-white border border-white/15 shadow-2xl" aria-label="Secciones">
-    {[['inicio', 'Inicio', Home], ['aprender', 'Aprender', GraduationCap], ['rank', 'Ranking', Trophy], ['perfil', 'Perfil', User]].map(([k, t, I]) => <button type="button" key={k} onClick={() => go(k)} aria-current={active === k ? 'page' : undefined} className={`h-11 flex items-center justify-center gap-1 sm:gap-1.5 text-xs sm:text-sm font-bold rounded-full ${active === k ? 'bg-white text-[#111]' : 'hover:bg-white/10'}`}><I className="w-4 h-4" />{t}</button>)}
+    {[['inicio', 'Inicio', Home], ['aprender', 'Aprender', GraduationCap], ['rank', 'Ranking', Trophy], ['perfil', 'Perfil', User]].map(([k, t, I]) => <button type="button" key={k} onClick={() => go(k)} aria-current={active === k ? 'page' : undefined} className={`h-11 flex items-center justify-center gap-1 sm:gap-1.5 text-xs sm:text-sm font-bold rounded-full ${active === k ? 'bg-white text-[#111]' : 'hover:bg-white/10'}`}><I className="max-[359px]:hidden w-4 h-4" />{t}</button>)}
   </nav>;
 }
 export default function App() { return <UIProvider><Shell /></UIProvider>; }

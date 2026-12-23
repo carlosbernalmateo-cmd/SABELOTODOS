@@ -1,0 +1,145 @@
+{
+ "id": "oceanos",
+ "title": "Los océanos",
+ "minutes": 6,
+ "cards": [
+  {
+   "type": "truth",
+   "title": "¿Verdadero o falso?",
+   "text": "Se ha cartografiado con sonar moderno casi todo el fondo marino.",
+   "answer": false,
+   "why": "Falso: el 28,7 % en abril de 2026."
+  }
+ ],
+ "quiz": [
+  {
+   "q": "¿Qué parte del agua de la Tierra está en el océano?",
+   "o": [
+    "El 50 %",
+    "El 20 %",
+    "El 100 %",
+    "Alrededor del 97 %"
+   ],
+   "a": 3,
+   "x": "Cerca del 97 %.",
+   "n": 1
+  },
+  {
+   "q": "¿Cuál es la profundidad media?",
+   "o": [
+    "Unos 368 m",
+    "Unos 36 km",
+    "Unos 3682 m",
+    "Unos 100 m"
+   ],
+   "a": 2,
+   "x": "3682 metros.",
+   "n": 1
+  },
+  {
+   "q": "¿Qué parte del fondo está cartografiada?",
+   "o": [
+    "El 90 %",
+    "28,7 % (abril de 2026)",
+    "El 100 %",
+    "El 2 %"
+   ],
+   "a": 1,
+   "x": "Menos de un tercio.",
+   "n": 1
+  },
+  {
+   "q": "¿Dónde estaba el mar en la última glaciación?",
+   "o": [
+    "Unos 120 m más bajo",
+    "Unos 120 m más alto",
+    "Igual que hoy",
+    "Seco del todo"
+   ],
+   "a": 0,
+   "x": "Más bajo.",
+   "n": 1
+  },
+  {
+   "q": "¿Qué reparten las corrientes?",
+   "o": [
+    "Solo sal",
+    "Arena del desierto",
+    "Luz",
+    "Calor y humedad"
+   ],
+   "a": 3,
+   "x": "Calor y humedad.",
+   "n": 1
+  }
+ ],
+ "sources": [
+  {
+   "t": "NOAA: agua en el océano",
+   "u": "https://oceanservice.noaa.gov/facts/oceanwater.html"
+  },
+  {
+   "t": "NOAA Ocean Explorer: cuánto se ha explorado",
+   "u": "https://oceanexplorer.noaa.gov/facts/explored.html"
+  },
+  {
+   "t": "USGS: diez cosas sobre el océano",
+   "u": "https://www.usgs.gov/programs/cmhrp/news/top-10-things-you-didnt-know-about-ocean"
+  },
+  {
+   "t": "USGS: This Dynamic Earth, tectónica",
+   "u": "https://pubs.usgs.gov/gip/dynamic/tectonics.html"
+  }
+ ],
+ "checked": "2026-12-23",
+ "article": {
+  "kicker": "Ciencia · La Tierra",
+  "headline": "El planeta azul que casi no hemos visto",
+  "standfirst": "Cubre más del 70 % de la Tierra y la mayor parte de su fondo sigue sin mirar.",
+  "facts": [
+   [
+    "Superficie",
+    "Más del 70 % del planeta"
+   ],
+   [
+    "Agua de la Tierra",
+    "Alrededor del 97 %"
+   ],
+   [
+    "Profundidad media",
+    "3682 m"
+   ],
+   [
+    "Fondo cartografiado",
+    "28,7 % (abril de 2026)"
+   ]
+  ],
+  "sections": [
+   {
+    "h": "Casi todo el agua",
+    "p": [
+     "Cerca del 97 % del agua del planeta está en el océano. Un 2 % es hielo y menos del 1 % es dulce."
+    ]
+   },
+   {
+    "h": "Profundo y oscuro",
+    "p": [
+     "La profundidad media es de 3682 metros y más del 90 % del océano es mar profundo, a más de 200 metros. Se ha visto menos del 0,001 % del fondo profundo."
+    ],
+    "card": 0
+   },
+   {
+    "h": "Vida por descubrir",
+    "p": [
+     "Se calcula que hay entre 700 000 y un millón de especies marinas y unas dos terceras partes no están descritas. Cada año se aceptan casi 2000 nuevas."
+    ]
+   },
+   {
+    "h": "El clima y el pasado",
+    "p": [
+     "Las corrientes reparten calor y humedad. En la última glaciación el mar estaba unos 120 metros más bajo que hoy."
+    ]
+   }
+  ]
+ }
+}

@@ -1,0 +1,142 @@
+{
+ "id": "eu-mapa",
+ "title": "Europa: el mapa",
+ "minutes": 6,
+ "cards": [
+  {
+   "type": "truth",
+   "title": "¿Verdadero o falso?",
+   "text": "Europa es el continente más pequeño.",
+   "answer": false,
+   "why": "Falso: es el segundo más pequeño, por delante de Oceanía."
+  }
+ ],
+ "quiz": [
+  {
+   "q": "¿Qué continente es más pequeño que Europa?",
+   "o": [
+    "África",
+    "Asia",
+    "Sudamérica",
+    "Oceanía"
+   ],
+   "a": 3,
+   "x": "Solo Oceanía.",
+   "n": 1
+  },
+  {
+   "q": "¿Qué montes marcan el límite oriental?",
+   "o": [
+    "Los Alpes",
+    "Los Pirineos",
+    "Los Urales",
+    "Los Apeninos"
+   ],
+   "a": 2,
+   "x": "Los Urales.",
+   "n": 1
+  },
+  {
+   "q": "¿Qué país ocupa el 39 % del continente?",
+   "o": [
+    "Francia",
+    "Rusia",
+    "España",
+    "Ucrania"
+   ],
+   "a": 1,
+   "x": "Rusia.",
+   "n": 1
+  },
+  {
+   "q": "¿Cuál es el estado más pequeño?",
+   "o": [
+    "Ciudad del Vaticano",
+    "Mónaco",
+    "San Marino",
+    "Malta"
+   ],
+   "a": 0,
+   "x": "0,49 km².",
+   "n": 1
+  },
+  {
+   "q": "¿Cómo llaman a Europa por su forma?",
+   "o": [
+    "Isla de islas",
+    "El continente redondo",
+    "La gran meseta",
+    "Península de penínsulas"
+   ],
+   "a": 3,
+   "x": "Por lo recortada que es.",
+   "n": 1
+  }
+ ],
+ "sources": [
+  {
+   "t": "National Geographic: geografía física de Europa",
+   "u": "https://education.nationalgeographic.org/resource/europe-physical-geography/"
+  },
+  {
+   "t": "Wikipedia: Europe",
+   "u": "https://en.wikipedia.org/wiki/Europe"
+  },
+  {
+   "t": "Wikipedia: Estados y territorios de Europa",
+   "u": "https://en.wikipedia.org/wiki/List_of_sovereign_states_and_dependent_territories_in_Europe"
+  }
+ ],
+ "checked": "2026-12-23",
+ "article": {
+  "kicker": "Países · Europa",
+  "headline": "Un continente hecho de penínsulas",
+  "standfirst": "Pequeño, recortado y con una frontera oriental que no está tan clara como parece.",
+  "facts": [
+   [
+    "Superficie",
+    "Unos 10,2 millones de km²"
+   ],
+   [
+    "Población",
+    "Unos 745 millones (2021)"
+   ],
+   [
+    "Estado más grande",
+    "Rusia"
+   ],
+   [
+    "Más pequeño",
+    "Ciudad del Vaticano, 0,49 km²"
+   ]
+  ],
+  "sections": [
+   {
+    "h": "El tamaño",
+    "p": [
+     "Europa es el segundo continente más pequeño: solo Oceanía tiene menos tierra. Ocupa cerca del 6,8 % de la superficie emergida y es el tercero en población, detrás de Asia y África."
+    ],
+    "card": 0
+   },
+   {
+    "h": "Los bordes",
+    "p": [
+     "La llaman «península de penínsulas». Tiene el Ártico al norte, el Atlántico al oeste y el Mediterráneo, el mar Negro y el Caspio al sur. Sus grandes penínsulas son la Ibérica, la Itálica, la Balcánica, la Escandinava y Jutlandia."
+    ]
+   },
+   {
+    "h": "¿Dónde acaba?",
+    "p": [
+     "Por el este se suele trazar en los montes Urales, el río Ural y el mar Caspio, y al sureste en el Cáucaso y el mar Negro. Es un límite en buena parte convencional.",
+     "Cinco países tienen territorio en Europa y Asia: Rusia, Turquía, Kazajistán, Azerbaiyán y Georgia."
+    ]
+   },
+   {
+    "h": "Gigantes y enanos",
+    "p": [
+     "Rusia ocupa el 39 % del continente. Otros países grandes son Francia, España o Suecia. En el otro extremo están el Vaticano, Mónaco (2 km²) y San Marino (61 km²)."
+    ]
+   }
+  ]
+ }
+}

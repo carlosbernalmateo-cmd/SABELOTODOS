@@ -1,0 +1,133 @@
+{
+ "id": "volcanes",
+ "title": "Los volcanes",
+ "minutes": 6,
+ "cards": [
+  {
+   "type": "truth",
+   "title": "¿Verdadero o falso?",
+   "text": "La mayor parte de la lava sale bajo el mar.",
+   "answer": true,
+   "why": "Verdadero: unas tres cuartas partes."
+  }
+ ],
+ "quiz": [
+  {
+   "q": "¿Cuál fue la erupción más potente registrada?",
+   "o": [
+    "Tambora, 1815",
+    "Vesubio, 79",
+    "Etna, 2000",
+    "Teide, 1909"
+   ],
+   "a": 0,
+   "x": "El Tambora.",
+   "n": 1
+  },
+  {
+   "q": "¿Qué es un flujo piroclástico?",
+   "o": [
+    "Un río de agua",
+    "Un terremoto",
+    "Una ola",
+    "Una nube ardiente de gas y ceniza"
+   ],
+   "a": 3,
+   "x": "Muy rápida y caliente.",
+   "n": 1
+  },
+  {
+   "q": "¿Qué ciudad sepultó el barro del Ruiz?",
+   "o": [
+    "Pompeya",
+    "Manila",
+    "Armero",
+    "Quito"
+   ],
+   "a": 2,
+   "x": "Armero, en Colombia.",
+   "n": 1
+  },
+  {
+   "q": "¿Cuánto bajó la temperatura tras Tambora?",
+   "o": [
+    "Hasta 30 °C",
+    "Hasta 3 °C",
+    "Nada",
+    "Hasta 15 °C"
+   ],
+   "a": 1,
+   "x": "Hasta 3 °C.",
+   "n": 1
+  },
+  {
+   "q": "¿Dónde sale la mayor parte de la lava?",
+   "o": [
+    "Bajo el mar",
+    "En la Antártida",
+    "En los desiertos",
+    "En Europa"
+   ],
+   "a": 0,
+   "x": "En el fondo oceánico.",
+   "n": 1
+  }
+ ],
+ "sources": [
+  {
+   "t": "USGS: This Dynamic Earth, tectónica",
+   "u": "https://pubs.usgs.gov/gip/dynamic/tectonics.html"
+  }
+ ],
+ "checked": "2026-12-23",
+ "article": {
+  "kicker": "Ciencia · La Tierra",
+  "headline": "El fuego que casi nunca vemos",
+  "standfirst": "La mayoría de las erupciones ocurre bajo el agua. Las que vemos pueden cambiar el clima.",
+  "facts": [
+   [
+    "Lava bajo el mar",
+    "Unas tres cuartas partes"
+   ],
+   [
+    "Más potente registrada",
+    "Tambora, 1815"
+   ],
+   [
+    "Muertes desde 1600",
+    "Cerca de 300 000"
+   ],
+   [
+    "Dorsales oceánicas",
+    "Unos 50 000 km"
+   ]
+  ],
+  "sections": [
+   {
+    "h": "Dónde nacen",
+    "p": [
+     "Bajo el océano, sobre todo en las dorsales donde las placas se separan, sale la mayor parte de la lava. En tierra, los más activos están donde una placa se hunde bajo otra, en especial alrededor del Pacífico."
+    ],
+    "card": 0
+   },
+   {
+    "h": "Lo más peligroso",
+    "p": [
+     "Los flujos piroclásticos, nubes de gas y ceniza ardiente, superan los 150 km/h. En 1902 mataron a unas 30 000 personas en Martinica (monte Pelée). En 1985 el Nevado del Ruiz, en Colombia, provocó coladas de barro que sepultaron Armero."
+    ]
+   },
+   {
+    "h": "Cambiar el clima",
+    "p": [
+     "El Tambora, en Indonesia, fue en 1815 la erupción más potente de la historia registrada y bajó la temperatura mundial hasta 3 °C. El Pinatubo lanzó en 1991 ceniza a 40 km de altura y enfrió algunas regiones hasta 0,5 °C."
+    ]
+   },
+   {
+    "h": "No todo es malo",
+    "p": [
+     "En climas tropicales como Hawái la roca volcánica puede convertirse en suelo fértil en unos cientos de años, y muchos metales que usamos están ligados a antiguos volcanes."
+    ]
+   }
+  ]
+ }
+}

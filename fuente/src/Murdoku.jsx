@@ -211,9 +211,9 @@ function Board({ game, setGame, sound, onExit, online, R, onAgain, onMenu }) {
     <Burst k={burst} big />
     <Modal open={help} onClose={() => setHelp(false)} title="Cómo se juega" icon={<HelpCircle className="w-5 h-5 text-rose-600" />}><HowTo /></Modal>
     <div className="flex items-center gap-2 mb-3">
-      <button type="button" onClick={onExit} aria-label="Salir al inicio" className="h-11 w-11 grid place-items-center rounded-xl glass"><X className="w-5 h-5" /></button>
+      <button type="button" onClick={onExit} aria-label="Salir al inicio" className="h-11 w-11 shrink-0 grid place-items-center rounded-xl glass"><X className="w-5 h-5" /></button>
       <div className="flex-1 min-w-0 h-11 px-4 rounded-xl glass flex items-center gap-2 font-bold text-sm"><Fingerprint className="w-4 h-4 text-rose-500 shrink-0" /><span className="truncate">Murdoku · {LEVELS[G.level - 1].name}{game.code ? ` · sala ${game.code}` : ''}</span></div>
-      <button type="button" onClick={() => setHelp(true)} aria-label="Cómo se juega" className="h-11 w-11 grid place-items-center rounded-xl glass"><HelpCircle className="w-5 h-5" /></button>
+      <button type="button" onClick={() => setHelp(true)} aria-label="Cómo se juega" className="h-11 w-11 shrink-0 grid place-items-center rounded-xl glass"><HelpCircle className="w-5 h-5" /></button>
       <div className="h-11 px-3 rounded-xl glass flex items-center gap-1.5 font-bold tabular-nums text-sm"><Timer className="w-4 h-4 opacity-60" />{mmss(game.secs)}</div>
       <div className="h-11 px-3 rounded-xl glass flex items-center gap-0.5">{Array.from({ length: MAX_ERR }, (_, k) => <Heart key={k} className={`w-4 h-4 ${k < MAX_ERR - game.errors ? 'fill-rose-500 text-rose-500' : 'text-stone-300 dark:text-white/20'}`} />)}</div>
     </div>

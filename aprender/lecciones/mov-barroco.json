@@ -1,0 +1,148 @@
+{
+ "id": "mov-barroco",
+ "title": "El Barroco",
+ "minutes": 6,
+ "cards": [
+  {
+   "type": "truth",
+   "title": "¿Verdadero o falso?",
+   "text": "Roma fue en el siglo XVII una capital del arte europeo.",
+   "answer": true,
+   "why": "Verdadero."
+  }
+ ],
+ "quiz": [
+  {
+   "q": "¿Quién hizo el baldaquino de San Pedro?",
+   "o": [
+    "Borromini",
+    "Caravaggio",
+    "Miguel Ángel",
+    "Bernini"
+   ],
+   "a": 3,
+   "x": "Bernini.",
+   "n": 1
+  },
+  {
+   "q": "¿Qué fuente hay en la plaza Navona?",
+   "o": [
+    "La Fontana de Trevi",
+    "La Cibeles",
+    "La de los Cuatro Ríos",
+    "La de Neptuno de Bolonia"
+   ],
+   "a": 2,
+   "x": "La de Bernini.",
+   "n": 1
+  },
+  {
+   "q": "¿Qué marcaban los obeliscos?",
+   "o": [
+    "Las tumbas",
+    "Las plazas de las nuevas avenidas",
+    "Los puertos",
+    "Las escuelas"
+   ],
+   "a": 1,
+   "x": "Plazas.",
+   "n": 1
+  },
+  {
+   "q": "¿Qué pintor destaca por la luz y el contraste?",
+   "o": [
+    "Caravaggio",
+    "Giotto",
+    "Seurat",
+    "Braque"
+   ],
+   "a": 0,
+   "x": "Caravaggio.",
+   "n": 1
+  },
+  {
+   "q": "¿Qué papa trazó las nuevas avenidas?",
+   "o": [
+    "Julio II",
+    "Inocencio III",
+    "León XIII",
+    "Sixto V"
+   ],
+   "a": 3,
+   "x": "Sixto V.",
+   "n": 1
+  }
+ ],
+ "sources": [
+  {
+   "t": "The Met: «Baroque Rome»",
+   "u": "https://www.metmuseum.org/essays/baroque-rome"
+  },
+  {
+   "t": "The Met: Caravaggio, La negación de san Pedro",
+   "u": "https://www.metmuseum.org/art/collection/search/437986"
+  }
+ ],
+ "checked": "2026-12-23",
+ "article": {
+  "kicker": "Arte y cultura · Movimientos",
+  "headline": "Roma, un teatro de piedra y luz",
+  "standfirst": "Papas con ganas de impresionar y artistas capaces de hacerlo: así se llenó Roma de curvas, fuentes y focos.",
+  "facts": [
+   [
+    "Siglo",
+    "XVII"
+   ],
+   [
+    "Capital",
+    "Roma"
+   ],
+   [
+    "Grandes nombres",
+    "Bernini, Borromini, Caravaggio"
+   ],
+   [
+    "Sello",
+    "Luz, movimiento y teatro"
+   ]
+  ],
+  "sections": [
+   {
+    "h": "Una ciudad como escenario",
+    "p": [
+     "Sixto V mandó trazar grandes avenidas entre basílicas, desde plazas marcadas con obeliscos egipcios. Los papas siguientes encargaron obras a Bernini, Borromini y Pietro da Cortona."
+    ],
+    "card": 0
+   },
+   {
+    "h": "Bernini",
+    "p": [
+     "Hizo el baldaquino de bronce de San Pedro, la columnata de la plaza y la Fuente de los Cuatro Ríos de la plaza Navona. En la capilla Cornaro usó escultura, arquitectura y luz escondida para representar a santa Teresa."
+    ]
+   },
+   {
+    "h": "Curvas",
+    "p": [
+     "Borromini diseñó iglesias como San Carlo alle Quattro Fontane, con formas curvas muy complejas."
+    ]
+   },
+   {
+    "h": "La luz de Caravaggio",
+    "p": [
+     "Caravaggio pintaba con fuertes contrastes. En sus cuadros de san Mateo, la luz pintada coincidía con la luz real de la capilla. «La negación de san Pedro», de la imagen, es de 1610."
+    ]
+   },
+   {
+    "h": "Dibujo o color",
+    "p": [
+     "Hacia 1636 se debatió en Roma qué importaba más: el dibujo y la claridad, con Andrea Sacchi, o el color y las multitudes, con Cortona."
+    ]
+   }
+  ]
+ },
+ "image": {
+  "src": "aprender/img/negacion.jpg",
+  "alt": "Cuadro oscuro con tres figuras iluminadas",
+  "credit": "Caravaggio, «La negación de san Pedro», 1610, The Metropolitan Museum of Art (dominio público)"
+ }
+}

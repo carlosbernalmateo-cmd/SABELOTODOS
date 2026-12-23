@@ -1,0 +1,144 @@
+{
+ "id": "eu-rios",
+ "title": "Europa: ríos y montañas",
+ "minutes": 6,
+ "cards": [
+  {
+   "type": "truth",
+   "title": "¿Verdadero o falso?",
+   "text": "El Etna es un volcán activo de Italia.",
+   "answer": true,
+   "why": "Verdadero, como el Vesubio."
+  }
+ ],
+ "quiz": [
+  {
+   "q": "¿Cuál se considera el pico más alto de Europa?",
+   "o": [
+    "Mont Blanc",
+    "Teide",
+    "Aneto",
+    "Elbrús"
+   ],
+   "a": 3,
+   "x": "El Elbrús, 5642 m.",
+   "n": 1
+  },
+  {
+   "q": "¿Qué río tiene la mayor cuenca?",
+   "o": [
+    "El Danubio",
+    "El Rin",
+    "El Volga",
+    "El Ebro"
+   ],
+   "a": 2,
+   "x": "El Volga.",
+   "n": 1
+  },
+  {
+   "q": "¿Qué es un fiordo?",
+   "o": [
+    "Un volcán apagado",
+    "Una entrada de mar entre acantilados",
+    "Una llanura",
+    "Un lago salado"
+   ],
+   "a": 1,
+   "x": "Larga y estrecha.",
+   "n": 1
+  },
+  {
+   "q": "¿Dónde está la Selva Negra?",
+   "o": [
+    "En Alemania",
+    "En Francia",
+    "En Noruega",
+    "En Grecia"
+   ],
+   "a": 0,
+   "x": "En Alemania.",
+   "n": 1
+  },
+  {
+   "q": "¿Qué zona es la más poblada?",
+   "o": [
+    "Los Alpes",
+    "Los fiordos",
+    "El Cáucaso",
+    "La gran llanura del norte"
+   ],
+   "a": 3,
+   "x": "La llanura.",
+   "n": 1
+  }
+ ],
+ "sources": [
+  {
+   "t": "National Geographic: geografía física de Europa",
+   "u": "https://education.nationalgeographic.org/resource/europe-physical-geography/"
+  },
+  {
+   "t": "Wikipedia: Europe",
+   "u": "https://en.wikipedia.org/wiki/Europe"
+  }
+ ],
+ "checked": "2026-12-23",
+ "article": {
+  "kicker": "Países · Europa",
+  "headline": "De los fiordos al Volga",
+  "standfirst": "Cuatro grandes paisajes de norte a sur y un techo que está en el Cáucaso.",
+  "facts": [
+   [
+    "Pico más alto",
+    "Elbrús, 5642 m"
+   ],
+   [
+    "Mayor cuenca",
+    "La del Volga, 1,38 millones de km²"
+   ],
+   [
+    "Regiones físicas",
+    "Cuatro"
+   ],
+   [
+    "Volcanes activos",
+    "Etna y Vesubio, entre otros"
+   ]
+  ],
+  "sections": [
+   {
+    "h": "Cuatro Europas",
+    "p": [
+     "De norte a sur se distinguen las tierras altas del oeste, la gran llanura del norte, las tierras altas centrales y las montañas alpinas."
+    ]
+   },
+   {
+    "h": "Fiordos y llanuras",
+    "p": [
+     "En el noroeste hay roca muy antigua tallada por los hielos, con fiordos: entradas de mar largas y estrechas entre acantilados. La gran llanura está casi toda por debajo de 152 metros y es la zona más poblada."
+    ]
+   },
+   {
+    "h": "Las montañas",
+    "p": [
+     "Alpes, Pirineos, Apeninos, Balcanes y Cárpatos forman el sistema alpino. El Elbrús, en el Cáucaso ruso, mide 5642 metros y se cuenta como el más alto de Europa, aunque está justo en la frontera discutida con Asia.",
+     "Más bajos son el Macizo Central francés o la Selva Negra alemana."
+    ]
+   },
+   {
+    "h": "Los ríos",
+    "p": [
+     "El Volga tiene la mayor cuenca y, con el Danubio, está entre los más largos. Por la llanura del norte se navega el Rin, el Elba, el Óder y el Vístula."
+    ]
+   },
+   {
+    "h": "Fuego",
+    "p": [
+     "El Etna y el Vesubio recuerdan que el sur de Europa sigue vivo."
+    ],
+    "card": 0
+   }
+  ]
+ }
+}

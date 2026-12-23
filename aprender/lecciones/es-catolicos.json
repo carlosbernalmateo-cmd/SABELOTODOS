@@ -1,0 +1,137 @@
+{
+ "id": "es-catolicos",
+ "title": "Los Reyes Católicos",
+ "minutes": 6,
+ "cards": [
+  {
+   "type": "truth",
+   "title": "¿Verdadero o falso?",
+   "text": "En 1492 se publicó la primera gramática castellana.",
+   "answer": true,
+   "why": "Verdadero: la de Nebrija."
+  }
+ ],
+ "quiz": [
+  {
+   "q": "¿En qué año se casaron Isabel y Fernando?",
+   "o": [
+    "1469",
+    "1492",
+    "1512",
+    "1453"
+   ],
+   "a": 0,
+   "x": "En 1469.",
+   "n": 1
+  },
+  {
+   "q": "¿Quién escribió la primera gramática castellana?",
+   "o": [
+    "Cervantes",
+    "Quevedo",
+    "Alfonso X",
+    "Nebrija"
+   ],
+   "a": 3,
+   "x": "Nebrija.",
+   "n": 1
+  },
+  {
+   "q": "¿Quién les dio el título de Reyes Católicos?",
+   "o": [
+    "Carlos V",
+    "El rey de Francia",
+    "El papa Alejandro VI",
+    "Las Cortes de Cádiz"
+   ],
+   "a": 2,
+   "x": "Alejandro VI.",
+   "n": 1
+  },
+  {
+   "q": "¿En qué año se expulsó a los moriscos?",
+   "o": [
+    "1492",
+    "1609",
+    "1808",
+    "1066"
+   ],
+   "a": 1,
+   "x": "En 1609.",
+   "n": 1
+  },
+  {
+   "q": "¿Qué dinastía empezó con Carlos I?",
+   "o": [
+    "Los Austrias",
+    "Los Borbones",
+    "Los Trastámara",
+    "Los Omeyas"
+   ],
+   "a": 0,
+   "x": "Los Austrias.",
+   "n": 1
+  }
+ ],
+ "sources": [
+  {
+   "t": "Wikipedia: History of Spain",
+   "u": "https://en.wikipedia.org/wiki/History_of_Spain"
+  },
+  {
+   "t": "Wikipedia: History of Andalusia",
+   "u": "https://en.wikipedia.org/wiki/History_of_Andalusia"
+  }
+ ],
+ "checked": "2026-12-23",
+ "article": {
+  "kicker": "Historia · España",
+  "headline": "1492 y lo que vino alrededor",
+  "standfirst": "Una boda unió dos coronas y en un solo año cambiaron muchas cosas.",
+  "facts": [
+   [
+    "Matrimonio",
+    "1469"
+   ],
+   [
+    "Reyes",
+    "Isabel I y Fernando II"
+   ],
+   [
+    "Año decisivo",
+    "1492"
+   ],
+   [
+    "Guerra de sucesión",
+    "1474–1479"
+   ]
+  ],
+  "sections": [
+   {
+    "h": "Dos coronas",
+    "p": [
+     "El matrimonio de Isabel y Fernando en 1469 unió las coronas de Castilla y Aragón. Isabel se impuso en la guerra de sucesión castellana (1474–1479). El papa Alejandro VI les dio el título de Reyes Católicos."
+    ]
+   },
+   {
+    "h": "1492",
+    "p": [
+     "Se completó la conquista de Granada, Colón hizo su primer viaje y Nebrija publicó la primera gramática castellana."
+    ],
+    "card": 0
+   },
+   {
+    "h": "La expulsión",
+    "p": [
+     "El decreto de 1492 obligó a los judíos a convertirse o marcharse. Las estimaciones de expulsados van de decenas de miles a unos 200 000. Más tarde se forzó a los moriscos a convertirse; fueron expulsados en 1609."
+    ]
+   },
+   {
+    "h": "Después",
+    "p": [
+     "Con Carlos I comenzó la dinastía de los Austrias. Sevilla y Cádiz se volvieron puertos clave del comercio con América."
+    ]
+   }
+  ]
+ }
+}

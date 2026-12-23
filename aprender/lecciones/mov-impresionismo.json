@@ -1,0 +1,143 @@
+{
+ "id": "mov-impresionismo",
+ "title": "El impresionismo",
+ "minutes": 6,
+ "cards": [
+  {
+   "type": "truth",
+   "title": "¿Verdadero o falso?",
+   "text": "El nombre «impresionismo» nació como una burla.",
+   "answer": true,
+   "why": "Verdadero: de una crítica satírica de 1874."
+  }
+ ],
+ "quiz": [
+  {
+   "q": "¿Qué cuadro dio nombre al movimiento?",
+   "o": [
+    "La Gioconda",
+    "Impresión, sol naciente",
+    "Guernica",
+    "La noche estrellada"
+   ],
+   "a": 1,
+   "x": "El de Monet.",
+   "n": 1
+  },
+  {
+   "q": "¿Dónde fue la primera exposición?",
+   "o": [
+    "En el estudio del fotógrafo Nadar",
+    "En el Louvre",
+    "En el Salón oficial",
+    "En Londres"
+   ],
+   "a": 0,
+   "x": "Con Nadar.",
+   "n": 1
+  },
+  {
+   "q": "¿Qué color evitaban?",
+   "o": [
+    "El azul",
+    "El blanco",
+    "El verde",
+    "El negro"
+   ],
+   "a": 3,
+   "x": "El negro.",
+   "n": 1
+  },
+  {
+   "q": "¿Quién hizo la bailarina de cera?",
+   "o": [
+    "Monet",
+    "Renoir",
+    "Degas",
+    "Sisley"
+   ],
+   "a": 2,
+   "x": "Degas.",
+   "n": 1
+  },
+  {
+   "q": "¿Cuántas exposiciones hizo el grupo?",
+   "o": [
+    "Dos",
+    "Ocho",
+    "Veinte",
+    "Una"
+   ],
+   "a": 1,
+   "x": "Ocho.",
+   "n": 1
+  }
+ ],
+ "sources": [
+  {
+   "t": "Wikipedia: Impressionism",
+   "u": "https://en.wikipedia.org/wiki/Impressionism"
+  },
+  {
+   "t": "The Met: Francia, 1800–1900",
+   "u": "https://www.metmuseum.org/toah/ht/10/euwf.html"
+  }
+ ],
+ "checked": "2026-12-23",
+ "article": {
+  "kicker": "Arte y cultura · Movimientos",
+  "headline": "Pintar un instante antes de que se escape",
+  "standfirst": "Salieron del taller, dejaron el negro en la caja y un crítico les puso nombre para reírse de ellos.",
+  "facts": [
+   [
+    "Nombre",
+    "Por «Impresión, sol naciente», de Monet"
+   ],
+   [
+    "Primera exposición",
+    "París, 1874"
+   ],
+   [
+    "Exposiciones",
+    "Ocho, entre 1874 y 1886"
+   ],
+   [
+    "Técnica",
+    "Pincelada corta, al aire libre"
+   ]
+  ],
+  "sections": [
+   {
+    "h": "Rechazados",
+    "p": [
+     "La Academia y el Salón oficial mandaban en el arte francés, y el jurado rechazaba a menudo a este grupo. Monet, Renoir, Sisley y Bazille se conocieron estudiando a comienzos de 1860."
+    ]
+   },
+   {
+    "h": "Un nombre con sorna",
+    "p": [
+     "En 1874 montaron su propia muestra en el estudio del fotógrafo Nadar, con treinta artistas. El crítico Louis Leroy se burló del cuadro de Monet «Impresión, sol naciente», y el nombre se quedó."
+    ],
+    "card": 0
+   },
+   {
+    "h": "Cómo pintaban",
+    "p": [
+     "Al aire libre, con pinceladas cortas y colores puros para atrapar la luz cambiante. Evitaban el negro y pintaban las sombras azuladas. La pintura en tubo y los nuevos pigmentos lo facilitaron, y las estampas japonesas influyeron en sus encuadres."
+    ]
+   },
+   {
+    "h": "Ellas",
+    "p": [
+     "Berthe Morisot, Mary Cassatt, Eva Gonzalès y Marie Bracquemond formaron parte del movimiento. Morisot participó en siete exposiciones."
+    ]
+   },
+   {
+    "h": "Después",
+    "p": [
+     "Degas causó escándalo en 1881 con su «Bailarina de catorce años», de cera. Monet se instaló en Giverny en 1890 y pintó series de almiares, catedrales y nenúfares."
+    ]
+   }
+  ]
+ }
+}

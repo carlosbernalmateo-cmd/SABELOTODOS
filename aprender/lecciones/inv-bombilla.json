@@ -1,0 +1,139 @@
+{
+ "id": "inv-bombilla",
+ "title": "La bombilla",
+ "minutes": 6,
+ "cards": [
+  {
+   "type": "truth",
+   "title": "¿Verdadero o falso?",
+   "text": "Edison inventó la bombilla él solo y partiendo de cero.",
+   "answer": false,
+   "why": "Falso: hubo muchos intentos antes, y Swan trabajaba en paralelo."
+  }
+ ],
+ "quiz": [
+  {
+   "q": "¿Qué inglés trabajó en la bombilla a la vez que Edison?",
+   "o": [
+    "Joseph Swan",
+    "James Watt",
+    "Isaac Newton",
+    "Michael Bell"
+   ],
+   "a": 0,
+   "x": "Swan.",
+   "n": 1
+  },
+  {
+   "q": "¿Qué material vegetal usó Edison en sus filamentos?",
+   "o": [
+    "Lino",
+    "Corcho",
+    "Algodón crudo",
+    "Bambú"
+   ],
+   "a": 3,
+   "x": "Bambú.",
+   "n": 1
+  },
+  {
+   "q": "¿Qué teatro se iluminó en 1881?",
+   "o": [
+    "El Globe",
+    "La Scala",
+    "El Savoy",
+    "El Real"
+   ],
+   "a": 2,
+   "x": "El Savoy.",
+   "n": 1
+  },
+  {
+   "q": "¿Qué metal se usó después como filamento?",
+   "o": [
+    "Plomo",
+    "Wolframio",
+    "Aluminio",
+    "Estaño"
+   ],
+   "a": 1,
+   "x": "Wolframio.",
+   "n": 1
+  },
+  {
+   "q": "¿Qué tecnología la sustituye?",
+   "o": [
+    "Las LED",
+    "Las velas",
+    "El gas",
+    "El carbón"
+   ],
+   "a": 0,
+   "x": "LED.",
+   "n": 1
+  }
+ ],
+ "sources": [
+  {
+   "t": "Wikipedia: Incandescent light bulb",
+   "u": "https://en.wikipedia.org/wiki/Incandescent_light_bulb"
+  }
+ ],
+ "checked": "2026-12-23",
+ "article": {
+  "kicker": "Sociedad · Inventos",
+  "headline": "Una bombilla con muchos padres",
+  "standfirst": "Durante décadas se intentó que un hilo brillara sin quemarse. Edison y Swan lo hicieron práctico.",
+  "facts": [
+   [
+    "Primeros ensayos",
+    "Siglo XVIII"
+   ],
+   [
+    "Swan",
+    "Demostraciones en 1878–1879"
+   ],
+   [
+    "Edison",
+    "Prueba de octubre de 1879"
+   ],
+   [
+    "Luz visible",
+    "Menos del 5 % de la energía"
+   ]
+  ],
+  "sections": [
+   {
+    "h": "Muchos intentos",
+    "p": [
+     "Humphry Davy hizo brillar una tira de platino en 1802. Después probaron, entre otros, De Moleyns, Starr, Lodygin, y los canadienses Woodward y Evans."
+    ]
+   },
+   {
+    "h": "Swan y Edison",
+    "p": [
+     "El inglés Joseph Swan mostró su lámpara en 1878 y 1879. Edison logró en octubre de 1879 una que duró 13,5 horas, y luego filamentos de bambú que superaron las 1200."
+    ],
+    "card": 0
+   },
+   {
+    "h": "A lo grande",
+    "p": [
+     "En 1881 el teatro Savoy de Londres se iluminó por completo con lámparas de Swan."
+    ]
+   },
+   {
+    "h": "Wolframio",
+    "p": [
+     "A comienzos del siglo XX llegó el filamento de wolframio, mucho más resistente."
+    ]
+   },
+   {
+    "h": "Hoy",
+    "p": [
+     "La incandescente convierte menos del 5 % de la energía en luz; por eso se ha sustituido por otras como las LED."
+    ]
+   }
+  ]
+ }
+}

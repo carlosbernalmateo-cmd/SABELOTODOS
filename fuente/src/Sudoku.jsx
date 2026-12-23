@@ -3,6 +3,7 @@ import { ChevronLeft, Undo2, Eraser, Pencil, Lightbulb, Timer, Heart, Trophy, Ro
 import { generate, BOX, cluesForLevel, techForLevel, TECH_NAME } from './sudoku.js';
 import { Wand2, Loader2 } from 'lucide-react';
 import { sfx, fmt, sudokuScore, buzz } from './core.js';
+import { useFx } from './juice.jsx';
 import { Avatar, Burst, useUI } from './ui.jsx';
 import { WhoPlays, useTeam } from './players.jsx';
 import { POSTER, PosterArt } from './art.jsx';
@@ -30,6 +31,26 @@ export default function SudokuGame({ st, set, onExit }) {
   const [notesMode, setNotesMode] = useState(false);
   const [burst, setBurst] = useState(0);
   const [bad, setBad] = useState(-1);
+  const [fx, say, clearFx] = useFx(); const combo = React.useRef(0);
+  const [wave, setWave] = useState(null); const waveT = React.useRef(0);
+  useEffect(() => () => clearTimeout(waveT.current), []);
+  // onda desde la casilla recién puesta por las filas, columnas o cajas que se han cerrado; devuelve cuántas
+  const celebrate = (values, sol, i) => {
+    const r = (i / 9) | 0, c = i % 9, b = BOX(r, c); const all = Array.from({ length: 81 }, (_, j) => j);
+    const full = [all.filter(j => ((j / 9) | 0) === r), all.filter(j => j % 9 === c), all.filter(j => BOX((j / 9) | 0, j % 9) === b)].filter(u => u.every(j => values[j] === sol[j]));
+    if (!full.length) return 0;
+    const map = new Map(full.flat().map(j => [j, (Math.abs(((j / 9) | 0) - r) + Math.abs(j % 9 - c)) * 45]));
+    clearTimeout(waveT.current); setWave(map); waveT.current = setTimeout(() => setWave(null), 1300);
+    return full.length;
+  };
+  // acierto: racha, letreros y sonido según lo que se haya completado
+  const praise = (values, sol, i) => {
+    combo.current += 1; const units = celebrate(values, sol, i); const n = values[i];
+    const digit = values.filter((v, k) => v === n && v === sol[k]).length === 9;
+    if (units > 1) say('¡Doble!', { banner: true }); else if (digit) say(`¡Los nueve ${n}!`, { banner: true });
+    else if (units) say('¡Completado!', { banner: true }); else if (combo.current >= 3 && combo.current % 3 === 0) say(`¡Racha x${combo.current}!`, { banner: true });
+    if (units || digit) { sfx('great', st.sound); buzz([20, 30, 40]); } else { sfx('combo', st.sound, combo.current - 1); buzz(10); }
+  };
   const upd = useCallback((f) => set(s => ({ ...s, sudoku: f(s.sudoku) })), [set]);
 
   // cronómetro
@@ -41,7 +62,7 @@ export default function SudokuGame({ st, set, onExit }) {
 
   const [loading, setLoading] = useState(0);
   const start = (level, pid) => { const who = pid || (T.ok ? T.ids[0] : st.soloId); T.remember(); setLoading(level);
-    setTimeout(() => { const g = newGame(level, who); set(s => ({ ...s, sudoku: g, sudokuLevel: level })); setPick(false); setNotesMode(false); setLoading(0); }, 60); };
+    setTimeout(() => { const g = newGame(level, who); combo.current = 0; setWave(null); setBurst(0); clearFx(); set(s => ({ ...s, sudoku: g, sudokuLevel: level })); setPick(false); setNotesMode(false); setLoading(0); }, 60); };
   const autoNotes = () => { if (!game || game.status !== 'play') return; const notes = game.values.map((v, i) => { if (v) return 0; let m = 0x3fe; PEERS[i].forEach(j => { const w = game.values[j]; if (w && w === game.solution[j]) m &= ~(1 << w); }); return m; });
     upd(g => ({ ...g, notes, history: [...g.history.slice(-200), { batch: g.notes.slice() }] })); toast('Candidatos anotados en todas las casillas vacías.'); };
 
@@ -70,11 +91,11 @@ export default function SudokuGame({ st, set, onExit }) {
     const won = values.every((v, k) => v === g.solution[k]);
     const status = won ? 'won' : errors >= MAX_ERR ? 'lost' : 'play';
     const next = { ...g, values, notes, errors, status, history: [...g.history.slice(-200), h] };
-    if (!correct) { setBad(i); setTimeout(() => setBad(-1), 500); sfx('bad', st.sound); buzz(50) }
-    else sfx('ok', st.sound);
+    if (!correct) { combo.current = 0; setBad(i); setTimeout(() => setBad(-1), 500); sfx('bad', st.sound); buzz([60, 40, 60]); say('−1 ♥', { tone: 'bad' }); }
+    else if (!won) praise(values, g.solution, i);
     if (status !== 'play') next.pts = finish(next, status === 'won');
     upd(() => next);
-  }, [game, notesMode, upd, st.sound]);
+  }, [game, notesMode, upd, st.sound, say]);
 
   const undo = () => upd(g => {
     if (!g || g.status !== 'play' || !g.history.length) return g;
@@ -119,7 +140,7 @@ export default function SudokuGame({ st, set, onExit }) {
     <button type="button" onClick={onExit} className="mb-4 h-11 pl-2 pr-4 inline-flex items-center gap-1 rounded-2xl glass font-semibold text-sm" aria-label="Volver al inicio"><ChevronLeft className="w-5 h-5" />Inicio</button>
     <div className={`relative overflow-clip rounded-[32px] bg-gradient-to-br ${P.bg} text-white p-7 sm:p-10 shadow-2xl ${P.glow} grain mb-4`}>
       <PosterArt id="g6" className="absolute -right-6 -bottom-6 w-[58%] sm:w-[44%] max-w-[340px] pointer-events-none" />
-      <div className="relative max-w-[58%]"><span className="inline-flex px-3 h-8 items-center rounded-full bg-white/20 backdrop-blur text-xs font-bold uppercase tracking-[0.16em]">15 niveles · solución única</span>
+      <div className="relative max-w-[58%] max-[420px]:max-w-[72%]"><span className="inline-flex px-3 h-8 items-center rounded-full bg-white/20 backdrop-blur text-xs font-bold uppercase tracking-[0.16em]">15 niveles · solución única</span>
         <h2 className="font-display mt-3 text-5xl sm:text-6xl font-extrabold tracking-tight leading-[0.95]">Sudoku</h2>
         <p className="mt-3 text-white/90 text-lg leading-snug">Del nivel 1 (iniciación) al 15 (diabólico). Desde el 11 hacen falta técnicas avanzadas. Con notas automáticas, deshacer y pistas.</p></div>
     </div>
@@ -134,7 +155,7 @@ export default function SudokuGame({ st, set, onExit }) {
         <div className="relative h-full flex flex-col">
           <span className="text-4xl font-black leading-none">{l}</span>
           <span className="text-xs font-semibold opacity-90 mt-1">{LEVEL_NAME(l)}</span>
-          <span className="mt-auto text-[11px] opacity-80 leading-tight">{cluesForLevel(l)} números{techForLevel(l) === 2 ? ' · avanzado' : ''}</span>
+          <span className="mt-auto text-[11px] opacity-80 leading-tight">{cluesForLevel(l)} números{techForLevel(l) === 2 ? <span className="max-sm:hidden"> · avanzado</span> : ''}</span>
         </div>
       </button>)}
     </div>
@@ -161,7 +182,7 @@ export default function SudokuGame({ st, set, onExit }) {
     </div>
     <div className="flex flex-col lg:flex-row gap-5 items-start">
       <div className="relative w-full lg:w-auto lg:flex-1 max-w-[620px] mx-auto">
-        <Burst k={burst} big />
+        {fx}<Burst k={burst} big />
         <div style={{ gridTemplateColumns: "repeat(9, minmax(0, 1fr))", gridTemplateRows: "repeat(9, minmax(0, 1fr))" }} className="grid aspect-square rounded-2xl overflow-clip border-[3px] border-stone-900 dark:border-slate-200 bg-[#fffdf8] dark:bg-slate-900 shadow-xl select-none">
           {game.values.map((v, i) => {
             const r = (i / 9) | 0, c = i % 9, given = !!game.puzzle[i], wrong = v && v !== game.solution[i];
@@ -169,7 +190,7 @@ export default function SudokuGame({ st, set, onExit }) {
             const same = selVal && v === selVal;
             const bg = i === sel ? 'bg-rose-300 dark:bg-rose-500/55 ring-2 ring-inset ring-rose-500 z-10' : same ? 'bg-rose-200 dark:bg-rose-500/30' : inLine ? 'bg-sky-100 dark:bg-sky-400/15' : (((r / 3) | 0) + ((c / 3) | 0)) % 2 ? 'bg-stone-200/60 dark:bg-white/[0.06]' : '';
             return <button type="button" key={i} onClick={() => upd(g => ({ ...g, sel: i }))} aria-label={`Fila ${r + 1}, columna ${c + 1}${v ? `, ${v}` : ', vacía'}`}
-              className={`relative min-h-0 min-w-0 grid place-items-center transition-colors duration-100 ${bg} ${c % 3 === 2 && c < 8 ? 'border-r-[3px] border-r-stone-900 dark:border-r-slate-200' : c < 8 ? 'border-r border-r-stone-400 dark:border-r-slate-600' : ''} ${r % 3 === 2 && r < 8 ? 'border-b-[3px] border-b-stone-900 dark:border-b-slate-200' : r < 8 ? 'border-b border-b-stone-400 dark:border-b-slate-600' : ''} ${bad === i ? 'animate-shake' : ''}`}>
+              className={`relative min-h-0 min-w-0 grid place-items-center transition-colors duration-100 ${bg} ${c % 3 === 2 && c < 8 ? 'border-r-[3px] border-r-stone-900 dark:border-r-slate-200' : c < 8 ? 'border-r border-r-stone-400 dark:border-r-slate-600' : ''} ${r % 3 === 2 && r < 8 ? 'border-b-[3px] border-b-stone-900 dark:border-b-slate-200' : r < 8 ? 'border-b border-b-stone-400 dark:border-b-slate-600' : ''} ${bad === i ? 'animate-shake' : ''} ${wave?.has(i) ? 'fx-wave' : ''}`} style={wave?.has(i) ? { animationDelay: `${wave.get(i)}ms` } : undefined}>
               {v ? <span className={`text-[min(7vw,36px)] leading-none ${given ? 'font-bold text-stone-900 dark:text-white' : wrong ? 'font-semibold text-rose-600' : 'font-semibold text-indigo-600 dark:text-indigo-300 animate-pop-sm'}`}>{v}</span>
                 : game.notes[i] ? <span className="absolute inset-0.5 grid grid-cols-3 grid-rows-3">{[1, 2, 3, 4, 5, 6, 7, 8, 9].map(n => <span key={n} className={`grid place-items-center text-[min(2.6vw,12px)] leading-none font-semibold ${game.notes[i] & (1 << n) ? (selVal === n ? 'text-rose-600' : 'text-stone-600 dark:text-slate-400') : 'text-transparent'}`}>{n}</span>)}</span> : null}
             </button>; })}

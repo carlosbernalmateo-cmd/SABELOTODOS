@@ -1,0 +1,141 @@
+{
+ "id": "eu-curiosidades",
+ "title": "Europa: curiosidades",
+ "minutes": 6,
+ "cards": [
+  {
+   "type": "truth",
+   "title": "¿Verdadero o falso?",
+   "text": "En Europa vive algún mono en libertad.",
+   "answer": true,
+   "why": "Verdadero: el macaco de Berbería, como los de Gibraltar."
+  }
+ ],
+ "quiz": [
+  {
+   "q": "¿Dónde hay monos en libertad en Europa?",
+   "o": [
+    "En Islandia",
+    "En París",
+    "En Berlín",
+    "En Gibraltar"
+   ],
+   "a": 3,
+   "x": "En Gibraltar.",
+   "n": 1
+  },
+  {
+   "q": "¿De dónde viene el nombre «neandertal»?",
+   "o": [
+    "De un río de Francia",
+    "De un rey",
+    "De un valle de Alemania",
+    "De una isla griega"
+   ],
+   "a": 2,
+   "x": "Del valle de Neandertal.",
+   "n": 1
+  },
+  {
+   "q": "¿Sobre qué placas está Islandia?",
+   "o": [
+    "Africana y pacífica",
+    "Euroasiática y norteamericana",
+    "Solo la africana",
+    "India y arábiga"
+   ],
+   "a": 1,
+   "x": "Entre las dos.",
+   "n": 1
+  },
+  {
+   "q": "¿Cuál es la mayor área urbana?",
+   "o": [
+    "Moscú",
+    "Londres",
+    "París",
+    "Madrid"
+   ],
+   "a": 0,
+   "x": "Moscú, según National Geographic.",
+   "n": 1
+  },
+  {
+   "q": "¿Quién era Europa en el mito?",
+   "o": [
+    "Una diosa romana",
+    "Una reina egipcia",
+    "Una ninfa nórdica",
+    "Una princesa fenicia"
+   ],
+   "a": 3,
+   "x": "Una princesa.",
+   "n": 1
+  }
+ ],
+ "sources": [
+  {
+   "t": "National Geographic: geografía física de Europa",
+   "u": "https://education.nationalgeographic.org/resource/europe-physical-geography/"
+  },
+  {
+   "t": "Wikipedia: Europe",
+   "u": "https://en.wikipedia.org/wiki/Europe"
+  },
+  {
+   "t": "Wikipedia: Estados y territorios de Europa",
+   "u": "https://en.wikipedia.org/wiki/List_of_sovereign_states_and_dependent_territories_in_Europe"
+  }
+ ],
+ "checked": "2026-12-23",
+ "article": {
+  "kicker": "Países · Europa",
+  "headline": "Monos, bisontes y una princesa",
+  "standfirst": "Cosas de Europa que no suelen salir en el mapa.",
+  "facts": [
+   [
+    "Primate autóctono",
+    "Macaco de Berbería"
+   ],
+   [
+    "Animal más pesado",
+    "El bisonte europeo"
+   ],
+   [
+    "Mayor área urbana",
+    "Moscú"
+   ],
+   [
+    "Nombre",
+    "De una princesa de la mitología"
+   ]
+  ],
+  "sections": [
+   {
+    "h": "El nombre",
+    "p": [
+     "Europa fue, en el mito griego, una princesa fenicia."
+    ]
+   },
+   {
+    "h": "Animales",
+    "p": [
+     "El único primate autóctono es el macaco de Berbería, del Mediterráneo; hay un grupo en Gibraltar. El bisonte europeo es el animal terrestre más pesado del continente. Cerca del 15 % de las especies animales están amenazadas."
+    ],
+    "card": 0
+   },
+   {
+    "h": "Gente antigua",
+    "p": [
+     "En Georgia se han hallado homínidos de hace unos 1,8 millones de años. El neandertal se llama así por el valle de Neandertal, en Alemania. En 508 a. C. Clístenes puso en marcha en Atenas la primera democracia."
+    ]
+   },
+   {
+    "h": "Placas",
+    "p": [
+     "Islandia está a caballo entre dos placas tectónicas, la euroasiática y la norteamericana. Malta, en cambio, se asienta sobre la africana. Islandia saca casi toda su electricidad renovable del agua y del calor del subsuelo."
+    ]
+   }
+  ]
+ }
+}

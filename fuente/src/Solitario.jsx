@@ -1,6 +1,8 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Undo2, Lightbulb, Wand2, Timer, Hand, Trophy, RotateCcw } from 'lucide-react';
-import { sfx } from './core.js';
+import { sfx, buzz } from './core.js';
+import { useFx, useShake } from './juice.jsx';
+import { Burst } from './ui.jsx';
 import { Frame, Stat, Chips, EndCard, BTN_MAIN, BTN_SOFT, CARD, useRecord, useClock, fmtTime, shuffle } from './arcade.jsx';
 
 const SUITS = ['♠', '♥', '♦', '♣']; const SN = ['picas', 'corazones', 'diamantes', 'tréboles'];
@@ -78,17 +80,29 @@ export default function SolitarioGame({ st, set, onExit }) {
   const [g, setG] = useState(null); const [hist, setHist] = useState([]); const [sel, setSel] = useState(null); const [hint, setHint] = useState(null);
   const [auto, setAuto] = useState(false); const [win, setWin] = useState(false); const [fin, setFin] = useState(0); const [isRec, setIsRec] = useState(false); const [burst, setBurst] = useState(0);
   const [secs, resetClock, exact] = useClock(!!g && !win);
+  const [fx, say, clearFx] = useFx(); const [shake, doShake] = useShake();
+  const combo = useRef(0); const [pop, setPop] = useState(0);
   const box = useRef(null); const [W, setW] = useState(340);
   useEffect(() => { const el = box.current; if (!el) return; const ro = new ResizeObserver(() => setW(el.clientWidth)); ro.observe(el); setW(el.clientWidth); return () => ro.disconnect(); }, [g]);
   const gap = 4; const cw = Math.max(36, Math.min(92, Math.floor((W - gap * 6 - 8) / 7))); const ch = Math.round(cw * 1.4);
   const offUp = Math.max(20, Math.round(cw * 0.36)); const offDn = Math.max(8, Math.round(cw * 0.16));
 
-  const start = () => { setG(deal()); setHist([]); setSel(null); setHint(null); setWin(false); setAuto(false); setIsRec(false); resetClock(); };
+  const start = () => { setG(deal()); setHist([]); setSel(null); setHint(null); setWin(false); setAuto(false); setIsRec(false); combo.current = 0; setBurst(0); setPop(0); clearFx(); resetClock(); };
   const commit = ng => {
     setHist(h => [...h.slice(-150), g]); setG(ng); setSel(null); setHint(null);
-    if (isWon(ng)) { const t = Math.round(exact()); setFin(t); const better = !rec.best || t < rec.best; if (better) upd(() => ({ best: t })); setIsRec(better); setWin(true); setBurst(b => b + 1); sfx('end', st.sound); } else sfx('tick', st.sound);
+    if (isWon(ng)) { const t = Math.round(exact()); setFin(t); const better = !rec.best || t < rec.best; if (better) upd(() => ({ best: t })); setIsRec(better); setWin(true); setBurst(b => b + 1); sfx('end', st.sound); buzz([30, 40, 30, 40, 100]); say('¡Resuelto!', { banner: true }); return; }
+    // cartas que suben a las familias: nota que sube; familia cerrada: fiesta
+    const s = ng.found.findIndex((f, i) => f.length > g.found[i].length);
+    if (s >= 0) {
+      combo.current += 1; sfx('combo', st.sound, combo.current - 1); buzz(12);
+      if (ng.found[s].length === 13) { say(`¡${SN[s]} completas!`, { banner: true }); setPop(p => p + 1); sfx('great', st.sound); }
+      else if (!auto && combo.current >= 3) say(`¡Racha x${combo.current}!`, { banner: true });
+    } else {
+      combo.current = 0; sfx('tick', st.sound);
+      if (ng.tab.some((c, i) => c.length === 0 && g.tab[i].length > 0)) say('¡Hueco libre!');
+    }
   };
-  const undo = () => { if (!hist.length || win) return; setG(hist[hist.length - 1]); setHist(hist.slice(0, -1)); setSel(null); setHint(null); };
+  const undo = () => { if (!hist.length || win) return; combo.current = 0; setG(hist[hist.length - 1]); setHist(hist.slice(0, -1)); setSel(null); setHint(null); };
 
   const drawCard = () => {
     const n = clone(g);
@@ -98,7 +112,7 @@ export default function SolitarioGame({ st, set, onExit }) {
     n.moves++; commit(n);
   };
   const same = (a, b) => a && b && a.from === b.from && a.col === b.col && a.idx === b.idx && a.s === b.s;
-  const attempt = (s, d) => { const n = tryMove(g, s, d); if (n) { commit(n); return true; } sfx('bad', st.sound); return false; };
+  const attempt = (s, d) => { const n = tryMove(g, s, d); if (n) { commit(n); return true; } sfx('bad', st.sound); buzz(40); doShake(); return false; };
 
   const tapCard = s => {
     if (win || auto) return;
@@ -140,7 +154,8 @@ export default function SolitarioGame({ st, set, onExit }) {
 
   return <Frame gid="g21" onExit={onExit} wide right={<button type="button" onClick={() => setG(null)} className="h-11 px-3 rounded-xl hover:bg-black/5 dark:hover:bg-white/10 font-semibold text-sm">Menú</button>}>
     <div className="flex gap-2 max-w-xl"><Stat icon={Timer} label="Tiempo" value={fmtTime(secs)} /><Stat icon={Hand} label="Movimientos" value={g.moves} /><Stat icon={Trophy} label="Récord" value={rec.best ? fmtTime(rec.best) : '—'} /></div>
-    <div ref={box} className="rounded-2xl bg-gradient-to-b from-emerald-700 to-emerald-900 p-1 shadow-xl no-select select-none -mx-2 sm:mx-0" style={{ maxWidth: 7 * 92 + 6 * gap + 8 }}>
+    <div ref={box} className={`${shake} relative rounded-2xl bg-gradient-to-b from-emerald-700 to-emerald-900 p-1 shadow-xl no-select select-none -mx-2 sm:mx-0`} style={{ maxWidth: 7 * 92 + 6 * gap + 8 }}>
+      {fx}<Burst k={pop} />
       <div className="relative" style={{ height: ch + 12 }}>
         <div className="absolute" style={{ left: x(0), top: 0 }}>
           <Slot w={cw} h={ch} onClick={drawCard} aria={g.stock.length ? 'Robar carta' : 'Volver a barajar los descartes'} left={g.stock.length ? '' : '↻'}>
@@ -150,7 +165,7 @@ export default function SolitarioGame({ st, set, onExit }) {
             {top ? <CardFace c={c} w={cw} h={ch} sel={sel?.from === 'w'} hint={hs?.from === 'w'} onClick={() => tapCard({ from: 'w' })} /> : <CardFace c={c} w={cw} h={ch} onClick={() => {}} />}</div>; })}</Slot></div>
         {[0, 1, 2, 3].map(s => { const f = g.found[s]; const top = f[f.length - 1]; return <div key={s} className="absolute" style={{ left: x(3 + s), top: 0 }}>
           <Slot w={cw} h={ch} onClick={() => tapFound(s)} aria={`Casilla de ${SN[s]}`} left={<span className="opacity-70">{SUITS[s]}</span>}>
-            {top && <div className={`absolute inset-0 ${hd?.to === 'f' && hs && runOf(g, hs)[0]?.s === s ? 'ring-4 ring-sky-400 rounded-lg animate-pulse' : ''}`}><CardFace c={top} w={cw} h={ch} sel={sel?.from === 'f' && sel.s === s} onClick={() => tapCard({ from: 'f', s })} /></div>}</Slot></div>; })}
+            {top && <div key={top.id} className={`fx-land absolute inset-0 ${hd?.to === 'f' && hs && runOf(g, hs)[0]?.s === s ? 'ring-4 ring-sky-400 rounded-lg animate-pulse' : ''}`}><CardFace c={top} w={cw} h={ch} sel={sel?.from === 'f' && sel.s === s} onClick={() => tapCard({ from: 'f', s })} /></div>}</Slot></div>; })}
       </div>
       <div className="relative" style={{ height: maxH + 8 }}>
         {g.tab.map((col, j) => { let y = 0; return <div key={j} className="absolute" style={{ left: x(j), top: 0, width: cw, height: colH(j) }}>
@@ -158,7 +173,7 @@ export default function SolitarioGame({ st, set, onExit }) {
           {col.map((c, i) => { const top = y; y += c.up ? offUp : offDn; const isSel = sel?.from === 't' && sel.col === j && i >= sel.idx;
             const hintHere = (hs?.from === 't' && hs.col === j && i === hs.idx) || (hd?.to === 't' && hd.col === j && i === col.length - 1);
             if (!c.up) return <Back key={c.id} w={cw} h={ch} style={{ left: 0, top }} />;
-            return <div key={c.id} className="absolute" style={{ left: 0, top }}><CardFace c={c} w={cw} h={ch} sel={isSel} hint={hintHere} onClick={() => tapCard({ from: 't', col: j, idx: i })} /></div>; })}
+            return <div key={c.id} className="fx-turn absolute" style={{ left: 0, top }}><CardFace c={c} w={cw} h={ch} sel={isSel} hint={hintHere} onClick={() => tapCard({ from: 't', col: j, idx: i })} /></div>; })}
         </div>; })}
       </div>
     </div>

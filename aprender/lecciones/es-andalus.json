@@ -1,0 +1,140 @@
+{
+ "id": "es-andalus",
+ "title": "Al-Ándalus",
+ "minutes": 6,
+ "cards": [
+  {
+   "type": "order",
+   "title": "Ordena",
+   "text": "De más antiguo a más reciente.",
+   "items": [
+    "Conquista musulmana (711)",
+    "Califato de Córdoba",
+    "Caída de Granada (1492)"
+   ]
+  }
+ ],
+ "quiz": [
+  {
+   "q": "¿En qué batalla murió el rey Rodrigo?",
+   "o": [
+    "Lepanto",
+    "Covadonga",
+    "Guadalete",
+    "Las Navas"
+   ],
+   "a": 2,
+   "x": "En Guadalete, 711.",
+   "n": 1
+  },
+  {
+   "q": "¿Qué ciudad palatina levantó el califato?",
+   "o": [
+    "La Alhambra",
+    "Medina Azahara",
+    "El Alcázar de Segovia",
+    "Itálica"
+   ],
+   "a": 1,
+   "x": "Medina Azahara.",
+   "n": 1
+  },
+  {
+   "q": "¿En qué año se abolió el califato?",
+   "o": [
+    "1031",
+    "756",
+    "1212",
+    "1492"
+   ],
+   "a": 0,
+   "x": "En 1031.",
+   "n": 1
+  },
+  {
+   "q": "¿Qué batalla de 1212 fue decisiva?",
+   "o": [
+    "Guadalete",
+    "Alarcos",
+    "Bailén",
+    "Las Navas de Tolosa"
+   ],
+   "a": 3,
+   "x": "Las Navas.",
+   "n": 1
+  },
+  {
+   "q": "¿Qué reino se fundó en 1237?",
+   "o": [
+    "El de Asturias",
+    "La taifa de Toledo",
+    "El nazarí de Granada",
+    "El de Aragón"
+   ],
+   "a": 2,
+   "x": "El nazarí.",
+   "n": 1
+  }
+ ],
+ "sources": [
+  {
+   "t": "Wikipedia: History of Spain",
+   "u": "https://en.wikipedia.org/wiki/History_of_Spain"
+  },
+  {
+   "t": "Wikipedia: History of Andalusia",
+   "u": "https://en.wikipedia.org/wiki/History_of_Andalusia"
+  }
+ ],
+ "checked": "2026-12-23",
+ "article": {
+  "kicker": "Historia · España",
+  "headline": "Ocho siglos de Al-Ándalus",
+  "standfirst": "Del emirato al califato, de las taifas al último reino de Granada.",
+  "facts": [
+   [
+    "Comienzo",
+    "711"
+   ],
+   [
+    "Califato de Córdoba",
+    "Desde Abderramán III"
+   ],
+   [
+    "Fin del califato",
+    "1031"
+   ],
+   [
+    "Caída de Granada",
+    "1492"
+   ]
+  ],
+  "sections": [
+   {
+    "h": "711",
+    "p": [
+     "La conquista empezó en 711 y Rodrigo, el rey visigodo, murió en la batalla de Guadalete. Hacia 718 los musulmanes controlaban casi toda la península. Cristianos y judíos vivían como grupos protegidos pero subordinados."
+    ]
+   },
+   {
+    "h": "Córdoba",
+    "p": [
+     "Abderramán I hizo independiente el emirato en 756. Abderramán III proclamó el califato en el siglo X, y levantó la ciudad palatina de Medina Azahara. Córdoba fue la ciudad más poblada."
+    ],
+    "card": 0
+   },
+   {
+    "h": "Taifas y norteafricanos",
+    "p": [
+     "En 1031 el califato se rompió en reinos de taifas. Alfonso VI tomó Toledo en 1085. Llegaron los almorávides y después los almohades, vencidos en Las Navas de Tolosa en 1212."
+    ]
+   },
+   {
+    "h": "Granada",
+    "p": [
+     "El reino nazarí de Granada se fundó en 1237. Córdoba cayó en 1236 y Sevilla en 1248. Granada resistió hasta 1492."
+    ]
+   }
+  ]
+ }
+}

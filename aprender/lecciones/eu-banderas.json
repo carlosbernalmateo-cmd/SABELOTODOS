@@ -1,0 +1,163 @@
+{
+ "id": "eu-banderas",
+ "title": "Europa: cuatro banderas",
+ "minutes": 6,
+ "cards": [
+  {
+   "type": "truth",
+   "title": "¿Verdadero o falso?",
+   "text": "La bandera de Italia es verde, blanca y roja.",
+   "answer": true,
+   "why": "Verdadero, en tres franjas verticales."
+  }
+ ],
+ "quiz": [
+  {
+   "q": "¿En qué año se fijó el orden de la bandera francesa?",
+   "o": [
+    "1492",
+    "1914",
+    "1848",
+    "1794"
+   ],
+   "a": 3,
+   "x": "En 1794.",
+   "n": 1
+  },
+  {
+   "q": "¿Qué colores tiene la bandera alemana?",
+   "o": [
+    "Azul, blanco y rojo",
+    "Verde, blanco y rojo",
+    "Negro, rojo y oro",
+    "Negro y blanco"
+   ],
+   "a": 2,
+   "x": "Negro, rojo y oro.",
+   "n": 1
+  },
+  {
+   "q": "¿Cuántas franjas tiene la de Grecia?",
+   "o": [
+    "Tres",
+    "Nueve",
+    "Cinco",
+    "Trece"
+   ],
+   "a": 1,
+   "x": "Nueve.",
+   "n": 1
+  },
+  {
+   "q": "¿Qué día se celebra la bandera italiana?",
+   "o": [
+    "7 de enero",
+    "14 de julio",
+    "3 de octubre",
+    "25 de marzo"
+   ],
+   "a": 0,
+   "x": "El 7 de enero.",
+   "n": 1
+  },
+  {
+   "q": "¿Qué simboliza la cruz griega?",
+   "o": [
+    "La monarquía",
+    "El mar",
+    "La independencia de Creta",
+    "El cristianismo ortodoxo"
+   ],
+   "a": 3,
+   "x": "La fe ortodoxa.",
+   "n": 1
+  }
+ ],
+ "sources": [
+  {
+   "t": "Wikipedia: Flag of France",
+   "u": "https://en.wikipedia.org/wiki/Flag_of_France"
+  },
+  {
+   "t": "Wikipedia: Flag of Italy",
+   "u": "https://en.wikipedia.org/wiki/Flag_of_Italy"
+  },
+  {
+   "t": "Wikipedia: Flag of Germany",
+   "u": "https://en.wikipedia.org/wiki/Flag_of_Germany"
+  },
+  {
+   "t": "Wikipedia: Flag of Greece",
+   "u": "https://en.wikipedia.org/wiki/Flag_of_Greece"
+  }
+ ],
+ "checked": "2026-12-23",
+ "article": {
+  "kicker": "Países · Europa",
+  "headline": "Franjas, cruces y revoluciones",
+  "standfirst": "Cuatro banderas muy vistas y lo que hay detrás de sus colores.",
+  "facts": [
+   [
+    "Francia",
+    "Azul, blanco y rojo"
+   ],
+   [
+    "Italia",
+    "Verde, blanco y rojo"
+   ],
+   [
+    "Alemania",
+    "Negro, rojo y oro"
+   ],
+   [
+    "Grecia",
+    "Azul y blanco, nueve franjas"
+   ]
+  ],
+  "sections": [
+   {
+    "h": "Francia",
+    "p": [
+     "Tricolor vertical nacido en la Revolución: el orden actual, azul-blanco-rojo, se fijó el 15 de febrero de 1794. El azul y el rojo son los colores tradicionales de París."
+    ],
+    "flags": [
+     "FR"
+    ]
+   },
+   {
+    "h": "Italia",
+    "p": [
+     "Tres franjas verticales verde, blanca y roja. La República Cispadana la adoptó en Reggio Emilia el 7 de enero de 1797, y ese día se celebra la bandera."
+    ],
+    "flags": [
+     "IT"
+    ]
+   },
+   {
+    "h": "Alemania",
+    "p": [
+     "Franjas horizontales negra, roja y oro (se dice «oro», no amarillo). Se asocian a las revoluciones de 1848 y vienen de los uniformes de un cuerpo de voluntarios. Los nazis las prohibieron en 1933 y volvieron en 1949."
+    ],
+    "flags": [
+     "DE"
+    ]
+   },
+   {
+    "h": "Grecia",
+    "p": [
+     "Nueve franjas azules y blancas y una cruz blanca, símbolo del cristianismo ortodoxo. Una creencia popular, no oficial, dice que las franjas son las sílabas en griego de «Libertad o muerte»."
+    ],
+    "flags": [
+     "GR"
+    ]
+   },
+   {
+    "h": "Comprueba",
+    "p": [
+     "Una rápida."
+    ],
+    "card": 0
+   }
+  ]
+ }
+}

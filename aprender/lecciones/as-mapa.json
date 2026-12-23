@@ -1,0 +1,137 @@
+{
+ "id": "as-mapa",
+ "title": "Asia en el mapa",
+ "minutes": 6,
+ "cards": [
+  {
+   "type": "truth",
+   "title": "¿Verdadero o falso?",
+   "text": "Rusia está solo en Europa.",
+   "answer": false,
+   "why": "Falso: es un país transcontinental."
+  }
+ ],
+ "quiz": [
+  {
+   "q": "¿Qué país es el más pequeño de Asia?",
+   "o": [
+    "Singapur",
+    "Catar",
+    "Líbano",
+    "Maldivas"
+   ],
+   "a": 3,
+   "x": "Maldivas.",
+   "n": 1
+  },
+  {
+   "q": "¿Qué estrecho separa Asia de Norteamérica?",
+   "o": [
+    "Gibraltar",
+    "Magallanes",
+    "Bering",
+    "Malaca"
+   ],
+   "a": 2,
+   "x": "Bering.",
+   "n": 1
+  },
+  {
+   "q": "¿Qué península egipcia está en Asia?",
+   "o": [
+    "Somalí",
+    "Sinaí",
+    "Arábiga",
+    "Anatolia"
+   ],
+   "a": 1,
+   "x": "Sinaí.",
+   "n": 1
+  },
+  {
+   "q": "¿Qué cordillera la separa de Europa?",
+   "o": [
+    "Los Urales",
+    "Los Alpes",
+    "Los Andes",
+    "El Atlas"
+   ],
+   "a": 0,
+   "x": "Los Urales.",
+   "n": 1
+  },
+  {
+   "q": "¿Cuál es el mayor país situado por completo en Asia?",
+   "o": [
+    "India",
+    "Irán",
+    "Kazajistán",
+    "China"
+   ],
+   "a": 3,
+   "x": "China.",
+   "n": 1
+  }
+ ],
+ "sources": [
+  {
+   "t": "Wikipedia: Geography of Asia",
+   "u": "https://en.wikipedia.org/wiki/Geography_of_Asia"
+  },
+  {
+   "t": "Wikipedia: Asian countries",
+   "u": "https://en.wikipedia.org/wiki/Asian_countries"
+  }
+ ],
+ "checked": "2026-12-23",
+ "article": {
+  "kicker": "Países y mundo · Asia",
+  "headline": "El continente más grande",
+  "standfirst": "Se extiende desde el canal de Suez hasta el estrecho de Bering.",
+  "facts": [
+   [
+    "Superficie",
+    "Entre 43,6 y 44,4 millones de km²"
+   ],
+   [
+    "Estados reconocidos",
+    "49"
+   ],
+   [
+    "El mayor solo asiático",
+    "China"
+   ],
+   [
+    "El más pequeño",
+    "Maldivas, 298 km²"
+   ]
+  ],
+  "sections": [
+   {
+    "h": "Sus límites",
+    "p": [
+     "Al norte, el océano Ártico; al sur, el Índico. Al oeste la separan de Europa los Urales, el río Ural, el mar Caspio, el Cáucaso, el mar Negro y el Bósforo."
+    ],
+    "card": 0
+   },
+   {
+    "h": "Con África y América",
+    "p": [
+     "El canal de Suez y el mar Rojo marcan el límite con África. El estrecho de Bering la separa de Norteamérica."
+    ]
+   },
+   {
+    "h": "A caballo entre dos",
+    "p": [
+     "Rusia, Turquía, Azerbaiyán y Georgia se reparten entre Europa y Asia. La península del Sinaí, de Egipto, está en Asia."
+    ]
+   },
+   {
+    "h": "Tamaños",
+    "p": [
+     "Según la fuente que se consulte, mide entre 43,6 y 44,4 millones de km². China es el mayor país situado por completo en Asia; Maldivas, el más pequeño."
+    ]
+   }
+  ]
+ }
+}

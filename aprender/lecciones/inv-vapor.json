@@ -1,0 +1,133 @@
+{
+ "id": "inv-vapor",
+ "title": "La máquina de vapor",
+ "minutes": 6,
+ "cards": [
+  {
+   "type": "truth",
+   "title": "¿Verdadero o falso?",
+   "text": "James Watt fue el primero en usar el vapor para mover una máquina.",
+   "answer": false,
+   "why": "Falso: antes hubo otros, como Savery y Newcomen."
+  }
+ ],
+ "quiz": [
+  {
+   "q": "¿Qué español patentó una bomba de vapor en 1606?",
+   "o": [
+    "Juan de la Cierva",
+    "Jerónimo de Ayanz",
+    "Isaac Peral",
+    "Leonardo Torres Quevedo"
+   ],
+   "a": 1,
+   "x": "Ayanz.",
+   "n": 1
+  },
+  {
+   "q": "¿Qué añadió Watt?",
+   "o": [
+    "Un condensador separado",
+    "Las ruedas",
+    "El pistón por primera vez",
+    "El carbón"
+   ],
+   "a": 0,
+   "x": "El condensador.",
+   "n": 1
+  },
+  {
+   "q": "¿Para qué servían las primeras máquinas?",
+   "o": [
+    "Hacer pan",
+    "Iluminar calles",
+    "Volar",
+    "Sacar agua de las minas"
+   ],
+   "a": 3,
+   "x": "Bombear agua.",
+   "n": 1
+  },
+  {
+   "q": "¿Qué locomotora ganó en Rainhill?",
+   "o": [
+    "El Locomotion",
+    "El Mallard",
+    "El Rocket",
+    "El Orient"
+   ],
+   "a": 2,
+   "x": "El Rocket.",
+   "n": 1
+  },
+  {
+   "q": "¿En qué siglo escribió Herón?",
+   "o": [
+    "El siglo XV",
+    "El siglo I",
+    "El siglo XVIII",
+    "El siglo V a. C."
+   ],
+   "a": 1,
+   "x": "Siglo I.",
+   "n": 1
+  }
+ ],
+ "sources": [
+  {
+   "t": "Wikipedia: Steam engine",
+   "u": "https://en.wikipedia.org/wiki/Steam_engine"
+  }
+ ],
+ "checked": "2026-12-23",
+ "article": {
+  "kicker": "Sociedad · Inventos",
+  "headline": "El vapor que movió el mundo",
+  "standfirst": "De un juguete de la Antigüedad a las locomotoras, pasando por minas inundadas.",
+  "facts": [
+   [
+    "Bomba de Savery",
+    "1698"
+   ],
+   [
+    "Newcomen",
+    "Hacia 1712"
+   ],
+   [
+    "Condensador de Watt",
+    "1764"
+   ],
+   [
+    "Locomotora de Trevithick",
+    "1804"
+   ]
+  ],
+  "sections": [
+   {
+    "h": "Primeras ideas",
+    "p": [
+     "Herón de Alejandría describió en el siglo I una esfera que giraba con vapor. En 1606 Jerónimo de Ayanz patentó una bomba de vapor para sacar agua de las minas."
+    ]
+   },
+   {
+    "h": "Las minas",
+    "p": [
+     "Thomas Savery creó en 1698 una bomba comercial. Hacia 1712 Thomas Newcomen logró el primer motor comercialmente útil que daba potencia continua."
+    ],
+    "card": 0
+   },
+   {
+    "h": "Watt",
+    "p": [
+     "James Watt añadió un condensador separado, que aprovechaba mucho mejor el calor. No inventó la máquina de vapor: la mejoró."
+    ]
+   },
+   {
+    "h": "Sobre raíles",
+    "p": [
+     "En 1804 la locomotora de Richard Trevithick arrastró hierro y pasajeros en Gales. En 1829 el Rocket de Stephenson ganó las pruebas de Rainhill y en 1830 abrió la línea Liverpool–Mánchester."
+    ]
+   }
+  ]
+ }
+}
