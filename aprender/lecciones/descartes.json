@@ -1,7 +1,7 @@
 {
  "id": "descartes",
  "title": "Descartes",
- "minutes": 4,
+ "minutes": 6,
  "cards": [
   {
    "type": "text",
@@ -97,6 +97,42 @@
    ],
    "a": 1,
    "x": "Inquebrantable por razones más fuertes."
+  },
+  {
+   "q": "¿Con qué ejemplo explica que hay que revisar las creencias?",
+   "o": [
+    "Una caja de relojes",
+    "Un cesto de manzanas",
+    "Un río",
+    "Una balanza"
+   ],
+   "a": 1,
+   "x": "El cesto de manzanas.",
+   "n": 1
+  },
+  {
+   "q": "¿Qué suma pone en duda con el genio maligno?",
+   "o": [
+    "2 y 3",
+    "1 y 1",
+    "7 y 8",
+    "10 y 10"
+   ],
+   "a": 0,
+   "x": "2 + 3.",
+   "n": 1
+  },
+  {
+   "q": "¿En qué año se publicaron las Meditaciones?",
+   "o": [
+    "1492",
+    "1789",
+    "1605",
+    "1641"
+   ],
+   "a": 3,
+   "x": "En 1641.",
+   "n": 1
   }
  ],
  "sources": [
@@ -105,5 +141,63 @@
    "u": "https://plato.stanford.edu/entries/descartes-epistemology/"
   }
  ],
- "checked": "2026-12-23"
+ "checked": "2026-12-23",
+ "article": {
+  "kicker": "Filosofía · Grandes preguntas",
+  "headline": "Dudar de todo para poder saber algo",
+  "standfirst": "Descartes propuso vaciar el cesto de las creencias y volver a meter solo las sanas.",
+  "facts": [
+   [
+    "Vida",
+    "1596–1650"
+   ],
+   [
+    "Obra clave",
+    "Meditaciones metafísicas, 1641"
+   ],
+   [
+    "Herramienta",
+    "La duda metódica"
+   ],
+   [
+    "Además",
+    "Matemático y físico"
+   ]
+  ],
+  "sections": [
+   {
+    "h": "Un proyecto de arquitecto",
+    "p": [
+     "Quería un conocimiento firme como la geometría de Euclides: unos cimientos seguros y, encima, todo lo demás. Se comparaba con un arquitecto que aparta la arena hasta llegar a la roca."
+    ],
+    "card": 5
+   },
+   {
+    "h": "El cesto de manzanas",
+    "p": [
+     "Si temes que haya manzanas podridas en un cesto, lo vacías entero y solo devuelves las buenas. Con las creencias, igual: apartar todo lo que admita alguna duda.",
+     "Ojo: era un método para pensar, no para la vida diaria. Dejar de comer por miedo a un veneno sería una locura, decía."
+    ],
+    "card": 4
+   },
+   {
+    "h": "Sueños y genios malignos",
+    "p": [
+     "¿Y si estoy soñando? ¿Y si un genio maligno me engaña incluso al sumar 2 y 3? En las «Meditaciones», lo primero que resiste es el «pienso, luego existo»."
+    ]
+   },
+   {
+    "h": "La cera y las ideas",
+    "p": [
+     "Con el ejemplo de un trozo de cera intenta mostrar que lo que sabemos de los cuerpos lo capta la mente, no solo los sentidos. Defendía que tenemos ideas innatas."
+    ]
+   },
+   {
+    "h": "Debate incluido",
+    "p": [
+     "Las «Meditaciones» se publicaron junto a objeciones de otros pensadores y sus respuestas. Todavía se discute si su argumento se muerde la cola: el llamado «círculo cartesiano»."
+    ]
+   }
+  ]
+ }
 }

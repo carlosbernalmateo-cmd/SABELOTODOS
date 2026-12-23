@@ -1,7 +1,7 @@
 {
  "id": "platon",
  "title": "Platón",
- "minutes": 4,
+ "minutes": 6,
  "cards": [
   {
    "type": "text",
@@ -97,6 +97,42 @@
    ],
    "a": 1,
    "x": "La idea del recuerdo."
+  },
+  {
+   "q": "¿En qué obra se habla de las tres partes del alma?",
+   "o": [
+    "La Ilíada",
+    "La Poética",
+    "La República",
+    "El Príncipe"
+   ],
+   "a": 2,
+   "x": "En la «República».",
+   "n": 1
+  },
+  {
+   "q": "¿Qué alumno célebre tuvo?",
+   "o": [
+    "Sócrates",
+    "Aristóteles",
+    "Epicteto",
+    "Séneca"
+   ],
+   "a": 1,
+   "x": "Aristóteles.",
+   "n": 1
+  },
+  {
+   "q": "¿En qué diálogo critica su propia teoría?",
+   "o": [
+    "Parménides",
+    "Critón",
+    "Ion",
+    "Eutifrón"
+   ],
+   "a": 0,
+   "x": "En el «Parménides».",
+   "n": 1
   }
  ],
  "sources": [
@@ -105,5 +141,62 @@
    "u": "https://plato.stanford.edu/entries/plato/"
   }
  ],
- "checked": "2026-12-23"
+ "checked": "2026-12-23",
+ "article": {
+  "kicker": "Filosofía · Grandes preguntas",
+  "headline": "El filósofo que escribía teatro de ideas",
+  "standfirst": "Platón nunca habla en nombre propio: pone a sus personajes a discutir. Y propone que lo que vemos no es lo más real.",
+  "facts": [
+   [
+    "Vida",
+    "Hacia 429–347 a. C."
+   ],
+   [
+    "Ciudad",
+    "Atenas"
+   ],
+   [
+    "Forma",
+    "Diálogos"
+   ],
+   [
+    "Alumno famoso",
+    "Aristóteles"
+   ]
+  ],
+  "sections": [
+   {
+    "h": "Vida",
+    "p": [
+     "Era un ateniense de buena posición y tenía unos 28 años cuando murió Sócrates, que aparece en casi todos sus diálogos. Unas cartas, cuya autenticidad se discute, cuentan que intentó educar al gobernante de Siracusa."
+    ],
+    "card": 5
+   },
+   {
+    "h": "Las Formas",
+    "p": [
+     "Las cosas que vemos son imperfectas. Lo verdaderamente real son las Formas, eternas e inmutables: la Belleza, la Justicia, la Igualdad. El alma es distinta del cuerpo y las capta mejor sin él."
+    ]
+   },
+   {
+    "h": "Aprender es recordar",
+    "p": [
+     "En el «Menón» y el «Fedón», el alma conserva un saber anterior al nacimiento. Aun así, no basta con escuchar: hay que resolver los problemas por uno mismo."
+    ],
+    "card": 4
+   },
+   {
+    "h": "La ciudad",
+    "p": [
+     "La «República» divide el alma en tres partes y critica la propiedad privada, la familia y el gobierno de la mayoría para mejorar la vida política. Su última obra larga, «Las Leyes», propone que cada ley venga explicada."
+    ]
+   },
+   {
+    "h": "Contra la letra muerta",
+    "p": [
+     "En el «Fedro» avisa: lo escrito sirve para recordar una conversación, no para darle autoridad. Y en el «Parménides» llega a atacar su propia teoría de las Formas."
+    ]
+   }
+  ]
+ }
 }

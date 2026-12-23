@@ -1,7 +1,7 @@
 {
  "id": "perspectiva",
  "title": "La perspectiva",
- "minutes": 4,
+ "minutes": 6,
  "image": {
   "src": "aprender/img/perspectiva.jpg",
   "alt": "Habitación de madera con armarios fingidos y suelo de baldosas",
@@ -91,6 +91,42 @@
    ],
    "a": 1,
    "x": "La perspectiva lineal de un punto."
+  },
+  {
+   "q": "¿Cómo se ve lo lejano en la perspectiva atmosférica?",
+   "o": [
+    "Más oscuro y rojo",
+    "Igual que lo cercano",
+    "En blanco y negro",
+    "Más claro y azulado"
+   ],
+   "a": 3,
+   "x": "Más claro y azulado.",
+   "n": 1
+  },
+  {
+   "q": "¿Para quién era el estudiolo de Gubbio?",
+   "o": [
+    "Lorenzo de Médici",
+    "Felipe IV",
+    "Federico da Montefeltro",
+    "El papa"
+   ],
+   "a": 2,
+   "x": "Para Federico da Montefeltro.",
+   "n": 1
+  },
+  {
+   "q": "¿En qué libro explicó Alberti la pintura?",
+   "o": [
+    "La República",
+    "De la pintura",
+    "El Príncipe",
+    "La Ilíada"
+   ],
+   "a": 1,
+   "x": "«De la pintura», 1435–36.",
+   "n": 1
   }
  ],
  "sources": [
@@ -103,5 +139,61 @@
    "u": "https://www.metmuseum.org/art/collection/search/198556"
   }
  ],
- "checked": "2026-12-23"
+ "checked": "2026-12-23",
+ "article": {
+  "kicker": "Arte y cultura · Mirar un cuadro",
+  "headline": "El truco para abrir una ventana en la pared",
+  "standfirst": "En el Renacimiento los artistas aprendieron a fingir profundidad con geometría y con aire.",
+  "facts": [
+   [
+    "Teórico",
+    "Leon Battista Alberti (1404–1472)"
+   ],
+   [
+    "Libro",
+    "De la pintura, 1435–36"
+   ],
+   [
+    "Dos tipos",
+    "Lineal y atmosférica"
+   ],
+   [
+    "Ejemplo",
+    "Estudiolo de Gubbio, hacia 1478–82"
+   ]
+  ],
+  "sections": [
+   {
+    "h": "El cuadro como ventana",
+    "p": [
+     "Alberti aconsejaba empezar trazando un rectángulo, como si fuera una ventana abierta por la que mirar."
+    ]
+   },
+   {
+    "h": "Perspectiva lineal",
+    "p": [
+     "Es un sistema matemático con un punto de vista fijo: las líneas se dirigen a un punto de fuga que guía la mirada."
+    ]
+   },
+   {
+    "h": "Perspectiva atmosférica",
+    "p": [
+     "El polvo y la humedad del aire absorben y reflejan la luz. Por eso lo lejano se ve más claro y azulado. Los pintores del norte de Europa la dominaban, y a veces se combinan las dos en una misma obra."
+    ]
+   },
+   {
+    "h": "El ojo manda",
+    "p": [
+     "Leonardo decía que la observación es la madre de las ciencias y las artes, y que el ojo es el sentido más difícil de engañar. Los pintores, sin embargo, aprendieron a engañarlo muy bien."
+    ],
+    "card": 4
+   },
+   {
+    "h": "Armarios que no existen",
+    "p": [
+     "El estudiolo de Gubbio, hoy en el Met, era el retiro privado de Federico da Montefeltro. Parece tener armarios abiertos y sombras, pero es taracea: miles de piezas de madera encajadas en paredes planas."
+    ]
+   }
+  ]
+ }
 }

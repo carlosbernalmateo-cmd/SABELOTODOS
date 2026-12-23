@@ -1,7 +1,7 @@
 {
  "id": "composicion",
  "title": "La composición",
- "minutes": 4,
+ "minutes": 6,
  "image": {
   "src": "aprender/img/composicion.jpg",
   "alt": "Campesinos segando y comiendo junto a un árbol, con un gran paisaje",
@@ -98,6 +98,42 @@
    ],
    "a": 1,
    "x": "Punto de vista, escala y detalle."
+  },
+  {
+   "q": "¿Quién encargó el ciclo?",
+   "o": [
+    "El rey de España",
+    "Un papa",
+    "El ayuntamiento de Gante",
+    "Un comerciante de Amberes"
+   ],
+   "a": 3,
+   "x": "Un comerciante de Amberes.",
+   "n": 1
+  },
+  {
+   "q": "¿Qué forma recuerda la mujer agachada?",
+   "o": [
+    "Un círculo",
+    "Un cuadrado",
+    "Un triángulo",
+    "Una estrella"
+   ],
+   "a": 2,
+   "x": "Un triángulo.",
+   "n": 1
+  },
+  {
+   "q": "¿Cómo definió Alberti la composición?",
+   "o": [
+    "El arte de mezclar pigmentos",
+    "La regla por la que las partes encajan",
+    "La técnica del fresco",
+    "El precio de un cuadro"
+   ],
+   "a": 1,
+   "x": "Que las partes encajen entre sí.",
+   "n": 1
   }
  ],
  "sources": [
@@ -110,5 +146,62 @@
    "u": "https://www.metmuseum.org/es/learn/educators/lesson-plans/composing-a-landscape"
   }
  ],
- "checked": "2026-12-23"
+ "checked": "2026-12-23",
+ "article": {
+  "kicker": "Arte y cultura · Mirar un cuadro",
+  "headline": "Bruegel: un paisaje que te lleva de la mano",
+  "standfirst": "En «Los segadores» hay gente comiendo, trigo, pueblos y mar. Nada está puesto al azar.",
+  "facts": [
+   [
+    "Obra",
+    "Los segadores, 1565"
+   ],
+   [
+    "Autor",
+    "Pieter Bruegel el Viejo"
+   ],
+   [
+    "Soporte",
+    "Óleo sobre tabla de roble, 119 × 162 cm"
+   ],
+   [
+    "Serie",
+    "Ciclo de las estaciones, seis obras"
+   ]
+  ],
+  "sections": [
+   {
+    "h": "Qué es componer",
+    "p": [
+     "El teórico del Renacimiento Leon Battista Alberti definió la composición como la regla por la que las partes encajan entre sí. Entraban en juego la simetría, el equilibrio y la armonía, además de la perspectiva, el color y la luz."
+    ],
+    "card": 1
+   },
+   {
+    "h": "Un encargo para un comedor",
+    "p": [
+     "El cuadro formaba parte de un ciclo sobre las estaciones que un comerciante de Amberes encargó para el comedor de su casa de campo."
+    ],
+    "card": 4
+   },
+   {
+    "h": "Un paisaje inventado",
+    "p": [
+     "Según el conservador Adam Eaker, no es un lugar real. Flandes es muy llano, así que Bruegel construyó una fantasía en la que se ve muy lejos y todo está lleno de escenas diarias. Fue de los primeros en pintar el paisaje por sí mismo, y no como fondo de una historia religiosa."
+    ]
+   },
+   {
+    "h": "La gente",
+    "p": [
+     "La mujer agachada tiene forma de triángulo, como las gavillas que recoge, y parece fundirse con el campo. Los campesinos aparecen con simpatía y algo idealizados: el trabajo se ve menos duro, al gusto de un cliente rico de ciudad."
+    ]
+   },
+   {
+    "h": "Prueba tú",
+    "p": [
+     "Para leer un paisaje, pregúntate tres cosas: desde dónde se mira, qué tamaño tiene cada cosa y qué detalles llevan la vista de lo cercano a lo lejano."
+    ]
+   }
+  ]
+ }
 }

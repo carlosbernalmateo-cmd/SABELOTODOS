@@ -1,7 +1,7 @@
 {
  "id": "color",
  "title": "El color",
- "minutes": 4,
+ "minutes": 6,
  "image": {
   "src": "aprender/img/color.jpg",
   "alt": "Campo amarillo, cipreses verdes y cielo con nubes en remolino",
@@ -98,6 +98,42 @@
    ],
    "a": 1,
    "x": "Georges Seurat."
+  },
+  {
+   "q": "¿A qué ciudad o zona viajó Van Gogh en 1888?",
+   "o": [
+    "Al norte de Italia",
+    "Al sur de Francia",
+    "A Japón",
+    "A Andalucía"
+   ],
+   "a": 1,
+   "x": "Al sur de Francia.",
+   "n": 1
+  },
+  {
+   "q": "¿Con qué comparó los cipreses?",
+   "o": [
+    "Con un obelisco egipcio",
+    "Con un faro",
+    "Con una catedral",
+    "Con un mástil"
+   ],
+   "a": 0,
+   "x": "Con un obelisco.",
+   "n": 1
+  },
+  {
+   "q": "¿Quién mantuvo el movimiento tras morir Seurat?",
+   "o": [
+    "Claude Monet",
+    "Edgar Degas",
+    "Paul Gauguin",
+    "Paul Signac"
+   ],
+   "a": 3,
+   "x": "Signac.",
+   "n": 1
   }
  ],
  "sources": [
@@ -110,5 +146,59 @@
    "u": "https://www.metmuseum.org/essays/georges-seurat-1859-1891-and-neo-impressionism"
   }
  ],
- "checked": "2026-12-23"
+ "checked": "2026-12-23",
+ "article": {
+  "kicker": "Arte y cultura · Mirar un cuadro",
+  "headline": "Van Gogh y los que pintaban a puntos",
+  "standfirst": "Un cielo que parece tela escocesa, cipreses negros bajo el sol y unos pintores que decidieron que los colores se mezclaran en tu ojo.",
+  "facts": [
+   [
+    "Obra",
+    "Campo de trigo con cipreses, 1889"
+   ],
+   [
+    "Autor",
+    "Vincent van Gogh"
+   ],
+   [
+    "Técnica",
+    "Óleo sobre lienzo, 73,2 × 93,4 cm"
+   ],
+   [
+    "Movimiento vecino",
+    "Neoimpresionismo, hacia 1886–1906"
+   ]
+  ],
+  "sections": [
+   {
+    "h": "La luz del sur",
+    "p": [
+     "Van Gogh llegó al sur de Francia en 1888, atraído por la claridad de la luz y los colores vivos, muy distintos de los del norte de Europa donde había vivido casi siempre."
+    ],
+    "card": 1
+   },
+   {
+    "h": "Cipreses",
+    "p": [
+     "A finales de junio de 1889 dedicó a los cipreses una de sus primeras series de Saint-Rémy. Los pintó del natural, con la pintura muy gruesa, que transmite el viento y el calor de la tarde.",
+     "Los comparó con un obelisco egipcio y los llamó una mancha negra en un paisaje soleado. A su hermano Theo le escribió que el cielo era como un trozo de tela escocesa."
+    ],
+    "card": 4
+   },
+   {
+    "h": "Ciencia contra intuición",
+    "p": [
+     "Los neoimpresionistas dejaron la espontaneidad del impresionismo por una técnica medida, basada en la óptica y en la teoría del color.",
+     "Creían que pequeños toques de color puestos juntos vibran más que los colores mezclados en la paleta: es la «mezcla óptica». Separar el color en pinceladas se llamó divisionismo; usar puntos precisos, puntillismo."
+    ]
+   },
+   {
+    "h": "Seurat y compañía",
+    "p": [
+     "El crítico Félix Fénéon inventó el nombre «neoimpresionismo» en 1886. Georges Seurat presentó «Un domingo en La Grande Jatte», el manifiesto de la técnica. Van Gogh visitó su estudio y admiró su paleta.",
+     "Tras la muerte de Seurat en 1891, Paul Signac mantuvo vivo el movimiento. En 1904 Matisse pintó con él en Saint-Tropez."
+    ]
+   }
+  ]
+ }
 }
