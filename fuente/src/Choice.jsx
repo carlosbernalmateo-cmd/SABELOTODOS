@@ -22,7 +22,7 @@ function useChoice({ r, n, correct, limit, timed, sound, onResult }) {
     if (answer !== null) return;
     const secs = clock.since(); const ok = i === correct;
     let pts, base = isHard(r) ? 150 : 100, speed = 0;
-    if (ok) { const win = limit ? limit * 0.5 : SPEED_WINDOW; speed = Math.max(0, Math.round(50 * (1 - secs / win))); pts = base + speed; setBurst(b => b + 1); sfx('ok', sound); }
+    if (ok) { const win = limit ? limit * 0.5 : SPEED_WINDOW; speed = Math.max(0, Math.round(50 * (1 - secs / win))); pts = base + speed; setBurst(b => b + 1); sfx('ok', sound); buzz(25); }
     else { pts = timed ? -50 : 0; setShake(true); setTimeout(() => setShake(false), 500); sfx('bad', sound); buzz(60) }
     setAnswer(i); setGain({ ok, pts, base, speed, timeout: i === TIMEOUT });
     onResult(ok, pts);

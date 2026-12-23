@@ -100,3 +100,14 @@ export function describeQ(gid, r) {
   return { q: r.q || r.p || '', a: String(Array.isArray(r.o) ? (typeof r.o[r.a] === 'string' ? r.o[r.a] : r.o[r.a]?.t ?? '') : '') };
 }
 export const reportsText = st => (st.reports || []).map(r => `[${r.g}] ${r.id} · ${(REPORT_WHY.find(w => w[0] === r.why) || [])[1] || r.why}\n  ${r.q}\n  Respuesta dada como correcta: ${r.a}`).join('\n\n');
+
+/* Marcador de la serie (revanchas): partidas seguidas del mismo juego con los mismos jugadores, sin 6 h de pausa. st.history va de más reciente a más antigua */
+export const seriesOf = (hist, g, names) => {
+  const key = g + ':' + [...names].sort().join('|'), wins = {}; let n = 0, prev = null;
+  for (const r of hist || []) {
+    if (r.g + ':' + r.p.map(x => x.n).sort().join('|') !== key || (prev !== null && prev - r.t > 6 * 36e5)) break;
+    prev = r.t; n++; const w = matchWinner(r); if (w) wins[w.n] = (wins[w.n] || 0) + 1;
+  }
+  return { n, wins };
+};
+export const seriesText = (s, names) => s.n < 2 ? '' : `Serie (${s.n} partidas): ` + names.map(x => `${x} ${s.wins[x] || 0}`).join(' · ');

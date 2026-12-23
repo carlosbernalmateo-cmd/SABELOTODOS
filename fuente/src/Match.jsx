@@ -1,6 +1,7 @@
-import React, { useEffect } from 'react';
-import { Medal, RotateCcw, Users, Home, Smartphone, Crown } from 'lucide-react';
-import { fmt, sfx } from './core.js';
+import React, { useEffect, useRef } from 'react';
+import { Medal, RotateCcw, Users, Home, Smartphone, Crown, Share2 } from 'lucide-react';
+import { fmt, sfx, buzz } from './core.js';
+import { addMatch, seriesOf, seriesText } from './profile.js';
 import { Avatar, Burst } from './ui.jsx';
 import { POSTER } from './art.jsx';
 
@@ -32,11 +33,14 @@ export function Handoff({ player, gid, onReady, label }) {
 }
 
 /* Resultado final de la partida */
-export function Results({ gid, players, scores, extra, onAgain, onChange, onExit, solo }) {
+export function Results({ gid, players, scores, extra, onAgain, onChange, onExit, solo, st, set, shareText, record }) {
   const P = POSTER[gid];
   const rows = players.map(p => ({ p, pts: scores[p.id] || 0, x: extra?.[p.id] })).sort((a, b) => b.pts - a.pts);
   const tie = rows.length > 1 && rows[0].pts === rows[1].pts;
-  useEffect(() => { sfx('end', true); }, []);
+  useEffect(() => { sfx('end', st ? st.sound : true); buzz([30, 40, 30]); }, []);
+  const saved = useRef(false);
+  useEffect(() => { if (!record || solo || saved.current || !set) return; saved.current = true; set(s => addMatch(s, { t: Date.now(), g: gid, m: 'local', p: players.map(pl => ({ n: pl.name, s: scores[pl.id] || 0, ...(pl.id === s.soloId ? { me: true } : {}) })) })); }, []);
+  const ser = !solo && st ? seriesText(seriesOf(st.history, gid, players.map(p => p.name)), rows.map(r => r.p.name)) : '';
   return <div className={`relative overflow-clip rounded-[32px] bg-gradient-to-br ${P.bg} text-white p-7 sm:p-10 text-center shadow-2xl ${P.glow} grain animate-rise`}>
     <Burst k={1} big />
     <div className="absolute inset-0 opacity-30 stars" />
@@ -55,12 +59,14 @@ export function Results({ gid, players, scores, extra, onAgain, onChange, onExit
           </div>; })}
       </div>}
     {!solo && rows.length > 3 && <div className="relative mt-3 space-y-1.5 text-left">{rows.slice(3).map((r, i) => <div key={r.p.id} className="flex items-center gap-3 px-3 h-11 rounded-xl bg-white/10"><span className="w-5 font-bold">{i + 4}</span><Avatar p={r.p} size={28} /><span className="flex-1 font-semibold truncate">{r.p.name}</span><span className="font-bold tabular-nums">{fmt(r.pts)}</span></div>)}</div>}
+    {ser && <div className="relative mt-4 mx-auto max-w-md px-4 py-2 rounded-2xl bg-white/15 text-sm font-bold">{ser}</div>}
     {!solo && <div className="relative mt-4 text-sm text-white/75">{rows.map(r => r.x).filter(Boolean).join(' · ')}</div>}
     <div className="relative mt-7 flex flex-col sm:flex-row gap-2">
       <button type="button" onClick={onAgain} className="flex-1 h-12 rounded-2xl bg-white text-slate-900 font-bold flex items-center justify-center gap-2 active:scale-[.98] transition"><RotateCcw className="w-4 h-4" />{solo ? 'Otra partida' : 'Revancha'}</button>
+      {shareText && <button type="button" onClick={() => { const t = shareText + '\nhttps://carlosbernalmateo-cmd.github.io/SABELOTODOS/'; if (navigator.share) navigator.share({ text: t }).catch(() => { }); else window.open('https://wa.me/?text=' + encodeURIComponent(t), '_blank', 'noopener'); }} className="flex-1 h-12 rounded-2xl bg-emerald-500 text-white font-bold flex items-center justify-center gap-2"><Share2 className="w-4 h-4" />Compartir</button>}
       {onChange && <button type="button" onClick={onChange} className="flex-1 h-12 rounded-2xl bg-white/15 font-bold flex items-center justify-center gap-2"><Users className="w-4 h-4" />Cambiar jugadores</button>}
       <button type="button" onClick={onExit} className="flex-1 h-12 rounded-2xl bg-white/15 font-bold flex items-center justify-center gap-2"><Home className="w-4 h-4" />Inicio</button>
     </div>
-    <p className="relative mt-4 text-xs text-white/60">Las puntuaciones se borran al salir.</p>
+    <p className="relative mt-4 text-xs text-white/60">La serie y el histórico se guardan en este dispositivo (Perfil).</p>
   </div>;
 }
