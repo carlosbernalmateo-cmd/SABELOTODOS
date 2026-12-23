@@ -1,7 +1,8 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Delete, CornerDownLeft, RotateCcw, ChevronLeft, Lightbulb, Play, X } from 'lucide-react';
 import { ANSWERS, VALID } from './words.js';
-import { sfx, fmt, wordleScore } from './core.js';
+import { sfx, buzz, fmt, wordleScore } from './core.js';
+import { useFx, calm } from './juice.jsx';
 import { Avatar, Burst, useUI } from './ui.jsx';
 import { DeepDive } from './shared.jsx';
 import { WhoPlays, useTeam } from './players.jsx';
@@ -47,15 +48,19 @@ export default function WordleGame({ st, set, onExit, claude }) {
   const [burst, setBurst] = useState(0); const [showEnd, setShowEnd] = useState(false);
   const [hint, setHint] = useState(null); const [lastPts, setLastPts] = useState(0);
   const busy = useRef(false);
+  const [fx, say, clearFx] = useFx(); const [streak, setStreak] = useState(0);
+  const timers = useRef([]); useEffect(() => () => timers.current.forEach(clearTimeout), []);
 
   const letters = useMemo(() => { const m = {}; rows.forEach(({ w, res }, ri) => { if (ri === reveal) return; w.split('').forEach((ch, i) => { if (!m[ch] || RANK[res[i]] > RANK[m[ch]]) m[ch] = res[i]; }); }); return m; }, [rows, reveal]);
 
   const submit = useCallback(() => {
     if (status !== 'play' || busy.current) return;
-    if (cur.length < 5) { setShakeRow(true); setTimeout(() => setShakeRow(false), 450); toast('Faltan letras'); return; }
-    if (!VALID_SET.has(cur)) { setShakeRow(true); setTimeout(() => setShakeRow(false), 450); toast('No está en el diccionario'); sfx('bad', st.sound); return; }
+    if (cur.length < 5) { setShakeRow(true); setTimeout(() => setShakeRow(false), 450); buzz(30); toast('Faltan letras'); return; }
+    if (!VALID_SET.has(cur)) { setShakeRow(true); setTimeout(() => setShakeRow(false), 450); toast('No está en el diccionario'); sfx('bad', st.sound); buzz([40, 40, 40]); return; }
     const res = evaluate(cur, answer); const nr = [...rows, { w: cur, res }]; const ri = rows.length;
     busy.current = true; setRows(nr); setCur(''); setReveal(ri);
+    // cada casilla suena al destaparse: más aguda cuanto más acierta
+    if (!calm()) res.forEach((r, i) => timers.current.push(setTimeout(() => { if (r === 'absent') sfx('tick', st.sound); else sfx('combo', st.sound, r === 'correct' ? 3 + i : i); }, i * 260 + 220)));
     setTimeout(() => {
       setReveal(-1); busy.current = false;
       const win = cur === answer;
@@ -64,11 +69,16 @@ export default function WordleGame({ st, set, onExit, claude }) {
         setStatus(win ? 'won' : 'lost'); setLastPts(pts);
         setScores(s => ({ ...s, [player.id]: (s[player.id] || 0) + pts }));
         if (win) setSolved(s => ({ ...s, [player.id]: (s[player.id] || 0) + 1 }));
-        if (win) { setBurst(b => b + 1); sfx('great', st.sound); } else sfx('bad', st.sound);
-        setTimeout(() => setShowEnd(true), win ? 900 : 400);
-      } else sfx('tick', st.sound);
+        if (win) {
+          const ns = multi ? 0 : streak + 1; setStreak(ns); setBurst(b => b + 1); sfx('great', st.sound); buzz([30, 40, 30, 40, 80]);
+          say(ns > 1 ? `¡${ns} seguidas!` : ['¡Increíble!', '¡Genial!', '¡Brillante!', '¡Muy bien!', '¡Bien!', '¡Por los pelos!'][nr.length - 1], { banner: true });
+        } else { setStreak(0); sfx('bad', st.sound); buzz(150); say('¡Casi!', { banner: true, tone: 'bad' }); }
+        setTimeout(() => setShowEnd(true), win ? 1300 : 900);
+      } else {
+        const g = res.filter(r => r === 'correct').length; if (g >= 3) say(`¡${g} en su sitio!`);
+      }
     }, 5 * 260 + 250);
-  }, [cur, answer, rows, status, st.sound, player.id, toast, hint]);
+  }, [cur, answer, rows, status, st.sound, player.id, toast, hint, streak, multi, say]);
 
   const press = useCallback((k) => {
     if (status !== 'play' || busy.current || handoff) return;
@@ -81,7 +91,7 @@ export default function WordleGame({ st, set, onExit, claude }) {
   const total = multi ? WORDS_EACH * players.length : Infinity;
   const next = () => {
     if (multi && turn + 1 >= total) { setPhase('done'); setShowEnd(false); return; }
-    setTurn(t => t + 1); setAnswer(pickWord()); setRows([]); setCur(''); setStatus('play'); setShowEnd(false); setHint(null);
+    setTurn(t => t + 1); setAnswer(pickWord()); setRows([]); setCur(''); setStatus('play'); setShowEnd(false); setHint(null); setBurst(0); clearFx();
     if (multi) setHandoff(true);
   };
   useEffect(() => {
@@ -96,7 +106,7 @@ export default function WordleGame({ st, set, onExit, claude }) {
     const pos = [0, 1, 2, 3, 4].filter(i => !known.has(i)); const i = pos[Math.floor(Math.random() * pos.length)];
     setHint({ i, ch: answer[i] }); toast(`Pista: la letra ${i + 1} es «${answer[i].toUpperCase()}» (−100 pts si aciertas)`);
   };
-  const restart = (ids) => { setTeam(ids); setTurn(0); setScores({}); setSolved({}); setAnswer(pickWord()); setRows([]); setCur(''); setStatus('play'); setShowEnd(false); setHint(null); setHandoff(ids.length > 1); setPhase('play'); };
+  const restart = (ids) => { setTeam(ids); setTurn(0); setScores({}); setSolved({}); setAnswer(pickWord()); setRows([]); setCur(''); setStatus('play'); setShowEnd(false); setHint(null); setStreak(0); setBurst(0); clearFx(); setHandoff(ids.length > 1); setPhase('play'); };
 
   /* ---------- Elegir jugadores ---------- */
   if (phase === 'setup') { const P = POSTER.g5; return <div className="max-w-2xl mx-auto animate-rise">
@@ -135,14 +145,14 @@ export default function WordleGame({ st, set, onExit, claude }) {
     <div className="flex items-center gap-2 mb-3">
       <button type="button" onClick={onExit} className="h-11 w-11 grid place-items-center rounded-2xl glass" aria-label="Salir al inicio" title="Salir (la puntuación se borra)"><X className="w-5 h-5" /></button>
       <div className="flex-1 text-center"><h1 className="font-display text-3xl font-extrabold tracking-[0.18em] uppercase bg-gradient-to-r from-sky-500 via-cyan-500 to-emerald-500 bg-clip-text text-transparent">Wordle</h1>
-        <p className="text-xs text-stone-600 dark:text-slate-400">{multi ? `Palabra ${wordNo} de ${total}` : `Palabra nº ${wordNo}`}</p></div>
+        <p className="text-xs text-stone-600 dark:text-slate-400">{multi ? `Palabra ${wordNo} de ${total}` : `Palabra nº ${wordNo}${streak > 1 ? ` · 🔥 ${streak} seguidas` : ''}`}</p></div>
       {!multi ? <span className="h-11 px-3 grid place-items-center rounded-2xl glass text-sm font-extrabold tabular-nums">{fmt(scores[player.id] || 0)} pts</span>
         : <button type="button" onClick={giveHint} disabled={!!hint || status !== 'play' || handoff} className="h-11 w-11 grid place-items-center rounded-2xl glass disabled:opacity-30" aria-label="Pista" title="Pista (−100 pts)"><Lightbulb className="w-5 h-5" /></button>}
     </div>
     {multi && <Scoreboard players={players} scores={scores} current={player.id} gid="g5" />}
     {handoff ? <Handoff player={player} gid="g5" onReady={() => setHandoff(false)} label={`Palabra ${wordNo} de ${total}`} /> : <>
       {!multi && <div className="flex justify-end -mt-1 mb-2"><button type="button" onClick={giveHint} disabled={!!hint || status !== 'play'} className="h-11 px-4 rounded-full glass text-xs font-bold flex items-center gap-1 disabled:opacity-40"><Lightbulb className="w-3.5 h-3.5" />Pista (−100)</button></div>}
-      <div className="relative w-full mx-auto space-y-1.5 sm:space-y-2" style={{ maxWidth: `min(350px, calc((100dvh - ${multi ? 520 : 470}px) * 0.84))` }}><Burst k={burst} big />{grid}</div>
+      <div className="relative w-full mx-auto space-y-1.5 sm:space-y-2" style={{ maxWidth: `min(350px, calc((100dvh - ${multi ? 520 : 470}px) * 0.84))` }}>{fx}<Burst k={burst} big />{grid}</div>
       <div className="mt-5 space-y-2 select-none">
         {ROWS.map((r, ri) => <div key={ri} className="flex justify-center gap-1 sm:gap-1.5">
           {ri === 2 && <button type="button" onClick={() => press('enter')} className="h-[min(3.5rem,7.2dvh)] px-2 sm:px-3 rounded-lg bg-stone-300 dark:bg-white/15 font-bold text-xs sm:text-sm active:scale-95 flex items-center" aria-label="Enviar"><CornerDownLeft className="w-5 h-5 sm:hidden" /><span className="hidden sm:inline">ENVIAR</span></button>}
