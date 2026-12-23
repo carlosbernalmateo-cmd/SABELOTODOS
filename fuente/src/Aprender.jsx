@@ -127,6 +127,7 @@ function Article({ l, back, test }) {
         <dl className={`text-sm ${l.image ? '' : 'sm:grid sm:grid-cols-2 lg:grid-cols-3 sm:gap-x-4'}`}>{a.facts.map(([k, v]) => <div key={k} className="py-1.5 border-b border-[#111]/30 last:border-0"><dt className="font-extrabold">{k}</dt><dd>{v}</dd></div>)}</dl></aside></div>
     <div className="md:columns-2 gap-8 [column-rule:1px_solid_#1115]">{a.sections.map(sec => <section key={sec.h} className="mb-5">
       <h2 className="text-xl font-black mb-1.5 break-after-avoid" style={SERIF}>{sec.h}</h2>
+      {sec.img && <figure className="break-inside-avoid mb-2.5 w-fit mx-auto"><img src={sec.img.src} alt={sec.img.alt} loading="lazy" className="block mx-auto w-auto max-w-full max-h-[240px] rounded-lg border-2 border-[#111]" /><figcaption className="text-[11px] mt-1 max-w-[280px] mx-auto text-center">{sec.img.credit}</figcaption></figure>}
       {sec.p.map(t => <p key={t} className="mb-2.5 leading-relaxed" style={SERIF}>{t}</p>)}
       {sec.flags && <div className="flex flex-wrap gap-2 mb-2.5">{sec.flags.map(f => <Flag key={f} iso={f} className="h-12" />)}</div>}
       {sec.card != null && sec.card !== lead && l.cards[sec.card].type !== 'text' && <div className="break-inside-avoid max-w-md"><LessonCard c={l.cards[sec.card]} lesson={l} ready={noop} /></div>}</section>)}</div>
