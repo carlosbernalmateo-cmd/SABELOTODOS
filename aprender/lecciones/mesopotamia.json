@@ -1,7 +1,7 @@
 {
  "id": "mesopotamia",
  "title": "Mesopotamia",
- "minutes": 6,
+ "minutes": 18,
  "image": {
   "src": "aprender/img/mesopotamia.jpg",
   "alt": "Tablilla de arcilla con signos grabados",
@@ -132,6 +132,90 @@
    "a": 1,
    "x": "A Gilgamesh.",
    "n": 1
+  },
+  {
+   "q": "¿Qué dos ríos delimitan Mesopotamia?",
+   "o": [
+    "Tigris y Éufrates",
+    "Nilo y Jordán",
+    "Indo y Ganges",
+    "Danubio y Rin"
+   ],
+   "a": 0,
+   "x": "Tigris y Éufrates.",
+   "n": 1
+  },
+  {
+   "q": "¿Quién fundó el imperio acadio?",
+   "o": [
+    "Hammurabi",
+    "Nabucodonosor",
+    "Sargón",
+    "Ciro"
+   ],
+   "a": 2,
+   "x": "Sargón.",
+   "n": 1
+  },
+  {
+   "q": "¿En qué base contaban?",
+   "o": [
+    "10",
+    "2",
+    "60",
+    "20"
+   ],
+   "a": 2,
+   "x": "60.",
+   "n": 1
+  },
+  {
+   "q": "¿Qué rey reunió más de 200 leyes en un código?",
+   "o": [
+    "Gilgamesh",
+    "Hammurabi",
+    "Sargón",
+    "Darío"
+   ],
+   "a": 1,
+   "x": "Hammurabi.",
+   "n": 1
+  },
+  {
+   "q": "¿Qué puerta mandó levantar Nabucodonosor II?",
+   "o": [
+    "La de Ishtar",
+    "La de los Leones",
+    "La de Alcalá",
+    "La de Brandeburgo"
+   ],
+   "a": 0,
+   "x": "La de Ishtar.",
+   "n": 1
+  },
+  {
+   "q": "¿Qué es un lamasu?",
+   "o": [
+    "Un toro alado con cabeza humana",
+    "Una tablilla de arcilla",
+    "Un templo escalonado",
+    "Un sello redondo"
+   ],
+   "a": 0,
+   "x": "Un toro alado con cabeza humana.",
+   "n": 1
+  },
+  {
+   "q": "¿Quién conquistó Babilonia en 539 a. C.?",
+   "o": [
+    "Alejandro Magno",
+    "Ciro el Grande",
+    "Julio César",
+    "Ramsés II"
+   ],
+   "a": 1,
+   "x": "Ciro el Grande.",
+   "n": 1
   }
  ],
  "sources": [
@@ -146,68 +230,163 @@
   {
    "t": "The Met: tablilla de la imagen",
    "u": "https://www.metmuseum.org/art/collection/search/329081"
+  },
+  {
+   "t": "Wikipedia: Mesopotamia",
+   "u": "https://en.wikipedia.org/wiki/Mesopotamia"
+  },
+  {
+   "t": "Wikipedia: Sumer",
+   "u": "https://en.wikipedia.org/wiki/Sumer"
   }
  ],
  "checked": "2026-12-23",
  "article": {
   "kicker": "Historia · Grandes civilizaciones",
   "headline": "Uruk, la ciudad donde se empezó a escribir",
-  "standfirst": "Hacia 3200 a. C. había en el sur de Mesopotamia una auténtica ciudad. Para llevar sus cuentas, alguien empezó a marcar tablillas de barro.",
+  "standfirst": "La tierra entre dos ríos: ciudades, la primera escritura, imperios, leyes y una forma de contar que todavía usamos.",
   "facts": [
    [
     "Lugar",
-    "Sur de Mesopotamia, en el actual Irak"
-   ],
-   [
-    "Ciudad",
-    "Uruk, unas 250 hectáreas"
-   ],
-   [
-    "Soporte",
-    "Tablillas de arcilla"
+    "Entre el Tigris y el Éufrates, sobre todo el actual Irak"
    ],
    [
     "Escritura",
-    "Cuneiforme"
+    "Cuneiforme, en arcilla"
+   ],
+   [
+    "Primer gran imperio",
+    "Acad, con Sargón"
+   ],
+   [
+    "Ley famosa",
+    "Código de Hammurabi"
+   ],
+   [
+    "Fin",
+    "539 a. C., conquista persa"
    ]
   ],
   "sections": [
    {
-    "h": "La primera gran ciudad",
+    "h": "Entre dos ríos",
     "p": [
-     "Hacia 3200 a. C., Uruk era el mayor asentamiento del sur de Mesopotamia y quizá del mundo. Tenía unas 250 hectáreas y otros poblados a su alrededor.",
-     "Antes, aquella tierra fértil y con ríos ya era hogar de cazadores, pescadores y agricultores."
+     "«Mesopotamia» significa en griego «tierra entre ríos»: los ríos son el Tigris y el Éufrates, y la región coincide a grandes rasgos con el actual Irak.",
+     "El clima es seco y en el sur hace falta regar. Abrir y mantener canales impulsó las ciudades y el poder central. Como faltaban piedra, metales preciosos y madera, había que comerciar lejos."
+    ]
+   },
+   {
+    "h": "Sumer, ciudades independientes",
+    "p": [
+     "Sumer, en el sur, es la civilización más antigua que se conoce. A finales del IV milenio a. C. estaba dividida en ciudades-estado separadas por canales y mojones. Cada una giraba en torno al templo de su dios y tenía un gobernante sacerdote o un rey."
+    ],
+    "img": {
+     "src": "aprender/img/mes-toro.jpg",
+     "alt": "Cabeza de toro de bronce con incrustaciones",
+     "credit": "Cabeza de toro de una lira sumeria, hacia 2600–2350 a. C., The Metropolitan Museum of Art (dominio público)"
+    }
+   },
+   {
+    "h": "Uruk, la gran ciudad",
+    "p": [
+     "Hacia 3200 a. C. Uruk era el mayor asentamiento del sur de Mesopotamia y quizá del mundo, con unas 250 hectáreas. Llegó a superar los 50 000 habitantes. La tradición atribuye su muralla al rey Gilgamesh."
     ],
     "card": 0
    },
    {
     "h": "Templos y mosaicos",
     "p": [
-     "Grandes edificios de adobe se decoraban con mosaicos de conos de arcilla pintados. También aparecieron la escultura exenta, el relieve y la fundición de metal a la cera perdida.",
-     "Una enorme muralla rodeaba la ciudad. La tradición atribuye su construcción al rey Gilgamesh, que quizá existió de verdad hacia 2700 a. C."
+     "Grandes edificios de adobe se decoraban con mosaicos de conos de arcilla pintados. También aparecieron la escultura exenta, el relieve y la fundición de metal a la cera perdida."
     ],
     "card": 1
    },
    {
-    "h": "Contar antes que contar historias",
+    "h": "Contar antes que narrar",
     "p": [
-     "Los grandes templos tenían que controlar sus ingresos. Por eso los primeros signos eran dibujos sencillos que anotaban mercancías y raciones: cereal, pescado, animales.",
-     "La arcilla era abundante, barata y duradera. Primero se marcaba con una caña; luego, con un punzón que dejaba cuñas. De ahí «cuneiforme», del latín «cuña»."
+     "Los templos tenían que controlar sus ingresos. Los primeros signos eran dibujos sencillos que anotaban mercancías y raciones. Primero se marcaba la arcilla con una caña; luego, con un punzón que dejaba cuñas: de ahí «cuneiforme»."
     ],
     "card": 3
    },
    {
     "h": "De las cuentas a la literatura",
     "p": [
-     "Se conocen unas 6000 tablillas protocuneiformes. A mediados del tercer milenio a. C. el cuneiforme ya servía para asuntos económicos, religiosos, políticos y literarios.",
-     "Uno de los textos más antiguos de Uruk es una lista de 120 cargos, desde los jefes de la ciudad hasta los del arado."
+     "A mediados del III milenio a. C. el cuneiforme ya servía para asuntos económicos, religiosos, políticos y literarios. Era difícil, así que al principio solo escribían escribas preparados. La «Epopeya de Gilgamesh» llegó a ocupar doce libros."
     ],
-    "card": 2
+    "card": 2,
+    "img": {
+     "src": "aprender/img/mes-tablilla.jpg",
+     "alt": "Tablilla redonda de arcilla con signos cuneiformes",
+     "credit": "Tablilla de ejercicios de un estudiante, hacia 2000–1600 a. C., The Metropolitan Museum of Art (dominio público)"
+    }
+   },
+   {
+    "h": "Sargón y el imperio acadio",
+    "p": [
+     "Sargón de Acad fundó el primer imperio que unió buena parte de Mesopotamia, en el siglo XXIII a. C. El imperio cayó hacia 2154 a. C."
+    ],
+    "img": {
+     "src": "aprender/img/mes-sello.jpg",
+     "alt": "Sello cilíndrico y la impresión que deja",
+     "credit": "Sello cilíndrico acadio, hacia 2350–2150 a. C., The Metropolitan Museum of Art (dominio público)"
+    }
+   },
+   {
+    "h": "La tercera dinastía de Ur",
+    "p": [
+     "En 2112 a. C. Ur-Nammu fundó una nueva dinastía en Ur. Su código describe una sociedad con rey, personas libres y esclavos. Los elamitas acabaron saqueando la ciudad hacia 2004 a. C."
+    ]
+   },
+   {
+    "h": "Babilonia y Hammurabi",
+    "p": [
+     "Con Hammurabi, a quien se llama «el legislador», Babilonia creció enormemente. Su código, de hacia 1780 a. C., reúne más de 200 leyes."
+    ]
+   },
+   {
+    "h": "Asiria",
+    "p": [
+     "En el norte creció Asiria. Entre 911 y 612 a. C. el Imperio neoasirio controló gran parte de Oriente Próximo. Sus palacios se guardaban con lamasus, toros alados con cabeza humana."
+    ],
+    "img": {
+     "src": "aprender/img/mes-lamasu.jpg",
+     "alt": "Gran toro alado con cabeza humana, de yeso",
+     "credit": "Lamasu asirio, hacia 883–859 a. C., The Metropolitan Museum of Art (dominio público)"
+    }
+   },
+   {
+    "h": "La nueva Babilonia y el final",
+    "p": [
+     "Los babilonios dominaron después durante un siglo. Nabucodonosor II mandó levantar la Puerta de Ishtar hacia 575 a. C. En 539 a. C. Ciro el Grande, de Persia, conquistó Babilonia; más tarde llegó Alejandro Magno."
+    ]
+   },
+   {
+    "h": "Dioses",
+    "p": [
+     "Creían en muchos dioses y pensaban que el mundo era un disco plano nacido de un mar. An, el cielo, y Ki, la tierra, engendraron a Enlil, dios del aire y jefe del panteón. El Año Nuevo se celebraba con la fiesta del Akitu, en primavera."
+    ]
+   },
+   {
+    "h": "Ciencia que aún usamos",
+    "p": [
+     "Contaban en base 60: de ahí la hora de 60 minutos y el círculo de 360 grados. Conocían ternas pitagóricas, sabían predecir eclipses y escribieron un manual de diagnóstico médico."
+    ]
+   },
+   {
+    "h": "La vida diaria",
+    "p": [
+     "Comían cebada, lentejas, garbanzos, dátiles, cebollas y pescado, y fueron de los primeros en hacer cerveza. Jugaban a un juego de tablero llamado hoy Juego Real de Ur."
+    ]
+   },
+   {
+    "h": "Leyes y mujeres",
+    "p": [
+     "Las ciudades-estado redactaron los primeros códigos, basados en precedentes. Las mujeres podían tener propiedades y, con motivos, divorciarse; con el tiempo la sociedad se volvió más patriarcal."
+    ]
    },
    {
     "h": "Una tablilla de cebada",
     "p": [
-     "El museo Met conserva una tablilla de hacia 3100–2900 a. C., probablemente de Uruk, que registra un reparto de cebada. Su sello muestra a un personaje, identificado como el «rey-sacerdote», con dos perros entre cañas."
+     "El museo Met conserva una tablilla de hacia 3100–2900 a. C., probablemente de Uruk, que registra un reparto de cebada. Su sello muestra a un personaje identificado como el «rey-sacerdote»."
     ],
     "card": 4
    }
