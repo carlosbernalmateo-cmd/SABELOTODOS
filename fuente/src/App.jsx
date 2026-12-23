@@ -136,6 +136,7 @@ function poolFilter(gid, st) {
   if (gid === 'g7' || gid === 'g8' || gid === 'g10' || gid === 'g22') all = all.filter(c => c.ai || inRegion(c, st.mapRegion || 'Mundo'));
   if (gid === 'g4') {
     if (st.triviaCat && st.triviaCat !== 'Mixto') all = all.filter(r => r.cat === st.triviaCat);
+    else all = all.filter(r => r.cat !== 'Fútbol');   // «Mixto» no incluye el fútbol: tiene su propia sección
     if (st.triviaDiff && st.triviaDiff !== 'Todas') all = all.filter(r => r.d === st.triviaDiff);
   }
   return all;
@@ -224,7 +225,7 @@ function GameShell({ gid, st, set, onExit, claude }) {
 
   const today = () => new Date().toLocaleDateString('sv-SE');
   const hash = (t) => { let h = 2166136261; for (let i = 0; i < t.length; i++) { h ^= t.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; };
-  const dailyList = () => BASE[gid].slice().sort((x, y) => hash(today() + gid + x.id) - hash(today() + gid + y.id)).slice(0, 5);
+  const dailyList = () => BASE[gid].filter(r => r.cat !== 'Fútbol').sort((x, y) => hash(today() + gid + x.id) - hash(today() + gid + y.id)).slice(0, 5);
   const tier = r => gid === 'g4' ? ({ 'Fácil': 0, 'Media': 1, 'Difícil': 2 }[r.d] ?? 1) : (r.difficulty === 'Alta' ? 2 : 1);
   const draw = (prev, idx = 0, tot = 1, d = daily) => {
     if (!pool.length) return null;
@@ -403,6 +404,7 @@ function Shell() {
   const dark = st.theme ? st.theme === 'dark' : true;
   useEffect(() => { document.documentElement.classList.toggle('dark', !!dark); document.documentElement.style.colorScheme = dark ? 'dark' : 'light'; }, [dark]);
   const go = (v) => { if (/^g\d+$/.test(v)) set(s => ({ ...s, recent: [v, ...(s.recent || []).filter(x => x !== v)].slice(0, 4), opens: countOpen(s.opens, v) })); setView(v); window.scrollTo({ top: 0, behavior: 'smooth' }); };
+  useEffect(() => { const h = () => { set(s => ({ ...s, triviaCat: 'Fútbol' })); go('g4'); }; window.addEventListener('sbl:futbol', h); return () => window.removeEventListener('sbl:futbol', h); });
   const inGame = GAMES.some(g => g.id === view);
   const jump = id => { setQuery(''); window.dispatchEvent(new Event('sbl:reset')); if (view !== 'home') setView('home'); setTimeout(() => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 80); };
 

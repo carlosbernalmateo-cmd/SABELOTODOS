@@ -97,7 +97,7 @@ function makeDeck(g, n, st, set) {
   { const hid = st.hidden?.[g]; if (hid?.length) { const ok = all.filter(r => !hid.includes(r.id)); if (ok.length >= n) pool = ok; } }   // preguntas ocultadas o reportadas por el anfitrión
   const tp = st.topicOnly?.[g]; if (tp) { const only = pool.filter(r => topicKey(r.topic) === topicKey(tp)); if (only.length) pool = only; } // tema de IA elegido
   // Trivia: categoría y dificultad que haya elegido el anfitrión
-  if (g === 'g4') { if (st.triviaCat && st.triviaCat !== 'Mixto') pool = pool.filter(r => r.cat === st.triviaCat); if (st.triviaDiff && st.triviaDiff !== 'Todas') pool = pool.filter(r => r.d === st.triviaDiff); }
+  if (g === 'g4') { if (st.triviaCat && st.triviaCat !== 'Mixto') pool = pool.filter(r => r.cat === st.triviaCat); else pool = pool.filter(r => r.cat !== 'Fútbol'); if (st.triviaDiff && st.triviaDiff !== 'Todas') pool = pool.filter(r => r.d === st.triviaDiff); }
   // anti-repetición: primero lo no visto; si no queda, lo visto hace más tiempo (el orden de st.seen es de antiguo a reciente)
   const sl = st.seen?.[g] || [];
   const { cand, exhausted } = freshCandidates(pool, sl, n);

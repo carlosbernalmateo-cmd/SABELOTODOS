@@ -12,7 +12,7 @@ const jac = (a, b) => { let k = 0; for (const w of a) if (b.has(w)) k++; return 
 const nonEmpty = s => typeof s === 'string' && s.trim().length > 0;
 
 // Parejas revisadas a mano: se parecen pero son preguntas distintas y correctas
-const OK_PAIRS = new Set(['g3-f037|g3-e12' /* Kanchenjunga vs K2 */, 'g3-g222|g3-g084' /* Ibiza vs isla de Man: ambas ~572 km² */]);
+const OK_PAIRS = new Set(['g3-f037|g3-e12' /* Kanchenjunga vs K2 */, 'g3-g222|g3-g084' /* Ibiza vs isla de Man: ambas ~572 km² */, 'g4-e160|g4-fb114' /* Balones de Oro de Messi vs Pichichis de Messi: ambas 8 */]);
 
 function uniqueIds(g, rows) {
   const seen = new Set();

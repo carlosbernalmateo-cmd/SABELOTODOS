@@ -1,6 +1,6 @@
 // JUEGO 4 · Trivia multitemática — 60 preguntas (12 por categoría)
 // d = Fácil | Media | Difícil ; o = opciones ; a = índice correcto
-export const CATS = ['Geografía', 'Historia', 'Ciencia', 'Arte y cultura', 'Curiosidades'];
+export const CATS = ['Geografía', 'Historia', 'Ciencia', 'Arte y cultura', 'Curiosidades', 'Fútbol'];
 export const G4 = [
 // Geografía
 {id:'g4-01',cat:'Geografía',d:'Fácil',q:'¿Cuál es la capital de Australia?',o:['Canberra','Sídney','Melbourne','Perth'],a:0,x:'Canberra se fundó como capital de compromiso entre Sídney y Melbourne; el Parlamento se trasladó allí en 1927.'},
