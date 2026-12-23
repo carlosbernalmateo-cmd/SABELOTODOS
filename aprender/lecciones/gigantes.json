@@ -1,0 +1,101 @@
+{
+ "id": "gigantes",
+ "title": "Los planetas gigantes",
+ "minutes": 4,
+ "cards": [
+  {
+   "type": "text",
+   "title": "Gas y hielo",
+   "text": "Júpiter y Saturno son gigantes gaseosos. Urano y Neptuno son gigantes de hielo. Ninguno tiene una superficie dura."
+  },
+  {
+   "type": "text",
+   "title": "Júpiter y Saturno",
+   "text": "Júpiter es el planeta más grande: tiene más masa que todos los demás juntos. Saturno es famoso por sus anillos de hielo."
+  },
+  {
+   "type": "text",
+   "title": "Urano y Neptuno",
+   "text": "Urano gira de lado. Neptuno es el planeta más lejano del Sol."
+  },
+  {
+   "type": "truth",
+   "title": "¿Verdadero o falso?",
+   "text": "Solo Saturno tiene anillos.",
+   "answer": false,
+   "why": "Falso: los cuatro gigantes tienen anillos."
+  }
+ ],
+ "quiz": [
+  {
+   "q": "¿Cuál es el planeta más grande?",
+   "o": [
+    "Júpiter",
+    "Saturno",
+    "Neptuno",
+    "La Tierra"
+   ],
+   "a": 0,
+   "x": "Júpiter."
+  },
+  {
+   "q": "¿Cuáles son los gigantes de hielo?",
+   "o": [
+    "Júpiter y Saturno",
+    "Marte y Venus",
+    "Urano y Neptuno",
+    "Saturno y Urano"
+   ],
+   "a": 2,
+   "x": "Urano y Neptuno."
+  },
+  {
+   "q": "¿Qué planeta gira de lado?",
+   "o": [
+    "Júpiter",
+    "Urano",
+    "Marte",
+    "Neptuno"
+   ],
+   "a": 1,
+   "x": "Urano."
+  },
+  {
+   "q": "¿Cuál es el más lejano del Sol?",
+   "o": [
+    "Urano",
+    "Saturno",
+    "Júpiter",
+    "Neptuno"
+   ],
+   "a": 3,
+   "x": "Neptuno."
+  },
+  {
+   "q": "¿De qué son los famosos anillos de Saturno?",
+   "o": [
+    "De oro",
+    "De hielo",
+    "De lava",
+    "De madera"
+   ],
+   "a": 1,
+   "x": "Son anillos de hielo."
+  }
+ ],
+ "sources": [
+  {
+   "t": "NASA: About the planets",
+   "u": "https://science.nasa.gov/solar-system/planets/"
+  },
+  {
+   "t": "NASA: The Solar System (capítulo 1)",
+   "u": "https://science.nasa.gov/learn/basics-of-space-flight/chapter1-2/"
+  },
+  {
+   "t": "NASA: tamaños y posiciones",
+   "u": "https://science.nasa.gov/solar-system/planets/planet-sizes-and-locations-in-our-solar-system/"
+  }
+ ],
+ "checked": "2026-12-23"
+}

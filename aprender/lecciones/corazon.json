@@ -1,0 +1,105 @@
+{
+ "id": "corazon",
+ "title": "El corazón",
+ "minutes": 4,
+ "cards": [
+  {
+   "type": "text",
+   "title": "Una bomba del tamaño del puño",
+   "text": "El corazón es un órgano más o menos del tamaño de tu puño. Bombea la sangre y está en el centro del sistema circulatorio."
+  },
+  {
+   "type": "text",
+   "title": "Cuatro cámaras",
+   "text": "Tiene cuatro cámaras huecas y una pared que separa el lado derecho del izquierdo. Los ventrículos sacan la sangre del corazón."
+  },
+  {
+   "type": "text",
+   "title": "Sentido único",
+   "text": "Las válvulas impiden que la sangre retroceda. Un sistema eléctrico marca la velocidad del latido. Los pulmones añaden oxígeno a la sangre."
+  },
+  {
+   "type": "truth",
+   "title": "¿Verdadero o falso?",
+   "text": "Las válvulas dejan que la sangre vuelva hacia atrás.",
+   "answer": false,
+   "why": "Falso: lo impiden."
+  }
+ ],
+ "quiz": [
+  {
+   "q": "¿Cuántas cámaras tiene?",
+   "o": [
+    "Dos",
+    "Cuatro",
+    "Seis",
+    "Una"
+   ],
+   "a": 1,
+   "x": "Cuatro."
+  },
+  {
+   "q": "¿De qué tamaño es, más o menos?",
+   "o": [
+    "Como tu puño",
+    "Como tu cabeza",
+    "Como una uña",
+    "Como tu antebrazo"
+   ],
+   "a": 0,
+   "x": "Como un puño."
+  },
+  {
+   "q": "¿Qué hacen las válvulas?",
+   "o": [
+    "Fabrican oxígeno",
+    "Digieren grasas",
+    "Evitan que la sangre retroceda",
+    "Producen pensamientos"
+   ],
+   "a": 2,
+   "x": "Evitan el retroceso."
+  },
+  {
+   "q": "¿Qué marca la velocidad del latido?",
+   "o": [
+    "El hígado",
+    "Los riñones",
+    "El estómago",
+    "Su sistema eléctrico"
+   ],
+   "a": 3,
+   "x": "El sistema eléctrico."
+  },
+  {
+   "q": "¿Dónde se añade oxígeno a la sangre?",
+   "o": [
+    "En el estómago",
+    "En los pulmones",
+    "En el hígado",
+    "En la piel"
+   ],
+   "a": 1,
+   "x": "En los pulmones."
+  }
+ ],
+ "sources": [
+  {
+   "t": "NHLBI: The heart",
+   "u": "https://www.nhlbi.nih.gov/health/heart"
+  },
+  {
+   "t": "NHLBI: anatomy",
+   "u": "https://www.nhlbi.nih.gov/health/heart/anatomy"
+  },
+  {
+   "t": "NHLBI: blood flow",
+   "u": "https://www.nhlbi.nih.gov/health/heart/blood-flow"
+  },
+  {
+   "t": "NHLBI: how the heart beats",
+   "u": "https://www.nhlbi.nih.gov/health/heart/heart-beats"
+  }
+ ],
+ "checked": "2026-12-23"
+}

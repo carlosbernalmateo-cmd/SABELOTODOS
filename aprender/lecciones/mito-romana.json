@@ -1,0 +1,93 @@
+{
+ "id": "mito-romana",
+ "title": "Mitología romana",
+ "minutes": 4,
+ "cards": [
+  {
+   "type": "text",
+   "title": "Los gemelos",
+   "text": "Según la leyenda, Roma la fundó Rómulo, que tenía un hermano gemelo, Remo. A los dos se les representa amamantados por una loba."
+  },
+  {
+   "type": "text",
+   "title": "La tríada del Capitolio",
+   "text": "El gran templo del Capitolio estaba dedicado a tres dioses supremos del Estado romano: Júpiter, Juno y Minerva."
+  },
+  {
+   "type": "text",
+   "title": "De emperador a dios",
+   "text": "Augusto fue divinizado tras su muerte. Siglos después, Teodosio I ordenó cerrar los templos paganos (391)."
+  },
+  {
+   "type": "truth",
+   "title": "¿Verdadero o falso?",
+   "text": "Augusto fue considerado un dios después de morir.",
+   "answer": true,
+   "why": "Verdadero."
+  }
+ ],
+ "quiz": [
+  {
+   "q": "¿Quién fundó Roma según la leyenda?",
+   "o": [
+    "Rómulo",
+    "Remo",
+    "Eneas solo",
+    "Julio César"
+   ],
+   "a": 0,
+   "x": "Rómulo."
+  },
+  {
+   "q": "¿Qué animal amamantó a los gemelos?",
+   "o": [
+    "Una osa",
+    "Una cabra",
+    "Una loba",
+    "Una leona"
+   ],
+   "a": 2,
+   "x": "Una loba."
+  },
+  {
+   "q": "¿Qué tres dioses presidían el Capitolio?",
+   "o": [
+    "Marte, Venus y Baco",
+    "Júpiter, Juno y Minerva",
+    "Zeus, Hera y Ares",
+    "Isis, Osiris y Horus"
+   ],
+   "a": 1,
+   "x": "La tríada capitolina."
+  },
+  {
+   "q": "¿Qué emperador fue divinizado tras morir?",
+   "o": [
+    "Rómulo Augústulo",
+    "Odoacro",
+    "Teodosio",
+    "Augusto"
+   ],
+   "a": 3,
+   "x": "Augusto."
+  },
+  {
+   "q": "¿Quién ordenó cerrar los templos paganos?",
+   "o": [
+    "Augusto",
+    "Teodosio I",
+    "Trajano",
+    "Rómulo"
+   ],
+   "a": 1,
+   "x": "En 391."
+  }
+ ],
+ "sources": [
+  {
+   "t": "The Met: «Roman Art», recurso para educadores (PDF)",
+   "u": "https://www.metmuseum.org/-/media/files/learn/for-educators/publications-for-educators/roman.pdf"
+  }
+ ],
+ "checked": "2026-12-23"
+}

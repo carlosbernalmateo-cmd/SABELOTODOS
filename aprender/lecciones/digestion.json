@@ -1,0 +1,96 @@
+{
+ "id": "digestion",
+ "title": "La digestión",
+ "minutes": 4,
+ "cards": [
+  {
+   "type": "text",
+   "title": "Empieza en la boca",
+   "text": "La digestión empieza al masticar. La comida avanza por el tubo digestivo con movimientos de los músculos: la peristalsis."
+  },
+  {
+   "type": "text",
+   "title": "Jugos",
+   "text": "El estómago produce ácido y enzimas. El páncreas fabrica un jugo con enzimas y el hígado produce bilis, que ayuda con las grasas."
+  },
+  {
+   "type": "text",
+   "title": "Los intestinos",
+   "text": "El intestino delgado absorbe la mayoría de los nutrientes. El grueso absorbe agua y convierte los desechos en heces."
+  },
+  {
+   "type": "order",
+   "title": "El recorrido",
+   "text": "Ordena el recorrido de la comida.",
+   "items": [
+    "Boca",
+    "Estómago",
+    "Intestino grueso"
+   ]
+  }
+ ],
+ "quiz": [
+  {
+   "q": "¿Dónde empieza la digestión?",
+   "o": [
+    "En la boca",
+    "En el estómago",
+    "En el intestino",
+    "En el hígado"
+   ],
+   "a": 0,
+   "x": "En la boca."
+  },
+  {
+   "q": "¿Qué órgano produce la bilis?",
+   "o": [
+    "El páncreas",
+    "El corazón",
+    "El hígado",
+    "El pulmón"
+   ],
+   "a": 2,
+   "x": "El hígado."
+  },
+  {
+   "q": "¿Dónde se absorben la mayoría de nutrientes?",
+   "o": [
+    "En la boca",
+    "En el intestino delgado",
+    "En el intestino grueso",
+    "En el esófago"
+   ],
+   "a": 1,
+   "x": "En el delgado."
+  },
+  {
+   "q": "¿Cómo se llaman los movimientos que empujan la comida?",
+   "o": [
+    "Fotosíntesis",
+    "Homeostasis",
+    "Mitosis",
+    "Peristalsis"
+   ],
+   "a": 3,
+   "x": "Peristalsis."
+  },
+  {
+   "q": "¿Qué absorbe el intestino grueso?",
+   "o": [
+    "Aire",
+    "Agua",
+    "Luz",
+    "Bilis nueva"
+   ],
+   "a": 1,
+   "x": "Agua."
+  }
+ ],
+ "sources": [
+  {
+   "t": "NIDDK: Your digestive system",
+   "u": "https://www.niddk.nih.gov/health-information/digestive-diseases/digestive-system-how-it-works"
+  }
+ ],
+ "checked": "2026-12-23"
+}

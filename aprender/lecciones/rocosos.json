@@ -1,0 +1,108 @@
+{
+ "id": "rocosos",
+ "title": "Los planetas rocosos",
+ "minutes": 4,
+ "cards": [
+  {
+   "type": "text",
+   "title": "Los cuatro de dentro",
+   "text": "Mercurio, Venus, la Tierra y Marte son los planetas terrestres: tienen superficie sólida y rocosa."
+  },
+  {
+   "type": "text",
+   "title": "Mercurio y Venus",
+   "text": "Mercurio es el más pequeño y el más cercano al Sol; le da una vuelta cada 88 días. Venus es el segundo desde el Sol."
+  },
+  {
+   "type": "text",
+   "title": "Marte",
+   "text": "Mide más o menos la mitad que la Tierra y su año dura 687 días. Se ve rojo porque el hierro de sus rocas se oxida."
+  },
+  {
+   "type": "order",
+   "title": "Desde el Sol",
+   "text": "Ordénalos del más cercano al Sol al más lejano.",
+   "items": [
+    "Mercurio",
+    "Venus",
+    "Marte"
+   ]
+  }
+ ],
+ "quiz": [
+  {
+   "q": "¿Cuál es el planeta más pequeño?",
+   "o": [
+    "Venus",
+    "Marte",
+    "Mercurio",
+    "La Tierra"
+   ],
+   "a": 2,
+   "x": "Mercurio."
+  },
+  {
+   "q": "¿Por qué Marte se ve rojo?",
+   "o": [
+    "Por el hierro oxidado",
+    "Por sus volcanes activos",
+    "Por sus plantas",
+    "Por el calor del Sol"
+   ],
+   "a": 0,
+   "x": "El hierro de sus rocas se oxida."
+  },
+  {
+   "q": "¿Cuánto dura un año en Marte?",
+   "o": [
+    "365 días",
+    "687 días terrestres",
+    "88 días",
+    "30 días"
+   ],
+   "a": 1,
+   "x": "687 días."
+  },
+  {
+   "q": "¿Cuál es el segundo planeta desde el Sol?",
+   "o": [
+    "Mercurio",
+    "Marte",
+    "Júpiter",
+    "Venus"
+   ],
+   "a": 3,
+   "x": "Venus."
+  },
+  {
+   "q": "¿Qué tienen en común los rocosos?",
+   "o": [
+    "Anillos",
+    "Superficie sólida",
+    "Son de gas",
+    "Decenas de lunas"
+   ],
+   "a": 1,
+   "x": "Superficie sólida."
+  }
+ ],
+ "sources": [
+  {
+   "t": "NASA: About the planets",
+   "u": "https://science.nasa.gov/solar-system/planets/"
+  },
+  {
+   "t": "NASA: The Solar System (capítulo 1)",
+   "u": "https://science.nasa.gov/learn/basics-of-space-flight/chapter1-2/"
+  },
+  {
+   "t": "NASA: Mercury",
+   "u": "https://science.nasa.gov/mercury/"
+  },
+  {
+   "t": "NASA: Mars facts",
+   "u": "https://science.nasa.gov/mars/facts/"
+  }
+ ],
+ "checked": "2026-12-23"
+}
