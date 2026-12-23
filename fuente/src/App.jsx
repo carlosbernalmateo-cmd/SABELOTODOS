@@ -449,8 +449,9 @@ function Shell() {
   useEffect(() => { const m = window.matchMedia?.('(prefers-color-scheme: dark)'); if (!m) return; const h = e => setSysDark(e.matches); m.addEventListener?.('change', h); return () => m.removeEventListener?.('change', h); }, []);
   const dark = st.theme === 'dark';
   useEffect(() => { document.documentElement.classList.toggle('dark', !!dark); document.documentElement.style.colorScheme = dark ? 'dark' : 'light'; }, [dark]);
-  const go = (v) => { if (/^g\d+$/.test(v)) set(s => ({ ...s, recent: [v, ...(s.recent || []).filter(x => x !== v)].slice(0, 4), opens: countOpen(s.opens, v) })); setView(v); window.scrollTo({ top: 0, behavior: 'smooth' }); };
-  useEffect(() => { const h = () => { set(s => ({ ...s, triviaCat: 'Fútbol' })); go('g4'); }; window.addEventListener('sbl:futbol', h); return () => window.removeEventListener('sbl:futbol', h); });
+  const go = (v) => { if (v === 'g4' || v === 'online' || v === 'torneo') set(s => s.triviaCat === 'Fútbol' ? { ...s, triviaCat: 'Mixto' } : s);   // el fútbol solo entra por su banner
+    if (/^g\d+$/.test(v)) set(s => ({ ...s, recent: [v, ...(s.recent || []).filter(x => x !== v)].slice(0, 4), opens: countOpen(s.opens, v) })); setView(v); window.scrollTo({ top: 0, behavior: 'smooth' }); };
+  useEffect(() => { const h = () => { go('g4'); set(s => ({ ...s, triviaCat: 'Fútbol' })); }; window.addEventListener('sbl:futbol', h); return () => window.removeEventListener('sbl:futbol', h); });
   const inGame = GAMES.some(g => g.id === view);
   // torneo con amigos: `touring` es true mientras se juega una de sus partidas
   const [touring, setTouring] = useState(false);
