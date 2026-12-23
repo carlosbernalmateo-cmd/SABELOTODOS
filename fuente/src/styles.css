@@ -262,3 +262,5 @@ html:not(.dark) main :is(div,section,form)[class*="bg-white"]:is([class*="rounde
 .fx-land{animation:fxLand .35s ease-out}
 .fx-turn{animation:fxTurn .22s ease-out}
 @media (prefers-reduced-motion:reduce){.fx-land,.fx-turn{animation:none}}
+/* memoria: pareja fallada */
+.fx-miss{animation:shake .45s ease}
