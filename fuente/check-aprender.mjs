@@ -10,6 +10,10 @@ for (const id of ids) {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(l.checked || '')) bad('falta la fecha de consulta');
   if (!l.cards?.length || !l.quiz?.length) bad('faltan tarjetas o test');
   for (const q of l.quiz || []) if (q.o?.length !== 4 || !(q.a >= 0 && q.a < 4) || new Set(q.o).size !== 4 || !q.x) bad('pregunta mal formada: ' + q.q);
+  for (const sec of l.article?.sections || []) if (sec.img) {
+    if (!sec.img.credit || !sec.img.alt) bad('una imagen de sección no tiene crédito o descripción');
+    if (!fs.existsSync(new URL('../../' + sec.img.src, dir))) bad('falta la imagen ' + sec.img.src);
+  }
   if (l.image) {
     if (!l.image.credit) bad('la imagen no tiene crédito');
     if (!fs.existsSync(new URL('../../' + l.image.src, dir))) bad('falta la imagen ' + l.image.src);
