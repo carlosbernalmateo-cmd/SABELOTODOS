@@ -1,9 +1,9 @@
 import React, { useEffect, useMemo, useRef, useState, useCallback } from 'react';
-import { Trophy, Sun, Moon, Settings2, Users, User, Plus, Pencil, Trash2, Check, X, Zap, Sparkles, ChevronLeft, Medal, Crown, RotateCcw, ArrowRight, Volume2, VolumeX, Play, Timer, Shuffle, Gauge, Target, Loader2, PlugZap, CircleCheck, CircleAlert, Search, Gamepad2, Home } from 'lucide-react';
+import { Trophy, Sun, Moon, Settings2, Users, User, Plus, Pencil, Trash2, Check, X, Zap, Sparkles, ChevronLeft, ChevronRight, Medal, Crown, RotateCcw, ArrowRight, Volume2, VolumeX, Play, Timer, Shuffle, Gauge, Target, Loader2, PlugZap, CircleCheck, CircleAlert, Search, Gamepad2, Home } from 'lucide-react';
 import { CATS } from './data4.js';
 import { uid, fmt, PLAYER_COLORS, DEFAULT, load, save, sfx, setBuzz, AI_PROMPTS, normalizeAI, claudeGenerate, topicKey, markSeen, freshCandidates } from './core.js';
 import { Avatar, Modal, Burst, UIProvider, useUI, useClaude, Logo, shareOut, SITE } from './ui.jsx';
-import { BASE, QCOUNT, GAMES, card, AIPanel, KeyHelp, Pick } from './shared.jsx';
+import { BASE, QCOUNT, GAMES, card, AIPanel, KeyHelp, Pick, Steps } from './shared.jsx';
 import { POSTER, PosterArt, HeroCollage } from './art.jsx';
 import { AddPlayer, WhoPlays, useTeam } from './players.jsx';
 import { Scoreboard, Handoff, Results } from './Match.jsx';
@@ -202,6 +202,7 @@ function GameShell({ gid, st, set, onExit, claude, duel, onDuelEnd }) {
   const [mode, setMode] = useState(null);            // null | 'crono' (60 s) | 'muerte' (hasta el primer fallo)
   const timed = mode ? false : timedPref;
   const [left, setLeft] = useState(60);
+  const [step, setStep] = useState(1); const [sel, setSel] = useState('normal');   // pantalla de ajustes y modo elegido
   const roundIds = useRef([]); const dueling = useRef(false); const lastOk = useRef(true);
   const [daily, setDaily] = useState(false);
   const roundLen = daily ? 5 : duel ? duel.ids.length : (st.roundLen || 10);
@@ -277,6 +278,10 @@ function GameShell({ gid, st, set, onExit, claude, duel, onDuelEnd }) {
   };
   const start = () => { if (!T.ok) { toast('Elige al menos dos jugadores, o juega solo.'); return; } T.remember(); begin(T.ids); };
   const startDaily = () => { if (!T.ok) { toast('Elige al menos dos jugadores, o juega solo.'); return; } T.remember(); begin(T.ids, true); };
+  const solo = sel === 'crono' || sel === 'muerte';
+  const twoSteps = gid !== 'g11' && sel !== 'daily';          // el reto del día es fijo: no tiene filtros
+  const goStep = (x) => { if (x === 2 && !twoSteps) return; if (x === 2 && !solo && !T.ok) { toast('Elige al menos dos jugadores, o juega solo.'); return; } setStep(x); window.scrollTo({ top: 0 }); };
+  const launch = () => { if (solo) begin([st.soloId], false, sel); else if (sel === 'daily') startDaily(); else start(); };
   const onResult = (ok, pts) => {
     setAnswered(true); lastOk.current = ok;
     set(s => recordQ(s, gid, ok, q?.cat));
@@ -298,35 +303,24 @@ function GameShell({ gid, st, set, onExit, claude, duel, onDuelEnd }) {
   if (phase === 'intro') return <div className="max-w-3xl mx-auto animate-rise">{back}
     <GameHero gid={gid} />
     <div className={`${card} mt-4 p-6 sm:p-8 space-y-6`}>
-      <div className="grid grid-cols-3 gap-2 text-center">
-        {[[pool.length, 'en total'], [unseen, 'sin jugar'], [roundLen, T.mode === 'grupo' ? 'por jugador' : 'por partida']].map(([v, l]) => <div key={l} className="p-3 rounded-2xl bg-stone-100 dark:bg-white/5"><div className="font-display text-3xl font-extrabold tabular-nums">{v}</div><div className="text-xs text-stone-600 dark:text-slate-400">{l}</div></div>)}
-      </div>
+      {twoSteps && <Steps step={step} go={goStep} />}
+      {step === 1 || !twoSteps ? <>
       <p className="text-sm text-stone-600 dark:text-slate-300 flex gap-2"><Target className="w-4 h-4 mt-0.5 shrink-0" />{RULES[gid][1]}</p>
       {duel && <div className="p-4 rounded-2xl border-2 border-emerald-500 bg-emerald-500/10 space-y-3">
         <p className="font-bold">⚔️ {duel.n} te reta: {gid === 'g3' ? `${fmt(duel.s)} puntos` : `${duel.s} de ${duel.ids.length} aciertos`}. Las mismas preguntas para ti.</p>
         <div className="flex gap-2"><button type="button" onClick={() => begin([st.soloId], false, null, true)} className="flex-1 h-12 rounded-xl bg-emerald-600 text-white font-bold">Aceptar el reto</button>
           <button type="button" onClick={onDuelEnd} className="h-12 px-4 rounded-xl font-bold opacity-70">No, gracias</button></div></div>}
-      {DUEL_GAMES.includes(gid) && <div className="grid grid-cols-2 gap-2">
-        {[['crono', '⏱️ Contrarreloj', 'Los máximos aciertos en 60 s'], ['muerte', '💀 Muerte súbita', 'Un fallo y se acabó']].map(([m, t, d]) => <button type="button" key={m} onClick={() => begin([st.soloId], false, m)} className="min-h-14 p-3 rounded-2xl border border-stone-300 dark:border-white/15 text-left font-semibold leading-tight active:scale-[.98] transition">{t}<span className="block text-xs font-normal opacity-70">{d}{st.best?.[`${gid}:${m}`] ? ` · récord ${st.best[`${gid}:${m}`]}` : ''}</span></button>)}
+      {!solo && <WhoPlays st={st} set={set} {...T} />}
+      {(DUEL_GAMES.includes(gid) || ['g1', 'g2', 'g3', 'g4', 'g8', 'g10', 'g22'].includes(gid)) && <div>
+        <div className="text-xs font-bold uppercase tracking-[0.16em] opacity-60 mb-2">Modo de juego</div>
+        <div className="grid grid-cols-2 gap-2">{[['normal', '🎯 Normal', 'Partida con tus ajustes'],
+          ...(['g1', 'g2', 'g3', 'g4', 'g8', 'g10', 'g22'].includes(gid) ? [['daily', '✨ Reto del día', st.dailyDone?.[gid] === today() ? '¡Hecho hoy! Puedes repetirlo' : '5 rondas, las mismas para todos']] : []),
+          ...(DUEL_GAMES.includes(gid) ? [['crono', '⏱️ Contrarreloj', 'En solitario, 60 s'], ['muerte', '💀 Muerte súbita', 'En solitario, un fallo y fuera']] : [])].map(([m, t, d]) =>
+          <button type="button" key={m} aria-pressed={sel === m} onClick={() => setSel(m)} className={`min-h-14 p-3 rounded-2xl border-2 text-left font-semibold leading-tight active:scale-[.98] transition ${sel === m ? 'border-violet-600 bg-violet-500/15' : 'border-stone-200 dark:border-white/10'}`}>{t}<span className="block text-xs font-normal opacity-70">{d}{st.best?.[`${gid}:${m}`] ? ` · récord ${st.best[`${gid}:${m}`]}` : ''}</span></button>)}
+        </div>
       </div>}
-      {['g1', 'g2', 'g3', 'g4', 'g8', 'g10', 'g22'].includes(gid) && <div className="grid sm:grid-cols-2 gap-2">
-        <button type="button" onClick={startDaily} className="h-14 px-4 rounded-2xl border border-amber-400/60 bg-amber-400/10 text-left font-semibold flex items-center gap-3 hover:bg-amber-400/20 active:scale-[.98] transition"><Sparkles className="w-5 h-5 text-amber-500 shrink-0" /><span className="leading-tight">Reto del día<span className="block text-xs font-normal opacity-70">{st.dailyDone?.[gid] === today() ? '¡Hecho hoy! Puedes repetirlo' : '5 rondas, las mismas para todos'}</span></span></button>
-        {(st.missed?.[gid] || []).length > 0 && <button type="button" onClick={() => set(x => ({ ...x, review: { ...(x.review || {}), [gid]: !x.review?.[gid] } }))} className={`h-14 px-4 rounded-2xl border text-left font-semibold flex items-center gap-3 active:scale-[.98] transition ${st.review?.[gid] ? 'border-violet-500 bg-violet-500/15' : 'border-stone-300 dark:border-white/15 hover:bg-stone-100 dark:hover:bg-white/5'}`}><RotateCcw className="w-5 h-5 text-violet-500 shrink-0" /><span className="leading-tight">{st.review?.[gid] ? 'Repasando fallos' : 'Repasar fallos'}<span className="block text-xs font-normal opacity-70">{(st.missed[gid] || []).length} para repasar · {st.review?.[gid] ? 'toca para volver a todas' : 'toca para activar'}</span></span></button>}
-      </div>}
-      {gid === 'g4' && <div className="space-y-3">
-        <Pick wrap tone="violet" label="Categoría" opts={['Mixto', ...CATS].map(c => [c, c === 'Mixto' ? '🎲 Mixto' : c])} val={st.triviaCat || 'Mixto'} on={c => set(s => ({ ...s, triviaCat: c }))} />
-        <Pick wrap label="Dificultad" opts={['Todas', 'Fácil', 'Media', 'Difícil']} val={st.triviaDiff || 'Todas'} on={c => set(s => ({ ...s, triviaDiff: c }))} />
-      </div>}
-      {gid === 'g1' && <div><div className="text-xs font-bold uppercase tracking-[0.16em] opacity-60 mb-2">Dificultad</div>
-        <div className="flex flex-wrap gap-2">{[[false, 'Normal'], [true, 'Difícil · país oculto']].map(([v, l]) => <button type="button" key={l} aria-pressed={!!st.dosHard === v} onClick={() => set(s => ({ ...s, dosHard: v }))} className={`min-h-11 px-4 rounded-xl text-sm font-semibold border transition ${!!st.dosHard === v ? 'bg-slate-900 border-slate-900 text-white dark:bg-white dark:text-slate-900' : 'border-stone-300 dark:border-white/15'}`}>{l}</button>)}</div>
-        {st.dosHard && <p className="text-xs text-stone-600 dark:text-slate-400 mt-2">No verás el nombre, la bandera ni el continente. Tendrás que deducir el país a partir de las tres afirmaciones.</p>}</div>}
-      {gid === 'g8' && <div><div className="text-xs font-bold uppercase tracking-[0.16em] opacity-60 mb-2">Dificultad</div>
-        <div className="flex flex-wrap gap-2">{[[false, 'Normal'], [true, 'Difícil · banderas parecidas']].map(([v, l]) => <button type="button" key={l} onClick={() => set(s => ({ ...s, flagHard: v }))} className={`min-h-11 px-4 rounded-xl text-sm font-semibold border transition ${!!st.flagHard === v ? 'bg-slate-900 border-slate-900 text-white dark:bg-white dark:text-slate-900' : 'border-stone-300 dark:border-white/15'}`}>{l}</button>)}</div></div>}
-      {(gid === 'g7' || gid === 'g8' || gid === 'g10' || gid === 'g22') && <div><div className="text-xs font-bold uppercase tracking-[0.16em] opacity-60 mb-2">Región</div>
-        <div className="flex flex-wrap gap-2">{Object.keys(MAP_REGIONS).map(c => <button type="button" key={c} onClick={() => set(s => ({ ...s, mapRegion: c }))} className={`h-11 px-4 rounded-xl text-sm font-semibold border transition ${(st.mapRegion || 'Mundo') === c ? 'bg-sky-600 border-sky-600 text-white' : 'border-stone-300 dark:border-white/15 hover:border-sky-400'}`}>{c === 'Mundo' ? '🌍 Todo el mundo' : c}</button>)}</div></div>}
-      <WhoPlays st={st} set={set} {...T} />
-      <div className="space-y-4 p-4 rounded-2xl bg-stone-100 dark:bg-white/5">
-        <Pick label={`Preguntas${T.mode === 'grupo' ? ' por jugador' : ''}`} opts={[5, 10, 15, 20, 30]} val={roundLen} on={v => set(s => ({ ...s, roundLen: v }))} />
+      {!solo && <div className="space-y-4 p-4 rounded-2xl bg-stone-100 dark:bg-white/5">
+        {sel !== 'daily' && <Pick label={`Número de rondas${T.mode === 'grupo' ? ' por jugador' : ''}`} opts={[5, 10, 15, 20, 30]} val={roundLen} on={v => set(s => ({ ...s, roundLen: v }))} />}
         {QG ? <>
           <Pick label="Tiempo por pregunta" opts={[[0, 'Sin tiempo'], ['auto', 'Auto'], [10, '10 s'], [15, '15 s'], [20, '20 s'], [30, '30 s']]} val={tlRaw === undefined ? (timed ? 'auto' : 0) : tlRaw}
             on={v => set(s => { const tl = { ...(s.tl || {}) }; if (v === 'auto') delete tl[gid]; else tl[gid] = v; return { ...s, tl, timed: { ...s.timed, [gid]: v === 'auto' ? true : v > 0 } }; })} />
@@ -335,11 +329,32 @@ function GameShell({ gid, st, set, onExit, claude, duel, onDuelEnd }) {
           <div className="text-sm font-semibold flex items-center gap-1.5 mb-2"><Timer className="w-4 h-4" />Tiempo</div>
           <div className="grid grid-cols-2 gap-1 p-1 rounded-2xl bg-stone-200/70 dark:bg-white/10">{[[false, 'Sin tiempo'], [true, 'Con tiempo']].map(([v, l]) => <button type="button" key={l} onClick={() => set(s => ({ ...s, timed: { ...s.timed, [gid]: v } }))} className={`h-11 rounded-xl font-bold text-sm transition ${timed === v ? 'bg-white dark:bg-white/15 shadow-sm' : 'text-stone-600 dark:text-slate-400'}`}>{l}</button>)}</div>
         </div>}
+      </div>}
+      </> : <>
+      <div className="grid grid-cols-2 gap-2 text-center">
+        {[[pool.length, 'preguntas disponibles'], [unseen, 'sin jugar']].map(([v, l]) => <div key={l} className="p-3 rounded-2xl bg-stone-100 dark:bg-white/5"><div className="font-display text-3xl font-extrabold tabular-nums">{v}</div><div className="text-xs text-stone-600 dark:text-slate-400">{l}</div></div>)}
       </div>
-      <button type="button" onClick={start} className={`w-full h-16 rounded-2xl bg-gradient-to-r ${P.bg} text-white font-display font-extrabold text-xl flex items-center justify-center gap-2 shadow-xl ${P.glow} hover:brightness-110 active:scale-[.98] transition`}><Play className="w-6 h-6 fill-current" />¡A jugar!</button>
+      {gid === 'g4' && <div className="space-y-3">
+        <Pick wrap tone="violet" label="Tema" opts={['Mixto', ...CATS].map(c => [c, c === 'Mixto' ? '🎲 Mixto' : c])} val={st.triviaCat || 'Mixto'} on={c => set(s => ({ ...s, triviaCat: c }))} />
+        <Pick wrap label="Dificultad" opts={['Todas', 'Fácil', 'Media', 'Difícil']} val={st.triviaDiff || 'Todas'} on={c => set(s => ({ ...s, triviaDiff: c }))} />
+      </div>}
+      {gid === 'g1' && <div><div className="text-xs font-bold uppercase tracking-[0.16em] opacity-60 mb-2">Dificultad</div>
+        <div className="flex flex-wrap gap-2">{[[false, 'Normal'], [true, 'Difícil · país oculto']].map(([v, l]) => <button type="button" key={l} aria-pressed={!!st.dosHard === v} onClick={() => set(s => ({ ...s, dosHard: v }))} className={`min-h-11 px-4 rounded-xl text-sm font-semibold border transition ${!!st.dosHard === v ? 'bg-slate-900 border-slate-900 text-white dark:bg-white dark:text-slate-900' : 'border-stone-300 dark:border-white/15'}`}>{l}</button>)}</div>
+        {st.dosHard && <p className="text-xs text-stone-600 dark:text-slate-400 mt-2">No verás el nombre, la bandera ni el continente. Tendrás que deducir el país a partir de las tres afirmaciones.</p>}</div>}
+      {gid === 'g8' && <div><div className="text-xs font-bold uppercase tracking-[0.16em] opacity-60 mb-2">Dificultad</div>
+        <div className="flex flex-wrap gap-2">{[[false, 'Normal'], [true, 'Difícil · banderas parecidas']].map(([v, l]) => <button type="button" key={l} onClick={() => set(s => ({ ...s, flagHard: v }))} className={`min-h-11 px-4 rounded-xl text-sm font-semibold border transition ${!!st.flagHard === v ? 'bg-slate-900 border-slate-900 text-white dark:bg-white dark:text-slate-900' : 'border-stone-300 dark:border-white/15'}`}>{l}</button>)}</div></div>}
+      {(st.missed?.[gid] || []).length > 0 && <Pick label="Tipo de preguntas" tone="violet" opts={[[false, 'Todas'], [true, `Mis fallos (${st.missed[gid].length})`]]} val={!!st.review?.[gid]} on={v => set(x => ({ ...x, review: { ...(x.review || {}), [gid]: v } }))} />}
+      {(gid === 'g7' || gid === 'g8' || gid === 'g10' || gid === 'g22') && <div><div className="text-xs font-bold uppercase tracking-[0.16em] opacity-60 mb-2">Tema · región</div>
+        <div className="flex flex-wrap gap-2">{Object.keys(MAP_REGIONS).map(c => <button type="button" key={c} onClick={() => set(s => ({ ...s, mapRegion: c }))} className={`h-11 px-4 rounded-xl text-sm font-semibold border transition ${(st.mapRegion || 'Mundo') === c ? 'bg-sky-600 border-sky-600 text-white' : 'border-stone-300 dark:border-white/15 hover:border-sky-400'}`}>{c === 'Mundo' ? '🌍 Todo el mundo' : c}</button>)}</div></div>}
       {st.topicOnly?.[gid] && <div className="flex items-center gap-2 p-3 rounded-2xl bg-violet-500/10 text-violet-800 dark:text-violet-200 text-sm font-semibold"><Sparkles className="w-4 h-4 shrink-0" /><span className="flex-1 min-w-0">Jugando solo con el tema «{st.topicOnly[gid]}»</span>
         <button type="button" onClick={() => set(s => { const o = { ...(s.topicOnly || {}) }; delete o[gid]; return { ...s, topicOnly: o }; })} className="h-9 px-3 rounded-xl bg-white/70 dark:bg-white/10 font-bold shrink-0">Volver a todos</button></div>}
       {!['g7', 'g10', 'g11', 'g22'].includes(gid) && <AIPanel gid={gid} st={st} set={set} claude={claude} />}
+      </>}
+      {twoSteps && step === 1 ? <button type="button" onClick={() => goStep(2)} className={`w-full h-16 rounded-2xl bg-gradient-to-r ${P.bg} text-white font-display font-extrabold text-xl flex items-center justify-center gap-2 shadow-xl ${P.glow} hover:brightness-110 active:scale-[.98] transition`}>Siguiente<ChevronRight className="w-6 h-6" /></button>
+        : <div className="flex gap-2">
+          {twoSteps && <button type="button" onClick={() => goStep(1)} className="h-16 px-4 rounded-2xl border-2 border-stone-300 dark:border-white/15 font-bold flex items-center gap-1"><ChevronLeft className="w-5 h-5" />Atrás</button>}
+          <button type="button" onClick={launch} className={`flex-1 h-16 rounded-2xl bg-gradient-to-r ${P.bg} text-white font-display font-extrabold text-xl flex items-center justify-center gap-2 shadow-xl ${P.glow} hover:brightness-110 active:scale-[.98] transition`}><Play className="w-6 h-6 fill-current" />¡A jugar!</button>
+        </div>}
     </div></div>;
 
   if (phase === 'done') {
@@ -351,9 +366,9 @@ function GameShell({ gid, st, set, onExit, claude, duel, onDuelEnd }) {
     const banner = du ? <div className="p-4 rounded-2xl bg-white/15 font-bold">⚔️ {mine > duel.s ? `¡Has ganado a ${duel.n}!` : mine < duel.s ? `Gana ${duel.n}` : `Empate con ${duel.n}`}<div className="text-sm font-semibold opacity-85">Tú {fmt(mine)} · {duel.n} {fmt(duel.s)}</div></div>
       : challenge ? <button type="button" onClick={sendDuel} className="w-full h-12 rounded-2xl bg-slate-900 text-white font-bold">⚔️ Retar a un amigo con estas preguntas</button> : null;
     if (mode) return <div className="max-w-2xl mx-auto">{back}
-      <Results gid={gid} st={st} set={set} players={players} scores={{ [player.id]: mine }} solo unit={mine === 1 ? 'acierto' : 'aciertos'} extra={{ [player.id]: mode === 'crono' ? 'Contrarreloj · 60 segundos' : 'Muerte súbita' }} shareText={`🧠 Sabelotodos · ${GAMES.find(g => g.id === gid)?.short} (${mode === 'crono' ? 'contrarreloj' : 'muerte súbita'}): ${mine} aciertos\n¿Me superas?`} onAgain={() => begin([st.soloId], false, mode)} onChange={() => { setMode(null); setPhase('intro'); }} onExit={onExit} /></div>;
+      <Results gid={gid} st={st} set={set} players={players} scores={{ [player.id]: mine }} solo unit={mine === 1 ? 'acierto' : 'aciertos'} extra={{ [player.id]: mode === 'crono' ? 'Contrarreloj · 60 segundos' : 'Muerte súbita' }} shareText={`🧠 Sabelotodos · ${GAMES.find(g => g.id === gid)?.short} (${mode === 'crono' ? 'contrarreloj' : 'muerte súbita'}): ${mine} aciertos\n¿Me superas?`} onAgain={() => begin([st.soloId], false, mode)} onChange={() => { setMode(null); setStep(1); setPhase('intro'); }} onExit={onExit} /></div>;
     return <div className="max-w-2xl mx-auto">{back}
-      <Results banner={banner} shareText={daily ? `🧠 Sabelotodos · Reto del día ${today()}\n${GAMES.find(g => g.id === gid)?.short}: ${players.map(p => `${multi ? p.name + ' ' : ''}${gid === 'g3' ? fmt(scores[p.id] || 0) + ' pts' : (hits[p.id] || 0) + '/' + roundLen}`).join(' · ')}\n¿Me superas?` : (multi ? undefined : `🧠 Sabelotodos · ${GAMES.find(g => g.id === gid)?.short}: ${gid === 'g3' ? fmt(scores[player?.id] || 0) + ' pts' : (hits[player?.id] || 0) + '/' + roundLen}\n¿Me superas?`)} gid={gid} st={st} set={set} players={players} scores={scores} extra={extra} solo={!multi} onAgain={() => { if (du) onDuelEnd(); begin(team); }} onChange={() => { if (du) onDuelEnd(); setPhase('intro'); }} onExit={onExit} /></div>;
+      <Results banner={banner} shareText={daily ? `🧠 Sabelotodos · Reto del día ${today()}\n${GAMES.find(g => g.id === gid)?.short}: ${players.map(p => `${multi ? p.name + ' ' : ''}${gid === 'g3' ? fmt(scores[p.id] || 0) + ' pts' : (hits[p.id] || 0) + '/' + roundLen}`).join(' · ')}\n¿Me superas?` : (multi ? undefined : `🧠 Sabelotodos · ${GAMES.find(g => g.id === gid)?.short}: ${gid === 'g3' ? fmt(scores[player?.id] || 0) + ' pts' : (hits[player?.id] || 0) + '/' + roundLen}\n¿Me superas?`)} gid={gid} st={st} set={set} players={players} scores={scores} extra={extra} solo={!multi} onAgain={() => { if (du) onDuelEnd(); begin(team); }} onChange={() => { if (du) onDuelEnd(); setStep(1); setPhase('intro'); }} onExit={onExit} /></div>;
   }
   if (!q) return null;
   const last = n + 1 >= total || (mode === 'muerte' && answered && !lastOk.current);
