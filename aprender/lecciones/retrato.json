@@ -1,7 +1,7 @@
 {
  "id": "retrato",
  "title": "El retrato",
- "minutes": 4,
+ "minutes": 6,
  "image": {
   "src": "aprender/img/retrato.jpg",
   "alt": "Retrato de un hombre con barba y cuello blanco sobre fondo oscuro",
@@ -98,6 +98,42 @@
    ],
    "a": 1,
    "x": "Óleo sobre lienzo."
+  },
+  {
+   "q": "¿Dónde nació Juan de Pareja?",
+   "o": [
+    "En Sevilla",
+    "En Roma",
+    "En Toledo",
+    "En Antequera"
+   ],
+   "a": 3,
+   "x": "En Antequera.",
+   "n": 1
+  },
+  {
+   "q": "¿A qué papa retrató Velázquez en Roma?",
+   "o": [
+    "Julio II",
+    "León X",
+    "Inocencio X",
+    "Pío V"
+   ],
+   "a": 2,
+   "x": "Inocencio X.",
+   "n": 1
+  },
+  {
+   "q": "¿Para qué rey compraba obras en Italia?",
+   "o": [
+    "Carlos I",
+    "Felipe IV",
+    "Felipe II",
+    "Carlos III"
+   ],
+   "a": 1,
+   "x": "Felipe IV.",
+   "n": 1
   }
  ],
  "sources": [
@@ -110,5 +146,62 @@
    "u": "https://www.metmuseum.org/exhibitions/juan-de-pareja"
   }
  ],
- "checked": "2026-12-23"
+ "checked": "2026-12-23",
+ "article": {
+  "kicker": "Arte y cultura · Mirar un cuadro",
+  "headline": "El retrato que dejó boquiabierta a Roma",
+  "standfirst": "En 1650 Velázquez pintó a Juan de Pareja, un hombre esclavizado en su taller que acabaría siendo pintor.",
+  "facts": [
+   [
+    "Autor",
+    "Diego Velázquez"
+   ],
+   [
+    "Año y lugar",
+    "1650, Roma"
+   ],
+   [
+    "Técnica",
+    "Óleo sobre lienzo, 81,3 × 69,9 cm"
+   ],
+   [
+    "Hoy",
+    "The Met, desde 1971"
+   ]
+  ],
+  "sections": [
+   {
+    "h": "Un viaje a Italia",
+    "p": [
+     "Velázquez hizo su segundo viaje a Italia entre 1649 y 1651 para comprar obras para Felipe IV. En Roma le encargaron retratar al papa Inocencio X."
+    ],
+    "card": 2
+   },
+   {
+    "h": "Expuesto en el Panteón",
+    "p": [
+     "El retrato de Pareja se mostró en el Panteón en marzo de 1650, en parte para impresionar a los pintores italianos. Según el biógrafo Palomino, fue muy aplaudido."
+    ],
+    "card": 4
+   },
+   {
+    "h": "La mirada",
+    "p": [
+     "Pareja mira de frente, con orgullo. La conservadora Stephanie Archangel destaca que en esa época a las personas negras se las solía pintar mirando hacia arriba o hacia abajo, no así."
+    ]
+   },
+   {
+    "h": "Quién fue Juan de Pareja",
+    "p": [
+     "Nació en Antequera y estuvo esclavizado en el taller de Velázquez más de veinte años. Velázquez firmó su liberación poco después del retrato, efectiva en 1654, y Pareja se dedicó a la pintura. Se conservan muchas obras suyas, como «La vocación de san Mateo», de 1661."
+    ]
+   },
+   {
+    "h": "Recuperar su historia",
+    "p": [
+     "El historiador puertorriqueño Arturo Schomburg viajó a España en 1926 para investigarla. En 2023 el Met le dedicó la primera exposición sobre su vida y obra."
+    ]
+   }
+  ]
+ }
 }

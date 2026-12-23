@@ -1,7 +1,7 @@
 {
  "id": "socrates",
  "title": "Sócrates",
- "minutes": 4,
+ "minutes": 6,
  "image": {
   "src": "aprender/img/socrates.jpg",
   "alt": "Sócrates sentado en la cama, rodeado de discípulos, ante una copa",
@@ -97,6 +97,42 @@
    ],
    "a": 1,
    "x": "La duda sobre cómo fue realmente."
+  },
+  {
+   "q": "¿Qué veneno bebió?",
+   "o": [
+    "Cicuta",
+    "Arsénico",
+    "Cianuro",
+    "Belladona"
+   ],
+   "a": 0,
+   "x": "Cicuta.",
+   "n": 1
+  },
+  {
+   "q": "¿Qué le ofreció su amigo Critón?",
+   "o": [
+    "Un abogado",
+    "Dinero por sus clases",
+    "Un cargo",
+    "Escapar de la cárcel"
+   ],
+   "a": 3,
+   "x": "Huir; él se negó.",
+   "n": 1
+  },
+  {
+   "q": "¿Quién pintó «La muerte de Sócrates» en 1787?",
+   "o": [
+    "Rembrandt",
+    "Velázquez",
+    "Jacques-Louis David",
+    "Rubens"
+   ],
+   "a": 2,
+   "x": "David.",
+   "n": 1
   }
  ],
  "sources": [
@@ -109,5 +145,59 @@
    "u": "https://www.metmuseum.org/art/collection/search/436105"
   }
  ],
- "checked": "2026-12-23"
+ "checked": "2026-12-23",
+ "article": {
+  "kicker": "Filosofía · Grandes preguntas",
+  "headline": "El hombre que preguntaba por las calles",
+  "standfirst": "No escribió nada, no cobraba y decía no saber nada importante. Atenas lo condenó a muerte.",
+  "facts": [
+   [
+    "Vida",
+    "469–399 a. C."
+   ],
+   [
+    "Ciudad",
+    "Atenas"
+   ],
+   [
+    "Obras escritas",
+    "Ninguna"
+   ],
+   [
+    "Frase",
+    "«Una vida sin examen no merece vivirse»"
+   ]
+  ],
+  "sections": [
+   {
+    "h": "Lo que sabemos",
+    "p": [
+     "Todo lo que sabemos de él es de segunda mano, sobre todo por Platón, y se discute mucho. Separar a Sócrates del personaje de Platón es el «problema socrático».",
+     "Su padre trabajaba la piedra y su madre fue comadrona. Combatió como soldado de infantería."
+    ],
+    "card": 4
+   },
+   {
+    "h": "Preguntar hasta el fondo",
+    "p": [
+     "Pasaba el día en la plaza hablando con quien quisiera. Preguntaba qué es el valor, el amor o la moderación, y sus interlocutores acababan liados mientras él decía no saber.",
+     "Según la «Apología» de Platón, empezó esa misión por un oráculo de Delfos que le contó su amigo Querefonte."
+    ],
+    "card": 3
+   },
+   {
+    "h": "Sus ideas",
+    "p": [
+     "Defendía que nunca es correcto obrar mal, ni siquiera para devolver un daño. Hablaba de una voz interior, su «daimonion», que a veces le prohibía hacer algo."
+    ]
+   },
+   {
+    "h": "El juicio",
+    "p": [
+     "En 399 a. C. lo acusaron de impiedad y de corromper a los jóvenes. Condenado a muerte, rechazó escapar cuando su amigo Critón se lo propuso, y bebió cicuta.",
+     "Jacques-Louis David imaginó la escena en 1787: Sócrates señala hacia el cielo mientras un discípulo, sin atreverse a mirar, le acerca la copa."
+    ]
+   }
+  ]
+ }
 }

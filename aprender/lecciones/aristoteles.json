@@ -1,7 +1,7 @@
 {
  "id": "aristoteles",
  "title": "Aristóteles",
- "minutes": 4,
+ "minutes": 6,
  "image": {
   "src": "aprender/img/aristoteles.jpg",
   "alt": "Hombre con sombrero y ropajes que apoya la mano en un busto",
@@ -102,6 +102,42 @@
    ],
    "a": 1,
    "x": "Alejandro Magno."
+  },
+  {
+   "q": "¿Cuántos tipos de amistad distingue?",
+   "o": [
+    "Dos",
+    "Cinco",
+    "Uno",
+    "Tres"
+   ],
+   "a": 3,
+   "x": "Por interés, placer y bondad.",
+   "n": 1
+  },
+  {
+   "q": "¿Qué es la eudaimonia?",
+   "o": [
+    "La valentía",
+    "La riqueza",
+    "La felicidad",
+    "La amistad"
+   ],
+   "a": 2,
+   "x": "La felicidad o vida lograda.",
+   "n": 1
+  },
+  {
+   "q": "¿Qué pintor lo retrató con un busto de Homero?",
+   "o": [
+    "Goya",
+    "Rembrandt",
+    "Vermeer",
+    "Tiziano"
+   ],
+   "a": 1,
+   "x": "Rembrandt, 1653.",
+   "n": 1
   }
  ],
  "sources": [
@@ -114,5 +150,63 @@
    "u": "https://www.metmuseum.org/art/collection/search/437394"
   }
  ],
- "checked": "2026-12-23"
+ "checked": "2026-12-23",
+ "article": {
+  "kicker": "Filosofía · Grandes preguntas",
+  "headline": "La receta de Aristóteles para vivir bien",
+  "standfirst": "La felicidad no es un estado de ánimo: es algo que se hace, y se aprende practicando.",
+  "facts": [
+   [
+    "Vida",
+    "384–322 a. C."
+   ],
+   [
+    "Maestro",
+    "Platón"
+   ],
+   [
+    "Alumno",
+    "Alejandro Magno"
+   ],
+   [
+    "Libro",
+    "Ética a Nicómaco"
+   ]
+  ],
+  "sections": [
+   {
+    "h": "El bien más alto",
+    "p": [
+     "La felicidad («eudaimonia») es lo que se busca por sí mismo; todo lo demás se busca para ella. Consiste en actuar usando bien la razón, con virtud. Los amigos y cierta riqueza ayudan, porque sin ellos cuesta actuar."
+    ],
+    "card": 5
+   },
+   {
+    "h": "El término medio",
+    "p": [
+     "Cada virtud está entre un exceso y un defecto. El valiente está entre el cobarde, que huye de todo, y el temerario, que no teme nada.",
+     "El punto medio depende de la persona: la comida justa para un atleta no es la de un principiante. Y algunos actos, como robar o matar, están mal siempre."
+    ],
+    "card": 4
+   },
+   {
+    "h": "Sabiduría práctica",
+    "p": [
+     "No basta con saber reglas generales. Hace falta «phronesis», la capacidad de ver qué es lo correcto en cada caso concreto. No hay una fórmula."
+    ]
+   },
+   {
+    "h": "La amistad",
+    "p": [
+     "Hay amistades por interés, por placer y por bondad. La perfecta es la que une a personas buenas que se quieren por cómo son."
+    ]
+   },
+   {
+    "h": "El retrato de Rembrandt",
+    "p": [
+     "En 1653 Rembrandt pintó a Aristóteles con la mano sobre un busto de Homero y una medalla de Alejandro al cuello. El Met conserva el cuadro."
+    ]
+   }
+  ]
+ }
 }

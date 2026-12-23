@@ -1,7 +1,7 @@
 {
  "id": "estoicos",
  "title": "Los estoicos",
- "minutes": 4,
+ "minutes": 6,
  "cards": [
   {
    "type": "text",
@@ -97,6 +97,42 @@
    ],
    "a": 1,
    "x": "La voluntad."
+  },
+  {
+   "q": "¿Qué era Epicteto antes de ser maestro?",
+   "o": [
+    "Esclavo",
+    "Emperador",
+    "General",
+    "Comerciante"
+   ],
+   "a": 0,
+   "x": "Fue esclavo.",
+   "n": 1
+  },
+  {
+   "q": "¿Para un estoico, qué es el dinero?",
+   "o": [
+    "El mayor bien",
+    "Un pecado",
+    "La fuente de la virtud",
+    "Algo indiferente"
+   ],
+   "a": 3,
+   "x": "Un «indiferente».",
+   "n": 1
+  },
+  {
+   "q": "¿Qué emperador dejó escritos estoicos?",
+   "o": [
+    "Nerón",
+    "Calígula",
+    "Marco Aurelio",
+    "Constantino"
+   ],
+   "a": 2,
+   "x": "Marco Aurelio.",
+   "n": 1
   }
  ],
  "sources": [
@@ -109,5 +145,58 @@
    "u": "https://plato.stanford.edu/entries/epictetus/"
   }
  ],
- "checked": "2026-12-23"
+ "checked": "2026-12-23",
+ "article": {
+  "kicker": "Filosofía · Grandes preguntas",
+  "headline": "Los estoicos: distinguir lo que depende de ti",
+  "standfirst": "Nacieron en un pórtico de Atenas y enseñaron a un esclavo y a un emperador.",
+  "facts": [
+   [
+    "Fundador",
+    "Zenón de Citio, hacia 300 a. C."
+   ],
+   [
+    "Nombre",
+    "De la «stoa», un pórtico pintado"
+   ],
+   [
+    "Autores conservados",
+    "Séneca, Epicteto y Marco Aurelio"
+   ],
+   [
+    "Partes",
+    "Lógica, física y ética"
+   ]
+  ],
+  "sections": [
+   {
+    "h": "Un pórtico en Atenas",
+    "p": [
+     "Zenón enseñaba en la Stoa Poikile, el pórtico pintado del ágora. Le siguieron Cleantes y Crisipo, que dicen que escribió más de 150 obras, hoy perdidas.",
+     "Comparaban la filosofía con un ser vivo: la lógica eran los huesos, la ética la carne y la física el alma."
+    ],
+    "card": 5
+   },
+   {
+    "h": "Vivir según la naturaleza",
+    "p": [
+     "La virtud basta para ser feliz. La salud y el dinero son «indiferentes»: se pueden preferir, pero no te hacen bueno ni malo. Las pasiones que arrastran nacen de juicios equivocados."
+    ],
+    "card": 4
+   },
+   {
+    "h": "Epicteto, el esclavo que enseñó",
+    "p": [
+     "Nació hacia los años 50 en Hierápolis, fue esclavo y cojeaba. Fundó una escuela en Nicópolis. Su alumno Arriano recogió sus lecciones en los «Discursos» y en un breve «Manual»."
+    ]
+   },
+   {
+    "h": "Lo que está en tu mano",
+    "p": [
+     "Para Epicteto, el cuerpo, los bienes y la fama son externos; tu capacidad de decidir no puede bloquearla nadie desde fuera. Su consejo ante una impresión fuerte: «espérame un poco».",
+     "Ponía el ejemplo de quienes juegan a la pelota: la pelota no vale nada, pero juegan con toda su energía."
+    ]
+   }
+  ]
+ }
 }
