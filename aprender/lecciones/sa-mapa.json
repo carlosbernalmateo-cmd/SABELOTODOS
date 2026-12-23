@@ -1,7 +1,7 @@
 {
  "id": "sa-mapa",
  "title": "Sudamérica: el mapa",
- "minutes": 4,
+ "minutes": 6,
  "cards": [
   {
    "type": "text",
@@ -86,6 +86,42 @@
    ],
    "a": 2,
    "x": "Brasil."
+  },
+  {
+   "q": "¿Qué paso marino limita el continente por el sur?",
+   "o": [
+    "El estrecho de Gibraltar",
+    "El canal de Suez",
+    "El estrecho de Bering",
+    "El paso de Drake"
+   ],
+   "a": 3,
+   "x": "El paso de Drake.",
+   "n": 1
+  },
+  {
+   "q": "¿Qué puesto ocupa por población?",
+   "o": [
+    "Primero",
+    "Segundo",
+    "Quinto",
+    "Último"
+   ],
+   "a": 2,
+   "x": "El quinto.",
+   "n": 1
+  },
+  {
+   "q": "¿Qué país se anexionó la costa boliviana?",
+   "o": [
+    "Perú",
+    "Chile",
+    "Argentina",
+    "Brasil"
+   ],
+   "a": 1,
+   "x": "Chile.",
+   "n": 1
   }
  ],
  "sources": [
@@ -98,5 +134,65 @@
    "u": "https://education.nationalgeographic.org/resource/south-america-physical-geography/"
   }
  ],
- "checked": "2026-12-23"
+ "checked": "2026-12-23",
+ "article": {
+  "kicker": "Países · Sudamérica",
+  "headline": "Un continente entre dos océanos",
+  "standfirst": "Doce países, la cordillera más larga del mundo y casi medio continente hablando desde Brasil.",
+  "facts": [
+   [
+    "Superficie",
+    "Unos 17,8 millones de km²"
+   ],
+   [
+    "Puesto",
+    "Cuarto continente"
+   ],
+   [
+    "Países soberanos",
+    "12"
+   ],
+   [
+    "Habitantes",
+    "Más de 434 millones (estimación de 2021)"
+   ]
+  ],
+  "sections": [
+   {
+    "h": "El tamaño",
+    "p": [
+     "Sudamérica es el cuarto continente por superficie, solo por detrás de Asia, África y Norteamérica, y el quinto por población."
+    ],
+    "card": 0
+   },
+   {
+    "h": "Los bordes",
+    "p": [
+     "Al oeste tiene el océano Pacífico; al norte y al este, el Atlántico; al sur, el paso de Drake. Va del golfo del Darién hasta Tierra del Fuego."
+    ],
+    "card": 1
+   },
+   {
+    "h": "Los países",
+    "p": [
+     "Son doce soberanos. Brasil es el más poblado, con casi la mitad de los habitantes. Bolivia se quedó sin salida al mar tras la guerra del Pacífico (1879–1883), cuando Chile se anexionó territorios de la costa."
+    ],
+    "card": 2
+   },
+   {
+    "h": "El relieve",
+    "p": [
+     "Los Andes recorren el oeste. En el centro está la enorme cuenca del Amazonas y al este, las tierras altas de Brasil."
+    ],
+    "card": 3
+   },
+   {
+    "h": "Comprueba",
+    "p": [
+     "¿Te has quedado con lo de Brasil?"
+    ],
+    "card": 4
+   }
+  ]
+ }
 }

@@ -1,7 +1,7 @@
 {
  "id": "respiracion",
  "title": "La respiración",
- "minutes": 4,
+ "minutes": 6,
  "cards": [
   {
    "type": "text",
@@ -81,6 +81,42 @@
    ],
    "a": 1,
    "x": "Intercambio gaseoso."
+  },
+  {
+   "q": "¿Qué forma tiene el diafragma?",
+   "o": [
+    "De tubo",
+    "De estrella",
+    "De anillo",
+    "De cúpula"
+   ],
+   "a": 3,
+   "x": "Una cúpula.",
+   "n": 1
+  },
+  {
+   "q": "¿Qué provocan los sensores de irritantes?",
+   "o": [
+    "Sueño",
+    "Hambre",
+    "Tos o estornudos",
+    "Hipo siempre"
+   ],
+   "a": 2,
+   "x": "Tos o estornudos.",
+   "n": 1
+  },
+  {
+   "q": "¿Qué ocurre al relajarse los músculos?",
+   "o": [
+    "Entra más aire",
+    "Los pulmones se desinflan",
+    "Se para el corazón",
+    "Nada"
+   ],
+   "a": 1,
+   "x": "Sale el aire.",
+   "n": 1
   }
  ],
  "sources": [
@@ -93,5 +129,59 @@
    "u": "https://www.nhlbi.nih.gov/health/lungs/body-controls-breathing"
   }
  ],
- "checked": "2026-12-23"
+ "checked": "2026-12-23",
+ "article": {
+  "kicker": "Ciencia · Cuerpo humano",
+  "headline": "Respirar sin pensarlo",
+  "standfirst": "Los pulmones no se inflan solos: alguien tira de ellos.",
+  "facts": [
+   [
+    "Órganos",
+    "Dos pulmones"
+   ],
+   [
+    "Músculo principal",
+    "El diafragma"
+   ],
+   [
+    "Gases",
+    "Entra oxígeno, sale CO₂"
+   ],
+   [
+    "Control",
+    "Sistema nervioso autónomo"
+   ]
+  ],
+  "sections": [
+   {
+    "h": "Dos esponjas",
+    "p": [
+     "Los pulmones son dos órganos esponjosos, gris rosado. El oxígeno del aire pasa a la sangre y el dióxido de carbono hace el camino inverso: es el intercambio de gases."
+    ],
+    "card": 0
+   },
+   {
+    "h": "Quién tira",
+    "p": [
+     "El diafragma, con forma de cúpula bajo los pulmones, es el músculo principal. Al contraerse crea un ligero vacío y el aire entra. Al relajarse, los pulmones se desinflan como un globo.",
+     "Cuando haces ejercicio ayudan los músculos de entre las costillas y del abdomen."
+    ],
+    "card": 1
+   },
+   {
+    "h": "En automático",
+    "p": [
+     "Suele controlarlo el sistema nervioso autónomo, aunque puedes mandar tú: aguantar la respiración o cantar. Unos sensores vigilan el oxígeno y el CO₂ y ajustan el ritmo."
+    ],
+    "card": 2
+   },
+   {
+    "h": "Defensas de la vía",
+    "p": [
+     "Otros sensores detectan irritantes y provocan tos o estornudos."
+    ],
+    "card": 3
+   }
+  ]
+ }
 }

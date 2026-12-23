@@ -1,7 +1,7 @@
 {
  "id": "digestion",
  "title": "La digestión",
- "minutes": 4,
+ "minutes": 6,
  "cards": [
   {
    "type": "text",
@@ -84,6 +84,42 @@
    ],
    "a": 1,
    "x": "Agua."
+  },
+  {
+   "q": "¿Qué órgano guarda la bilis?",
+   "o": [
+    "El páncreas",
+    "La vesícula",
+    "El estómago",
+    "El apéndice"
+   ],
+   "a": 1,
+   "x": "La vesícula biliar.",
+   "n": 1
+  },
+  {
+   "q": "¿Qué empieza a descomponer la saliva?",
+   "o": [
+    "El almidón",
+    "Las grasas",
+    "Las proteínas",
+    "El agua"
+   ],
+   "a": 0,
+   "x": "El almidón.",
+   "n": 1
+  },
+  {
+   "q": "¿Qué hace el estómago?",
+   "o": [
+    "Fabrica bilis",
+    "Absorbe el agua de las heces",
+    "Bombea sangre",
+    "Produce ácido y enzimas"
+   ],
+   "a": 3,
+   "x": "Ácido y enzimas.",
+   "n": 1
   }
  ],
  "sources": [
@@ -92,5 +128,64 @@
    "u": "https://www.niddk.nih.gov/health-information/digestive-diseases/digestive-system-how-it-works"
   }
  ],
- "checked": "2026-12-23"
+ "checked": "2026-12-23",
+ "article": {
+  "kicker": "Ciencia · Cuerpo humano",
+  "headline": "El viaje de un bocado",
+  "standfirst": "De la boca al final del intestino, cada órgano hace su parte.",
+  "facts": [
+   [
+    "Empieza",
+    "En la boca"
+   ],
+   [
+    "Empuje",
+    "Peristalsis"
+   ],
+   [
+    "Nutrientes",
+    "Se absorben sobre todo en el intestino delgado"
+   ],
+   [
+    "Agua",
+    "La recupera el intestino grueso"
+   ]
+  ],
+  "sections": [
+   {
+    "h": "Boca y esófago",
+    "p": [
+     "Al masticar, la comida se trocea y se mezcla con saliva, que ya empieza a romper el almidón. Unos movimientos musculares, la peristalsis, la empujan por el esófago. Una especie de válvula se abre para dejarla entrar en el estómago."
+    ],
+    "card": 0
+   },
+   {
+    "h": "El estómago",
+    "p": [
+     "Fabrica ácido y enzimas y amasa la mezcla, que va saliendo poco a poco hacia el intestino."
+    ],
+    "card": 1
+   },
+   {
+    "h": "Los ayudantes",
+    "p": [
+     "El páncreas aporta un jugo con enzimas para azúcares, grasas y proteínas. El hígado fabrica bilis, que ayuda con las grasas, y la vesícula la guarda entre comidas."
+    ]
+   },
+   {
+    "h": "Intestinos",
+    "p": [
+     "El delgado termina de descomponer y absorbe la mayoría de los nutrientes. El grueso recupera agua y forma las heces; las bacterias ayudan con lo que queda."
+    ],
+    "card": 2
+   },
+   {
+    "h": "Ordena el viaje",
+    "p": [
+     "Boca, estómago, intestino grueso."
+    ],
+    "card": 3
+   }
+  ]
+ }
 }
