@@ -1,0 +1,137 @@
+{
+ "id": "af-mapa",
+ "title": "África en el mapa",
+ "minutes": 6,
+ "cards": [
+  {
+   "type": "truth",
+   "title": "¿Verdadero o falso?",
+   "text": "África y Asia están unidas por un istmo.",
+   "answer": true,
+   "why": "Verdadero: el istmo de Suez."
+  }
+ ],
+ "quiz": [
+  {
+   "q": "¿Cuál es el país más grande de África?",
+   "o": [
+    "Egipto",
+    "Sudáfrica",
+    "Nigeria",
+    "Argelia"
+   ],
+   "a": 3,
+   "x": "Argelia.",
+   "n": 1
+  },
+  {
+   "q": "¿Cuál es el más pequeño?",
+   "o": [
+    "Gambia",
+    "Ruanda",
+    "Seychelles",
+    "Marruecos"
+   ],
+   "a": 2,
+   "x": "Seychelles.",
+   "n": 1
+  },
+  {
+   "q": "¿Qué océano baña el este?",
+   "o": [
+    "Pacífico",
+    "Índico",
+    "Atlántico",
+    "Ártico"
+   ],
+   "a": 1,
+   "x": "El Índico.",
+   "n": 1
+  },
+  {
+   "q": "¿Qué istmo la une a Asia?",
+   "o": [
+    "Suez",
+    "Panamá",
+    "Corinto",
+    "Kra"
+   ],
+   "a": 0,
+   "x": "Suez.",
+   "n": 1
+  },
+  {
+   "q": "¿Cuántos Estados plenamente reconocidos tiene?",
+   "o": [
+    "27",
+    "100",
+    "12",
+    "54"
+   ],
+   "a": 3,
+   "x": "54.",
+   "n": 1
+  }
+ ],
+ "sources": [
+  {
+   "t": "Wikipedia: Africa",
+   "u": "https://en.wikipedia.org/wiki/Africa"
+  },
+  {
+   "t": "Wikipedia: Geography of Africa",
+   "u": "https://en.wikipedia.org/wiki/Geography_of_Africa"
+  }
+ ],
+ "checked": "2026-12-23",
+ "article": {
+  "kicker": "Países y mundo · África",
+  "headline": "El continente de un vistazo",
+  "standfirst": "Más de treinta millones de kilómetros cuadrados entre dos océanos y dos mares.",
+  "facts": [
+   [
+    "Superficie",
+    "Unos 30 millones de km²"
+   ],
+   [
+    "Población",
+    "Unos 1394 millones (2021)"
+   ],
+   [
+    "Estados reconocidos",
+    "54"
+   ],
+   [
+    "El más grande",
+    "Argelia"
+   ]
+  ],
+  "sections": [
+   {
+    "h": "Sus límites",
+    "p": [
+     "Al norte está el Mediterráneo; al oeste, el Atlántico; al este y sureste, el Índico. El mar Rojo la separa de Arabia, y el istmo de Suez la une a Asia."
+    ],
+    "card": 0
+   },
+   {
+    "h": "Grande en todo",
+    "p": [
+     "Mide unos 8000 km de norte a sur y unos 7400 de este a oeste."
+    ]
+   },
+   {
+    "h": "Países",
+    "p": [
+     "Tiene 54 Estados plenamente reconocidos, además de otros con reconocimiento parcial y varios territorios. El mayor es Argelia y el menor, Seychelles. En el continente, sin contar islas, el más pequeño es Gambia."
+    ]
+   },
+   {
+    "h": "Una isla enorme",
+    "p": [
+     "Madagascar, frente a la costa oriental, es la cuarta isla más grande de la Tierra."
+    ]
+   }
+  ]
+ }
+}
