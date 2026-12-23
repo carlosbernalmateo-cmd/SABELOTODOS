@@ -104,8 +104,8 @@ function poolOf(g, n, st) {
   return pool;
 }
 function makeDeck(g, n, st, set, others) {
-  const all = BASE[g].concat(st.ai[g] || []);
   const pool = poolOf(g, n, st);
+  const all = BASE[g].concat(st.ai[g] || []);
   // anti-repetición: primero lo no visto; si no queda, lo visto hace más tiempo (el orden de st.seen es de antiguo a reciente)
   const sl = mergeSeen(g, all.map(r => r.id), st.seen?.[g], others);   // cuenta lo visto por todos los de la sala
   // sin repetidas ni parecidas; cuando se acaban las nuevas, siguen las vistas hace más tiempo
