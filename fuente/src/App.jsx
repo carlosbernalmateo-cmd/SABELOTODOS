@@ -11,7 +11,7 @@ import { RoundG1, RoundG2, RoundG4, RoundG8, RoundG10, RoundG11, RoundG22 } from
 import { RoundG7, MAP_REGIONS, inRegion } from './Mapa.jsx';
 import MurdokuGame from './Murdoku.jsx';
 import Aprender from './Aprender.jsx';
-import { DinoTop, DinoBottom } from './DinoFrame.jsx';
+import DinoStage from './DinoFrame.jsx';
 import OnlineHub from './Online.jsx';
 import { RoundG3 } from './Ojimetro.jsx';
 import WordleGame from './Wordle.jsx';
@@ -486,8 +486,8 @@ function Shell() {
         <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-[18px] h-[18px] text-stone-500 dark:text-slate-400 pointer-events-none" />
         <input type="search" value={query} onChange={e => setQuery(e.target.value)} placeholder="Buscar juegos, categorías, retos..." className="w-full h-11 pl-10 pr-3 rounded-xl bg-white dark:bg-[#141724] border border-stone-300 dark:border-[#252A40] text-base placeholder:text-stone-500 dark:placeholder:text-slate-400 outline-none focus-visible:ring-2 focus-visible:ring-[#3B82F6]" /></label></div>}
     </header>
-    <main className={`relative mx-auto px-4 ${framed ? 'pt-2 sm:pt-4 pb-6' : 'pt-6 sm:pt-8 pb-28'} ${view === 'home' ? 'max-w-7xl' : 'max-w-6xl'}`}>
-      {framed && <><DinoTop /><div className="dino-gap h-3" /></>}
+    <main className={`relative mx-auto px-4 ${framed ? 'pt-2 pb-2' : 'pt-6 sm:pt-8 pb-28'} ${view === 'home' ? 'max-w-7xl' : 'max-w-6xl'}`}>
+      <Stage framed={framed} id={view}>
       {view === 'home' && <Dashboard st={st} open={go} q={query} />}
       {view === 'aprender' && <Aprender st={st} set={set} />}
       {['g1', 'g2', 'g3', 'g4', 'g7', 'g8', 'g10', 'g11', 'g22'].includes(view) && <GameShell key={view + (duel && duel.g === view ? '-duelo' : '')} gid={view} st={st} set={set} onExit={() => { setDuel(null); go('home'); }} claude={claude} duel={duel && duel.g === view ? duel : null} onDuelEnd={() => setDuel(null)} />}
@@ -505,7 +505,7 @@ function Shell() {
       {view === 'g6' && <SudokuGame st={st} set={set} onExit={() => go('home')} />}
       {view === 'g9' && <MurdokuGame st={st} set={set} onExit={() => go('home')} />}
       {view === 'online' && <OnlineHub st={st} set={set} claude={claude} onExit={() => go('home')} onTurns={() => { go('home'); setTimeout(() => document.getElementById('modo-fiesta')?.scrollIntoView({ behavior: 'smooth' }), 300); }} />}
-      {framed && <><div className="h-4" /><DinoBottom /></>}
+      </Stage>
     </main>
     {!inGame && (view === 'home' || view === 'aprender') && <NavBar active={modal === 'profile' ? (profTab === 'rank' ? 'rank' : 'perfil') : view === 'aprender' ? 'aprender' : 'inicio'} go={k => { if (k === 'aprender') { setModal(null); go('aprender'); } else if (k === 'inicio') { if (view !== 'home') go('home'); setModal(null); setQuery(''); window.dispatchEvent(new Event('sbl:reset')); window.scrollTo({ top: 0, behavior: 'smooth' }); } else { setProfTab(k); setModal('profile'); } }} />}
     {!inGame && <footer className="relative max-w-6xl mx-auto px-4 pb-28 text-xs text-stone-600 dark:text-slate-400 flex flex-wrap gap-x-4 gap-y-1 justify-between">
@@ -514,6 +514,7 @@ function Shell() {
     <Modal open={modal === 'settings'} onClose={() => setModal(null)} title="Ajustes" icon={<span className="h-9 w-9 grid place-items-center rounded-xl bg-violet-500/10 text-violet-600"><Settings2 className="w-5 h-5" /></span>}><SettingsPanel st={st} set={set} claude={claude} /></Modal>
   </div>;
 }
+const Stage = ({ framed, id, children }) => framed ? <DinoStage key={id}>{children}</DinoStage> : <>{children}</>;
 /* Barra inferior: Inicio, Aprender, Ranking y Perfil */
 function NavBar({ active, go }) {
   return <nav className="fixed left-1/2 -translate-x-1/2 z-30 bottom-[calc(12px+env(safe-area-inset-bottom))] w-[min(94vw,440px)] p-1.5 grid grid-cols-4 gap-1 rounded-full bg-[#111] text-white border border-white/15 shadow-2xl" aria-label="Secciones">
