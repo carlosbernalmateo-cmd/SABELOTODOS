@@ -1,0 +1,116 @@
+{
+ "id": "roma",
+ "title": "Roma: de aldea a imperio",
+ "minutes": 4,
+ "image": {
+  "src": "aprender/img/roma.jpg",
+  "alt": "Copas, cazo y cucharas de plata",
+  "credit": "Vajilla de plata del tesoro de Tívoli, mediados del siglo I a. C. · The Metropolitan Museum of Art (dominio público)"
+ },
+ "cards": [
+  {
+   "type": "text",
+   "title": "Un comienzo humilde",
+   "text": "Roma empezó como un pequeño grupo de chozas en el siglo X a. C. Desde el 509 a. C. fue una república."
+  },
+  {
+   "type": "text",
+   "title": "Patricios y plebeyos",
+   "text": "En el 287 a. C., los plebeyos ricos en tierras lograron la igualdad política con los patricios. Roma llegó a administrar provincias como Sicilia, Hispania o África."
+  },
+  {
+   "type": "text",
+   "title": "El imperio",
+   "text": "Julio César fue asesinado en el 44 a. C. En el 27 a. C. se concedió a Octavio el título de Augusto. Trajano fue el primer emperador nacido fuera de Italia."
+  },
+  {
+   "type": "truth",
+   "title": "¿Verdadero o falso?",
+   "text": "Constantinopla recibió su nombre en honor del emperador Constantino.",
+   "answer": true,
+   "why": "Verdadero: se le dio en el 330."
+  },
+  {
+   "type": "order",
+   "title": "Línea del tiempo",
+   "text": "Ordena de más antiguo a más reciente.",
+   "items": [
+    "Comienza la República (509 a. C.)",
+    "Asesinato de Julio César (44 a. C.)",
+    "Cae el último emperador de Occidente (476)"
+   ]
+  }
+ ],
+ "quiz": [
+  {
+   "q": "¿Desde qué año fue Roma una república?",
+   "o": [
+    "27 a. C.",
+    "509 a. C.",
+    "476",
+    "1000 a. C."
+   ],
+   "a": 1,
+   "x": "Desde el 509 a. C."
+  },
+  {
+   "q": "¿Quién recibió el título de Augusto en 27 a. C.?",
+   "o": [
+    "Julio César",
+    "Trajano",
+    "Constantino",
+    "Octavio"
+   ],
+   "a": 3,
+   "x": "Octavio, el primer emperador."
+  },
+  {
+   "q": "¿Qué emperador fue el primero nacido fuera de Italia?",
+   "o": [
+    "Trajano",
+    "Augusto",
+    "Nerón",
+    "Teodosio"
+   ],
+   "a": 0,
+   "x": "Trajano."
+  },
+  {
+   "q": "¿Quién depuso a Rómulo Augústulo en 476?",
+   "o": [
+    "Atila",
+    "Aníbal",
+    "Odoacro",
+    "Alejandro"
+   ],
+   "a": 2,
+   "x": "El germano Odoacro."
+  },
+  {
+   "q": "¿Qué emperador reunificó Oriente y Occidente en 324?",
+   "o": [
+    "Trajano",
+    "Constantino",
+    "Augusto",
+    "Rómulo"
+   ],
+   "a": 1,
+   "x": "Constantino."
+  }
+ ],
+ "sources": [
+  {
+   "t": "The Met: «The Roman Republic»",
+   "u": "https://www.metmuseum.org/essays/the-roman-republic"
+  },
+  {
+   "t": "The Met: «The Roman Empire»",
+   "u": "https://www.metmuseum.org/essays/the-roman-empire-27-b-c-393-a-d"
+  },
+  {
+   "t": "The Met: vajilla de la imagen",
+   "u": "https://www.metmuseum.org/art/collection/search/698174"
+  }
+ ],
+ "checked": "2026-12-23"
+}

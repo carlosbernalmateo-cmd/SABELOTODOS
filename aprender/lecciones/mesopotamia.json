@@ -1,0 +1,116 @@
+{
+ "id": "mesopotamia",
+ "title": "Mesopotamia",
+ "minutes": 4,
+ "image": {
+  "src": "aprender/img/mesopotamia.jpg",
+  "alt": "Tablilla de arcilla con signos grabados",
+  "credit": "Tablilla administrativa sobre reparto de cebada, sumeria, hacia 3100–2900 a. C. · The Metropolitan Museum of Art (dominio público)"
+ },
+ "cards": [
+  {
+   "type": "text",
+   "title": "La primera gran ciudad",
+   "text": "Hacia el 3200 a. C., Uruk era la mayor población del sur de Mesopotamia. Llegó a ocupar unas 250 hectáreas y estaba rodeada por una gran muralla."
+  },
+  {
+   "type": "text",
+   "title": "Escribir para llevar las cuentas",
+   "text": "Los primeros signos escritos fueron dibujos sencillos sobre tablillas de arcilla. Servían para anotar mercancías y raciones de los trabajadores, como en la tablilla de la imagen."
+  },
+  {
+   "type": "text",
+   "title": "La escritura cuneiforme",
+   "text": "La arcilla era abundante, barata y duradera. El nombre «cuneiforme» viene de la palabra latina para «cuña»."
+  },
+  {
+   "type": "truth",
+   "title": "¿Verdadero o falso?",
+   "text": "Las primeras tablillas servían sobre todo para escribir poemas.",
+   "answer": false,
+   "why": "Falso: servían para administrar bienes y raciones."
+  },
+  {
+   "type": "order",
+   "title": "Línea del tiempo",
+   "text": "Ordena de más antiguo a más reciente.",
+   "items": [
+    "La tablilla de la imagen (hacia 3100–2900 a. C.)",
+    "El posible reinado de Gilgamesh (hacia 2700 a. C.)",
+    "Las pirámides de Giza, en Egipto (Reino Antiguo, hasta 2130 a. C.)"
+   ]
+  }
+ ],
+ "quiz": [
+  {
+   "q": "¿Qué ciudad era la mayor del sur de Mesopotamia hacia 3200 a. C.?",
+   "o": [
+    "Atenas",
+    "Uruk",
+    "Roma",
+    "Chang’an"
+   ],
+   "a": 1,
+   "x": "Uruk."
+  },
+  {
+   "q": "¿En qué material se escribía?",
+   "o": [
+    "Papel",
+    "Pergamino",
+    "Arcilla",
+    "Seda"
+   ],
+   "a": 2,
+   "x": "Tablillas de arcilla."
+  },
+  {
+   "q": "¿Qué significa la raíz latina de «cuneiforme»?",
+   "o": [
+    "Cuña",
+    "Río",
+    "Templo",
+    "Número"
+   ],
+   "a": 0,
+   "x": "Viene de la palabra latina para cuña."
+  },
+  {
+   "q": "¿Para qué se usaron los primeros signos?",
+   "o": [
+    "Para escribir novelas",
+    "Para componer música",
+    "Para dibujar mapas del mundo",
+    "Para llevar la administración"
+   ],
+   "a": 3,
+   "x": "Para registrar bienes y raciones."
+  },
+  {
+   "q": "¿Qué rodeaba Uruk?",
+   "o": [
+    "Un foso de lava",
+    "Una gran muralla",
+    "Un desierto de hielo",
+    "Un anfiteatro"
+   ],
+   "a": 1,
+   "x": "Una gran muralla, que la tradición atribuye a Gilgamesh."
+  }
+ ],
+ "sources": [
+  {
+   "t": "The Met: «The Origins of Writing»",
+   "u": "https://www.metmuseum.org/essays/the-origins-of-writing"
+  },
+  {
+   "t": "The Met: «Uruk: The First City»",
+   "u": "https://www.metmuseum.org/essays/uruk-the-first-city"
+  },
+  {
+   "t": "The Met: tablilla de la imagen",
+   "u": "https://www.metmuseum.org/art/collection/search/329081"
+  }
+ ],
+ "checked": "2026-12-23"
+}

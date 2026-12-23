@@ -1,0 +1,114 @@
+{
+ "id": "composicion",
+ "title": "La composición",
+ "minutes": 4,
+ "image": {
+  "src": "aprender/img/composicion.jpg",
+  "alt": "Campesinos segando y comiendo junto a un árbol, con un gran paisaje",
+  "credit": "Pieter Bruegel el Viejo, «Los segadores», 1565 · The Metropolitan Museum of Art (dominio público)"
+ },
+ "cards": [
+  {
+   "type": "text",
+   "title": "Los segadores",
+   "text": "Pieter Bruegel el Viejo lo pintó en 1565, sobre roble. Formaba parte de un ciclo de seis cuadros sobre las estaciones."
+  },
+  {
+   "type": "look",
+   "title": "Busca el descanso",
+   "text": "Toca el grupo que come bajo el árbol.",
+   "hit": [
+    60,
+    66,
+    37,
+    30
+   ],
+   "done": "Mientras unos descansan, otros siguen trabajando."
+  },
+  {
+   "type": "text",
+   "title": "El paisaje, protagonista",
+   "text": "Antes, los paisajes casi siempre habían servido de fondo. Aquí el campo es el tema."
+  },
+  {
+   "type": "text",
+   "title": "Cómo crear espacio",
+   "text": "Al mirar un paisaje fíjate en tres cosas: el punto de vista, el tamaño de las figuras y el detalle. Con ellas el pintor comunica sensación de espacio."
+  },
+  {
+   "type": "truth",
+   "title": "¿Verdadero o falso?",
+   "text": "«Los segadores» formaba parte de un ciclo sobre las estaciones.",
+   "answer": true,
+   "why": "Verdadero: un ciclo de seis cuadros."
+  }
+ ],
+ "quiz": [
+  {
+   "q": "¿Quién pintó «Los segadores»?",
+   "o": [
+    "Van Gogh",
+    "Velázquez",
+    "Pieter Bruegel el Viejo",
+    "Seurat"
+   ],
+   "a": 2,
+   "x": "Bruegel el Viejo."
+  },
+  {
+   "q": "¿De qué año es?",
+   "o": [
+    "1565",
+    "1889",
+    "1650",
+    "1831"
+   ],
+   "a": 0,
+   "x": "1565."
+  },
+  {
+   "q": "¿Sobre qué está pintado?",
+   "o": [
+    "Lienzo",
+    "Madera de roble",
+    "Papel",
+    "Pared"
+   ],
+   "a": 1,
+   "x": "Óleo sobre roble."
+  },
+  {
+   "q": "¿Cuántos cuadros formaban el ciclo?",
+   "o": [
+    "Cuatro",
+    "Doce",
+    "Dos",
+    "Seis"
+   ],
+   "a": 3,
+   "x": "Seis."
+  },
+  {
+   "q": "¿Qué ayuda a dar sensación de espacio?",
+   "o": [
+    "El tamaño del marco",
+    "El cambio de escala y detalle",
+    "El título",
+    "El precio"
+   ],
+   "a": 1,
+   "x": "Punto de vista, escala y detalle."
+  }
+ ],
+ "sources": [
+  {
+   "t": "The Met: ficha del cuadro",
+   "u": "https://www.metmuseum.org/art/collection/search/435809"
+  },
+  {
+   "t": "The Met: «Composing a Landscape»",
+   "u": "https://www.metmuseum.org/es/learn/educators/lesson-plans/composing-a-landscape"
+  }
+ ],
+ "checked": "2026-12-23"
+}
