@@ -1,7 +1,7 @@
 {
  "id": "esp-estaciones",
  "title": "Estaciones espaciales",
- "minutes": 6,
+ "minutes": 12,
  "cards": [
   {
    "type": "truth",
@@ -81,6 +81,10 @@
   {
    "t": "Wikipedia: Timeline of space exploration",
    "u": "https://en.wikipedia.org/wiki/Timeline_of_space_exploration"
+  },
+  {
+   "t": "Wikipedia: Timeline of rocket and missile technology",
+   "u": "https://en.wikipedia.org/wiki/Timeline_of_rocket_and_missile_technology"
   }
  ],
  "checked": "2026-12-23",
@@ -136,6 +140,24 @@
     "h": "Curiosidades",
     "p": [
      "En 2015 los astronautas comieron por primera vez lechuga cultivada en el espacio."
+    ]
+   },
+   {
+    "h": "Antes de la ISS",
+    "p": [
+     "En 1965 Alexéi Leónov dio el primer paseo espacial y en 1984 Bruce McCandless hizo el primero sin cable. En 1961 Guerman Titov fue el primero en marearse en el espacio."
+    ]
+   },
+   {
+    "h": "Vivir a bordo",
+    "p": [
+     "En la estación Salyut 7 voló en 1982 la primera tripulación mixta de una estación y crecieron las primeras plantas en el espacio. En 2015 se cultivó lechuga en la ISS."
+    ]
+   },
+   {
+    "h": "La obra más grande",
+    "p": [
+     "La ISS es el mayor objeto artificial construido en el espacio. La china Tiangong es la otra estación plenamente operativa, según la fuente. En 2012 una cápsula privada, Dragon, se acopló por primera vez a la ISS."
     ]
    }
   ]

@@ -1,7 +1,7 @@
 {
  "id": "inv-vapor",
  "title": "La máquina de vapor",
- "minutes": 6,
+ "minutes": 12,
  "cards": [
   {
    "type": "truth",
@@ -83,7 +83,7 @@
  "article": {
   "kicker": "Sociedad · Inventos",
   "headline": "El vapor que movió el mundo",
-  "standfirst": "De un juguete de la Antigüedad a las locomotoras, pasando por minas inundadas.",
+  "standfirst": "De un aparato experimental de la Antigüedad a las locomotoras, pasando por minas inundadas.",
   "facts": [
    [
     "Bomba de Savery",
@@ -126,6 +126,30 @@
     "h": "Sobre raíles",
     "p": [
      "En 1804 la locomotora de Richard Trevithick arrastró hierro y pasajeros en Gales. En 1829 el Rocket de Stephenson ganó las pruebas de Rainhill y en 1830 abrió la línea Liverpool–Mánchester."
+    ]
+   },
+   {
+    "h": "Ideas tempranas",
+    "p": [
+     "Taqi al-Din describió en 1551 una turbina de vapor rudimentaria, y Giovanni Branca otra en 1629. El navarro Ayanz logró en 1606 patentes para unos cincuenta inventos movidos por vapor."
+    ]
+   },
+   {
+    "h": "Bombas peligrosas",
+    "p": [
+     "La bomba de Savery condensaba vapor para crear un vacío, y sus modelos grandes tendían a reventar. Newcomen usó un pistón: más seguro, pero poco eficiente."
+    ]
+   },
+   {
+    "h": "Watt ahorra carbón",
+    "p": [
+     "Los primeros motores de Watt gastaban la mitad de carbón que los de Newcomen mejorados. En 1788 adoptó un regulador de bolas giratorias que su socio Boulton había visto en un molino de harina."
+    ]
+   },
+   {
+    "h": "Sobre raíles",
+    "p": [
+     "William Murdoch construyó en 1784 una maqueta de locomóvil. Trevithick probó varias locomotoras; la última, en 1808, se llamaba «Atrápame quien pueda» («Catch Me Who Can»). En 1825 la «Locomotion» de Stephenson estrenó el primer ferrocarril público de vapor, entre Stockton y Darlington."
     ]
    }
   ]

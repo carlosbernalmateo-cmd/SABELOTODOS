@@ -1,14 +1,14 @@
 {
  "id": "esp-sondas",
  "title": "Las sondas",
- "minutes": 6,
+ "minutes": 12,
  "cards": [
   {
    "type": "truth",
    "title": "¿Verdadero o falso?",
    "text": "La Voyager 1 es el objeto humano más lejano.",
    "answer": true,
-   "why": "Verdadero, según las fuentes consultadas."
+   "why": "Verdadero, con datos de febrero de 2025."
   }
  ],
  "quiz": [
@@ -136,6 +136,30 @@
     "h": "Cometas y Plutón",
     "p": [
      "En 2014 Philae se posó en el cometa 67P. En 2015 New Horizons pasó junto a Plutón."
+    ]
+   },
+   {
+    "h": "Plutón o Titán",
+    "p": [
+     "Los controladores tuvieron que elegir: Voyager 1 pasó cerca de Titán, la única luna con una atmósfera más densa que la terrestre, y por eso ya no pudo ir a Plutón. A Plutón llegó New Horizons, que en 2019 pasó además junto a otro objeto lejano, Arrokoth."
+    ]
+   },
+   {
+    "h": "Sorpresas de Voyager 2",
+    "p": [
+     "Descubrió diez lunas de Urano que no se conocían y midió en Neptuno vientos de unos 2100 km/h, los más rápidos del sistema solar."
+    ]
+   },
+   {
+    "h": "Aterrizar lejos",
+    "p": [
+     "Venera 13 transmitió más de dos horas desde la superficie de Venus. La japonesa Hayabusa se posó dos veces en el asteroide Itokawa y trajo muestras en 2010. Deep Impact chocó a propósito contra un cometa."
+    ]
+   },
+   {
+    "h": "Fotos para la historia",
+    "p": [
+     "En 1959 Luna 3 fotografió por primera vez la cara oculta de la Luna. En 1990 Voyager 1 hizo un «retrato de familia» del sistema solar."
     ]
    }
   ]
