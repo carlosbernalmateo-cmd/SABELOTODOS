@@ -1,7 +1,7 @@
 {
  "id": "sa-banderas",
  "title": "Sudamérica: las banderas",
- "minutes": 4,
+ "minutes": 6,
  "cards": [
   {
    "type": "text",
@@ -98,6 +98,42 @@
    ],
    "a": 1,
    "x": "27. Al adoptarse en 1889 tenía 21."
+  },
+  {
+   "q": "¿Quién creó la bandera argentina?",
+   "o": [
+    "Simón Bolívar",
+    "José de San Martín",
+    "Artigas",
+    "Manuel Belgrano"
+   ],
+   "a": 3,
+   "x": "Belgrano.",
+   "n": 1
+  },
+  {
+   "q": "¿Qué representan las franjas de Uruguay?",
+   "o": [
+    "Los ríos",
+    "Los presidentes",
+    "Los departamentos originales",
+    "Las guerras"
+   ],
+   "a": 2,
+   "x": "Los nueve departamentos.",
+   "n": 1
+  },
+  {
+   "q": "¿Qué animal aparece en el reverso de la de Paraguay?",
+   "o": [
+    "Un cóndor",
+    "Un león",
+    "Un jaguar",
+    "Un toro"
+   ],
+   "a": 1,
+   "x": "Un león.",
+   "n": 1
   }
  ],
  "sources": [
@@ -118,5 +154,73 @@
    "u": "https://en.wikipedia.org/wiki/Flag_of_Paraguay"
   }
  ],
- "checked": "2026-12-23"
+ "checked": "2026-12-23",
+ "article": {
+  "kicker": "Países · Sudamérica",
+  "headline": "Cuatro banderas que cuentan historias",
+  "standfirst": "Estrellas, soles con cara de historia y una bandera distinta por cada lado.",
+  "facts": [
+   [
+    "Brasil",
+    "Adoptada en 1889"
+   ],
+   [
+    "Argentina",
+    "Creada por Manuel Belgrano, 1812"
+   ],
+   [
+    "Uruguay",
+    "De 1828, modificada en 1830"
+   ],
+   [
+    "Paraguay",
+    "De 1842"
+   ]
+  ],
+  "sections": [
+   {
+    "h": "Brasil",
+    "p": [
+     "Campo verde, rombo amarillo y un disco azul con 27 estrellas, por los estados y el Distrito Federal, con el lema «Ordem e Progresso», inspirado en el filósofo Auguste Comte. El verde y el amarillo vienen de la antigua bandera imperial."
+    ],
+    "flags": [
+     "BR"
+    ]
+   },
+   {
+    "h": "Argentina",
+    "p": [
+     "Tres franjas horizontales iguales, celeste, blanca y celeste. Manuel Belgrano la izó en Rosario en 1812. El Sol de Mayo, añadido en 1818, tiene 32 rayos."
+    ],
+    "flags": [
+     "AR"
+    ]
+   },
+   {
+    "h": "Uruguay",
+    "p": [
+     "Nueve franjas blancas y azules, por los nueve departamentos originales, y el Sol de Mayo en la esquina, con 16 rayos."
+    ],
+    "flags": [
+     "UY"
+    ]
+   },
+   {
+    "h": "Paraguay",
+    "p": [
+     "Franjas roja, blanca y azul. Cada cara lleva un escudo: por delante una estrella entre palma y olivo; por detrás un león bajo un gorro frigio."
+    ],
+    "flags": [
+     "PY"
+    ]
+   },
+   {
+    "h": "Comprueba",
+    "p": [
+     "¿Te fijaste en lo de Paraguay?"
+    ],
+    "card": 4
+   }
+  ]
+ }
 }

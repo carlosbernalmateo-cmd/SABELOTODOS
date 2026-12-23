@@ -1,7 +1,7 @@
 {
  "id": "asteroides",
  "title": "Asteroides y cometas",
- "minutes": 4,
+ "minutes": 6,
  "cards": [
   {
    "type": "text",
@@ -81,6 +81,42 @@
    ],
    "a": 1,
    "x": "Hace unos 4600 millones de años."
+  },
+  {
+   "q": "¿Qué es un meteoro?",
+   "o": [
+    "Un planeta pequeño",
+    "Una luna",
+    "Un resto que arde al entrar en la atmósfera",
+    "Una estrella que explota"
+   ],
+   "a": 2,
+   "x": "La «estrella fugaz».",
+   "n": 1
+  },
+  {
+   "q": "¿Cómo se llama la luna del asteroide Ida?",
+   "o": [
+    "Ceres",
+    "Dactyl",
+    "Fobos",
+    "Apofis"
+   ],
+   "a": 1,
+   "x": "Dactyl.",
+   "n": 1
+  },
+  {
+   "q": "¿Qué sonda va a un asteroide rico en metal?",
+   "o": [
+    "Psyche",
+    "Voyager",
+    "Apolo",
+    "Juno"
+   ],
+   "a": 0,
+   "x": "Psyche.",
+   "n": 1
   }
  ],
  "sources": [
@@ -97,5 +133,55 @@
    "u": "https://science.nasa.gov/solar-system/planets/"
   }
  ],
- "checked": "2026-12-23"
+ "checked": "2026-12-23",
+ "article": {
+  "kicker": "Ciencia · Sistema solar",
+  "headline": "Los restos de obra del sistema solar",
+  "standfirst": "Cuando se formaron los planetas sobraron rocas, metal y hielo. Siguen ahí.",
+  "facts": [
+   [
+    "Antigüedad",
+    "Unos 4600 millones de años"
+   ],
+   [
+    "Cinturón",
+    "Entre Marte y Júpiter"
+   ],
+   [
+    "El mayor",
+    "Ceres, unos 964 km"
+   ],
+   [
+    "Estrellas fugaces",
+    "Meteoros"
+   ]
+  ],
+  "sections": [
+   {
+    "h": "Qué son",
+    "p": [
+     "Los asteroides son cuerpos rocosos y metálicos, llamados también planetas menores. Los cometas se describen como bolas de nieve cósmicas de gas y polvo. Los meteoros, las «estrellas fugaces», son restos que arden al entrar en la atmósfera."
+    ]
+   },
+   {
+    "h": "El cinturón",
+    "p": [
+     "Millones de asteroides orbitan sobre todo entre Marte y Júpiter. Ceres es el mayor: es además el único planeta enano de la parte interior del sistema solar y no tiene lunas."
+    ],
+    "card": 3
+   },
+   {
+    "h": "Lunas de asteroide",
+    "p": [
+     "Algunos asteroides tienen su propia luna. La primera que se vio fue Dactyl, girando alrededor del asteroide Ida."
+    ]
+   },
+   {
+    "h": "Misiones",
+    "p": [
+     "La sonda Lucy salió en 2021 para visitar asteroides que comparten órbita con Júpiter. Psyche debe llegar en 2029 a un asteroide rico en metal. Las fechas futuras pueden cambiar."
+    ]
+   }
+  ]
+ }
 }

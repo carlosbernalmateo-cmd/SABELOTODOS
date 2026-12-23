@@ -1,7 +1,7 @@
 {
  "id": "sa-rios",
  "title": "Sudamérica: ríos y montañas",
- "minutes": 4,
+ "minutes": 6,
  "cards": [
   {
    "type": "text",
@@ -86,6 +86,42 @@
    ],
    "a": 1,
    "x": "El macizo de las Guayanas."
+  },
+  {
+   "q": "¿Entre qué países está el Aconcagua?",
+   "o": [
+    "Perú y Bolivia",
+    "Brasil y Paraguay",
+    "Colombia y Ecuador",
+    "Argentina y Chile"
+   ],
+   "a": 3,
+   "x": "En su frontera.",
+   "n": 1
+  },
+  {
+   "q": "¿Cuál es la catarata ininterrumpida más alta?",
+   "o": [
+    "Iguazú",
+    "Niágara",
+    "El Salto Ángel",
+    "Victoria"
+   ],
+   "a": 2,
+   "x": "El Salto Ángel, en Venezuela.",
+   "n": 1
+  },
+  {
+   "q": "¿A qué altura está el Altiplano, más o menos?",
+   "o": [
+    "370 metros",
+    "3700 metros",
+    "7000 metros",
+    "100 metros"
+   ],
+   "a": 1,
+   "x": "Unos 3700 m.",
+   "n": 1
   }
  ],
  "sources": [
@@ -98,5 +134,65 @@
    "u": "https://en.wikipedia.org/wiki/South_America"
   }
  ],
- "checked": "2026-12-23"
+ "checked": "2026-12-23",
+ "article": {
+  "kicker": "Países · Sudamérica",
+  "headline": "Agua y altura a lo bestia",
+  "standfirst": "La cordillera más larga, la mayor cuenca fluvial y algunas de las cataratas más famosas del planeta.",
+  "facts": [
+   [
+    "Andes",
+    "Unos 8850 km"
+   ],
+   [
+    "Aconcagua",
+    "6962 m"
+   ],
+   [
+    "Cuenca del Amazonas",
+    "Casi 7 millones de km²"
+   ],
+   [
+    "Iguazú",
+    "2,7 km de cataratas"
+   ]
+  ],
+  "sections": [
+   {
+    "h": "Los Andes",
+    "p": [
+     "Son la cordillera más larga del mundo, con cientos de picos por encima de 4500 metros, muchos de ellos volcanes. El Aconcagua, entre Argentina y Chile, es el más alto fuera de Asia."
+    ],
+    "card": 0
+   },
+   {
+    "h": "El Amazonas",
+    "p": [
+     "Su cuenca es la mayor del mundo. Vierte al Atlántico unos 209 000 metros cúbicos de agua cada segundo."
+    ],
+    "card": 1
+   },
+   {
+    "h": "Más ríos",
+    "p": [
+     "El Orinoco describe un arco de más de 2700 km. La cuenca del Paraná y el Paraguay ronda los 2,8 millones de km². En el Paraná están las cataratas del Iguazú."
+    ],
+    "card": 2
+   },
+   {
+    "h": "Tierras altas",
+    "p": [
+     "Además de los Andes destacan el macizo Brasileño y el de las Guayanas. En los Andes, el Altiplano de Perú y Bolivia está a unos 3700 metros. En Venezuela cae el Salto Ángel, la catarata ininterrumpida más alta del mundo."
+    ],
+    "card": 3
+   },
+   {
+    "h": "Comprueba",
+    "p": [
+     "Una rápida sobre el techo del continente."
+    ],
+    "card": 4
+   }
+  ]
+ }
 }

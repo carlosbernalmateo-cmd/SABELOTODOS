@@ -1,7 +1,7 @@
 {
  "id": "sol",
  "title": "El Sol",
- "minutes": 4,
+ "minutes": 6,
  "cards": [
   {
    "type": "text",
@@ -81,6 +81,42 @@
    ],
    "a": 1,
    "x": "Unos 4500 millones."
+  },
+  {
+   "q": "¿De qué está hecho sobre todo?",
+   "o": [
+    "Hierro y roca",
+    "Agua y hielo",
+    "Oxígeno y carbono",
+    "Hidrógeno y helio"
+   ],
+   "a": 3,
+   "x": "Hidrógeno y helio.",
+   "n": 1
+  },
+  {
+   "q": "¿En qué acabará?",
+   "o": [
+    "En un agujero negro",
+    "En un planeta",
+    "En una enana blanca",
+    "En un cometa"
+   ],
+   "a": 2,
+   "x": "Tras ser gigante roja.",
+   "n": 1
+  },
+  {
+   "q": "¿Cuánto tarda en girar su ecuador?",
+   "o": [
+    "24 horas",
+    "Unos 25 días",
+    "1 año",
+    "230 días"
+   ],
+   "a": 1,
+   "x": "Unos 25 días terrestres.",
+   "n": 1
   }
  ],
  "sources": [
@@ -89,5 +125,63 @@
    "u": "https://science.nasa.gov/sun/facts/"
   }
  ],
- "checked": "2026-12-23"
+ "checked": "2026-12-23",
+ "article": {
+  "kicker": "Ciencia · Sistema solar",
+  "headline": "La estrella que tenemos al lado",
+  "standfirst": "Caben en ella un millón largo de Tierras y gira más deprisa por el ecuador que por los polos.",
+  "facts": [
+   [
+    "Edad",
+    "Unos 4500 millones de años"
+   ],
+   [
+    "Distancia",
+    "Unos 150 millones de km"
+   ],
+   [
+    "Diámetro",
+    "Unos 1,4 millones de km"
+   ],
+   [
+    "Núcleo",
+    "Unos 15 millones °C"
+   ]
+  ],
+  "sections": [
+   {
+    "h": "Una sola estrella",
+    "p": [
+     "El Sol es la única estrella del sistema solar, una enana amarilla. Es unas 100 veces más ancho que la Tierra y dentro cabrían alrededor de 1,3 millones de Tierras.",
+     "A su alrededor giran los planetas, decenas de miles de asteroides y quizá tres billones de cometas y cuerpos helados (una estimación)."
+    ],
+    "card": 0
+   },
+   {
+    "h": "Sin suelo",
+    "p": [
+     "Es una bola de hidrógeno y helio sostenida por su propia gravedad, en forma de plasma. No tiene superficie sólida. La capa que vemos está a unos 5500 °C y la corona, por encima, llega a 2 millones."
+    ],
+    "card": 3
+   },
+   {
+    "h": "El motor",
+    "p": [
+     "En el núcleo, a unos 15 millones de grados, se produce la energía. Tarda unos 170 000 años en atravesar la zona siguiente. Sin ella no habría casi nada vivo en la Tierra."
+    ]
+   },
+   {
+    "h": "Gira a dos velocidades",
+    "p": [
+     "En el ecuador da una vuelta en unos 25 días terrestres y en los polos en unos 36. Además viaja por la Vía Láctea y tarda unos 230 millones de años en completar una vuelta."
+    ]
+   },
+   {
+    "h": "El futuro",
+    "p": [
+     "Le quedan unos 5000 millones de años. Se hinchará como gigante roja, quizá tragándose Mercurio y Venus, y acabará como enana blanca."
+    ]
+   }
+  ]
+ }
 }

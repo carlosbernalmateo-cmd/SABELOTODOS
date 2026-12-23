@@ -1,7 +1,7 @@
 {
  "id": "defensas",
  "title": "Las defensas",
- "minutes": 4,
+ "minutes": 6,
  "cards": [
   {
    "type": "text",
@@ -81,6 +81,42 @@
    ],
    "a": 1,
    "x": "La innata."
+  },
+  {
+   "q": "¿Qué fabrican los linfocitos B?",
+   "o": [
+    "Anticuerpos",
+    "Glóbulos rojos",
+    "Bilis",
+    "Hormonas digestivas"
+   ],
+   "a": 0,
+   "x": "Anticuerpos.",
+   "n": 1
+  },
+  {
+   "q": "¿Qué consiguen las vacunas?",
+   "o": [
+    "Sustituir la piel",
+    "Apagar las defensas",
+    "Fabricar sangre",
+    "Crear memoria sin pasar la infección"
+   ],
+   "a": 3,
+   "x": "Memoria inmunitaria.",
+   "n": 1
+  },
+  {
+   "q": "¿Dónde se reúnen las células para organizarse?",
+   "o": [
+    "En el estómago",
+    "En los huesos de la mano",
+    "En los ganglios linfáticos",
+    "En el pelo"
+   ],
+   "a": 2,
+   "x": "En los ganglios.",
+   "n": 1
   }
  ],
  "sources": [
@@ -93,5 +129,58 @@
    "u": "https://www.niaid.nih.gov/research/immune-response-features"
   }
  ],
- "checked": "2026-12-23"
+ "checked": "2026-12-23",
+ "article": {
+  "kicker": "Ciencia · Cuerpo humano",
+  "headline": "Tu ejército privado",
+  "standfirst": "Unas defensas llegan al instante; otras tardan, pero no olvidan.",
+  "facts": [
+   [
+    "Primera barrera",
+    "La piel"
+   ],
+   [
+    "Origen",
+    "Médula ósea"
+   ],
+   [
+    "Escuela de linfocitos T",
+    "El timo"
+   ],
+   [
+    "Memoria",
+    "Inmunidad adaptativa"
+   ]
+  ],
+  "sections": [
+   {
+    "h": "La frontera",
+    "p": [
+     "El sistema inmunitario previene o limita las infecciones. La piel suele ser la primera línea. Las vías respiratorias y el intestino son puertas de entrada muy vigiladas."
+    ],
+    "card": 0
+   },
+   {
+    "h": "La tropa",
+    "p": [
+     "Todas las células inmunitarias salen de precursoras de la médula ósea. Los linfocitos T maduran en el timo, en lo alto del pecho. Los ganglios linfáticos son los puntos de reunión: si se hinchan, puede que estén trabajando."
+    ],
+    "card": 1
+   },
+   {
+    "h": "Rápidos y expertos",
+    "p": [
+     "La respuesta innata actúa de inmediato y causa inflamación. La adaptativa tarda más: los linfocitos B fabrican anticuerpos que neutralizan a los microbios y los T eliminan células infectadas."
+    ],
+    "card": 3
+   },
+   {
+    "h": "Memoria",
+    "p": [
+     "Cuando todo acaba quedan células de memoria. Las vacunas crean esa memoria sin pasar la infección."
+    ],
+    "card": 2
+   }
+  ]
+ }
 }

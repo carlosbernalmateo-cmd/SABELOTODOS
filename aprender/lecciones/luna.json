@@ -1,7 +1,7 @@
 {
  "id": "luna",
  "title": "La Luna",
- "minutes": 4,
+ "minutes": 6,
  "cards": [
   {
    "type": "text",
@@ -81,6 +81,42 @@
    ],
    "a": 1,
    "x": "Unos 384 400 km."
+  },
+  {
+   "q": "¿Cuál es la mayor luna del sistema solar?",
+   "o": [
+    "Ganímedes",
+    "Titán",
+    "La Luna",
+    "Fobos"
+   ],
+   "a": 0,
+   "x": "Ganímedes, de Júpiter.",
+   "n": 1
+  },
+  {
+   "q": "¿Qué luna tiene lagos de metano?",
+   "o": [
+    "Ío",
+    "Deimos",
+    "La Luna",
+    "Titán"
+   ],
+   "a": 3,
+   "x": "Titán.",
+   "n": 1
+  },
+  {
+   "q": "¿Cuántas lunas tiene Marte?",
+   "o": [
+    "Ninguna",
+    "Una",
+    "Dos",
+    "Doce"
+   ],
+   "a": 2,
+   "x": "Fobos y Deimos.",
+   "n": 1
   }
  ],
  "sources": [
@@ -93,5 +129,55 @@
    "u": "https://science.nasa.gov/learn/basics-of-space-flight/chapter1-2/"
   }
  ],
- "checked": "2026-12-23"
+ "checked": "2026-12-23",
+ "article": {
+  "kicker": "Ciencia · Sistema solar",
+  "headline": "La Luna y el resto de la familia",
+  "standfirst": "Probablemente nació de un choque, se aleja cada año un poco y no es ni mucho menos la única.",
+  "facts": [
+   [
+    "Distancia",
+    "Unos 384 400 km"
+   ],
+   [
+    "Vuelta a la Tierra",
+    "27,3 días"
+   ],
+   [
+    "Visitantes",
+    "12 astronautas, 1969–1972"
+   ],
+   [
+    "Lunas reconocidas",
+    "461 en torno a planetas (octubre de 2026)"
+   ]
+  ],
+  "sections": [
+   {
+    "h": "Un choque antiguo",
+    "p": [
+     "La explicación más aceptada: hace unos 4500 millones de años un cuerpo del tamaño de Marte golpeó la Tierra y con los restos se formó la Luna."
+    ]
+   },
+   {
+    "h": "Su baile",
+    "p": [
+     "Da una vuelta cada 27,3 días. Se aleja muy despacio, unos 38 metros cada mil años. Desde aquí se ve casi del mismo tamaño que el Sol."
+    ],
+    "card": 3
+   },
+   {
+    "h": "Pisarla",
+    "p": [
+     "Doce astronautas estadounidenses caminaron sobre ella con el programa Apolo. En abril de 2026 la tripulación de Artemis II la rodeó y la fotografió."
+    ]
+   },
+   {
+    "h": "Otras lunas",
+    "p": [
+     "Marte tiene dos pequeñas y con forma de patata, Fobos y Deimos. Ganímedes, de Júpiter, es la mayor del sistema solar. Titán, de Saturno, tiene atmósfera espesa y lagos de metano y etano. Ío es el cuerpo con más volcanes activos."
+    ]
+   }
+  ]
+ }
 }

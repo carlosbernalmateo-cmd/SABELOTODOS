@@ -1,7 +1,7 @@
 {
  "id": "corazon",
  "title": "El corazón",
- "minutes": 4,
+ "minutes": 6,
  "cards": [
   {
    "type": "text",
@@ -81,6 +81,42 @@
    ],
    "a": 1,
    "x": "En los pulmones."
+  },
+  {
+   "q": "¿Por qué arteria sale la sangre hacia el cuerpo?",
+   "o": [
+    "La vena cava",
+    "La arteria pulmonar",
+    "La carótida",
+    "La aorta"
+   ],
+   "a": 3,
+   "x": "La aorta.",
+   "n": 1
+  },
+  {
+   "q": "¿Qué separa el lado derecho del izquierdo?",
+   "o": [
+    "El diafragma",
+    "La aorta",
+    "El tabique",
+    "El pericardio"
+   ],
+   "a": 2,
+   "x": "El tabique o septo.",
+   "n": 1
+  },
+  {
+   "q": "¿Qué cámaras impulsan la sangre fuera?",
+   "o": [
+    "Las aurículas",
+    "Los ventrículos",
+    "Las válvulas",
+    "Las venas"
+   ],
+   "a": 1,
+   "x": "Los ventrículos.",
+   "n": 1
   }
  ],
  "sources": [
@@ -101,5 +137,65 @@
    "u": "https://www.nhlbi.nih.gov/health/heart/heart-beats"
   }
  ],
- "checked": "2026-12-23"
+ "checked": "2026-12-23",
+ "article": {
+  "kicker": "Ciencia · Cuerpo humano",
+  "headline": "Una bomba del tamaño de tu puño",
+  "standfirst": "Late sin que se lo pidas, con su propia instalación eléctrica.",
+  "facts": [
+   [
+    "Tamaño",
+    "Como tu puño"
+   ],
+   [
+    "Cámaras",
+    "Cuatro"
+   ],
+   [
+    "Válvulas",
+    "Cuatro"
+   ],
+   [
+    "En reposo",
+    "60–100 latidos por minuto es normal"
+   ]
+  ],
+  "sections": [
+   {
+    "h": "Dónde y qué",
+    "p": [
+     "Está en el centro del pecho, junto a los pulmones, y es el centro de una red de arterias, venas y capilares. La sangre lleva oxígeno y nutrientes y recoge dióxido de carbono."
+    ],
+    "card": 0
+   },
+   {
+    "h": "Cuatro habitaciones",
+    "p": [
+     "Dos aurículas arriba reciben la sangre y dos ventrículos abajo la impulsan. Un tabique separa el lado derecho del izquierdo."
+    ],
+    "card": 1
+   },
+   {
+    "h": "El recorrido",
+    "p": [
+     "La sangre pobre en oxígeno entra en la aurícula derecha, pasa al ventrículo derecho y va a los pulmones, donde se le añade oxígeno. Vuelve a la aurícula izquierda, baja al ventrículo izquierdo y sale por la aorta a todo el cuerpo.",
+     "Las válvulas impiden que retroceda."
+    ],
+    "card": 3
+   },
+   {
+    "h": "Lub-dub",
+    "p": [
+     "El sonido del latido son las válvulas cerrándose. La señal eléctrica nace en unas células marcapasos de la aurícula derecha, se frena un instante y pasa a los ventrículos. Así marca la velocidad."
+    ]
+   },
+   {
+    "h": "Tómate el pulso",
+    "p": [
+     "Cuenta los latidos en la muñeca durante 30 segundos y multiplica por dos."
+    ],
+    "card": 2
+   }
+  ]
+ }
 }
