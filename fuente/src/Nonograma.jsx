@@ -1,6 +1,7 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Eraser, PaintBucket, X as XIcon, Timer, Trophy, SearchCheck } from 'lucide-react';
-import { sfx } from './core.js';
+import { sfx, buzz } from './core.js';
+import { useFx } from './juice.jsx';
 import { Frame, Stat, Chips, EndCard, BTN_MAIN, BTN_SOFT, CARD, useRecord, useClock, fmtTime, rnd } from './arcade.jsx';
 
 const SIZES = [[5, '5 × 5'], [8, '8 × 8'], [10, '10 × 10'], [12, '12 × 12']];
@@ -64,8 +65,9 @@ export default function NonogramaGame({ st, set, onExit }) {
   const [bad, setBad] = useState([]); const [busy, setBusy] = useState(false);
   const [secs, resetClock, exact] = useClock(!!pz && started && !win);
   const drag = useRef(null);
+  const [fx, say, clearFx] = useFx(); const seen = useRef(null);
 
-  const start = () => { setBusy(true); setTimeout(() => { const p = generate(size); setPz(p); setGrid(Array.from({ length: size }, () => Array(size).fill(0))); setStarted(false); setWin(false); setBad([]); resetClock(); setBusy(false); }, 30); };
+  const start = () => { setBusy(true); setTimeout(() => { const p = generate(size); setPz(p); setGrid(Array.from({ length: size }, () => Array(size).fill(0))); setStarted(false); setWin(false); setBad([]); setBurst(0); clearFx(); seen.current = null; resetClock(); setBusy(false); }, 30); };
 
   const apply = (r, c, v) => {
     setGrid(g => {
@@ -93,6 +95,16 @@ export default function NonogramaGame({ st, set, onExit }) {
     if (!grid || !pz) return null;
     return { r: pz.rows.map((cl, i) => JSON.stringify(runs(grid[i])) === JSON.stringify(cl)), c: pz.cols.map((cl, j) => JSON.stringify(runs(grid.map(r => r[j]))) === JSON.stringify(cl)) };
   }, [grid, pz]);
+  // al cuadrar una fila o columna nueva: sonido (la nota sube según avanzas) y aviso
+  useEffect(() => {
+    if (!ok) { seen.current = null; return; }
+    const now = [...ok.r.map((v, i) => v && `r${i}`), ...ok.c.map((v, j) => v && `c${j}`)].filter(Boolean);
+    const before = seen.current; seen.current = new Set(now);
+    if (!before || win) return;
+    const fresh = now.filter(k => !before.has(k)); if (!fresh.length) return;
+    sfx('combo', st.sound, Math.round(now.length / (pz.rows.length * 2) * 12)); buzz(15);
+    say(fresh.length > 1 ? '¡Doble!' : fresh[0][0] === 'r' ? '¡Fila!' : '¡Columna!');
+  }, [ok]);
   const check = () => { const b = []; grid.forEach((row, i) => row.forEach((v, j) => { if (v === 1 && pz.sol[i][j] !== 1) b.push(`${i},${j}`); })); setBad(b); sfx(b.length ? 'bad' : 'ok', st.sound); };
   const reveal = () => { setGrid(pz.sol.map(r => r.map(v => (v ? 1 : 2)))); setWin(true); setFin(-1); };
 
@@ -109,7 +121,7 @@ export default function NonogramaGame({ st, set, onExit }) {
   const cs = n >= 12 ? 'text-[10px]' : 'text-[11px] sm:text-sm';
   return <Frame gid="g17" onExit={onExit} wide right={<button type="button" onClick={() => setPz(null)} className="h-11 px-3 rounded-xl hover:bg-black/5 dark:hover:bg-white/10 font-semibold text-sm">Cambiar tamaño</button>}>
     <div className="flex gap-2 max-w-xl"><Stat icon={Timer} label="Tiempo" value={fmtTime(secs)} /><Stat icon={Trophy} label="Récord" value={rec.best ? fmtTime(rec.best) : '—'} /></div>
-    <div className="max-w-xl no-select">
+    <div className="max-w-xl no-select relative">{fx}
       <div className="grid gap-px" style={{ gridTemplateColumns: `${maxR * 1.1 + 0.4}em repeat(${n}, minmax(0,1fr))`, fontSize: n >= 10 ? 11 : 13 }}>
         <div />
         {pz.cols.map((cl, j) => <div key={j} className={`flex flex-col justify-end items-center pb-1 font-bold tabular-nums leading-[1.15] ${ok?.c[j] ? 'text-stone-400 dark:text-slate-600' : 'text-stone-800 dark:text-slate-100'}`}>{cl.map((x, i) => <span key={i}>{x}</span>)}</div>)}
@@ -117,8 +129,8 @@ export default function NonogramaGame({ st, set, onExit }) {
           <div className={`flex items-center justify-end gap-1 pr-1.5 font-bold tabular-nums ${ok?.r[i] ? 'text-stone-400 dark:text-slate-600' : 'text-stone-800 dark:text-slate-100'}`}>{cl.map((x, k) => <span key={k}>{x}</span>)}</div>
           {grid[i].map((v, j) => {
             const thickR = (j + 1) % 5 === 0 && j < n - 1, thickB = (i + 1) % 5 === 0 && i < n - 1;
-            return <div key={j} onPointerDown={down} onPointerMove={move} onContextMenu={e => e.preventDefault()} data-rc={`${i},${j}`} role="button" aria-label={`Fila ${i + 1}, columna ${j + 1}: ${v === 1 ? 'pintada' : v === 2 ? 'marcada' : 'vacía'}`}
-              className={`aspect-square grid place-items-center cursor-pointer ${thickR ? 'border-r-2 border-r-stone-500' : ''} ${thickB ? 'border-b-2 border-b-stone-500' : ''} ${v === 1 ? (bad.includes(`${i},${j}`) ? 'bg-rose-500' : 'bg-stone-900 dark:bg-slate-100') : 'bg-white dark:bg-slate-800/80'} border border-stone-300 dark:border-white/15`} style={{ touchAction: 'none' }}>
+            return <div key={j} style={{ touchAction: 'none', animationDelay: win ? `${(i + j) * 45}ms` : undefined }} onPointerDown={down} onPointerMove={move} onContextMenu={e => e.preventDefault()} data-rc={`${i},${j}`} role="button" aria-label={`Fila ${i + 1}, columna ${j + 1}: ${v === 1 ? 'pintada' : v === 2 ? 'marcada' : 'vacía'}`}
+              className={`${win && v === 1 && fin >= 0 ? 'fx-wave' : ''} aspect-square grid place-items-center cursor-pointer ${thickR ? 'border-r-2 border-r-stone-500' : ''} ${thickB ? 'border-b-2 border-b-stone-500' : ''} ${v === 1 ? (bad.includes(`${i},${j}`) ? 'bg-rose-500' : 'bg-stone-900 dark:bg-slate-100') : 'bg-white dark:bg-slate-800/80'} border border-stone-300 dark:border-white/15`}>
               {v === 2 && <XIcon className="w-3/5 h-3/5 text-stone-500 dark:text-slate-400" strokeWidth={3} />}</div>;
           })}
         </React.Fragment>)}

@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Timer, Trophy, Lightbulb } from 'lucide-react';
-import { sfx } from './core.js';
+import { sfx, buzz } from './core.js';
+import { useFx, useShake } from './juice.jsx';
 import { COUNTRIES } from './world.js';
 import { Frame, Stat, Chips, EndCard, BTN_MAIN, BTN_SOFT, CARD, useRecord, useClock, fmtTime, shuffle, rnd } from './arcade.jsx';
 
@@ -45,8 +46,10 @@ export default function SopaGame({ st, set, onExit }) {
   const [win, setWin] = useState(false); const [fin, setFin] = useState(0); const [isRec, setIsRec] = useState(false); const [burst, setBurst] = useState(0); const [hints, setHints] = useState(0);
   const [secs, resetClock, exact] = useClock(!!pz && !win);
   const drag = useRef(null);
+  const [fx, say, clearFx] = useFx(); const [shake, doShake] = useShake();
+  const combo = useRef({ n: 0, t: 0 });
 
-  const start = () => { setPz(build(theme, L)); setFound([]); setSel([]); setAnchor(null); setWin(false); setHints(0); setIsRec(false); resetClock(); };
+  const start = () => { setPz(build(theme, L)); setFound([]); setSel([]); setAnchor(null); setWin(false); setHints(0); setIsRec(false); combo.current = { n: 0, t: 0 }; setBurst(0); clearFx(); resetClock(); };
   const line = (a, b) => {
     const dr = b[0] - a[0], dc = b[1] - a[1]; if (!dr && !dc) return [a];
     const ang = Math.round(Math.atan2(dr, dc) / (Math.PI / 4)); const sr = Math.round(Math.sin(ang * Math.PI / 4)), sc = Math.round(Math.cos(ang * Math.PI / 4));
@@ -60,7 +63,11 @@ export default function SopaGame({ st, set, onExit }) {
     const word = cells.map(([r, c]) => pz.g[r][c]).join(''); const rev = [...word].reverse().join('');
     const hit = pz.words.find(x => !found.some(f => f.w === x.w) && (x.w === word || x.w === rev));
     if (!hit) return false;
-    const nf = [...found, { w: hit.w, cells: hit.cells, col: found.length % COLORS.length }]; setFound(nf); sfx('ok', st.sound); setHintW(null);
+    const nf = [...found, { w: hit.w, cells: hit.cells, col: found.length % COLORS.length }]; setFound(nf); setHintW(null);
+    // palabras seguidas en menos de 15 s: racha
+    const now = performance.now(); const c = combo.current; c.n = now - c.t < 15000 ? c.n + 1 : 1; c.t = now;
+    sfx('combo', st.sound, c.n + 1); buzz(nf.length === pz.words.length ? [30, 40, 30, 40, 100] : 20);
+    say(nf.length === pz.words.length ? '¡Todas!' : c.n >= 2 ? `¡Racha x${c.n}!` : `¡${hit.w}!`, { banner: true });
     if (nf.length === pz.words.length) { const t = Math.round(exact()); setFin(t); const better = !rec.best || t < rec.best; if (better) upd(() => ({ best: t })); setIsRec(better); setWin(true); setBurst(b => b + 1); sfx('end', st.sound); }
     return true;
   };
@@ -68,15 +75,16 @@ export default function SopaGame({ st, set, onExit }) {
   const move = e => { const d = drag.current; if (!d) return; const rc = cellAt(e); if (!rc) return; const l = line(d.a, rc); if (l.length > 1) d.moved = true; setSel(l); };
   const up = e => {
     const d = drag.current; drag.current = null; if (!d) return;
-    if (d.moved) { const cells = sel; if (!evalSel(cells)) sfx('bad', st.sound); setSel([]); setAnchor(null); return; }
+    if (d.moved) { const cells = sel; if (!evalSel(cells) && cells.length > 1) { sfx('bad', st.sound); buzz(40); doShake(); } setSel([]); setAnchor(null); return; }
     // toque simple: dos toques seguidos forman la línea
-    if (anchor) { const l = line(anchor, d.a); if (!(l.length > 1 && evalSel(l))) sfx('bad', st.sound); setAnchor(null); setSel([]); }
+    if (anchor) { const l = line(anchor, d.a); if (!(l.length > 1 && evalSel(l))) { sfx('bad', st.sound); doShake(); } setAnchor(null); setSel([]); }
     else { setAnchor(d.a); setSel([d.a]); }
   };
   useEffect(() => { const h = e => up(e); window.addEventListener('pointerup', h); return () => window.removeEventListener('pointerup', h); });
 
   const hint = () => { if (!pz || win) return; const rest = pz.words.filter(x => !found.some(f => f.w === x.w)); if (!rest.length) return; setHintW(rest[rnd(rest.length)]); setHints(h => h + 1); sfx('tick', st.sound); };
   const foundCell = useMemo(() => { const m = new Map(); found.forEach(f => f.cells.forEach(([r, c]) => m.set(`${r},${c}`, f.col))); return m; }, [found]);
+  const lastCell = useMemo(() => new Map((found.at(-1)?.cells || []).map(([r, c], i) => [`${r},${c}`, i])), [found]);
 
   if (!pz) return <Frame gid="g19" onExit={onExit}>
     <p className="text-stone-600 dark:text-slate-400">Encuentra todas las palabras de la lista. Arrastra el dedo sobre las letras, o toca la primera y la última.</p>
@@ -92,10 +100,10 @@ export default function SopaGame({ st, set, onExit }) {
   const selSet = new Set(sel.map(x => x.join(','))); const hintCell = hintW ? hintW.cells[0].join(',') : null;
   return <Frame gid="g19" onExit={onExit} wide right={<button type="button" onClick={() => setPz(null)} className="h-11 px-3 rounded-xl hover:bg-black/5 dark:hover:bg-white/10 font-semibold text-sm">Cambiar tema</button>}>
     <div className="flex gap-2 max-w-xl"><Stat icon={Timer} label="Tiempo" value={fmtTime(secs)} /><Stat label="Palabras" value={`${found.length}/${pz.words.length}`} /></div>
-    <div className="max-w-xl no-select">
+    <div className={`max-w-xl no-select relative ${shake}`}>{fx}
       <div className="grid gap-px p-1.5 rounded-2xl bg-stone-300/70 dark:bg-slate-800" style={{ gridTemplateColumns: `repeat(${L.s}, minmax(0,1fr))`, touchAction: 'none' }} onPointerDown={down} onPointerMove={move} role="group" aria-label="Sopa de letras">
         {pz.g.map((row, r) => row.map((ch, c) => { const k = `${r},${c}`; const fc = foundCell.get(k);
-          return <div key={k} data-rc={k} className={`aspect-square grid place-items-center rounded-md font-extrabold text-base sm:text-xl cursor-pointer ${fc !== undefined ? COLORS[fc] : selSet.has(k) ? 'bg-stone-900 text-white dark:bg-white dark:text-stone-900' : 'bg-white dark:bg-slate-900'} ${hintCell === k ? 'ring-4 ring-amber-400 animate-pulse' : ''}`}>{ch}</div>; }))}
+          return <div key={k} data-rc={k} style={lastCell.has(k) ? { animationDelay: `${lastCell.get(k) * 45}ms` } : undefined} className={`${lastCell.has(k) ? 'fx-wave' : ''} aspect-square grid place-items-center rounded-md font-extrabold text-base sm:text-xl cursor-pointer ${fc !== undefined ? COLORS[fc] : selSet.has(k) ? 'bg-stone-900 text-white dark:bg-white dark:text-stone-900' : 'bg-white dark:bg-slate-900'} ${hintCell === k ? 'ring-4 ring-amber-400 animate-pulse' : ''}`}>{ch}</div>; }))}
       </div>
     </div>
     <ul className="flex flex-wrap gap-2 max-w-xl" aria-label="Palabras por encontrar">
