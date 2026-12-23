@@ -1,0 +1,133 @@
+{
+ "id": "as-capitales",
+ "title": "Asia: capitales",
+ "minutes": 6,
+ "cards": [
+  {
+   "type": "truth",
+   "title": "¿Verdadero o falso?",
+   "text": "La capital de Turquía es Estambul.",
+   "answer": false,
+   "why": "Falso: es Ankara."
+  }
+ ],
+ "quiz": [
+  {
+   "q": "¿Cuál es la capital de Turquía?",
+   "o": [
+    "Ankara",
+    "Estambul",
+    "Esmirna",
+    "Antalya"
+   ],
+   "a": 0,
+   "x": "Ankara.",
+   "n": 1
+  },
+  {
+   "q": "¿Cuál es la capital de Pakistán?",
+   "o": [
+    "Karachi",
+    "Lahore",
+    "Daca",
+    "Islamabad"
+   ],
+   "a": 3,
+   "x": "Islamabad.",
+   "n": 1
+  },
+  {
+   "q": "¿Qué ciudad sustituirá a Yakarta?",
+   "o": [
+    "Bali",
+    "Surabaya",
+    "Nusantara",
+    "Bandung"
+   ],
+   "a": 2,
+   "x": "Nusantara.",
+   "n": 1
+  },
+  {
+   "q": "¿Cuál es la capital de Vietnam?",
+   "o": [
+    "Ho Chi Minh",
+    "Hanói",
+    "Vientián",
+    "Phnom Penh"
+   ],
+   "a": 1,
+   "x": "Hanói.",
+   "n": 1
+  },
+  {
+   "q": "¿Cuál es la capital de Arabia Saudí?",
+   "o": [
+    "Riad",
+    "La Meca",
+    "Yida",
+    "Dubái"
+   ],
+   "a": 0,
+   "x": "Riad.",
+   "n": 1
+  }
+ ],
+ "sources": [
+  {
+   "t": "Wikipedia: List of national capitals",
+   "u": "https://en.wikipedia.org/wiki/List_of_national_capitals"
+  }
+ ],
+ "checked": "2026-12-23",
+ "article": {
+  "kicker": "Países y mundo · Asia",
+  "headline": "Doce capitales asiáticas",
+  "standfirst": "Con un par de trampas clásicas y un país que está mudando la suya.",
+  "facts": [
+   [
+    "China",
+    "Pekín"
+   ],
+   [
+    "India",
+    "Nueva Delhi"
+   ],
+   [
+    "Japón",
+    "Tokio"
+   ],
+   [
+    "Turquía",
+    "Ankara"
+   ]
+  ],
+  "sections": [
+   {
+    "h": "Este",
+    "p": [
+     "China: Pekín. Japón: Tokio. Corea del Sur: Seúl, que trasladó parte de sus funciones a Sejong en 2012."
+    ]
+   },
+   {
+    "h": "Sur y sureste",
+    "p": [
+     "India: Nueva Delhi (Calcuta lo fue hasta 1911). Pakistán: Islamabad. Tailandia: Bangkok. Vietnam: Hanói. Filipinas: Manila. Indonesia: Yakarta, que está previsto sustituir por Nusantara; puede haber cambiado."
+    ],
+    "card": 0
+   },
+   {
+    "h": "Oeste",
+    "p": [
+     "Turquía: Ankara. Irán: Teherán. Arabia Saudí: Riad."
+    ]
+   },
+   {
+    "h": "Casos especiales",
+    "p": [
+     "Algunos países reparten la capital: en Malasia, Kuala Lumpur y Putrajaya."
+    ]
+   }
+  ]
+ }
+}

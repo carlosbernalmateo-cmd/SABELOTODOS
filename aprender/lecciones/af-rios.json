@@ -1,0 +1,137 @@
+{
+ "id": "af-rios",
+ "title": "África: ríos y montañas",
+ "minutes": 6,
+ "cards": [
+  {
+   "type": "truth",
+   "title": "¿Verdadero o falso?",
+   "text": "El Sáhara es el mayor desierto cálido del mundo.",
+   "answer": true,
+   "why": "Verdadero."
+  }
+ ],
+ "quiz": [
+  {
+   "q": "¿Cuál es la montaña más alta de África?",
+   "o": [
+    "Monte Kenia",
+    "Monte Stanley",
+    "Ras Dashen",
+    "Kilimanjaro"
+   ],
+   "a": 3,
+   "x": "Kilimanjaro.",
+   "n": 1
+  },
+  {
+   "q": "¿Qué río lleva más agua?",
+   "o": [
+    "Nilo",
+    "Níger",
+    "Congo",
+    "Orange"
+   ],
+   "a": 2,
+   "x": "El Congo.",
+   "n": 1
+  },
+  {
+   "q": "¿Cuál es el mayor lago?",
+   "o": [
+    "Chad",
+    "Victoria",
+    "Malaui",
+    "Tanganica"
+   ],
+   "a": 1,
+   "x": "Victoria.",
+   "n": 1
+  },
+  {
+   "q": "¿Qué lago es el de agua dulce más largo del mundo?",
+   "o": [
+    "Tanganica",
+    "Victoria",
+    "Chad",
+    "Turkana"
+   ],
+   "a": 0,
+   "x": "Tanganica.",
+   "n": 1
+  },
+  {
+   "q": "¿Qué desierto está en el sur?",
+   "o": [
+    "Gobi",
+    "Atacama",
+    "Sáhara",
+    "Kalahari"
+   ],
+   "a": 3,
+   "x": "Kalahari.",
+   "n": 1
+  }
+ ],
+ "sources": [
+  {
+   "t": "Wikipedia: Geography of Africa",
+   "u": "https://en.wikipedia.org/wiki/Geography_of_Africa"
+  },
+  {
+   "t": "Wikipedia: Africa",
+   "u": "https://en.wikipedia.org/wiki/Africa"
+  }
+ ],
+ "checked": "2026-12-23",
+ "article": {
+  "kicker": "Países y mundo · África",
+  "headline": "El Nilo, el Kilimanjaro y el Sáhara",
+  "standfirst": "Los nombres grandes de la geografía africana.",
+  "facts": [
+   [
+    "Río más largo",
+    "Nilo"
+   ],
+   [
+    "Más caudaloso",
+    "Congo"
+   ],
+   [
+    "Cima",
+    "Kilimanjaro, 5895 m"
+   ],
+   [
+    "Sáhara",
+    "Unos 9 millones de km²"
+   ]
+  ],
+  "sections": [
+   {
+    "h": "Ríos",
+    "p": [
+     "El Nilo es el más largo y el Congo el que lleva más agua. Otros grandes son el Níger, el Zambeze, el Limpopo y el Orange."
+    ],
+    "card": 0
+   },
+   {
+    "h": "Cumbres",
+    "p": [
+     "El Kilimanjaro es el techo del continente, con 5895 m. Le siguen el monte Kenia (5199 m) y el monte Stanley (5109 m)."
+    ]
+   },
+   {
+    "h": "Desiertos",
+    "p": [
+     "El Sáhara ocupa unos 9 millones de km². En el sur está el Kalahari."
+    ]
+   },
+   {
+    "h": "Lagos",
+    "p": [
+     "El Victoria es el mayor. El Tanganica es el lago de agua dulce más largo del mundo, con más de 640 km. El Chad se está reduciendo."
+    ]
+   }
+  ]
+ }
+}
