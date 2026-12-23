@@ -1,7 +1,8 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import qrcode from 'qrcode-generator';
-import { Users, Wifi, WifiOff, Loader2, Copy, Share2, QrCode, Crown, Check, X, Play, RotateCcw, Home, Timer, LogOut, ChevronLeft, ChevronRight, Sparkles } from 'lucide-react';
-import { BASE, GAMES, Pick, Steps, AIPanel } from './shared.jsx';
+import { Users, Wifi, WifiOff, Loader2, Copy, Share2, QrCode, Crown, Check, X, Play, RotateCcw, Home, Timer, LogOut, ChevronLeft, ChevronRight, Sparkles, Target } from 'lucide-react';
+import { BASE, GAMES, RULES, Pick, Steps, AIPanel } from './shared.jsx';
+import { RoundG3 } from './Ojimetro.jsx';
 import { CATS } from './data4.js';
 import { POSTER } from './art.jsx';
 import { COUNTRIES } from './world.js';
@@ -28,7 +29,7 @@ const COLORS = ['#f43f5e', '#f59e0b', '#10b981', '#0ea5e9', '#8b5cf6', '#ec4899'
 const REACTS = ['👏', '😂', '😱', '🔥', '🤯', '😭'];
 const ROUNDS = [5, 10, 15], TIMES = [0, 10, 15, 20, 30];
 const ALPH = 'ABCDEFGHJKLMNPQRSTUVWXYZ';
-const REVEAL_MS = 9000, LEG_REVEAL_MS = 15000, MAX_PLAYERS = 12;
+const REVEAL_MS = 9000, RULER_REVEAL_MS = 12000, LEG_REVEAL_MS = 15000, MAX_PLAYERS = 12;
 
 /* ---------- validación de todo lo que llega de otros jugadores ---------- */
 const S = (v, n) => typeof v === 'string' ? v.replace(/[\u0000-\u001f\u007f-\u009f​-‏‪-‮⁠-⁯<>]/g, '').slice(0, n) : '';
@@ -91,13 +92,19 @@ function buildRound(g, r, st) {
   const order = shuffle(o.map((_, i) => i));
   return { id: r.id, g, p, f, big, sil: g === 'g22', o: order.map(i => o[i]), a: order.indexOf(a), x, cat, ai: !!r.ai };
 }
-function makeDeck(g, n, st, set) {
+function poolOf(g, n, st) {
   const all = BASE[g].concat(st.ai[g] || []);
   let pool = all;
   { const hid = st.hidden?.[g]; if (hid?.length) { const ok = all.filter(r => !hid.includes(r.id)); if (ok.length >= n) pool = ok; } }   // preguntas ocultadas o reportadas por el anfitrión
   const tp = st.topicOnly?.[g]; if (tp) { const only = pool.filter(r => topicKey(r.topic) === topicKey(tp)); if (only.length) pool = only; } // tema de IA elegido
   // Trivia: categoría y dificultad que haya elegido el anfitrión
   if (g === 'g4') { if (st.triviaCat && st.triviaCat !== 'Mixto') pool = pool.filter(r => r.cat === st.triviaCat); else pool = pool.filter(r => r.cat !== 'Fútbol'); if (st.triviaDiff && st.triviaDiff !== 'Todas') pool = pool.filter(r => r.d === st.triviaDiff); }
+  // «Mis fallos»: solo las que fallaste (si hay alguna)
+  if (st.review?.[g]) { const mm = st.missed?.[g] || []; const only = all.filter(r => mm.includes(r.id)); if (only.length) pool = only; }
+  return pool;
+}
+function makeDeck(g, n, st, set) {
+  const pool = poolOf(g, n, st);
   // anti-repetición: primero lo no visto; si no queda, lo visto hace más tiempo (el orden de st.seen es de antiguo a reciente)
   const sl = st.seen?.[g] || [];
   // sin repetidas ni parecidas; cuando se acaban las nuevas, siguen las vistas hace más tiempo
@@ -357,7 +364,7 @@ function Room({ st, set, claude, code, pid, R, players, me, hostP, amHost, gs: r
     const active = players.filter(p => hgs.sc[p.pid] !== undefined);
     if (active.length && active.every(p => p.ans && p.ans.e === hgs.e && p.ans.r === hgs.r)) { const t = setTimeout(reveal, 600); return () => clearTimeout(t); }
   }, [amHost, hgs.ph, hgs.r, players]);
-  useEffect(() => { if (!amHost || hgs.ph !== 'rev') return; const games = tourGames(hgs.e); const t = setTimeout(advance, games && hgs.r + 1 < hgs.n && lastOfLeg(hgs.r, hgs.n, games.length) ? LEG_REVEAL_MS : REVEAL_MS); return () => clearTimeout(t); }, [amHost, hgs.ph, hgs.r]);
+  useEffect(() => { if (!amHost || hgs.ph !== 'rev') return; const games = tourGames(hgs.e); const t = setTimeout(advance, games && hgs.r + 1 < hgs.n && lastOfLeg(hgs.r, hgs.n, games.length) ? LEG_REVEAL_MS : hgs.g === 'g3' ? RULER_REVEAL_MS : REVEAL_MS); return () => clearTimeout(t); }, [amHost, hgs.ph, hgs.r]);
 
   /* --- reloj local de la pregunta --- */
   // con hora de servidor (Firebase) todos cuentan desde el mismo instante (gs.rs); si no, desde que ven la pregunta
@@ -373,7 +380,7 @@ function Room({ st, set, claude, code, pid, R, players, me, hostP, amHost, gs: r
 
   // sonido y vibración al revelar
   const [burst, setBurst] = useState(0);
-  useEffect(() => { if (gs?.ph !== 'rev') return; const r = gs.res?.[pid]; if (!r) return;
+  useEffect(() => { if (gs?.ph !== 'rev') return; const r = gs.res?.[pid]; if (!r || (gs.q?.num && r.v > 0)) return;
     if (r.ok) { sfx('great', st.sound); setBurst(b => b + 1); buzz(30) } else { sfx('bad', st.sound); buzz([40, 60, 40]) } }, [qKey]);
   useEffect(() => { if (gs?.ph === 'end') sfx('end', st.sound); }, [gs?.ph === 'end' ? gs.e : 0]);
   useWakeLock(gs?.ph === 'q' || gs?.ph === 'rev');
@@ -381,7 +388,7 @@ function Room({ st, set, claude, code, pid, R, players, me, hostP, amHost, gs: r
   // estadísticas: cada pregunta revelada cuenta una vez para mi perfil
   const stRef = useRef(st); stRef.current = st;
   const lastQ = useRef('');
-  useEffect(() => { if (gs?.ph !== 'rev' || !gs.q) return; const r = gs.res?.[pid]; const k = `${code}:${gs.e}:${gs.r}`; if (!r || lastQ.current === k) return; lastQ.current = k; set(s => recordQ(s, gs.g, !!r.ok, gs.q.cat)); }, [qKey]);
+  useEffect(() => { if (gs?.ph !== 'rev' || !gs.q) return; const r = gs.res?.[pid]; const k = `${code}:${gs.e}:${gs.r}`; if (!r || lastQ.current === k) return; lastQ.current = k; set(s => { const id = gs.q.id, m = new Set(s.missed?.[gs.g] || []); if (r.ok) m.delete(id); else m.add(id); return { ...recordQ(s, gs.g, !!r.ok, gs.q.cat), missed: { ...(s.missed || {}), [gs.g]: [...m] } }; }); }, [qKey]);
   // fin de partida: cuenta como partida online y mueve mi Elo (solo si éramos al menos dos jugando)
   const [eloRes, setEloRes] = useState(null);
   const endKey = gs?.ph === 'end' ? `${code}:${gs.e}` : '';
@@ -484,6 +491,7 @@ function Lobby({ st, set, claude, code, link, gs, amHost, hostP, roster, onSet, 
     <div className="p-5 rounded-3xl bg-white/80 dark:bg-white/5 border border-black/5 dark:border-white/10 space-y-4">
       <div className="flex items-center justify-between"><div className="font-bold">Partida</div>{!amHost && <span className="text-xs opacity-60">La elige {hostP?.nm || 'el anfitrión'}</span>}</div>
       {two && <Steps step={step} go={go} />}
+      {first && !tour && <p className="text-sm text-stone-600 dark:text-slate-300 flex gap-2"><Target className="w-4 h-4 mt-0.5 shrink-0" />{gs.g === 'g3' ? 'Arrastra la regla hasta donde te diga el ojo. Es logarítmica: cuenta cuántas VECES fallas. Clavarla da 200 pts; fallar ×10, cero.' : 'Cada acierto vale de 100 a 200 pts: cuanto antes respondas, más.'}</p>}
       {first && <><Pick label="Tipo de partida" opts={[[false, 'Un juego'], [true, '🏆 Torneo']]} val={!!tour} on={amHost ? v => { if (v && !tour) onSet({ e: tourE([gs.g]), n: gs.n < 10 ? 10 : gs.n }); else if (!v && tour) onSet({ e: 0 }); } : null} />
       <div className="text-xs font-bold uppercase tracking-[0.16em] opacity-60">{tour ? `Juegos del torneo, en orden (${TOUR_MIN} a ${TOUR_MAX})` : 'Modo de juego'}</div>
       <div className="grid grid-cols-2 gap-2">{ONLINE_GAMES.map(id => { const g = GAMES.find(x => x.id === id); const Icon = g.icon; const fb = id === 'g4' && amHost && st.triviaCat === 'Fútbol'; const on = has(id); const k = tour ? tour.indexOf(id) : -1;
@@ -492,7 +500,11 @@ function Lobby({ st, set, claude, code, link, gs, amHost, hostP, roster, onSet, 
           {k >= 0 && <span className="absolute right-2 top-2 h-7 w-7 grid place-items-center rounded-full bg-white text-slate-900 font-black text-sm">{k + 1}</span>}</button>; })}</div>
       <Pick label={tour ? 'Preguntas en total (se reparten entre los juegos)' : 'Número de rondas'} opts={tour ? [10, 15] : ROUNDS} val={gs.n} on={amHost ? n => onSet({ n }) : null} />
       <Pick cols label="Tiempo por pregunta" opts={TIMES.map(t => [t, t === 0 ? 'Sin tiempo' : `${t} s`])} val={gs.tl} on={amHost ? tl => onSet({ tl }) : null} />
+      <p className="text-xs opacity-70 flex items-start gap-1.5"><Timer className="w-4 h-4 shrink-0 mt-px" />{gs.tl ? (has('g3') ? 'En el Ojímetro, al acabar el tiempo se bloquea tu marca.' : 'Agotar el tiempo no suma puntos.') : 'Sin presión: piensa lo que quieras.'}</p>
       </>}
+      {two && step === 2 && !tour && (() => { const pool = poolOf(gs.g, gs.n, st); const unseen = pool.filter(r => !(st.seen?.[gs.g] || []).includes(r.id)).length;
+        return <div className="grid grid-cols-2 gap-2 text-center">{[[pool.length, 'preguntas disponibles'], [unseen, 'sin jugar']].map(([v, l]) => <div key={l} className="p-3 rounded-2xl bg-stone-100 dark:bg-white/5"><div className="font-display text-3xl font-extrabold tabular-nums">{v}</div><div className="text-xs text-stone-600 dark:text-slate-400">{l}</div></div>)}</div>; })()}
+      {two && step === 2 && !tour && (st.missed?.[gs.g] || []).length > 0 && <Pick label="Tipo de preguntas" tone="violet" opts={[[false, 'Todas'], [true, `Mis fallos (${st.missed[gs.g].length})`]]} val={!!st.review?.[gs.g]} on={v => set(x => ({ ...x, review: { ...(x.review || {}), [gs.g]: v } }))} />}
       {has('g4') && (amHost ? step === 2 && <>
         <Pick wrap label="Tema" opts={['Mixto', ...CATS].map(c => [c, c === 'Mixto' ? '🎲 Mixto' : c])} val={st.triviaCat || 'Mixto'} on={c => set(x => ({ ...x, triviaCat: c }))} />
         <Pick wrap label="Dificultad" opts={['Todas', 'Fácil', 'Media', 'Difícil']} val={st.triviaDiff || 'Todas'} on={c => set(x => ({ ...x, triviaDiff: c }))} />
@@ -523,16 +535,24 @@ function Question({ gs, roster, me, myAns, left, answer, amHost, pid, onNext, on
   const legEnd = tour && gs.r + 1 < gs.n && lastOfLeg(gs.r, gs.n, tour.length);
   const leg = tour ? legOf(gs.r, gs.n, tour.length) : 0;
   const nextGame = legEnd ? GAMES.find(g => g.id === tour[leg + 1]).title : '';
-  return <div className="animate-rise" key={gs.e + ':' + gs.r}>
-    <div data-futbol={q.cat === 'Fútbol' || undefined} className={`relative overflow-clip rounded-[28px] bg-gradient-to-br ${POSTER[q.cat === 'Fútbol' ? 'fb' : q.g].bg} text-white p-5 sm:p-7 shadow-xl`}>
+  const rk = gs.e + ':' + gs.r;
+  const [shownKey, setShownKey] = useState('');
+  useEffect(() => { window.scrollTo({ top: 0 }); }, [rk]);
+  const mine = myRes?.v || myAns?.v || 0;
+  const ruler = q.num && (!rev || mine > 0);
+  const showRes = rev && (!ruler || shownKey === rk);   // en el Ojímetro, primero la animación de la regla
+  return <div className="animate-rise" key={rk}>
+    {ruler && <RoundG3 key={rk} r={{ id: q.id, q: q.p, u: q.u, ai: q.ai, x: '' }} idx={gs.r} total={gs.n} sound={st.sound}
+      ext={{ locked: mine, left, tl: gs.tl, real: rev ? q.v : 0, onLock: v => answer(0, v), onShown: () => setShownKey(rk) }} />}
+    {!ruler && <div data-futbol={q.cat === 'Fútbol' || undefined} className={`relative overflow-clip rounded-[28px] bg-gradient-to-br ${POSTER[q.cat === 'Fútbol' ? 'fb' : q.g].bg} text-white p-5 sm:p-7 shadow-xl`}>
       <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.18em] text-white/80"><span>{q.cat === 'Fútbol' ? 'Fútbol' : meta.title}</span>{q.ai && <span className="ml-1 px-1.5 py-0.5 rounded bg-white/20 normal-case tracking-normal"><Sparkles className="inline w-3 h-3" /> IA</span>}
         {!rev && <span className={`ml-auto h-10 w-10 grid place-items-center rounded-full font-display text-lg tabular-nums ${gs.tl && left < 4 ? 'bg-white text-rose-600 animate-pulse' : 'bg-black/20'}`}>{gs.tl ? Math.ceil(left) : '∞'}</span>}</div>
       {q.sil && q.f && <div className="mt-4 mx-auto w-[min(70%,260px)] aspect-square rounded-3xl bg-black/20 p-2"><Silhouette iso={q.f} reveal={rev} className="w-full h-full" /></div>}
       {!q.sil && q.f && <div className={`mt-4 ${q.big ? 'flex justify-center' : ''}`}><Flag iso={q.f} className={q.big ? '!h-32 sm:!h-44 shadow-2xl !rounded-lg' : 'h-10 shadow-lg'} /></div>}
       <div className={`mt-4 font-display font-extrabold leading-tight ${q.p.length > 140 ? 'text-xl sm:text-2xl' : 'text-2xl sm:text-3xl'}`}>{q.p}</div>
       <div className="mt-4 h-2 rounded-full bg-black/20 overflow-clip"><div className="h-full bg-white transition-[width] duration-200 ease-linear" style={{ width: `${frac * 100}%` }} /></div>
-    </div>
-    {q.num && <NumAnswer q={q} gs={gs} rev={rev} myAns={myAns} myRes={myRes} left={left} answer={answer} roster={roster} />}
+    </div>}
+    {q.num && showRes && <NumReveal q={q} gs={gs} roster={roster} />}
     <div className={`mt-4 grid gap-4 ${q.o.length === 3 ? 'grid-cols-1' : 'grid-cols-1 sm:grid-cols-2'}`}>{q.o.map((o, i) => {
       const picked = myAns?.c === i || (rev && myRes?.c === i); const correct = rev && q.a === i;
       const who = rev ? roster.filter(p => gs.res?.[p.pid]?.c === i) : [];
@@ -545,7 +565,7 @@ function Question({ gs, roster, me, myAns, left, answer, amHost, pid, onNext, on
       <span className="opacity-70 font-semibold">{myAns ? '¡Respuesta enviada! ' : ''}Han respondido {answered.length}/{roster.length}</span>
       <span className="flex -space-x-1.5">{answered.map(p => <Avatar key={p.pid} p={p} size={28} />)}</span>
       {amHost && !gs.tl && <button type="button" onClick={onReveal} className="ml-auto h-11 px-4 rounded-xl bg-white text-stone-900 font-bold shadow">Revelar ya</button>}</div>}
-    {rev && <div className="mt-4 space-y-3 animate-rise">
+    {showRes && <div className="mt-4 space-y-3 animate-rise">
       <div className={`p-4 rounded-2xl flex items-center gap-3 ${myRes?.ok ? 'bg-emerald-500/15' : 'bg-rose-500/10'}`}>
         <span className="text-3xl">{myRes?.ok ? '🎉' : myRes && myRes.c >= 0 ? '😬' : '⏰'}</span>
         <div className="flex-1 text-sm"><b className="text-base">{myRes?.ok ? '¡Correcto!' : myRes && myRes.c >= 0 ? 'Fallaste' : 'Sin respuesta'}</b>{q.x && <div className="opacity-80 mt-0.5">{q.x}</div>}</div>
@@ -562,27 +582,13 @@ function Question({ gs, roster, me, myAns, left, answer, amHost, pid, onNext, on
   </div>;
 }
 
-function NumAnswer({ q, gs, rev, myAns, myRes, left, answer, roster }) {
-  const [txt, setTxt] = useState(''); const key = gs.e + ':' + gs.r;
-  useEffect(() => setTxt(''), [key]);
-  const val = parseFloat(String(txt).replace(/\./g, '').replace(',', '.'));  // «1.500,5» → 1500.5
-  const valid = isFinite(val) && val > 0 && val <= 1e15;
-  const send = () => { if (valid && !myAns && left > 0 && !rev) answer(0, val); };
-  const mine = rev ? myRes?.v : myAns?.v;
-  if (rev) {
-    const rows = roster.filter(p => gs.res?.[p.pid]?.v > 0).sort((a, b) => gs.res[b.pid].p - gs.res[a.pid].p);
-    return <div className="mt-3 p-4 rounded-2xl bg-white/80 dark:bg-white/5 border border-black/5 dark:border-white/10 animate-rise">
-      <div className="text-xs font-bold uppercase tracking-widest opacity-60">Valor real</div>
-      <div className="font-display text-3xl font-black tabular-nums">{fmt(q.v, q.v >= 100 ? 0 : 2)} <span className="text-lg opacity-70">{q.u}</span></div>
-      <div className="mt-2 space-y-1">{rows.map(p => <div key={p.pid} className="flex items-center gap-2 text-sm"><Avatar p={p} size={24} /><span className="font-bold truncate flex-1">{p.nm}</span>
-        <span className="tabular-nums opacity-80">{fmt(gs.res[p.pid].v, gs.res[p.pid].v >= 100 ? 0 : 2)} {q.u}</span><span className="text-xs opacity-60">×{fmt(timesOff(gs.res[p.pid].v, q.v), 2)}</span></div>)}</div></div>;
-  }
-  return <form className="mt-3 flex gap-2" onSubmit={e => { e.preventDefault(); send(); }}>
-    <div className="flex-1 flex items-center gap-2 h-14 px-4 rounded-2xl bg-white/90 dark:bg-white/10 border border-black/10 dark:border-white/15 focus-within:ring-2 ring-amber-400">
-      <input inputMode="decimal" autoComplete="off" disabled={!!myAns || left <= 0} value={myAns ? fmt(mine || 0, 2) : txt} onChange={e => setTxt(e.target.value.replace(/[^0-9.,]/g, '').slice(0, 18))}
-        placeholder="Tu estimación" className="flex-1 min-w-0 bg-transparent outline-none text-xl font-bold tabular-nums" aria-label="Tu estimación" />
-      <span className="font-semibold opacity-70">{q.u}</span></div>
-    <button type="submit" disabled={!valid || !!myAns || left <= 0} className="h-14 px-5 rounded-2xl bg-amber-500 text-white font-bold disabled:opacity-40">Enviar</button></form>;
+function NumReveal({ q, gs, roster }) {
+  const rows = roster.filter(p => gs.res?.[p.pid]?.v > 0).sort((a, b) => gs.res[b.pid].p - gs.res[a.pid].p);
+  return <div className="mt-3 p-4 rounded-2xl bg-white/80 dark:bg-white/5 border border-black/5 dark:border-white/10 animate-rise">
+    <div className="text-xs font-bold uppercase tracking-widest opacity-60">Valor real</div>
+    <div className="font-display text-3xl font-black tabular-nums">{fmt(q.v, q.v >= 100 ? 0 : 2)} <span className="text-lg opacity-70">{q.u}</span></div>
+    <div className="mt-2 space-y-1">{rows.map(p => <div key={p.pid} className="flex items-center gap-2 text-sm"><Avatar p={p} size={24} /><span className="font-bold truncate flex-1">{p.nm}</span>
+      <span className="tabular-nums opacity-80">{fmt(gs.res[p.pid].v, gs.res[p.pid].v >= 100 ? 0 : 2)} {q.u}</span><span className="text-xs opacity-60">×{fmt(timesOff(gs.res[p.pid].v, q.v), 2)}</span></div>)}</div></div>;
 }
 
 function Podium({ series, gs, roster, pid, amHost, onAgain, onLobby, elo }) {
