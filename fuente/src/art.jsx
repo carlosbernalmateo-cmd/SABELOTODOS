@@ -2,6 +2,7 @@ import React from 'react';
 
 /* Paletas tipo «póster» para cada juego */
 export const POSTER = {
+  fb: { bg: 'fb-pitch from-emerald-600 to-emerald-900', glow: 'shadow-emerald-700/30', ink: 'text-emerald-950', ring: 'ring-emerald-300/50' },
   g1: { bg: 'from-emerald-400 via-teal-500 to-cyan-700', glow: 'shadow-emerald-500/30', ink: 'text-emerald-950', ring: 'ring-emerald-300/50' },
   g2: { bg: 'from-indigo-500 via-blue-600 to-slate-900', glow: 'shadow-indigo-500/30', ink: 'text-indigo-950', ring: 'ring-indigo-300/50' },
   g3: { bg: 'from-amber-300 via-orange-400 to-rose-500', glow: 'shadow-orange-500/30', ink: 'text-orange-950', ring: 'ring-amber-200/60' },

@@ -23,6 +23,8 @@ function DinoTop() {
         <path d="M50 150C28 146 10 130 6 108C30 106 52 112 68 124Z" /><path d="M340 150C362 146 380 130 384 108C360 106 338 112 322 124Z" /></g>
       <path d="M14 270C14 140 80 56 195 56C310 56 376 140 376 270" fill={Y} stroke={K} strokeWidth="9" />
       <g fill="#E9A51C"><path d="M178 66L195 44L212 66Z" /><circle cx="195" cy="88" r="7" /><circle cx="170" cy="96" r="4" /><circle cx="220" cy="96" r="4" /></g>
+      {/* cinta de futbolista: solo con preguntas de fútbol (ver styles.css) */}
+      <g className="dino-cinta" strokeLinecap="round"><path d="M50 122Q195 70 340 122" fill="none" stroke={K} strokeWidth="34" /><path d="M50 122Q195 70 340 122" fill="none" stroke="#fff" strokeWidth="20" /><path d="M54 122Q195 70 336 122" fill="none" stroke="#FF6B4A" strokeWidth="7" /></g>
       <g fill="#fff" stroke={K} strokeWidth="12"><circle cx="124" cy="182" r="60" /><circle cx="266" cy="182" r="60" /></g>
       <path d="M184 174Q195 162 206 174M64 178L22 170M326 178L368 170" fill="none" stroke={K} strokeWidth="11" strokeLinecap="round" />
       <g className="dino-eyes"><g ref={pup} style={{ transition: 'transform .12s ease-out' }}>

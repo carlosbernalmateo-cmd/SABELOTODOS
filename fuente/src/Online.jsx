@@ -489,9 +489,9 @@ function Lobby({ st, set, claude, code, link, gs, amHost, hostP, roster, onSet, 
       {two && <Steps step={step} go={go} />}
       {first && <><Pick label="Tipo de partida" opts={[[false, 'Un juego'], [true, '🏆 Torneo']]} val={!!tour} on={amHost ? v => { if (v && !tour) onSet({ e: tourE([gs.g]), n: gs.n < 10 ? 10 : gs.n }); else if (!v && tour) onSet({ e: 0 }); } : null} />
       <div className="text-xs font-bold uppercase tracking-[0.16em] opacity-60">{tour ? `Juegos del torneo, en orden (${TOUR_MIN} a ${TOUR_MAX})` : 'Modo de juego'}</div>
-      <div className="grid grid-cols-2 gap-2">{ONLINE_GAMES.map(id => { const g = GAMES.find(x => x.id === id); const Icon = g.icon; const on = has(id); const k = tour ? tour.indexOf(id) : -1;
-        return <button type="button" key={id} disabled={!amHost} onClick={() => toggle(id)} className={`relative overflow-clip min-h-[72px] p-3 rounded-2xl text-left text-white bg-gradient-to-br ${POSTER[id].bg} transition ${on ? 'ring-4 ring-offset-2 ring-emerald-400 ring-offset-white dark:ring-offset-slate-900' : 'opacity-60'} ${amHost ? 'hover:opacity-100' : ''}`}>
-          <Icon className="w-5 h-5" /><div className="font-display font-extrabold text-lg leading-tight mt-1">{g.title}</div>
+      <div className="grid grid-cols-2 gap-2">{ONLINE_GAMES.map(id => { const g = GAMES.find(x => x.id === id); const Icon = g.icon; const fb = id === 'g4' && amHost && st.triviaCat === 'Fútbol'; const on = has(id); const k = tour ? tour.indexOf(id) : -1;
+        return <button type="button" key={id} disabled={!amHost} onClick={() => toggle(id)} className={`relative overflow-clip min-h-[72px] p-3 rounded-2xl text-left text-white bg-gradient-to-br ${POSTER[fb ? 'fb' : id].bg} transition ${on ? 'ring-4 ring-offset-2 ring-emerald-400 ring-offset-white dark:ring-offset-slate-900' : 'opacity-60'} ${amHost ? 'hover:opacity-100' : ''}`}>
+          <Icon className="w-5 h-5" /><div className="font-display font-extrabold text-lg leading-tight mt-1">{fb ? 'Trivia de fútbol' : g.title}</div>
           {k >= 0 && <span className="absolute right-2 top-2 h-7 w-7 grid place-items-center rounded-full bg-white text-slate-900 font-black text-sm">{k + 1}</span>}</button>; })}</div>
       <Pick label={tour ? 'Preguntas en total (se reparten entre los juegos)' : 'Número de rondas'} opts={tour ? [10, 15] : ROUNDS} val={gs.n} on={amHost ? n => onSet({ n }) : null} />
       <Pick cols label="Tiempo por pregunta" opts={TIMES.map(t => [t, t === 0 ? 'Sin tiempo' : `${t} s`])} val={gs.tl} on={amHost ? tl => onSet({ tl }) : null} />
@@ -527,8 +527,8 @@ function Question({ gs, roster, me, myAns, left, answer, amHost, pid, onNext, on
   const leg = tour ? legOf(gs.r, gs.n, tour.length) : 0;
   const nextGame = legEnd ? GAMES.find(g => g.id === tour[leg + 1]).title : '';
   return <div className="animate-rise" key={gs.e + ':' + gs.r}>
-    <div className={`relative overflow-clip rounded-[28px] bg-gradient-to-br ${POSTER[q.g].bg} text-white p-5 sm:p-7 shadow-xl`}>
-      <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.18em] text-white/80"><span>{meta.title}</span>{q.ai && <span className="ml-1 px-1.5 py-0.5 rounded bg-white/20 normal-case tracking-normal"><Sparkles className="inline w-3 h-3" /> IA</span>}
+    <div data-futbol={q.cat === 'Fútbol' || undefined} className={`relative overflow-clip rounded-[28px] bg-gradient-to-br ${POSTER[q.cat === 'Fútbol' ? 'fb' : q.g].bg} text-white p-5 sm:p-7 shadow-xl`}>
+      <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.18em] text-white/80"><span>{q.cat === 'Fútbol' ? 'Fútbol' : meta.title}</span>{q.ai && <span className="ml-1 px-1.5 py-0.5 rounded bg-white/20 normal-case tracking-normal"><Sparkles className="inline w-3 h-3" /> IA</span>}
         {!rev && <span className={`ml-auto h-10 w-10 grid place-items-center rounded-full font-display text-lg tabular-nums ${gs.tl && left < 4 ? 'bg-white text-rose-600 animate-pulse' : 'bg-black/20'}`}>{gs.tl ? Math.ceil(left) : '∞'}</span>}</div>
       {q.sil && q.f && <div className="mt-4 mx-auto w-[min(70%,260px)] aspect-square rounded-3xl bg-black/20 p-2"><Silhouette iso={q.f} reveal={rev} className="w-full h-full" /></div>}
       {!q.sil && q.f && <div className={`mt-4 ${q.big ? 'flex justify-center' : ''}`}><Flag iso={q.f} className={q.big ? '!h-32 sm:!h-44 shadow-2xl !rounded-lg' : 'h-10 shadow-lg'} /></div>}
