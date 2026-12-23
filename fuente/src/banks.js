@@ -30,13 +30,13 @@ import { G1E } from './data_dos3.js';
 import { G2E, G3E, G2_DROP, G2_FIX } from './data_more3.js';
 import { G1C, G2C, G3C, G4C } from './data_more.js';
 
-import { G11M } from './data_mm.js';
+import { G11M, G11N } from './data_mm.js';
 import { G1W, G2W, G3W, G4W } from './data_semanal.js';
 import { G4FB } from './data_futbol.js';
 import { G1M, g2Tanda, G4M, G4N } from './data_lotes2.js';
 import { G4L, G4LF, G1L, g2Lote, G3L } from './data_lotes.js';
 const G3ALL = G3.concat(G3C, G3E, G3F, G3G, G3H, G3J, G3I, G3W, G3L);
-const G11 = G11M;
+const G11 = G11M.concat(G11N);
 // nombre de país por ISO, tal como ya se escribe en «¿Dónde ocurre?»
 const NOMBRES = Object.fromEntries([G2, G2B, G2H, G2C, G2E, G2F, G2G, G2I, G2W].flat().flatMap(r => (r.o || []).map(([n, iso]) => [iso, n])));
 const G2L = g2Lote(NOMBRES);
