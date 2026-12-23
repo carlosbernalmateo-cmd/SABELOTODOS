@@ -23,10 +23,10 @@ with sync_playwright() as p:
     A.wait_for_selector('text=Código de la sala'); code = re.search(r'\n([A-Z]{4})\n', A.inner_text('body')).group(1)
     B.goto(URL + '/#sala=' + code); B.wait_for_selector('text=Jugadores (2)')
     A.get_by_role('button', name='Ojímetro').click()
-    A.get_by_text('Preguntas', exact=True).locator('xpath=..').get_by_role('button', name='5', exact=True).click()
+    A.get_by_text('Número de rondas', exact=True).locator('xpath=..').get_by_role('button', name='5', exact=True).click()
     A.get_by_text('Tiempo por pregunta', exact=False).locator('xpath=..').get_by_role('button', name='30 s', exact=True).click()
     time.sleep(0.6); check(gs_of(code).get('g') == 'g3', 'el anfitrión elige Ojímetro y se sincroniza')
-    A.get_by_role('button', name='Empezar').click()
+    A.get_by_role('button', name='Siguiente').click(); A.get_by_role('button', name='Empezar').click()
     for pg in (A, B): pg.wait_for_selector('input[aria-label="Tu estimación"]', timeout=15000)
     q = gs_of(code).get('q') or {}
     check('v' not in q and 'a' not in q, 'durante la pregunta el valor real NO está en la base de datos')
