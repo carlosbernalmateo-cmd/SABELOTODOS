@@ -1,7 +1,7 @@
 {
  "id": "roma",
  "title": "Roma: de aldea a imperio",
- "minutes": 4,
+ "minutes": 6,
  "image": {
   "src": "aprender/img/roma.jpg",
   "alt": "Copas, cazo y cucharas de plata",
@@ -96,6 +96,42 @@
    ],
    "a": 1,
    "x": "Constantino."
+  },
+  {
+   "q": "¿Quién saqueó Roma en 410?",
+   "o": [
+    "Alarico",
+    "Atila",
+    "Odoacro",
+    "Aníbal"
+   ],
+   "a": 0,
+   "x": "El visigodo Alarico.",
+   "n": 1
+  },
+  {
+   "q": "¿Qué ciudad fundó Constantino?",
+   "o": [
+    "Alejandría",
+    "Rávena",
+    "Cartago",
+    "Constantinopla"
+   ],
+   "a": 3,
+   "x": "En el antiguo Bizancio.",
+   "n": 1
+  },
+  {
+   "q": "¿Hasta qué año duró el imperio bizantino?",
+   "o": [
+    "476",
+    "1492",
+    "1453",
+    "800"
+   ],
+   "a": 2,
+   "x": "Hasta la toma de Constantinopla.",
+   "n": 1
   }
  ],
  "sources": [
@@ -112,5 +148,65 @@
    "u": "https://www.metmuseum.org/art/collection/search/698174"
   }
  ],
- "checked": "2026-12-23"
+ "checked": "2026-12-23",
+ "article": {
+  "kicker": "Historia · Grandes civilizaciones",
+  "headline": "Roma, de un puñado de cabañas a un imperio",
+  "standfirst": "Empezó como una aldea, fue república durante casi cinco siglos y acabó gobernando desde Hispania hasta Siria.",
+  "facts": [
+   [
+    "Orígenes",
+    "Cabañas en el siglo X a. C."
+   ],
+   [
+    "República",
+    "Desde 509 a. C."
+   ],
+   [
+    "Primer emperador",
+    "Augusto, 27 a. C."
+   ],
+   [
+    "Fin en Occidente",
+    "476 d. C."
+   ]
+  ],
+  "sections": [
+   {
+    "h": "Reyes y república",
+    "p": [
+     "Roma nació como un pequeño grupo de cabañas. Primero la gobernaron reyes y desde 509 a. C. fue una república. Al principio mandaban los patricios.",
+     "Los plebeyos llegaron a marcharse de la ciudad y crear su propia asamblea. En 287 a. C. los plebeyos ricos lograron la igualdad política."
+    ],
+    "card": 0
+   },
+   {
+    "h": "Conquistas y guerras civiles",
+    "p": [
+     "Con conquistas y diplomacia, Roma sumó provincias como Sicilia, Hispania, África o Siria. La desigualdad y la dificultad de gobernar tanto trajeron guerras civiles. Julio César fue asesinado el 15 de marzo del 44 a. C."
+    ],
+    "card": 1
+   },
+   {
+    "h": "Los emperadores",
+    "p": [
+     "Octaviano recibió el título de Augusto en 27 a. C. Trajano fue el primero nacido fuera de Italia: su familia era de Hispania. Diocleciano dividió el imperio en Oriente y Occidente y Constantino lo reunió y fundó Constantinopla."
+    ],
+    "card": 3
+   },
+   {
+    "h": "Una cena romana",
+    "p": [
+     "En una villa cerca de Tívoli apareció un tesoro de 30 piezas de plata: copas, cucharas, una jarra. La comida empezaba con marisco, huevos o ensalada, seguía con carnes asadas y acababa con dulces y fruta."
+    ]
+   },
+   {
+    "h": "La caída",
+    "p": [
+     "En 410 el visigodo Alarico saqueó Roma y en 476 Odoacro depuso a Rómulo Augústulo. La parte oriental siguió como imperio bizantino hasta 1453."
+    ],
+    "card": 4
+   }
+  ]
+ }
 }

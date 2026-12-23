@@ -1,7 +1,7 @@
 {
  "id": "mito-egipcia",
  "title": "Mitología egipcia",
- "minutes": 4,
+ "minutes": 6,
  "image": {
   "src": "aprender/img/dendur.jpg",
   "alt": "Pequeño templo egipcio de piedra con su portal",
@@ -86,6 +86,42 @@
    ],
    "a": 1,
    "x": "Un babuino."
+  },
+  {
+   "q": "¿Qué era el ba?",
+   "o": [
+    "La parte individual del difunto",
+    "Un tipo de pirámide",
+    "Un barco",
+    "Una moneda"
+   ],
+   "a": 0,
+   "x": "Se representaba como pájaro con cabeza humana.",
+   "n": 1
+  },
+  {
+   "q": "¿Qué animal representa a Horus?",
+   "o": [
+    "Un gato",
+    "Un toro",
+    "Un pez",
+    "Un halcón"
+   ],
+   "a": 3,
+   "x": "El halcón.",
+   "n": 1
+  },
+  {
+   "q": "¿Qué obra amenazaba al templo de Dendur?",
+   "o": [
+    "El canal de Suez",
+    "Un aeropuerto",
+    "La presa de Asuán",
+    "Una mina"
+   ],
+   "a": 2,
+   "x": "La presa de Asuán.",
+   "n": 1
   }
  ],
  "sources": [
@@ -102,5 +138,60 @@
    "u": "https://www.metmuseum.org/art/collection/search/547802"
   }
  ],
- "checked": "2026-12-23"
+ "checked": "2026-12-23",
+ "article": {
+  "kicker": "Historia · Mitología",
+  "headline": "El día en que pesaban tu corazón",
+  "standfirst": "Para los egipcios, morir no era el final: había un juicio, una balanza y una pluma.",
+  "facts": [
+   [
+    "Rey del inframundo",
+    "Osiris"
+   ],
+   [
+    "Escritura",
+    "Thot"
+   ],
+   [
+    "Equilibrio",
+    "Maat"
+   ],
+   [
+    "Diosa de Dendur",
+    "Isis"
+   ]
+  ],
+  "sections": [
+   {
+    "h": "Un mundo ordenado por dioses",
+    "p": [
+     "El río Nilo crecía cada verano y los egipcios veían en la crecida un regalo divino. Sus templos representaban la creación: un montículo que surge de las aguas oscuras.",
+     "Thot, dios de la escritura, aparece como babuino o ibis; Horus, como halcón."
+    ],
+    "card": 0
+   },
+   {
+    "h": "Vivir después de morir",
+    "p": [
+     "Dos ideas eran claves: el ka, la fuerza vital, y el ba, la parte individual, a menudo un pájaro con cabeza humana. En el juicio se pesaba el corazón contra la pluma de Maat; fallarlo era «morir por segunda vez».",
+     "Desde el Reino Nuevo se depositaba en las tumbas el Libro de los Muertos, en rollos de papiro."
+    ],
+    "card": 1
+   },
+   {
+    "h": "El rey y los dioses",
+    "p": [
+     "El rey vivo era la encarnación de Horus e hijo del sol; al morir se unía a Osiris."
+    ],
+    "card": 3
+   },
+   {
+    "h": "Un templo que viajó",
+    "p": [
+     "El templo de Dendur se levantó hacia 15 a. C., bajo Augusto, sobre todo para Isis, y honra también a dos hermanos divinizados, Pedesi y Pihor. Iba a quedar inundado por la presa de Asuán y Egipto se lo regaló a Estados Unidos en 1965."
+    ],
+    "card": 2
+   }
+  ]
+ }
 }

@@ -1,7 +1,7 @@
 {
  "id": "china",
  "title": "China antigua",
- "minutes": 4,
+ "minutes": 6,
  "image": {
   "src": "aprender/img/china.jpg",
   "alt": "Vasija de bronce con forma de animal y relieves",
@@ -96,6 +96,42 @@
    ],
    "a": 2,
    "x": "Chang’an."
+  },
+  {
+   "q": "¿Cuántos guerreros de terracota se han desenterrado?",
+   "o": [
+    "Unos 70",
+    "Más de 7000",
+    "Unos 700",
+    "Un millón"
+   ],
+   "a": 1,
+   "x": "Más de 7000 figuras.",
+   "n": 1
+  },
+  {
+   "q": "¿Qué metal aparece al final de la época Zhou?",
+   "o": [
+    "El hierro",
+    "El aluminio",
+    "El platino",
+    "El titanio"
+   ],
+   "a": 0,
+   "x": "El hierro.",
+   "n": 1
+  },
+  {
+   "q": "¿Qué dinastía es la primera documentada?",
+   "o": [
+    "Han",
+    "Qin",
+    "Ming",
+    "Shang"
+   ],
+   "a": 3,
+   "x": "La Shang.",
+   "n": 1
   }
  ],
  "sources": [
@@ -116,5 +152,67 @@
    "u": "https://www.metmuseum.org/art/collection/search/44781"
   }
  ],
- "checked": "2026-12-23"
+ "checked": "2026-12-23",
+ "article": {
+  "kicker": "Historia · Grandes civilizaciones",
+  "headline": "China: bronce, un primer emperador y el papel",
+  "standfirst": "Tres mil años atrás se fundían vasijas de bronce para los rituales. Siglos después, un joven rey unificó el país y otra dinastía inventó el papel.",
+  "facts": [
+   [
+    "Shang",
+    "Hacia 1600–1046 a. C."
+   ],
+   [
+    "Zhou",
+    "Desde 1046 a. C."
+   ],
+   [
+    "Qin",
+    "221–206 a. C."
+   ],
+   [
+    "Han",
+    "206 a. C.–220 d. C."
+   ]
+  ],
+  "sections": [
+   {
+    "h": "La edad del bronce",
+    "p": [
+     "La dinastía Shang, en torno al río Amarillo, es la más antigua que documenta la arqueología. Sus bronces se fundían con moldes por piezas y suelen llevar una máscara animal llamada taotie, cuyo significado no se conoce.",
+     "Las vasijas contenían comida y vino para las ofrendas y daban autoridad a la aristocracia. El jade se usaba en sacrificios, entierros y ceremonias."
+    ],
+    "card": 0
+   },
+   {
+    "h": "Zhou y los Reinos Combatientes",
+    "p": [
+     "Los Zhou conquistaron a los Shang. Con el tiempo su poder se debilitó y siete grandes estados lucharon entre sí hasta 221 a. C. Hacia el final de este periodo apareció el hierro."
+    ],
+    "card": 4
+   },
+   {
+    "h": "El primer emperador",
+    "p": [
+     "Ying Zheng, rey de Qin desde los nueve años, venció a los demás y se proclamó primer emperador. Unificó la escritura, la moneda y las medidas, y amplió caminos y canales. De «Qin» se dice que viene la palabra «China».",
+     "Se le atribuye unir antiguas murallas en la Gran Muralla, y se le culpa de quemar libros confucianos. Desde 1974 se han desenterrado más de 7000 guerreros de terracota que guardan su tumba."
+    ],
+    "card": 1
+   },
+   {
+    "h": "Los Han",
+    "p": [
+     "Los Han volvieron a unir China. Su capital, Chang’an, fue una de las dos mayores ciudades del mundo antiguo, junto con Roma. China intercambiaba seda y oro por vino, especias y uvas."
+    ],
+    "card": 3
+   },
+   {
+    "h": "Inventos",
+    "p": [
+     "De la época Han son el papel, los relojes de agua y de sol y, en 132, un sismógrafo."
+    ],
+    "card": 2
+   }
+  ]
+ }
 }

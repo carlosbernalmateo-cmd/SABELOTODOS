@@ -1,7 +1,7 @@
 {
  "id": "mito-nordica",
  "title": "Mitología nórdica",
- "minutes": 4,
+ "minutes": 6,
  "cards": [
   {
    "type": "text",
@@ -81,6 +81,42 @@
    ],
    "a": 1,
    "x": "Nueve."
+  },
+  {
+   "q": "¿Cómo se llama el martillo de Thor?",
+   "o": [
+    "Mjölnir",
+    "Fenrir",
+    "Yggdrasil",
+    "Midgard"
+   ],
+   "a": 0,
+   "x": "Mjölnir.",
+   "n": 1
+  },
+  {
+   "q": "¿Qué es el Ragnarök?",
+   "o": [
+    "El palacio de Odín",
+    "El árbol sagrado",
+    "Un barco",
+    "La batalla tras la que el mundo renace"
+   ],
+   "a": 3,
+   "x": "La gran batalla final.",
+   "n": 1
+  },
+  {
+   "q": "¿Dónde viven los humanos?",
+   "o": [
+    "Asgard",
+    "Hel",
+    "Midgard",
+    "Fólkvangr"
+   ],
+   "a": 2,
+   "x": "En Midgard.",
+   "n": 1
   }
  ],
  "sources": [
@@ -89,5 +125,60 @@
    "u": "https://en.wikipedia.org/wiki/Norse_mythology"
   }
  ],
- "checked": "2026-12-23"
+ "checked": "2026-12-23",
+ "article": {
+  "kicker": "Historia · Mitología",
+  "headline": "Nueve mundos colgados de un árbol",
+  "standfirst": "Las historias de Odín y Thor nos han llegado sobre todo por textos escritos en Islandia en el siglo XIII.",
+  "facts": [
+   [
+    "Fuentes",
+    "Las dos Eddas, siglo XIII"
+   ],
+   [
+    "Árbol del mundo",
+    "Yggdrasil"
+   ],
+   [
+    "Mundos",
+    "Nueve"
+   ],
+   [
+    "Dios más popular",
+    "Thor, en época vikinga"
+   ]
+  ],
+  "sections": [
+   {
+    "h": "Cómo lo sabemos",
+    "p": [
+     "La Edda en prosa la compuso Snorri Sturluson como manual para poetas. La Edda poética reúne poemas anónimos. La mayoría de los textos en nórdico antiguo se escribieron en Islandia."
+    ],
+    "card": 0
+   },
+   {
+    "h": "El árbol y los mundos",
+    "p": [
+     "Nueve mundos rodean el fresno Yggdrasil. Los dioses viven en Asgard y los humanos en Midgard. Por el árbol corretea la ardilla Ratatoskr, y las Nornas, ligadas al destino, viven junto a una raíz.",
+     "Los primeros humanos, Ask y Embla, eran maderos a la deriva a los que tres dioses dieron vida."
+    ],
+    "card": 2
+   },
+   {
+    "h": "Los protagonistas",
+    "p": [
+     "Odín, tuerto y con cuervos y lobos, se colgó nueve días del árbol para conocer las runas. Frigg era su esposa. Thor llevaba el martillo Mjölnir.",
+     "Freyja escogía a la mitad de los caídos en combate. Týr perdió la mano derecha al atar al lobo Fenrir. Loki tramó la muerte de Baldr."
+    ],
+    "card": 1
+   },
+   {
+    "h": "El fin y el principio",
+    "p": [
+     "En el Ragnarök, dioses y enemigos combaten, el mundo arde y renace. Dos humanos, Líf y Lífþrasir, vuelven a poblarlo."
+    ],
+    "card": 3
+   }
+  ]
+ }
 }
