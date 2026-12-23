@@ -1,0 +1,133 @@
+{
+ "id": "terremotos",
+ "title": "Los terremotos",
+ "minutes": 6,
+ "cards": [
+  {
+   "type": "truth",
+   "title": "¿Verdadero o falso?",
+   "text": "El epicentro es el punto de la superficie justo encima del foco.",
+   "answer": true,
+   "why": "Verdadero."
+  }
+ ],
+ "quiz": [
+  {
+   "q": "¿Cómo se llama el punto donde empieza la rotura?",
+   "o": [
+    "Epicentro",
+    "Cráter",
+    "Foco",
+    "Dorsal"
+   ],
+   "a": 2,
+   "x": "El foco.",
+   "n": 1
+  },
+  {
+   "q": "¿Qué magnitud tuvo San Francisco en 1906?",
+   "o": [
+    "3,8",
+    "8,3",
+    "5,0",
+    "9,9"
+   ],
+   "a": 1,
+   "x": "8,3.",
+   "n": 1
+  },
+  {
+   "q": "¿Qué separa la falla de San Andrés?",
+   "o": [
+    "Las placas del Pacífico y Norteamérica",
+    "Europa y África",
+    "Dos océanos",
+    "Asia e India"
+   ],
+   "a": 0,
+   "x": "Dos placas.",
+   "n": 1
+  },
+  {
+   "q": "¿A qué velocidad puede viajar un tsunami?",
+   "o": [
+    "Unos 20 km/h",
+    "Unos 100 km/h",
+    "A la del sonido siempre",
+    "Más de 800 km/h"
+   ],
+   "a": 3,
+   "x": "Como un avión.",
+   "n": 1
+  },
+  {
+   "q": "¿Se puede saber el día de un terremoto?",
+   "o": [
+    "Sí, con un año de antelación",
+    "Sí, con un mes",
+    "No, solo zonas de riesgo",
+    "Sí, mirando la Luna"
+   ],
+   "a": 2,
+   "x": "No hay predicción exacta.",
+   "n": 1
+  }
+ ],
+ "sources": [
+  {
+   "t": "USGS: This Dynamic Earth, tectónica",
+   "u": "https://pubs.usgs.gov/gip/dynamic/tectonics.html"
+  }
+ ],
+ "checked": "2026-12-23",
+ "article": {
+  "kicker": "Ciencia · La Tierra",
+  "headline": "Cuando la tierra suelta lo que acumula",
+  "standfirst": "Algunas fallas pasan siglos atascadas. Cuando ceden, se nota a miles de kilómetros.",
+  "facts": [
+   [
+    "Foco",
+    "Donde se rompe la roca"
+   ],
+   [
+    "Epicentro",
+    "Justo encima del foco"
+   ],
+   [
+    "Tsunamis",
+    "Más de 800 km/h"
+   ],
+   [
+    "Falla famosa",
+    "San Andrés, en California"
+   ]
+  ],
+  "sections": [
+   {
+    "h": "Foco y epicentro",
+    "p": [
+     "La rotura empieza en el foco y desde él viajan las ondas. El epicentro es el punto de la superficie que queda encima."
+    ],
+    "card": 0
+   },
+   {
+    "h": "Fallas atascadas",
+    "p": [
+     "La falla de San Andrés separa las placas del Pacífico y de Norteamérica. Los tramos bloqueados acumulan energía durante décadas o siglos. En 1906 el terremoto de San Francisco, de magnitud 8,3, rompió 430 km de falla."
+    ]
+   },
+   {
+    "h": "Predecir no es fácil",
+    "p": [
+     "En 1983 se calculó un 95 % de probabilidad de un sismo en Parkfield antes de 1993 y no ocurrió. Se pueden señalar zonas de riesgo, pero no el día."
+    ]
+   },
+   {
+    "h": "El mar",
+    "p": [
+     "Los grandes terremotos pueden mover el fondo marino varios metros y generar tsunamis que viajan a más de 800 km/h. Las zonas donde una placa se hunde bajo otra son especialmente peligrosas."
+    ]
+   }
+  ]
+ }
+}

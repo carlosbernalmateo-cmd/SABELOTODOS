@@ -67,8 +67,8 @@ function Topic({ st, name, back, start }) {
 function Picture({ image, onTap, mark }) {
   const [bad, setBad] = useState(false);
   if (bad) return <div className="rounded-2xl border-2 border-[#111] p-6 text-center text-sm">No se pudo cargar la imagen. Comprueba la conexión.</div>;
-  return <figure><div className="relative">
-    <img src={image.src} alt={image.alt} onError={() => setBad(true)} onClick={onTap} className={`w-full rounded-2xl border-2 border-[#111] ${onTap ? 'cursor-crosshair' : ''}`} />
+  return <figure><div className="relative w-fit mx-auto">
+    <img src={image.src} alt={image.alt} onError={() => setBad(true)} onClick={onTap} className={`block w-auto max-w-full max-h-[340px] rounded-2xl border-2 border-[#111] ${onTap ? 'cursor-crosshair' : ''}`} />
     {mark && <span className="absolute rounded-full border-4 border-[#FF2D55] pointer-events-none" style={{ left: `${mark[0]}%`, top: `${mark[1]}%`, width: `${mark[2]}%`, height: `${mark[3]}%` }} />}
   </div><figcaption className="text-[11px] mt-1">{image.credit}</figcaption></figure>;
 }
