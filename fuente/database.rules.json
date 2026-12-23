@@ -56,6 +56,12 @@
             "hs": {
               ".validate": "newData.isNumber()"
             },
+            "cap": {
+              ".validate": "newData.val() === 2"
+            },
+            "vis": {
+              ".validate": "newData.isString() && newData.val().length <= 30000 && newData.val().matches(/^[0-9a-z]*$/)"
+            },
             "rx": {
               ".validate": "newData.hasChildren(['e', 'n'])",
               "e": {
@@ -74,7 +80,7 @@
                 ".validate": "newData.isNumber()"
               },
               "r": {
-                ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 14 && newData.val() % 1 === 0"
+                ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 29 && newData.val() % 1 === 0"
               },
               "$o": {
                 ".validate": false
@@ -92,7 +98,7 @@
                 ".validate": "newData.val() === 'g4' || newData.val() === 'g3' || newData.val() === 'g8' || newData.val() === 'g1' || newData.val() === 'g2' || newData.val() === 'g22'"
               },
               "n": {
-                ".validate": "newData.val() === 5 || newData.val() === 10 || newData.val() === 15"
+                ".validate": "newData.val() === 5 || newData.val() === 10 || newData.val() === 15 || newData.val() === 20 || newData.val() === 30"
               },
               "tl": {
                 ".validate": "newData.val() === 0 || newData.val() === 10 || newData.val() === 15 || newData.val() === 20 || newData.val() === 30"
@@ -101,7 +107,7 @@
                 ".validate": "newData.val() === 'lobby' || newData.val() === 'q' || newData.val() === 'rev' || newData.val() === 'end'"
               },
               "r": {
-                ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 14 && newData.val() % 1 === 0"
+                ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 29 && newData.val() % 1 === 0"
               },
               "q": {
                 ".validate": "newData.hasChildren(['p'])",
@@ -212,7 +218,7 @@
               ".validate": "newData.isNumber()"
             },
             "r": {
-              ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 14 && newData.val() % 1 === 0"
+              ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 29 && newData.val() % 1 === 0"
             },
             "c": {
               ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 3 && newData.val() % 1 === 0"

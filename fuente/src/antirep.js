@@ -56,3 +56,23 @@ export function freshOrder(items, seenList, key = x => x) {
   const old = items.filter(x => pos.has(key(x))).sort((a, b) => pos.get(key(a)) - pos.get(key(b)));
   return unseen.concat(old);
 }
+
+/* ---------- online: que no le repita a nadie ----------
+   Cada jugador manda al anfitrión un resumen de lo que ha visto (7 letras por pregunta, de lo más antiguo a lo más reciente). */
+export const SHARE_MAX = 4000;
+export const seenHash = (gid, id) => { let h = 2166136261; for (const c of gid + ':' + id) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619); } return (h >>> 0).toString(36).padStart(7, '0'); };
+export function packSeen(games, seen) {
+  const each = Math.floor(SHARE_MAX / games.length);
+  return games.map(g => (seen?.[g] || []).slice(-each).map(id => seenHash(g, id)).join('')).join('');
+}
+// Lista de vistas de todo el grupo (antiguo → reciente): cuenta la vez más reciente que la vio cualquiera.
+export function mergeSeen(gid, ids, mine, others = []) {
+  const age = new Map();
+  const add = list => list.forEach((id, i) => { const a = list.length - 1 - i; if (!(age.get(id) <= a)) age.set(id, a); });
+  add(mine || []);
+  if (others.some(Boolean)) {
+    const byHash = new Map(ids.map(id => [seenHash(gid, id), id]));
+    for (const s of others) add((String(s || '').match(/.{7}/g) || []).map(h => byHash.get(h)).filter(Boolean));
+  }
+  return [...age.keys()].sort((a, b) => age.get(b) - age.get(a));
+}
