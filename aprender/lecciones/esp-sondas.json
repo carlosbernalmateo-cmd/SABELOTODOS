@@ -1,0 +1,143 @@
+{
+ "id": "esp-sondas",
+ "title": "Las sondas",
+ "minutes": 6,
+ "cards": [
+  {
+   "type": "truth",
+   "title": "¿Verdadero o falso?",
+   "text": "La Voyager 1 es el objeto humano más lejano.",
+   "answer": true,
+   "why": "Verdadero, según las fuentes consultadas."
+  }
+ ],
+ "quiz": [
+  {
+   "q": "¿Qué sonda aterrizó en Titán?",
+   "o": [
+    "Philae",
+    "Venera",
+    "Huygens",
+    "Luna 9"
+   ],
+   "a": 2,
+   "x": "Huygens.",
+   "n": 1
+  },
+  {
+   "q": "¿Dónde descubrió volcanes la Voyager 1?",
+   "o": [
+    "En Titán",
+    "En Ío",
+    "En la Luna",
+    "En Plutón"
+   ],
+   "a": 1,
+   "x": "En Ío.",
+   "n": 1
+  },
+  {
+   "q": "¿Qué planetas solo ha visitado Voyager 2?",
+   "o": [
+    "Urano y Neptuno",
+    "Venus y Marte",
+    "Júpiter y Saturno",
+    "Mercurio y Venus"
+   ],
+   "a": 0,
+   "x": "Urano y Neptuno.",
+   "n": 1
+  },
+  {
+   "q": "¿En qué cometa se posó Philae?",
+   "o": [
+    "Halley",
+    "Encke",
+    "Hale-Bopp",
+    "67P"
+   ],
+   "a": 3,
+   "x": "67P.",
+   "n": 1
+  },
+  {
+   "q": "¿Qué sonda pasó por Plutón en 2015?",
+   "o": [
+    "Cassini",
+    "Galileo",
+    "New Horizons",
+    "Pioneer 10"
+   ],
+   "a": 2,
+   "x": "New Horizons.",
+   "n": 1
+  }
+ ],
+ "sources": [
+  {
+   "t": "Wikipedia: Space exploration",
+   "u": "https://en.wikipedia.org/wiki/Space_exploration"
+  },
+  {
+   "t": "Wikipedia: Timeline of space exploration",
+   "u": "https://en.wikipedia.org/wiki/Timeline_of_space_exploration"
+  }
+ ],
+ "checked": "2026-12-23",
+ "article": {
+  "kicker": "Ciencia · Espacio",
+  "headline": "Los exploradores que no vuelven",
+  "standfirst": "Máquinas sin nadie dentro que han visitado todos los planetas y ya salen del sistema solar.",
+  "facts": [
+   [
+    "Primera visita a Venus",
+    "Mariner 2, 1962"
+   ],
+   [
+    "Voyager 1 interestelar",
+    "2012"
+   ],
+   [
+    "Urano y Neptuno",
+    "Solo Voyager 2"
+   ],
+   [
+    "Plutón",
+    "New Horizons, 2015"
+   ]
+  ],
+  "sections": [
+   {
+    "h": "Los primeros",
+    "p": [
+     "La soviética Luna 2 fue en 1959 el primer objeto en tocar la Luna. En 1962 la Mariner 2 pasó junto a Venus, y en 1970 la Venera 7 aterrizó allí y envió datos durante 23 minutos."
+    ]
+   },
+   {
+    "h": "Voyager",
+    "p": [
+     "La Voyager 1 pasó por Júpiter en 1979 y por Saturno en 1980, y descubrió volcanes en Ío. En 2012 entró en el espacio interestelar."
+    ],
+    "card": 0
+   },
+   {
+    "h": "Voyager 2",
+    "p": [
+     "Es la única nave que ha visitado Urano (1986) y Neptuno (1989)."
+    ]
+   },
+   {
+    "h": "Saturno y Titán",
+    "p": [
+     "Cassini orbitó Saturno desde 2004 hasta 2017, y la sonda Huygens aterrizó en Titán en 2005."
+    ]
+   },
+   {
+    "h": "Cometas y Plutón",
+    "p": [
+     "En 2014 Philae se posó en el cometa 67P. En 2015 New Horizons pasó junto a Plutón."
+    ]
+   }
+  ]
+ }
+}

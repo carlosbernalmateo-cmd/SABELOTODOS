@@ -134,6 +134,16 @@ export const LISTAS = {
   'Historia de España/Los Reyes Católicos': 'es-catolicos',
   'Historia de España/El siglo XIX': 'es-xix',
   'Historia de España/La Transición': 'es-transicion',
+  'Inventos/La rueda': 'inv-rueda',
+  'Inventos/La imprenta': 'inv-imprenta',
+  'Inventos/La máquina de vapor': 'inv-vapor',
+  'Inventos/El teléfono': 'inv-telefono',
+  'Inventos/La bombilla': 'inv-bombilla',
+  'Exploración espacial/Cohetes': 'esp-cohetes',
+  'Exploración espacial/La llegada a la Luna': 'esp-luna',
+  'Exploración espacial/Sondas': 'esp-sondas',
+  'Exploración espacial/Estaciones': 'esp-estaciones',
+  'Exploración espacial/Marte': 'esp-marte',
   'Mirar un cuadro/Color': 'color',
   'Mirar un cuadro/Composición': 'composicion',
   'Mirar un cuadro/La gran ola': 'gran-ola',
@@ -144,4 +154,4 @@ export const LISTAS = {
 export const PORTADA = { id: 'gran-ola', tema: 'Mirar un cuadro', img: 'aprender/img/gran-ola.jpg', kicker: 'Arte y cultura', headline: 'La ola que dio la vuelta al mundo',
   standfirst: 'Es poco más grande que un folio, la imprimieron artesanos anónimos y hoy es una de las imágenes más famosas del arte. Quién la hizo, cómo y el secreto de su azul.' };
 /* temas con lecciones, en el orden de la portada, con su miniatura */
-export const PUBLICADOS = [['Mirar un cuadro', 'color'], ['Grandes civilizaciones', 'egipto'], ['Filosofía: grandes preguntas', 'aristoteles'], ['Mitología', 'chalchiuhtlicue'], ['Sudamérica'], ['Sistema solar'], ['Cuerpo humano'], ['Europa'], ['La Tierra'], ['Movimientos artísticos', 'epifania'], ['Historia de España']];
+export const PUBLICADOS = [['Mirar un cuadro', 'color'], ['Grandes civilizaciones', 'egipto'], ['Filosofía: grandes preguntas', 'aristoteles'], ['Mitología', 'chalchiuhtlicue'], ['Sudamérica'], ['Sistema solar'], ['Cuerpo humano'], ['Europa'], ['La Tierra'], ['Movimientos artísticos', 'epifania'], ['Historia de España'], ['Inventos'], ['Exploración espacial']];

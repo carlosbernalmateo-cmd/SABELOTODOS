@@ -1,0 +1,147 @@
+{
+ "id": "esp-cohetes",
+ "title": "Cohetes",
+ "minutes": 6,
+ "cards": [
+  {
+   "type": "truth",
+   "title": "¿Verdadero o falso?",
+   "text": "Los primeros testimonios de cohetes de pólvora son chinos.",
+   "answer": true,
+   "why": "Verdadero: un texto del siglo XI."
+  }
+ ],
+ "quiz": [
+  {
+   "q": "¿Quién lanzó el primer cohete de combustible líquido?",
+   "o": [
+    "Von Braun",
+    "Tsiolkovski",
+    "Korolev",
+    "Robert Goddard"
+   ],
+   "a": 3,
+   "x": "Goddard.",
+   "n": 1
+  },
+  {
+   "q": "¿Cuál fue el primer satélite?",
+   "o": [
+    "Explorer 1",
+    "Apolo 11",
+    "Sputnik 1",
+    "Voyager 1"
+   ],
+   "a": 2,
+   "x": "El Sputnik.",
+   "n": 1
+  },
+  {
+   "q": "¿Qué cohete llegó al espacio en 1944?",
+   "o": [
+    "El Saturno V",
+    "El V-2",
+    "El Ariane 1",
+    "El Falcon 9"
+   ],
+   "a": 1,
+   "x": "El V-2.",
+   "n": 1
+  },
+  {
+   "q": "¿Quién escribió sobre cohetes por etapas en 1903?",
+   "o": [
+    "Tsiolkovski",
+    "Newton",
+    "Galileo",
+    "Gagarin"
+   ],
+   "a": 0,
+   "x": "Tsiolkovski.",
+   "n": 1
+  },
+  {
+   "q": "¿Qué logró un Falcon 9 en 2015?",
+   "o": [
+    "Llegar a Marte",
+    "Llevar al primer astronauta",
+    "Salir del sistema solar",
+    "Aterrizar su primera etapa"
+   ],
+   "a": 3,
+   "x": "La recuperación.",
+   "n": 1
+  }
+ ],
+ "sources": [
+  {
+   "t": "Wikipedia: Timeline of rocket and missile technology",
+   "u": "https://en.wikipedia.org/wiki/Timeline_of_rocket_and_missile_technology"
+  },
+  {
+   "t": "Wikipedia: Timeline of space exploration",
+   "u": "https://en.wikipedia.org/wiki/Timeline_of_space_exploration"
+  },
+  {
+   "t": "Wikipedia: Space exploration",
+   "u": "https://en.wikipedia.org/wiki/Space_exploration"
+  }
+ ],
+ "checked": "2026-12-23",
+ "article": {
+  "kicker": "Ciencia · Espacio",
+  "headline": "De la flecha de fuego al cohete que vuelve",
+  "standfirst": "Mil años de pólvora, cálculos y explosiones hasta aterrizar un cohete de pie.",
+  "facts": [
+   [
+    "Primer registro",
+    "China, siglo XI"
+   ],
+   [
+    "Combustible líquido",
+    "Goddard, 1926"
+   ],
+   [
+    "Sputnik 1",
+    "4 de octubre de 1957"
+   ],
+   [
+    "Primera recuperación orbital",
+    "2015"
+   ]
+  ],
+  "sections": [
+   {
+    "h": "Pólvora",
+    "p": [
+     "El documento más antiguo sobre pólvora y flechas de fuego es un texto chino del siglo XI. Siglos después, el Imperio británico desarrolló el cohete Congreve."
+    ]
+   },
+   {
+    "h": "Las cuentas",
+    "p": [
+     "En 1903 Tsiolkovski publicó trabajos sobre combustibles líquidos y cohetes por etapas. El 16 de marzo de 1926 Robert Goddard lanzó el primer cohete de combustible líquido."
+    ],
+    "card": 0
+   },
+   {
+    "h": "La guerra",
+    "p": [
+     "El cohete alemán V-2 alcanzó en una prueba de 1944 unos 176 km: fue el primer objeto humano en llegar al espacio, sin entrar en órbita."
+    ]
+   },
+   {
+    "h": "En órbita",
+    "p": [
+     "El 4 de octubre de 1957 un cohete soviético R-7 puso en órbita el Sputnik 1, de unos 83 kg."
+    ]
+   },
+   {
+    "h": "Reutilizar",
+    "p": [
+     "En diciembre de 2015 la primera etapa de un Falcon 9 regresó de un lanzamiento orbital y aterrizó en vertical. En 2017 se volvió a usar una."
+    ]
+   }
+  ]
+ }
+}
