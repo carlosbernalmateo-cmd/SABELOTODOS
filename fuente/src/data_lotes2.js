@@ -1,0 +1,13 @@
+// Tandas 5 en adelante (archivos aparte de data_lotes.js). La respuesta correcta va primera.
+import { DOS5 } from './data_lote5_dos.js';
+import { DONDE5 } from './data_lote5_donde.js';
+
+const n3 = i => String(i + 1).padStart(4, '0');
+const CONT = { E: 'Europa', A: 'Asia', F: 'África', N: 'América del Norte', S: 'América del Sur', O: 'Oceanía' };
+export const G1M = DOS5.map(([country, iso, c, t1, t2, lie, x], i) => {
+  const s = [t1, t2], k = (i + 1) % 3; s.splice(k, 0, lie);
+  return { id: 'g1-m' + n3(i), country, iso, continent: CONT[c], difficulty: 'Alta', s, lie: k, x: 'La mentira: «' + lie + '» ' + x, pv: true };
+});
+const TIPO = { L: 'Ley vigente', S: 'Suceso histórico', T: 'Tradición' };
+const es = new Intl.DisplayNames(['es'], { type: 'region' });
+export const g2Tanda = nombres => DONDE5.map(([t, q, a, b, c, d, x], i) => ({ id: 'g2-m' + n3(i), cat: TIPO[t], difficulty: 'Alta', q, o: [a, b, c, d].map(k => [nombres[k] || es.of(k), k]), a: 0, x: x || '', pv: true }));
