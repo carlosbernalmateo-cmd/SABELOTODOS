@@ -242,7 +242,7 @@ export function RoundG3({ tlim, r, idx, total, sound, onResult, onNext, nextLabe
       <span className="flex gap-1.5">{Array.from({ length: total }, (_, i) => <span key={i} className={`h-1.5 w-1.5 rounded-full ${i <= idx ? 'bg-stone-900 dark:bg-white' : 'bg-stone-300 dark:bg-stone-700'}`} />)}</span>
     </div>
     <div className="text-center mt-5">
-      <div className="text-[11px] font-bold tracking-[0.18em] uppercase text-amber-700 dark:text-amber-400 mb-2 flex items-center justify-center gap-2">{r.cat}{r.ai && <AiTag />}</div>
+      <div className="text-[11px] font-bold tracking-[0.18em] uppercase text-amber-700 dark:text-amber-400 mb-2 flex items-center justify-center gap-2">{r.ai && <AiTag />}</div>
       <h2 className="text-[26px] sm:text-[34px] font-extrabold tracking-tight leading-[1.12] max-w-xl mx-auto">{r.q}</h2>
     </div>
     <div className="flex flex-col items-center mt-7 mb-14">

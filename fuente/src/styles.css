@@ -201,3 +201,15 @@ html:not(.dark) main :is(div,section,form)[class*="bg-white"]:is([class*="rounde
 
 /* marco del dino: en móviles bajos, durante las preguntas se quita la cabeza para que las respuestas quepan */
 @media (max-height:740px){main:has([data-playing]) :is(.dino-top,.dino-gap){display:none}}
+
+/* botones de respuesta (todos los juegos con opciones): anchos, color sólido, borde del dino */
+.quiz-opt{display:flex;align-items:center;gap:12px;width:100%;min-height:80px;padding:14px 18px;border-radius:22px;border:3px solid #1B1F4B;background:#FFC928;color:#1B1F4B;box-shadow:0 5px 0 #1B1F4B;text-align:left;font-weight:800;font-size:18px;transition:transform .15s,opacity .15s,background-color .15s}
+.quiz-opt::after{content:'›';flex:none;font-size:30px;line-height:1;font-weight:900}
+.quiz-opt:not(:disabled):active{transform:translateY(4px);box-shadow:0 1px 0 #1B1F4B}
+.quiz-opt[data-st=ok]{background:#6EE7A0}.quiz-opt[data-st=ok]::after{content:'✓';font-size:28px}
+.quiz-opt[data-st=bad]{background:#FF9C9C}.quiz-opt[data-st=bad]::after{content:'✕';font-size:24px}
+.quiz-opt[data-st=dim]{opacity:.5}.quiz-opt[data-st=dim]::after{content:''}
+.quiz-opt[data-st=pick]{background:#fff}
+.quiz-opt.\!block{position:relative}.quiz-opt.\!block::after{position:absolute;right:16px;top:50%;transform:translateY(-50%)}
+.quiz-opt-long{font-weight:700;font-size:16px}
+@media (max-height:740px){.quiz-opt{min-height:62px;padding-block:10px}}

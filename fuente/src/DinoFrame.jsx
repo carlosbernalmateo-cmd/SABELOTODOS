@@ -17,7 +17,7 @@ export function DinoTop() {
     return () => ev.forEach(n => window.removeEventListener(n, move));
   }, []);
   return <div className="dino-top pointer-events-none select-none rounded-t-[24px] overflow-hidden" style={{ background: '#B9A7FF', borderBottom: `4px solid ${K}` }} aria-hidden="true">
-    <svg viewBox="0 0 390 248" className="block mx-auto h-[76px] sm:h-[104px]">
+    <svg viewBox="0 0 390 248" className="block mx-auto max-w-full" style={{ height: 'clamp(112px, 17vh, 172px)' }}>
       <g fill="#FFF1C9" stroke={K} strokeWidth="9" strokeLinejoin="round">
         <path d="M92 92C66 74 60 40 72 10C102 24 128 46 138 70Z" /><path d="M298 92C324 74 330 40 318 10C288 24 262 46 252 70Z" />
         <path d="M50 150C28 146 10 130 6 108C30 106 52 112 68 124Z" /><path d="M340 150C362 146 380 130 384 108C360 106 338 112 322 124Z" /></g>
