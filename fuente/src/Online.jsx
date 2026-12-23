@@ -6,7 +6,7 @@ import { CATS } from './data4.js';
 import { POSTER } from './art.jsx';
 import { COUNTRIES } from './world.js';
 import { Flag, Burst, useUI } from './ui.jsx';
-import { recordQ, recordEnd, eloUpdate, eloOf, withPeriods } from './profile.js';
+import { recordQ, recordEnd, eloUpdate, eloOf, withPeriods, addMatch } from './profile.js';
 import { ReportButton, sendReportNow } from './Perfil.jsx';
 import { Silhouette } from './Choice.jsx';
 import { sfx, shuffle, buzz, estimateScore, timesOff, fmt, topicKey, markSeen, freshCandidates } from './core.js';
@@ -384,7 +384,8 @@ function Room({ st, set, claude, code, pid, R, players, me, hostP, amHost, gs: r
     if (!endKey || gs.sc?.[pid] === undefined || stRef.current.endKey === endKey) return;
     const g = gs.g, sc = gs.sc, mine = sc[pid]; const others = Object.keys(sc).filter(k => k !== pid);
     const won = others.length > 0 && mine > 0 && others.every(k => mine >= sc[k]) && others.some(k => mine > sc[k]);
-    set(s => ({ ...recordEnd(s, g, { online: true, won }), endKey }));
+    const hist = { t: Date.now(), g, m: 'online', p: Object.keys(sc).map(k => ({ n: roster.find(r => r.pid === k)?.nm || gs.nm?.[k] || 'Jugador', s: sc[k], ...(k === pid ? { me: true } : {}) })) };
+    set(s => ({ ...(others.length ? addMatch(recordEnd(s, g, { online: true, won }), hist) : recordEnd(s, g, { online: true, won })), endKey }));
     if (!others.length) return;
     (async () => {
       let el = {}; try { el = await NET.getElos([pid, ...others], g); } catch (e) { }

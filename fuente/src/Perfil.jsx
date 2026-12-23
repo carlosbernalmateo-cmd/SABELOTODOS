@@ -4,7 +4,7 @@ import { GAMES } from './shared.jsx';
 import { useUI } from './ui.jsx';
 import { fmt } from './core.js';
 import * as NET from './net.js';
-import { REPORT_WHY, addReport, hasReport, qKey, reportsText, ACHIEVEMENTS, totals, accuracy, emptyS, eloOf, rankRows, RANK_GAMES } from './profile.js';
+import { REPORT_WHY, addReport, hasReport, qKey, reportsText, ACHIEVEMENTS, totals, accuracy, emptyS, eloOf, rankRows, RANK_GAMES, matchWinner, headToHead } from './profile.js';
 
 /* Guarda el reporte en el dispositivo, oculta la pregunta para quien la reporta y la envía al servidor si hay conexión */
 export function sendReportNow(set, toast, { g, id, q, a, why }) {
@@ -54,12 +54,31 @@ function RankingPanel({ st }) {
   </div>;
 }
 
+/* Historial de partidas con amigos (online y en el mismo móvil), guardado en este dispositivo */
+function HistoryPanel({ st, set }) {
+  const { confirm } = useUI();
+  const hist = st.history || []; const h2h = headToHead(hist);
+  const when = t => new Date(t).toLocaleDateString('es-ES', { day: 'numeric', month: 'short' }) + ' · ' + new Date(t).toLocaleTimeString('es-ES', { hour: '2-digit', minute: '2-digit' });
+  if (!hist.length) return <p className="p-4 rounded-2xl bg-stone-100 dark:bg-white/5 text-sm text-stone-600 dark:text-slate-400">Aún no hay partidas con amigos. Cuando termines una partida online o con «Con amigos», aparecerá aquí con quién ganó.</p>;
+  return <div className="space-y-6 text-sm">
+    {h2h.length > 0 && <section className="space-y-2"><h3 className="font-display text-base font-bold">Tú contra cada amigo</h3>
+      <div className="space-y-1.5">{h2h.map(e => <div key={e.n} className="p-3 rounded-2xl bg-stone-100 dark:bg-white/5 flex items-center gap-2"><span className="font-bold truncate flex-1">{e.n}</span>
+        <span className="font-extrabold tabular-nums text-emerald-700 dark:text-emerald-400">{e.w}</span><span className="opacity-60">ganadas</span><span className="font-extrabold tabular-nums text-rose-600 ml-2">{e.l}</span><span className="opacity-60">perdidas</span>{e.d > 0 && <span className="opacity-60 ml-2">{e.d} empates</span>}</div>)}</div></section>}
+    <section className="space-y-2"><h3 className="font-display text-base font-bold">Últimas partidas <span className="font-normal text-stone-600 dark:text-slate-400">({hist.length})</span></h3>
+      <div className="space-y-1.5">{hist.map((r, i) => { const w = matchWinner(r);
+        return <div key={i} className="p-3 rounded-2xl bg-stone-100 dark:bg-white/5">
+          <div className="flex items-center gap-2"><span className="font-bold">{titleOf(r.g)}</span><span className="text-xs px-2 py-0.5 rounded-full bg-black/10 dark:bg-white/10">{r.m === 'online' ? 'Online' : 'Mismo móvil'}</span><span className="ml-auto text-xs text-stone-600 dark:text-slate-400">{when(r.t)}</span></div>
+          <div className="mt-1 text-stone-700 dark:text-slate-300">{[...r.p].sort((a, b) => b.s - a.s).map((x, k) => <span key={k} className={x === w ? 'font-extrabold' : ''}>{k ? ' · ' : ''}{x === w ? '🏆 ' : ''}{x.n}{x.me ? ' (tú)' : ''} {fmt(x.s)}</span>)}{!w && <span className="opacity-70"> · empate</span>}</div></div>; })}</div></section>
+    <button type="button" onClick={async () => { if (await confirm({ title: 'Borrar el historial', msg: 'Se borra el historial de partidas de este dispositivo. Las estadísticas y el Elo no cambian.', ok: 'Borrar', danger: true })) set(s => ({ ...s, history: [] })); }} className="min-h-11 px-4 rounded-2xl bg-stone-100 dark:bg-white/5 font-semibold flex items-center gap-2"><Trash2 className="w-4 h-4" />Borrar historial</button>
+  </div>;
+}
+
 export function ProfilePanel({ st, set, tab: tab0 = 'perfil' }) {
   const [tab, setTab] = useState(tab0);
   useEffect(() => setTab(tab0), [tab0]);
   return <div className="space-y-4">
-    <div className="grid grid-cols-2 gap-1 p-1 rounded-2xl bg-stone-200/70 dark:bg-white/10" role="tablist">{[['perfil', 'Mi perfil'], ['rank', 'Ranking']].map(([k, l]) => <button type="button" role="tab" aria-selected={tab === k} key={k} onClick={() => setTab(k)} className={`min-h-11 rounded-xl font-bold text-sm ${tab === k ? 'bg-white dark:bg-white/15 shadow' : 'opacity-70'}`}>{l}</button>)}</div>
-    {tab === 'rank' ? <RankingPanel st={st} /> : <ProfileBody st={st} set={set} />}
+    <div className="grid grid-cols-3 gap-1 p-1 rounded-2xl bg-stone-200/70 dark:bg-white/10" role="tablist">{[['perfil', 'Mi perfil'], ['hist', 'Historial'], ['rank', 'Ranking']].map(([k, l]) => <button type="button" role="tab" aria-selected={tab === k} key={k} onClick={() => setTab(k)} className={`min-h-11 rounded-xl font-bold text-sm ${tab === k ? 'bg-white dark:bg-white/15 shadow' : 'opacity-70'}`}>{l}</button>)}</div>
+    {tab === 'rank' ? <RankingPanel st={st} /> : tab === 'hist' ? <HistoryPanel st={st} set={set} /> : <ProfileBody st={st} set={set} />}
   </div>;
 }
 function ProfileBody({ st, set }) {

@@ -175,7 +175,7 @@ export default function Portal({ st, open, q = '' }) {
             ['g18', 'Buscaminas', 'Despeja el tablero sin detonar minas', 'from-[#2563EB] to-[#1E3A8A]', 'rgba(37,99,235,.6)', MinesScene],
             ['g5', 'Wordle', 'Adivina la palabra en 6 intentos', 'from-[#10B981] to-[#047857]', 'rgba(16,185,129,.55)', WordleScene],
             ['g12', 'Cálculo rápido', 'Retos de agilidad mental matemática', 'from-[#F43F5E] to-[#EA580C]', 'rgba(244,63,94,.55)', CalcScene]].map(([id, t, d, bg, glow, Scene]) =>
-            <Big key={id} open={open} setTab={setTab} id={id} glow={glow} className={`rounded-[20px] aspect-[1/1] min-[520px]:aspect-[4/3] bg-gradient-to-br ${bg}`}>
+            <Big key={id} open={open} setTab={setTab} id={id} glow={glow} className={`rounded-[20px] aspect-[4/5] min-[520px]:aspect-[4/3] bg-gradient-to-br ${bg}`}>
               <Scene />
               <div className="absolute inset-x-0 bottom-0 p-3 sm:p-4 pt-10 bg-gradient-to-t from-black/55 to-transparent">
                 <div className="font-display font-extrabold text-lg sm:text-xl leading-tight">{t}</div><div className="text-[12px] sm:text-[13px] text-white/90 leading-snug line-clamp-2">{d}</div></div>
