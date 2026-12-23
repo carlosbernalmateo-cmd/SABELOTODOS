@@ -148,9 +148,9 @@ export default function Portal({ st, open, q = '' }) {
     </section> : <>
       <section id="juegos" aria-label="Juegos destacados" className="scroll-mt-28 space-y-3 sm:space-y-4">
         <div className="grid gap-3 sm:gap-4 lg:grid-cols-[65fr_35fr]">
-          <Big open={open} setTab={setTab} id="g4" glow="rgba(109,40,217,.65)" className="rounded-[24px] p-5 sm:p-8 min-h-[300px] sm:min-h-[340px] bg-gradient-to-br from-[#6D28D9] to-[#312E81]">
+          <Big open={open} setTab={setTab} id="g4" glow="rgba(109,40,217,.65)" className="rounded-[24px] p-5 sm:p-8 min-h-[260px] sm:min-h-[340px] bg-gradient-to-br from-[#6D28D9] to-[#312E81]">
             <TriviaScene />
-            <div className="relative flex flex-col h-full min-h-[250px] sm:min-h-[276px] max-w-[64%] min-[420px]:max-w-[68%] sm:max-w-[44%]">
+            <div className="relative flex flex-col h-full min-h-[210px] sm:min-h-[276px] max-w-[64%] min-[420px]:max-w-[68%] sm:max-w-[44%]">
               <span className="self-start h-7 px-3 grid place-items-center rounded-full bg-white/15 border border-white/25 text-[11px] font-extrabold tracking-[0.16em]">RETO DEL DÍA</span>
               <div className="mt-auto">
                 <div className="font-display text-4xl sm:text-5xl font-extrabold tracking-tight leading-none">Trivia</div>
@@ -170,15 +170,15 @@ export default function Portal({ st, open, q = '' }) {
             </div>
           </Big>
         </div>
-        <div className="grid grid-cols-1 min-[480px]:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
           {[['geo', 'Geografía', 'Mapas, fronteras y capitales', 'from-[#0284C7] to-[#0D9488]', 'rgba(13,148,136,.6)', GeoScene],
             ['g18', 'Buscaminas', 'Despeja el tablero sin detonar minas', 'from-[#2563EB] to-[#1E3A8A]', 'rgba(37,99,235,.6)', MinesScene],
             ['g5', 'Wordle', 'Adivina la palabra en 6 intentos', 'from-[#10B981] to-[#047857]', 'rgba(16,185,129,.55)', WordleScene],
             ['g12', 'Cálculo rápido', 'Retos de agilidad mental matemática', 'from-[#F43F5E] to-[#EA580C]', 'rgba(244,63,94,.55)', CalcScene]].map(([id, t, d, bg, glow, Scene]) =>
-            <Big key={id} open={open} setTab={setTab} id={id} glow={glow} className={`rounded-[20px] aspect-[16/10] min-[480px]:aspect-[4/3] bg-gradient-to-br ${bg}`}>
+            <Big key={id} open={open} setTab={setTab} id={id} glow={glow} className={`rounded-[20px] aspect-[1/1] min-[520px]:aspect-[4/3] bg-gradient-to-br ${bg}`}>
               <Scene />
-              <div className="absolute inset-x-0 bottom-0 p-4 pt-10 bg-gradient-to-t from-black/45 to-transparent">
-                <div className="font-display font-extrabold text-xl leading-tight">{t}</div><div className="text-[13px] text-white/90 leading-snug">{d}</div></div>
+              <div className="absolute inset-x-0 bottom-0 p-3 sm:p-4 pt-10 bg-gradient-to-t from-black/55 to-transparent">
+                <div className="font-display font-extrabold text-lg sm:text-xl leading-tight">{t}</div><div className="text-[12px] sm:text-[13px] text-white/90 leading-snug line-clamp-2">{d}</div></div>
             </Big>)}
         </div>
       </section>
