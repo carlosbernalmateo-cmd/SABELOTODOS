@@ -104,6 +104,7 @@ function poolOf(g, n, st) {
   return pool;
 }
 function makeDeck(g, n, st, set) {
+  const all = BASE[g].concat(st.ai[g] || []);
   const pool = poolOf(g, n, st);
   // anti-repetición: primero lo no visto; si no queda, lo visto hace más tiempo (el orden de st.seen es de antiguo a reciente)
   const sl = st.seen?.[g] || [];
