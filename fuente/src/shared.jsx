@@ -198,10 +198,10 @@ export function Steps({ step, go }) {
   return <div className="grid grid-cols-2 gap-2">{['Partida', 'Preguntas y tema'].map((l, i) => <button type="button" key={l} aria-current={step === i + 1 ? 'step' : undefined} onClick={() => go(i + 1)}
     className={`min-h-11 px-2 rounded-xl font-bold text-sm border-2 flex items-center justify-center gap-2 transition ${step === i + 1 ? 'bg-slate-900 border-slate-900 text-white dark:bg-white dark:text-slate-900' : 'border-stone-300 dark:border-white/15 opacity-70'}`}><span className="tabular-nums">{i + 1}</span>{l}</button>)}</div>;
 }
-export function Pick({ label, opts, val, on, wrap, tone = 'emerald' }) {
+export function Pick({ label, opts, val, on, wrap, cols, tone = 'emerald' }) {
   const act = tone === 'violet' ? 'bg-violet-600 border-violet-600' : 'bg-emerald-700 border-emerald-600';
   return <div><div className="text-xs font-bold uppercase tracking-[0.16em] opacity-60 mb-2">{label}</div>
-    <div className={`flex gap-2 ${wrap ? 'flex-wrap' : ''}`}>{opts.map(o => { const [v, l] = Array.isArray(o) ? o : [o, o];
+    <div className={cols ? 'grid grid-cols-3 gap-2 sm:flex' : `flex gap-2 ${wrap ? 'flex-wrap' : ''}`}>{opts.map(o => { const [v, l] = Array.isArray(o) ? o : [o, o];
       return <button type="button" key={String(v)} disabled={!on} aria-pressed={val === v} onClick={() => on?.(v)}
-        className={`${wrap ? 'px-4' : 'flex-1'} min-h-11 rounded-xl font-bold border transition ${val === v ? act + ' text-white' : 'border-stone-300 dark:border-white/15 hover:border-emerald-500'} ${!on ? 'opacity-60' : ''}`}>{l}</button>; })}</div></div>;
+        className={`${wrap ? 'px-4' : 'flex-1'} ${cols ? 'whitespace-nowrap text-sm sm:text-base' : ''} min-h-11 rounded-xl font-bold border transition ${val === v ? act + ' text-white' : 'border-stone-300 dark:border-white/15 hover:border-emerald-500'} ${!on ? 'opacity-60' : ''}`}>{l}</button>; })}</div></div>;
 }

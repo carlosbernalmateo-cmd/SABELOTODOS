@@ -323,7 +323,7 @@ function GameShell({ gid, st, set, onExit, claude, duel, onDuelEnd }) {
       {!solo && <div className="space-y-4 p-4 rounded-2xl bg-stone-100 dark:bg-white/5">
         {sel !== 'daily' && <Pick label={`Número de rondas${T.mode === 'grupo' ? ' por jugador' : ''}`} opts={[5, 10, 15, 20, 30]} val={roundLen} on={v => set(s => ({ ...s, roundLen: v }))} />}
         {QG ? <>
-          <Pick label="Tiempo por pregunta" opts={[[0, 'Sin tiempo'], ['auto', 'Auto'], [10, '10 s'], [15, '15 s'], [20, '20 s'], [30, '30 s']]} val={tlRaw === undefined ? (timed ? 'auto' : 0) : tlRaw}
+          <Pick cols label="Tiempo por pregunta" opts={[[0, 'Sin tiempo'], ['auto', 'Auto'], [10, '10 s'], [15, '15 s'], [20, '20 s'], [30, '30 s']]} val={tlRaw === undefined ? (timed ? 'auto' : 0) : tlRaw}
             on={v => set(s => { const tl = { ...(s.tl || {}) }; if (v === 'auto') delete tl[gid]; else tl[gid] = v; return { ...s, tl, timed: { ...s.timed, [gid]: v === 'auto' ? true : v > 0 } }; })} />
           <p className="text-xs opacity-70 flex items-start gap-1.5"><Timer className="w-4 h-4 shrink-0 mt-px" />{timed ? (gid === 'g3' ? 'Al acabar el tiempo se bloquea tu marca.' : 'Fallar o agotar el tiempo resta 50 pts.') + (tlRaw === undefined ? ' «Auto» usa el tiempo habitual del juego.' : '') : 'Sin presión: piensa lo que quieras. Los puntos por rapidez se mantienen.'}</p>
         </> : <div>
