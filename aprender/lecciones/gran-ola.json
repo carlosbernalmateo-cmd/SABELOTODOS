@@ -1,0 +1,26 @@
+{
+  "id": "gran-ola",
+  "title": "La gran ola de Kanagawa",
+  "minutes": 4,
+  "image": { "src": "aprender/img/gran-ola.jpg", "alt": "Estampa japonesa: una ola enorme sobre unas barcas, con un monte al fondo", "credit": "Katsushika Hokusai, The Metropolitan Museum of Art (dominio público)" },
+  "cards": [
+    { "type": "text", "title": "Una estampa pequeña y famosísima", "text": "Es una de las imágenes más conocidas del mundo, y mide unos 26 × 38 cm." },
+    { "type": "look", "title": "Busca el monte Fuji", "text": "Toca donde creas que está.", "hit": [54, 63, 16, 13], "done": "El monte se ve pequeño, dentro del hueco de la ola: Hokusai jugó con la perspectiva." },
+    { "type": "order", "title": "Quién y cuándo", "text": "Ordena de más antiguo a más reciente.", "items": ["Nace Katsushika Hokusai (1760)", "Se publica La gran ola (hacia 1830–32)", "Muere Hokusai (1849)"] },
+    { "type": "text", "title": "Cómo se hizo", "text": "Es un grabado en madera: tinta y color sobre papel. Al ser una estampa, se imprimían muchos ejemplares, y en ella trabajaron más personas además de Hokusai." },
+    { "type": "truth", "title": "El azul", "text": "Los impresores combinaron el índigo tradicional con azul de Prusia, un pigmento importado.", "answer": true, "why": "Verdadero: mezclaron los dos e imprimieron uno encima del otro." },
+    { "type": "text", "title": "Para recordar", "text": "Autor: Katsushika Hokusai (1760–1849). Fecha: hacia 1830–32. Serie: Treinta y seis vistas del monte Fuji." }
+  ],
+  "quiz": [
+    { "q": "¿Qué monte aparece al fondo?", "o": ["El Fuji", "El Everest", "El Kilimanjaro", "El Etna"], "a": 0, "x": "Es el monte Fuji, que da nombre a la serie." },
+    { "q": "¿Con qué técnica se hizo?", "o": ["Óleo sobre lienzo", "Grabado en madera", "Fresco", "Acuarela sobre seda"], "a": 1, "x": "Es una xilografía: se graba en madera y se imprime sobre papel." },
+    { "q": "¿A qué serie pertenece?", "o": ["Cien vistas de Edo", "Las estaciones del Tōkaidō", "Treinta y seis vistas del monte Fuji", "Cascadas de Japón"], "a": 2, "x": "Forma parte de «Treinta y seis vistas del monte Fuji»." },
+    { "q": "¿Qué pigmento importado se usó en el azul?", "o": ["Azul ultramar", "Azul cobalto", "Azul egipcio", "Azul de Prusia"], "a": 3, "x": "El azul de Prusia, combinado con índigo." },
+    { "q": "¿Hacia qué años se fecha?", "o": ["1630–32", "1830–32", "1900–02", "1730–32"], "a": 1, "x": "Hacia 1830–32, en el periodo Edo." }
+  ],
+  "sources": [
+    { "t": "The Met: ficha de la obra (JP1847)", "u": "https://www.metmuseum.org/art/collection/search/45434" },
+    { "t": "The Met: «The Great Wave: Anatomy of an Icon»", "u": "https://www.metmuseum.org/essays/hokusai-great-wave" }
+  ],
+  "checked": "2026-12-23"
+}

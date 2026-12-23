@@ -1,6 +1,6 @@
 const fs=require('fs'),{execSync}=require('child_process');
 // control de calidad de los bancos: si falla, no se construye nada
-try{execSync('node --no-warnings check-banks.mjs',{stdio:'inherit'})}catch(e){console.error('\nBuild detenido: corrige los errores del banco.');process.exit(1)}
+try{execSync('node --no-warnings check-banks.mjs && node --no-warnings check-aprender.mjs',{stdio:'inherit'})}catch(e){console.error('\nBuild detenido: corrige los errores del banco.');process.exit(1)}
 // bancos de preguntas: se vuelcan como JSON (bloques <script type="application/json">) y se leen al usarlos
 const banks=JSON.parse(execSync('node --no-warnings -e "import(\'./src/banks.js\').then(m=>process.stdout.write(JSON.stringify(m.QBANK)))"',{maxBuffer:1<<28}).toString());
 const QCOUNT=Object.fromEntries(Object.entries(banks).map(([g,r])=>[g,r.length]));
