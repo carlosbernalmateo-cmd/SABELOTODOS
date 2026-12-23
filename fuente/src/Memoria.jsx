@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Timer, Trophy, Hand } from 'lucide-react';
-import { sfx } from './core.js';
+import { sfx, buzz } from './core.js';
+import { useFx } from './juice.jsx';
 import { COUNTRIES } from './world.js';
 import { Flag } from './ui.jsx';
 import { Frame, Stat, Chips, EndCard, BTN_MAIN, CARD, useRecord, useClock, shuffle, fmtTime } from './arcade.jsx';
@@ -32,9 +33,10 @@ export default function MemoriaGame({ st, set, onExit }) {
   const playing = !!cards && !fin;
   const [secs, resetClock, exact] = useClock(playing && moves > 0);
   const timer = useRef(null);
+  const [fx, say, clearFx] = useFx(); const combo = useRef(0); const [last, setLast] = useState([]);
   useEffect(() => () => clearTimeout(timer.current), []);
 
-  const start = () => { clearTimeout(timer.current); setCards(deal(mode, n)); setOpen([]); setDone(new Set()); setMoves(0); setLock(false); setFin(false); setIsRec(false); resetClock(); };
+  const start = () => { clearTimeout(timer.current); setCards(deal(mode, n)); setOpen([]); setDone(new Set()); setMoves(0); setLock(false); setFin(false); setIsRec(false); combo.current = 0; setLast([]); setBurst(0); clearFx(); resetClock(); };
   const flip = i => {
     if (lock || fin || open.includes(i) || done.has(i)) return;
     const o = [...open, i]; setOpen(o); sfx('tick', st.sound);
@@ -42,14 +44,19 @@ export default function MemoriaGame({ st, set, onExit }) {
     setMoves(m => m + 1);
     const [a, b] = o;
     if (cards[a].pair === cards[b].pair) {
-      const nd = new Set(done); nd.add(a); nd.add(b); setDone(nd); setOpen([]); sfx('ok', st.sound);
+      const nd = new Set(done); nd.add(a); nd.add(b); setDone(nd); setOpen([]); setLast(o);
+      // parejas seguidas sin fallar: la nota sube
+      combo.current += 1; sfx('combo', st.sound, combo.current); buzz(20);
+      if (nd.size === cards.length) say('¡Todas!', { banner: true });
+      else if (combo.current >= 2) say(`¡Racha x${combo.current}!`, { banner: true });
+      else say(`¡${cards[a].cap ? cards[b].label : cards[a].label}!`, { banner: true });
       if (nd.size === cards.length) {
         const t = Math.round(exact()); const mv = moves + 1;
         const better = !rec.best || mv < rec.best || (mv === rec.best && t < (rec.time ?? 1e9));
         setFin(true); setSecsFinal(t); if (better) { upd(() => ({ best: mv, time: t })); setIsRec(true); }
         setBurst(x => x + 1); sfx('end', st.sound);
       }
-    } else { setLock(true); timer.current = setTimeout(() => { setOpen([]); setLock(false); }, 850); sfx('bad', st.sound); }
+    } else { setLock(true); timer.current = setTimeout(() => { setOpen([]); setLock(false); }, 850); sfx('bad', st.sound); combo.current = 0; buzz(40); }
   };
   const [secsFinal, setSecsFinal] = useState(0);
   const pairs = cards ? cards.length / 2 : 0;
@@ -68,11 +75,11 @@ export default function MemoriaGame({ st, set, onExit }) {
 
   return <Frame gid="g14" onExit={onExit} right={<button type="button" onClick={() => setCards(null)} className="h-11 px-3 rounded-xl hover:bg-black/5 dark:hover:bg-white/10 font-semibold text-sm">Cambiar modo</button>}>
     <div className="flex gap-2"><Stat icon={Hand} label="Movimientos" value={moves} /><Stat icon={Timer} label="Tiempo" value={fmtTime(secs)} /><Stat label="Parejas" value={`${done.size / 2}/${pairs}`} /></div>
-    <div className="grid grid-cols-4 gap-2 sm:gap-3 no-select" role="group" aria-label="Cartas">
+    <div className="relative">{fx}<div className="grid grid-cols-4 gap-2 sm:gap-3 no-select" role="group" aria-label="Cartas">
       {cards.map((c, i) => {
         const on = open.includes(i) || done.has(i); const ok = done.has(i);
         return <button key={c.id} type="button" onClick={() => flip(i)} aria-label={on ? (c.kind === 'flag' ? `Bandera de ${c.label}` : c.label) : `Carta ${i + 1}, boca abajo`} aria-pressed={on}
-          className="flip3d aspect-[3/4] w-full rounded-2xl focus-visible:ring-2 focus-visible:ring-violet-500">
+          className={`${last.includes(i) ? 'fx-wave' : ''} ${lock && open.includes(i) ? 'fx-miss' : ''} flip3d aspect-[3/4] w-full rounded-2xl focus-visible:ring-2 focus-visible:ring-violet-500`}>
           <span className={`flip-in block w-full h-full ${on ? 'on' : ''}`}>
             <span className="flip-face rounded-2xl bg-gradient-to-br from-violet-600 to-fuchsia-600 shadow-md grid place-items-center text-white/80 font-display text-3xl font-extrabold">?</span>
             <span className={`flip-face flip-back rounded-2xl border-2 grid place-items-center p-1.5 text-center ${ok ? 'bg-emerald-100 border-emerald-500 dark:bg-emerald-500/20' : 'bg-white border-stone-300 dark:bg-slate-800 dark:border-white/20'}`}>
@@ -81,7 +88,7 @@ export default function MemoriaGame({ st, set, onExit }) {
           </span>
         </button>;
       })}
-    </div>
+    </div></div>
     {fin && <EndCard title="¡Todas las parejas!" big={`${moves}`} lines={[`movimientos · ${fmtTime(secsFinal)}`]} record={isRec ? '¡Nuevo récord!' : (rec.best ? `Mejor: ${rec.best} movimientos` : '')} onAgain={start} onExit={() => setCards(null)} burst={burst} />}
   </Frame>;
 }
