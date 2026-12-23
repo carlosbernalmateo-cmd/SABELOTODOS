@@ -3,6 +3,7 @@ import { Home, Clock, Sparkles, Users, User, Search, Globe2, Brain, Type, Puzzle
 import { currentStreak, dailyStatus, triedCount } from './progress.js';
 import { QCOUNT, GAMES, BASE } from './shared.jsx';
 import { POSTER, PosterArt } from './art.jsx';
+import { DinoFutbol } from './Futbol.jsx';
 import { Mascot } from './ui.jsx';
 import { TriviaScene, OjiScene, GeoScene, MinesScene, WordleScene, CalcScene } from './scenes.jsx';
 
@@ -164,14 +165,14 @@ export default function Portal({ st, open, q = '' }) {
             </Big>)}
         </div>
         <button type="button" onClick={() => window.dispatchEvent(new CustomEvent('sbl:futbol'))} aria-label="Jugar a la trivia de fútbol"
-          className="group w-full min-h-[96px] rounded-[20px] p-4 sm:p-5 flex items-center gap-4 text-left text-white bg-gradient-to-r from-[#15803D] via-[#166534] to-[#14532D] border border-white/10 shadow-lg hover:brightness-110 active:scale-[.99] transition">
-          <span className="text-4xl sm:text-5xl shrink-0" aria-hidden="true">⚽</span>
-          <span className="flex-1 min-w-0">
-            <span className="block font-display text-2xl sm:text-3xl font-extrabold tracking-tight leading-none">Trivia de fútbol</span>
-            <span className="block mt-1 text-sm text-white/90 leading-snug">Finales míticas, goles, entrenadores, dorsales y trayectorias. Solo para quien ha visto fútbol. Solo o en salas online.</span>
-            <span className="block mt-1 text-xs text-white/70">{BASE.g4.filter(r => r.cat === 'Fútbol').length} preguntas</span>
+          className="fb-pitch group relative overflow-clip w-full min-h-[176px] rounded-[24px] p-4 sm:p-6 flex items-end gap-2 text-left text-white border border-white/10 shadow-lg hover:brightness-110 active:scale-[.99] transition">
+          <span className="flex-1 min-w-0 self-center">
+            <span className="block font-display text-3xl sm:text-4xl font-extrabold tracking-tight leading-none">Trivia de fútbol</span>
+            <span className="block mt-2 text-sm sm:text-base text-white/95 leading-snug max-w-md">Finales, goles, entrenadores y dorsales. Solo o en salas online.</span>
+            <span className="block mt-1 text-xs text-white/80">{BASE.g4.filter(r => r.cat === 'Fútbol').length} preguntas</span>
+            <span className="mt-3 inline-flex h-11 px-5 items-center gap-2 rounded-full bg-[#FFC928] text-[#1B1F4B] font-extrabold border-[3px] border-[#1B1F4B] group-hover:scale-105 transition"><Play className="w-4 h-4 fill-current" />Jugar</span>
           </span>
-          <span className="shrink-0 inline-flex h-11 px-5 items-center gap-2 rounded-xl bg-white text-green-900 font-extrabold shadow group-hover:scale-105 transition"><Play className="w-4 h-4 fill-current" />Jugar</span>
+          <DinoFutbol className="shrink-0 w-[34%] max-w-[190px] -mb-2 self-end group-hover:-translate-y-1 transition-transform" />
         </button>
         <button type="button" onClick={() => window.dispatchEvent(new CustomEvent('sbl:torneo'))} aria-label="Torneo con amigos"
           className="group w-full min-h-[88px] rounded-[20px] p-4 sm:p-5 flex items-center gap-4 text-left text-white bg-gradient-to-r from-[#D97706] via-[#C2410C] to-[#9F1239] border border-white/10 shadow-lg hover:brightness-110 active:scale-[.99] transition">

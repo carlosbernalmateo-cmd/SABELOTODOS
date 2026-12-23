@@ -273,3 +273,12 @@ html:not(.dark) main :is(div,section,form)[class*="bg-white"]:is([class*="rounde
 /* móvil, fuera de la partida (menús y juegos largos): el bigote va al final del contenido. Pegado abajo, la barra de
    Safari lo arrastraba al deslizar y saltaba. En la partida sigue siempre a la vista. */
 .dino-phone:not(:has([data-playing]))+.dino-band{position:static}
+
+/* ---------- fútbol: césped a franjas y líneas de campo ---------- */
+.fb-pitch{background-color:#11703A;background-image:repeating-linear-gradient(90deg,#127A3F 0 44px,#0F6834 44px 88px)!important}
+.fb-pitch>.fb-deco{opacity:.3;background:
+  radial-gradient(circle at 50% 100%,transparent 0 62px,#fff 62px 65px,transparent 65px),
+  linear-gradient(#fff,#fff) left 0 bottom 0/100% 3px no-repeat!important}
+.dino-cinta{display:none}
+main:has([data-futbol]) .dino-cinta{display:inline}
+main:has([data-futbol]) .dino-top{background:repeating-linear-gradient(90deg,#127A3F 0 44px,#0F6834 44px 88px)!important}
