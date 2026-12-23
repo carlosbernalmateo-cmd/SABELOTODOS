@@ -211,7 +211,8 @@ html:not(.dark) main :is(div,section,form)[class*="bg-white"]:is([class*="rounde
 .quiz-opt-long{font-weight:700;font-size:16px}
 @media (max-height:740px){.quiz-opt{min-height:62px;padding-block:10px}}
 
-.dino-head{height:clamp(84px,15vh,160px)}.dino-tache{height:clamp(40px,7vh,80px)}
+.dino-head{height:clamp(84px,17vh,180px)}.dino-tache{height:clamp(40px,8vh,88px)}
+@media (min-width:900px){.dino-bottom .dino-tache{max-width:400px}}
 .dino-small .dino-head{height:clamp(60px,10vh,88px)}.dino-small .dino-tache{height:clamp(28px,5vh,44px)}
 
 /* ---------- Buscaminas: explosión al pisar una mina ---------- */
