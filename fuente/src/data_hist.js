@@ -1,3 +1,4 @@
+import { QUITAR_CRONO } from './data_revision.js';
 import { HIST3 } from './data_lote9_crono.js';
 import { HIST2 } from './data_lote_crono.js';
 // Orden cronológico: [suceso, año] (años a. C. en negativo). Solo hechos con fecha comúnmente aceptada.
@@ -43,3 +44,5 @@ export const HIST = [
 
 HIST.push(...HIST2.filter(([e]) => !HIST.some(h => h[0] === e)));
 HIST.push(...HIST3.filter(([e]) => !HIST.some(h => h[0] === e)));
+// sucesos retirados en la revisión
+HIST.splice(0, HIST.length, ...HIST.filter(([e]) => !QUITAR_CRONO.has(e)));
