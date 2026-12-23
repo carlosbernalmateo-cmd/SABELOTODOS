@@ -1,12 +1,12 @@
 {
  "id": "oceanos",
  "title": "Los océanos",
- "minutes": 6,
+ "minutes": 12,
  "cards": [
   {
    "type": "truth",
    "title": "¿Verdadero o falso?",
-   "text": "Se ha cartografiado con sonar moderno casi todo el fondo marino.",
+   "text": "Se ha cartografiado con sonar de alta resolución casi todo el fondo marino.",
    "answer": false,
    "why": "Falso: el 28,7 % en abril de 2026."
   }
@@ -37,7 +37,7 @@
    "n": 1
   },
   {
-   "q": "¿Qué parte del fondo está cartografiada?",
+   "q": "¿Qué parte del fondo está cartografiada con sonar de alta resolución?",
    "o": [
     "El 90 %",
     "28,7 % (abril de 2026)",
@@ -138,6 +138,24 @@
     "h": "El clima y el pasado",
     "p": [
      "Las corrientes reparten calor y humedad. En la última glaciación el mar estaba unos 120 metros más bajo que hoy."
+    ]
+   },
+   {
+    "h": "Un espacio enorme",
+    "p": [
+     "La superficie del océano ronda los 360 millones de km². Si toda su sal se extendiera sobre la tierra firme, formaría una capa de más de 166 metros."
+    ]
+   },
+   {
+    "h": "Mapas borrosos",
+    "p": [
+     "Los satélites dan una imagen general de todo el fondo, pero no permiten ver detalles como montes submarinos pequeños o barcos hundidos. Para eso hace falta el sonar desde barcos."
+    ]
+   },
+   {
+    "h": "El mar ha subido y bajado",
+    "p": [
+     "Hace unos 125 000 años el mar estaba unos 5 metros más alto que hoy. En la última glaciación estaba unos 120 metros más bajo, y eso permitió pasar a pie de Asia a América."
     ]
    }
   ]

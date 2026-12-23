@@ -1,7 +1,7 @@
 {
  "id": "respiracion",
  "title": "La respiración",
- "minutes": 6,
+ "minutes": 12,
  "cards": [
   {
    "type": "text",
@@ -122,7 +122,7 @@
  "sources": [
   {
    "t": "NHLBI: The lungs",
-   "u": "https://internet-prod.nhlbi.nih.gov/health/lungs"
+   "u": "https://www.nhlbi.nih.gov/health/lungs"
   },
   {
    "t": "NHLBI: How your body controls breathing",
@@ -179,6 +179,24 @@
     "h": "Defensas de la vía",
     "p": [
      "Otros sensores detectan irritantes y provocan tos o estornudos."
+    ]
+   },
+   {
+    "h": "El equipo completo",
+    "p": [
+     "El aparato respiratorio no son solo los pulmones: incluye la tráquea, el diafragma, los músculos de la pared del pecho y los vasos sanguíneos. Los pulmones no pueden hincharse solos; son los músculos del pecho y del abdomen los que crean el vacío que mete el aire."
+    ]
+   },
+   {
+    "h": "Acelerar y frenar",
+    "p": [
+     "El sistema nervioso parasimpático frena la respiración y estrecha los bronquios; el simpático la acelera y los ensancha. Al hacer ejercicio se respira más deprisa, y puede que ayuden unos sensores de músculos y articulaciones."
+    ]
+   },
+   {
+    "h": "Cuando algo falla",
+    "p": [
+     "En el asma, los músculos que rodean las vías pueden contraerse y estrecharlas. En la apnea central del sueño, el cerebro deja un momento de dar la orden de respirar. Moverse y no fumar ayuda a proteger los pulmones."
     ],
     "card": 3
    }

@@ -1,7 +1,7 @@
 {
  "id": "terremotos",
  "title": "Los terremotos",
- "minutes": 6,
+ "minutes": 12,
  "cards": [
   {
    "type": "truth",
@@ -83,7 +83,7 @@
  "article": {
   "kicker": "Ciencia · La Tierra",
   "headline": "Cuando la tierra suelta lo que acumula",
-  "standfirst": "Algunas fallas pasan siglos atascadas. Cuando ceden, se nota a miles de kilómetros.",
+  "standfirst": "Algunas fallas pasan siglos atascadas. Cuando ceden, se nota a cientos o miles de kilómetros.",
   "facts": [
    [
     "Foco",
@@ -119,13 +119,31 @@
    {
     "h": "Predecir no es fácil",
     "p": [
-     "En 1983 se calculó un 95 % de probabilidad de un sismo en Parkfield antes de 1993 y no ocurrió. Se pueden señalar zonas de riesgo, pero no el día."
+     "En 1983 se calculó un 95 % de probabilidad de un sismo de magnitud 6 en Parkfield antes de 1993 y no ocurrió. Se pueden señalar zonas de riesgo, pero no el día."
     ]
    },
    {
     "h": "El mar",
     "p": [
      "Los grandes terremotos pueden mover el fondo marino varios metros y generar tsunamis que viajan a más de 800 km/h. Las zonas donde una placa se hunde bajo otra son especialmente peligrosas."
+    ]
+   },
+   {
+    "h": "Fallas que se arrastran",
+    "p": [
+     "No todas las fallas se atascan. La de Calaveras se desliza unos milímetros al año cerca de Hollister, donde hay unos 20 000 temblores anuales, casi todos demasiado pequeños para notarlos."
+    ]
+   },
+   {
+    "h": "Lejos del oeste",
+    "p": [
+     "En 1886 el terremoto de Charleston, de magnitud 7 aproximadamente, se sintió en Chicago, a más de 1300 km, porque la roca del este está menos fracturada. Los de Nuevo Madrid, en 1811 y 1812, se notaron hasta en Washington."
+    ]
+   },
+   {
+    "h": "Fallas escondidas",
+    "p": [
+     "El terremoto de Northridge, en 1994, ocurrió en una falla que no asomaba a la superficie, y por eso son difíciles de cartografiar. Y no, California no se va a caer al mar: la zona de falla solo tiene unos 15 km de profundidad."
     ]
    }
   ]
