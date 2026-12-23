@@ -1,0 +1,137 @@
+{
+ "id": "es-xix",
+ "title": "España en el siglo XIX",
+ "minutes": 6,
+ "cards": [
+  {
+   "type": "truth",
+   "title": "¿Verdadero o falso?",
+   "text": "La Constitución de 1812 se conoció como «La Pepa».",
+   "answer": true,
+   "why": "Verdadero."
+  }
+ ],
+ "quiz": [
+  {
+   "q": "¿Quién ocupó el trono en 1808?",
+   "o": [
+    "Carlos IV",
+    "Isabel II",
+    "José Bonaparte",
+    "Amadeo I"
+   ],
+   "a": 2,
+   "x": "José Bonaparte.",
+   "n": 1
+  },
+  {
+   "q": "¿Qué convenio cerró la primera guerra carlista?",
+   "o": [
+    "El de Utrecht",
+    "El de Vergara",
+    "El de Tordesillas",
+    "El de París"
+   ],
+   "a": 1,
+   "x": "Vergara.",
+   "n": 1
+  },
+  {
+   "q": "¿Qué reina se exilió en 1868?",
+   "o": [
+    "Isabel II",
+    "Isabel I",
+    "María Cristina",
+    "Victoria Eugenia"
+   ],
+   "a": 0,
+   "x": "Isabel II.",
+   "n": 1
+  },
+  {
+   "q": "¿En qué año se proclamó la Primera República?",
+   "o": [
+    "1931",
+    "1812",
+    "1898",
+    "1873"
+   ],
+   "a": 3,
+   "x": "En 1873.",
+   "n": 1
+  },
+  {
+   "q": "¿Con qué país fue la guerra de 1898?",
+   "o": [
+    "Francia",
+    "Reino Unido",
+    "Estados Unidos",
+    "Marruecos"
+   ],
+   "a": 2,
+   "x": "Con EE. UU.",
+   "n": 1
+  }
+ ],
+ "sources": [
+  {
+   "t": "Wikipedia: History of Spain",
+   "u": "https://en.wikipedia.org/wiki/History_of_Spain"
+  },
+  {
+   "t": "Wikipedia: History of Andalusia",
+   "u": "https://en.wikipedia.org/wiki/History_of_Andalusia"
+  }
+ ],
+ "checked": "2026-12-23",
+ "article": {
+  "kicker": "Historia · España",
+  "headline": "Un siglo de sobresaltos",
+  "standfirst": "Invasión, constituciones, guerras carlistas, una república y el adiós a las últimas colonias.",
+  "facts": [
+   [
+    "Invasión francesa",
+    "1808"
+   ],
+   [
+    "La Pepa",
+    "19 de marzo de 1812"
+   ],
+   [
+    "Primera República",
+    "1873"
+   ],
+   [
+    "Pérdida de Cuba",
+    "1898"
+   ]
+  ],
+  "sections": [
+   {
+    "h": "Napoleón",
+    "p": [
+     "En 1808 José Bonaparte ocupó el trono. Ese año la victoria de Bailén fue un duro golpe para los ejércitos napoleónicos. Las Cortes de Cádiz aprobaron la Constitución de 1812."
+    ],
+    "card": 0
+   },
+   {
+    "h": "Ida y vuelta",
+    "p": [
+     "Fernando VII regresó en 1814. El Trienio Liberal (1820–1823) acabó con una intervención francesa. En esos años casi toda la América española se independizó."
+    ]
+   },
+   {
+    "h": "Carlistas y revolución",
+    "p": [
+     "La primera guerra carlista (1833–1839) acabó con el convenio de Vergara. En 1833 se hizo la división en provincias. La revolución de 1868 mandó al exilio a Isabel II."
+    ]
+   },
+   {
+    "h": "República y Restauración",
+    "p": [
+     "La Primera República se proclamó en 1873 y duró muy poco. En diciembre de 1874 volvieron los Borbones con Alfonso XII; la Constitución es de 1876. En 1898 la guerra con Estados Unidos costó Cuba, Puerto Rico y Filipinas."
+    ]
+   }
+  ]
+ }
+}

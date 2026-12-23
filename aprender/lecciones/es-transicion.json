@@ -1,0 +1,142 @@
+{
+ "id": "es-transicion",
+ "title": "La Transición",
+ "minutes": 6,
+ "cards": [
+  {
+   "type": "order",
+   "title": "Ordena",
+   "text": "De más antiguo a más reciente.",
+   "items": [
+    "Muerte de Franco (1975)",
+    "Primeras elecciones libres (1977)",
+    "Intento de golpe del 23-F (1981)"
+   ]
+  }
+ ],
+ "quiz": [
+  {
+   "q": "¿A quién nombró el rey presidente en 1976?",
+   "o": [
+    "Felipe González",
+    "Adolfo Suárez",
+    "Arias Navarro",
+    "Calvo-Sotelo"
+   ],
+   "a": 1,
+   "x": "A Suárez.",
+   "n": 1
+  },
+  {
+   "q": "¿Cuándo fue el referéndum de la Constitución?",
+   "o": [
+    "6 de diciembre de 1978",
+    "15 de junio de 1977",
+    "20 de noviembre de 1975",
+    "28 de octubre de 1982"
+   ],
+   "a": 0,
+   "x": "6 de diciembre.",
+   "n": 1
+  },
+  {
+   "q": "¿Qué partido ganó en 1977?",
+   "o": [
+    "PSOE",
+    "PCE",
+    "AP",
+    "UCD"
+   ],
+   "a": 3,
+   "x": "UCD.",
+   "n": 1
+  },
+  {
+   "q": "¿Quién asaltó el Congreso en 1981?",
+   "o": [
+    "El general Prim",
+    "Carrero Blanco",
+    "El teniente coronel Tejero",
+    "Milans del Bosch"
+   ],
+   "a": 2,
+   "x": "Tejero.",
+   "n": 1
+  },
+  {
+   "q": "¿Qué partido logró mayoría absoluta en 1982?",
+   "o": [
+    "UCD",
+    "El PSOE",
+    "AP",
+    "El PCE"
+   ],
+   "a": 1,
+   "x": "El PSOE.",
+   "n": 1
+  }
+ ],
+ "sources": [
+  {
+   "t": "Wikipedia: Spanish transition to democracy",
+   "u": "https://en.wikipedia.org/wiki/Spanish_transition_to_democracy"
+  }
+ ],
+ "checked": "2026-12-23",
+ "article": {
+  "kicker": "Historia · España",
+  "headline": "De la dictadura a las urnas",
+  "standfirst": "En pocos años España pasó de Franco a una Constitución votada, con sustos por el camino.",
+  "facts": [
+   [
+    "Muere Franco",
+    "20 de noviembre de 1975"
+   ],
+   [
+    "Primeras elecciones",
+    "15 de junio de 1977"
+   ],
+   [
+    "Constitución",
+    "Referéndum del 6 de diciembre de 1978"
+   ],
+   [
+    "Golpe fallido",
+    "23 de febrero de 1981"
+   ]
+  ],
+  "sections": [
+   {
+    "h": "Arranque",
+    "p": [
+     "Franco murió el 20 de noviembre de 1975 y Juan Carlos I fue proclamado rey dos días después. En julio de 1976 el rey nombró presidente a Adolfo Suárez."
+    ]
+   },
+   {
+    "h": "Desmontar desde dentro",
+    "p": [
+     "Las Cortes aprobaron la Ley para la Reforma Política por 425 votos contra 59, y en diciembre de 1976 la respaldó el 94 % en referéndum. En abril de 1977 se legalizó el Partido Comunista."
+    ]
+   },
+   {
+    "h": "Las urnas",
+    "p": [
+     "En junio de 1977 hubo las primeras elecciones libres desde 1936. Ganó UCD (165 escaños), por delante del PSOE (119). Ese otoño se firmaron los Pactos de la Moncloa, y en 1978 se aprobó la Constitución."
+    ],
+    "card": 0
+   },
+   {
+    "h": "Sustos",
+    "p": [
+     "Fueron años de violencia: los abogados de Atocha fueron asesinados en enero de 1977 y ETA vivió sus años más mortíferos. El 23 de febrero de 1981 el teniente coronel Tejero asaltó el Congreso; el rey se opuso al golpe."
+    ]
+   },
+   {
+    "h": "El cierre",
+    "p": [
+     "El PSOE ganó por mayoría absoluta en octubre de 1982. Muchos dan ahí por cerrada la Transición, aunque no hay acuerdo sobre la fecha."
+    ]
+   }
+  ]
+ }
+}
