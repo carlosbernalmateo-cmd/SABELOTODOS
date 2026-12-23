@@ -14,6 +14,8 @@ import MurdokuGame from './Murdoku.jsx';
 import Aprender from './Aprender.jsx';
 import DinoStage from './DinoFrame.jsx';
 import OnlineHub from './Online.jsx';
+import TorneoView from './Torneo.jsx';
+import { tourAdvance } from './torneo.js';
 import { RoundG3 } from './Ojimetro.jsx';
 import WordleGame from './Wordle.jsx';
 import SudokuGame from './Sudoku.jsx';
@@ -195,7 +197,7 @@ function useAutoFill(gid, st, set, claude, ready) {
     })();
   }, [ready, claude, gid, seen.length, aiLeft, st.autoFill, topic]);
 }
-function GameShell({ gid, st, set, onExit, claude, duel, onDuelEnd }) {
+function GameShell({ gid, st, set, onExit, claude, duel, onDuelEnd, tour, onTourEnd }) {
   const meta = GAMES.find(g => g.id === gid); const P = POSTER[gid];
   const { toast } = useUI();
   const pool = poolFilter(gid, st);
@@ -227,6 +229,7 @@ function GameShell({ gid, st, set, onExit, claude, duel, onDuelEnd }) {
       return { ...withBest, streak: { last: t, n, best: Math.max(n, s.streak?.best || 0) }, ...(daily ? { dailyDone: { ...(s.dailyDone || {}), [gid]: t } } : {}) }; });
   }, [phase]);
   const [team, setTeamIds] = useState([]); const [turn, setTurn] = useState(0);
+  useEffect(() => { if (tour && phase === 'done') onTourEnd(scores); }, [phase]);   // en torneo, el resultado va a la clasificación
   const [q, setQ] = useState(null); const [n, setN] = useState(0);
   const [scores, setScores] = useState({}); const [hits, setHits] = useState({});
   const [answered, setAnswered] = useState(false); const [handoff, setHandoff] = useState(false);
@@ -314,7 +317,7 @@ function GameShell({ gid, st, set, onExit, claude, duel, onDuelEnd }) {
         <p className="font-bold">⚔️ {duel.n} te reta: {gid === 'g3' ? `${fmt(duel.s)} puntos` : `${duel.s} de ${duel.ids.length} aciertos`}. Las mismas preguntas para ti.</p>
         <div className="flex gap-2"><button type="button" onClick={() => begin([st.soloId], false, null, true)} className="flex-1 h-12 rounded-xl bg-emerald-600 text-white font-bold">Aceptar el reto</button>
           <button type="button" onClick={onDuelEnd} className="h-12 px-4 rounded-xl font-bold opacity-70">No, gracias</button></div></div>}
-      {!solo && <WhoPlays st={st} set={set} {...T} />}
+      {!solo && (tour ? <p className="p-3 rounded-2xl bg-amber-400/20 font-bold text-sm">🏆 Torneo · juegan {tour.ids.map(id => st.players.find(p => p.id === id)?.name).filter(Boolean).join(', ')}</p> : <WhoPlays st={st} set={set} {...T} />)}
       {(DUEL_GAMES.includes(gid) || ['g1', 'g2', 'g3', 'g4', 'g8', 'g10', 'g22'].includes(gid)) && <div>
         <div className="text-xs font-bold uppercase tracking-[0.16em] opacity-60 mb-2">Modo de juego</div>
         <div className="grid grid-cols-2 gap-2">{[['normal', '🎯 Normal', 'Partida con tus ajustes'],
@@ -361,6 +364,7 @@ function GameShell({ gid, st, set, onExit, claude, duel, onDuelEnd }) {
         </div>}
     </div></div>;
 
+  if (phase === 'done' && tour) return null;
   if (phase === 'done') {
     const extra = Object.fromEntries(players.map(p => [p.id, gid === 'g3' ? (multi ? `${p.name}: ${fmt(scores[p.id] || 0)} de ${fmt(roundLen * 1000)}` : `de ${fmt(roundLen * 1000)} pts posibles`) : (multi ? `${p.name}: ${hits[p.id] || 0}/${roundLen}` : `${hits[p.id] || 0} de ${roundLen} aciertos`)]));
     const mine = gid === 'g3' ? (scores[player?.id] || 0) : (hits[player?.id] || 0);
@@ -454,6 +458,13 @@ function Shell() {
   const go = (v) => { if (/^g\d+$/.test(v)) set(s => ({ ...s, recent: [v, ...(s.recent || []).filter(x => x !== v)].slice(0, 4), opens: countOpen(s.opens, v) })); setView(v); window.scrollTo({ top: 0, behavior: 'smooth' }); };
   useEffect(() => { const h = () => { set(s => ({ ...s, triviaCat: 'Fútbol' })); go('g4'); }; window.addEventListener('sbl:futbol', h); return () => window.removeEventListener('sbl:futbol', h); });
   const inGame = GAMES.some(g => g.id === view);
+  // torneo con amigos: `touring` es true mientras se juega una de sus partidas
+  const [touring, setTouring] = useState(false);
+  const tour = touring && st.torneo && st.torneo.games[st.torneo.i] === view ? st.torneo : null;
+  const playLeg = T => { set(s => ({ ...s, lastMode: 'grupo', lastTeam: T.ids })); setTouring(true); setDuel(null); go(T.games[T.i]); };
+  const tourEnd = (gid, scores) => { set(s => ({ ...s, torneo: tourAdvance(s.torneo, gid, scores) })); setTouring(false); go('torneo'); };
+  useEffect(() => { if (view === 'home') setTouring(false); }, [view]);
+  useEffect(() => { const h = () => { setModal(null); go('torneo'); }; window.addEventListener('sbl:torneo', h); return () => window.removeEventListener('sbl:torneo', h); });
   const framed = inGame || view === 'online';
   const [duel, setDuel] = useState(null);
   useEffect(() => { const h = () => { const d = parseDuel(location.hash); if (!d) return; try { history.replaceState(null, '', location.pathname + location.search); } catch (e) { } setDuel(d); go(d.g); }; h(); window.addEventListener('hashchange', h); return () => window.removeEventListener('hashchange', h); }, []);
@@ -494,7 +505,7 @@ function Shell() {
       <Stage framed={framed} id={view}>
       {view === 'home' && <Dashboard st={st} open={go} q={query} />}
       {view === 'aprender' && <Aprender st={st} set={set} />}
-      {['g1', 'g2', 'g3', 'g4', 'g7', 'g8', 'g10', 'g11', 'g22'].includes(view) && <GameShell key={view + (duel && duel.g === view ? '-duelo' : '')} gid={view} st={st} set={set} onExit={() => { setDuel(null); go('home'); }} claude={claude} duel={duel && duel.g === view ? duel : null} onDuelEnd={() => setDuel(null)} />}
+      {['g1', 'g2', 'g3', 'g4', 'g7', 'g8', 'g10', 'g11', 'g22'].includes(view) && <GameShell key={view + (duel && duel.g === view ? '-duelo' : '') + (tour ? '-torneo' : '')} gid={view} st={st} set={set} tour={tour} onTourEnd={s => tourEnd(view, s)} onExit={() => { setDuel(null); go(tour ? 'torneo' : 'home'); }} claude={claude} duel={duel && duel.g === view ? duel : null} onDuelEnd={() => setDuel(null)} />}
       {view === 'g5' && <WordleGame st={st} set={set} onExit={() => go('home')} claude={claude} />}
       {view === 'g12' && <CalculoGame st={st} set={set} onExit={() => go('home')} />}
       {view === 'g13' && <Game2048 st={st} set={set} onExit={() => go('home')} />}
@@ -508,6 +519,7 @@ function Shell() {
       {view === 'g21' && <SolitarioGame st={st} set={set} onExit={() => go('home')} />}
       {view === 'g6' && <SudokuGame st={st} set={set} onExit={() => go('home')} />}
       {view === 'g9' && <MurdokuGame st={st} set={set} onExit={() => go('home')} />}
+      {view === 'torneo' && <TorneoView st={st} set={set} onPlay={playLeg} onExit={() => go('home')} />}
       {view === 'online' && <OnlineHub st={st} set={set} claude={claude} onExit={() => go('home')} onTurns={() => { go('home'); setTimeout(() => document.getElementById('modo-fiesta')?.scrollIntoView({ behavior: 'smooth' }), 300); }} />}
       </Stage>
     </main>

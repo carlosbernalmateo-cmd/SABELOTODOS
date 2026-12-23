@@ -21,20 +21,20 @@ export function AddPlayer({ set, onAdded, compact }) {
 }
 
 /* Elegir quién juega: aparece al empezar cada partida */
-export function WhoPlays({ st, set, mode, setMode, team, setTeam, single }) {
+export function WhoPlays({ st, set, mode, setMode, team, setTeam, single, groupOnly }) {
   const others = st.players;
   const [editing, setEditing] = useState(false);
   const remove = (id) => { if (id === st.soloId) return; set(s => ({ ...s, players: s.players.filter(p => p.id !== id), lastTeam: (s.lastTeam || []).filter(i => i !== id) })); setTeam(t => t.filter(i => i !== id)); };
   const toggle = (id) => setTeam(t => single ? [id] : t.includes(id) ? t.filter(x => x !== id) : [...t, id]);
   return <div className="space-y-3">
     <div className="text-xs font-bold uppercase tracking-[0.16em] opacity-60">¿Quién juega?</div>
-    <div className="grid grid-cols-2 gap-2">
+    {!groupOnly && <div className="grid grid-cols-2 gap-2">
       {[['solo', User, 'Solo', 'Juegas tú'], ['grupo', Users, single ? 'Elegir jugador' : 'Con amigos', single ? 'Otro perfil' : 'Por turnos, mismo dispositivo']].map(([m, I, t, d]) =>
         <button type="button" key={m} onClick={() => setMode(m)} className={`flex items-center gap-3 p-3.5 rounded-2xl border-2 text-left transition ${mode === m ? 'border-current bg-current/[0.06]' : 'border-stone-200 dark:border-white/10 hover:border-stone-300 dark:hover:border-white/20'} max-[380px]:flex-col max-[380px]:items-start max-[380px]:gap-2`}>
           <span className={`h-10 w-10 grid place-items-center rounded-xl shrink-0 ${mode === m ? 'bg-slate-900 text-white dark:bg-white dark:text-slate-900' : 'bg-stone-100 dark:bg-white/10'}`}><I className="w-5 h-5" /></span>
           <span className="min-w-0"><span className="block font-bold text-stone-900 dark:text-white">{t}</span><span className="block text-xs text-stone-600 dark:text-slate-400 leading-snug">{d}</span></span>
         </button>)}
-    </div>
+    </div>}
     {mode === 'grupo' && <div className="space-y-3 p-3.5 rounded-2xl bg-stone-100/80 dark:bg-white/5 animate-rise">
       <div className="flex flex-wrap gap-2">
         {others.map(p => { const on = team.includes(p.id); const pos = team.indexOf(p.id);

@@ -246,3 +246,33 @@ test('Aprender: estrellas, repaso espaciado y racha', () => {
   l = finishLesson(finishLesson(l, 'x', 5, 5, d(1)), 'x', 1, 5, d(2)); assert.equal(l.done.x.stars, 3);
   assert.equal(bumpStreak({ last: '2026-01-01', n: 2, best: 2 }, d(2)).n, 3);
 });
+
+/* ---------- torneo ---------- */
+import { TOUR_GAMES, tourE, tourGames, legOf, legRounds, lastOfLeg, placePoints, newTour, tourAdvance } from '../src/torneo.js';
+test('torneo online: la lista de juegos viaja dentro de e y se recupera en orden', () => {
+  for (const games of [['g4'], ['g4', 'g3'], ['g2', 'g1', 'g22', 'g8', 'g3']]) {
+    const e = tourE(games, Date.parse('2026-12-23T12:00:00Z'));
+    assert.ok(Number.isSafeInteger(e) && e <= 1e14);
+    assert.deepEqual(tourGames(e), games);
+  }
+  assert.equal(tourGames(Date.now()), null);   // una partida normal no es un torneo
+  assert.notEqual(tourE(['g4', 'g3'], 1000), tourE(['g4', 'g3'], 2000));
+});
+test('torneo online: reparto de las preguntas entre juegos', () => {
+  for (const [n, legs] of [[10, 2], [15, 3], [10, 3], [15, 4], [10, 5], [15, 2]]) {
+    const sizes = Array.from({ length: legs }, (_, l) => legRounds(l, n, legs).length);
+    assert.equal(sizes.reduce((a, b) => a + b), n);
+    assert.ok(Math.max(...sizes) - Math.min(...sizes) <= 1);
+    assert.equal(Array.from({ length: n }, (_, r) => lastOfLeg(r, n, legs)).filter(Boolean).length, legs);
+    assert.equal(legOf(n - 1, n, legs), legs - 1);
+  }
+});
+test('torneo con amigos: puntos por puesto y avance', () => {
+  assert.deepEqual(placePoints(['a', 'b', 'c'], { a: 5, b: 9, c: 1 }), { a: 2, b: 3, c: 1 });
+  assert.deepEqual(placePoints(['a', 'b', 'c'], { a: 5, b: 5 }), { a: 2, b: 2, c: 1 });
+  let t = newTour(['a', 'b'], ['g4', 'g3']);
+  assert.equal(tourAdvance(t, 'g8', { a: 1 }), t);   // otro juego no cuenta
+  t = tourAdvance(t, 'g4', { a: 3, b: 1 }); t = tourAdvance(t, 'g3', { a: 100, b: 900 });
+  assert.equal(t.i, 2); assert.deepEqual(t.pts, { a: 3, b: 3 });
+  assert.equal(TOUR_GAMES.length, 6);
+});

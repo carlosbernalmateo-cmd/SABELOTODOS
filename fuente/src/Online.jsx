@@ -11,6 +11,7 @@ import { ReportButton, sendReportNow } from './Perfil.jsx';
 import { Silhouette, flagOptions } from './Choice.jsx';
 import { sfx, shuffle, buzz, estimateScore, timesOff, fmt, topicKey, markSeen, freshCandidates } from './core.js';
 import * as NET from './net.js';
+import { TOUR_MIN, TOUR_MAX, tourE, tourGames, legOf, legRounds, lastOfLeg } from './torneo.js';
 
 /* ======================================================================
    Salas online comunes. Todo viaja por «presence» de una sala (net.js la da con
@@ -26,7 +27,7 @@ const COLORS = ['#f43f5e', '#f59e0b', '#10b981', '#0ea5e9', '#8b5cf6', '#ec4899'
 const REACTS = ['👏', '😂', '😱', '🔥', '🤯', '😭'];
 const ROUNDS = [5, 10, 15], TIMES = [0, 10, 15, 20, 30];
 const ALPH = 'ABCDEFGHJKLMNPQRSTUVWXYZ';
-const REVEAL_MS = 9000, MAX_PLAYERS = 12;
+const REVEAL_MS = 9000, LEG_REVEAL_MS = 15000, MAX_PLAYERS = 12;
 
 /* ---------- validación de todo lo que llega de otros jugadores ---------- */
 const S = (v, n) => typeof v === 'string' ? v.replace(/[\u0000-\u001f\u007f-\u009f​-‏‪-‮⁠-⁯<>]/g, '').slice(0, n) : '';
@@ -108,6 +109,11 @@ function makeDeck(g, n, st, set) {
   const ids = deck.map(r => r.id);
   set(s => ({ ...s, seen: { ...s.seen, [g]: markSeen(s.seen?.[g], ids) } }));
   return deck.map(r => buildRound(g, r, st));
+}
+/* torneo: un mazo por tramo, desde la ronda `from` (las anteriores ya se jugaron) */
+function makeTourDeck(games, n, st, set, from = 0) {
+  return games.flatMap((g, leg) => { const rs = legRounds(leg, n, games.length); const todo = rs.filter(r => r >= from).length;
+    return Array(rs.length - todo).fill(null).concat(todo ? makeDeck(g, todo, st, set) : []); });
 }
 const wire = (gs, deckQ) => ({ e: gs.e, rs: gs.rs, g: gs.g, n: gs.n, tl: gs.tl, ph: gs.ph, r: gs.r, sc: gs.sc, nm: gs.nm, res: gs.ph === 'rev' ? gs.res : {},
   q: deckQ ? (gs.ph === 'rev' ? deckQ : { ...deckQ, a: undefined, x: undefined, v: undefined }) : null });
@@ -304,8 +310,9 @@ function Room({ st, set, claude, code, pid, R, players, me, hostP, amHost, gs: r
         const nr = base.ph === 'rev' ? base.r + 1 : base.r;
         if (nr >= base.n) publish({ ...base, ph: 'end', res: {} });
         else {
-          deck.current = Array(nr).fill(null).concat(makeDeck(base.g, base.n - nr, st, set));
-          publish({ ...base, ph: 'q', r: nr, e: Date.now(), rs: NET.now(), res: {} });
+          const games = tourGames(base.e);
+          deck.current = games ? makeTourDeck(games, base.n, st, set, nr) : Array(nr).fill(null).concat(makeDeck(base.g, base.n - nr, st, set));
+          publish({ ...base, ...(games ? { g: games[legOf(nr, base.n, games.length)], e: tourE(games) } : { e: Date.now() }), ph: 'q', r: nr, rs: NET.now(), res: {} });
         }
       } else publish(base ? { ...base, res: {} } : hgs);
     }
@@ -322,9 +329,11 @@ function Room({ st, set, claude, code, pid, R, players, me, hostP, amHost, gs: r
 
   /* --- lógica del anfitrión --- */
   const start = (g = hgsRef.current.g, n = hgsRef.current.n, tl = hgsRef.current.tl) => {
-    deck.current = makeDeck(g, n, st, set);
+    const games = tourGames(hgsRef.current.e);
+    if (games) { if (games.length < TOUR_MIN) return; g = games[0]; deck.current = makeTourDeck(games, n, st, set); }
+    else deck.current = makeDeck(g, n, st, set);
     const sc = {}, nm = {}; players.forEach(p => { sc[p.pid] = 0; nm[p.pid] = p.nm; });
-    publish({ e: Date.now(), rs: NET.now(), g, n, tl, ph: 'q', r: 0, sc, nm, res: {} });
+    publish({ e: games ? tourE(games) : Date.now(), rs: NET.now(), g, n, tl, ph: 'q', r: 0, sc, nm, res: {} });
   };
   const reveal = () => {
     { const cur = hgsRef.current;
@@ -338,7 +347,8 @@ function Room({ st, set, claude, code, pid, R, players, me, hostP, amHost, gs: r
   };
   const advance = () => {
     const cur = hgsRef.current; if (cur.ph !== 'rev') return;
-    publish(cur.r + 1 >= cur.n ? { ...cur, ph: 'end', res: {} } : { ...cur, ph: 'q', r: cur.r + 1, rs: NET.now(), res: {} });
+    const games = tourGames(cur.e);
+    publish(cur.r + 1 >= cur.n ? { ...cur, ph: 'end', res: {} } : { ...cur, ...(games ? { g: games[legOf(cur.r + 1, cur.n, games.length)] } : {}), ph: 'q', r: cur.r + 1, rs: NET.now(), res: {} });
   };
   useEffect(() => { // fin de tiempo o todos han respondido
     if (!amHost || hgs.ph !== 'q' || !hgs.tl) return;
@@ -350,7 +360,7 @@ function Room({ st, set, claude, code, pid, R, players, me, hostP, amHost, gs: r
     const active = players.filter(p => hgs.sc[p.pid] !== undefined);
     if (active.length && active.every(p => p.ans && p.ans.e === hgs.e && p.ans.r === hgs.r)) { const t = setTimeout(reveal, 600); return () => clearTimeout(t); }
   }, [amHost, hgs.ph, hgs.r, players]);
-  useEffect(() => { if (!amHost || hgs.ph !== 'rev') return; const t = setTimeout(advance, REVEAL_MS); return () => clearTimeout(t); }, [amHost, hgs.ph, hgs.r]);
+  useEffect(() => { if (!amHost || hgs.ph !== 'rev') return; const games = tourGames(hgs.e); const t = setTimeout(advance, games && hgs.r + 1 < hgs.n && lastOfLeg(hgs.r, hgs.n, games.length) ? LEG_REVEAL_MS : REVEAL_MS); return () => clearTimeout(t); }, [amHost, hgs.ph, hgs.r]);
 
   /* --- reloj local de la pregunta --- */
   // con hora de servidor (Firebase) todos cuentan desde el mismo instante (gs.rs); si no, desde que ven la pregunta
@@ -380,11 +390,11 @@ function Room({ st, set, claude, code, pid, R, players, me, hostP, amHost, gs: r
   const endKey = gs?.ph === 'end' ? `${code}:${gs.e}` : '';
   useEffect(() => {
     if (!endKey || gs.sc?.[pid] === undefined || stRef.current.endKey === endKey) return;
-    const g = gs.g, sc = gs.sc, mine = sc[pid]; const others = Object.keys(sc).filter(k => k !== pid);
+    const g = tourGames(gs.e) ? 'torneo' : gs.g, sc = gs.sc, mine = sc[pid]; const others = Object.keys(sc).filter(k => k !== pid);
     const won = others.length > 0 && mine > 0 && others.every(k => mine >= sc[k]) && others.some(k => mine > sc[k]);
     const hist = { t: Date.now(), g, m: 'online', p: Object.keys(sc).map(k => ({ n: roster.find(r => r.pid === k)?.nm || gs.nm?.[k] || 'Jugador', s: sc[k], ...(k === pid ? { me: true } : {}) })) };
     set(s => ({ ...(others.length ? addMatch(recordEnd(s, g, { online: true, won }), hist) : recordEnd(s, g, { online: true, won })), endKey }));
-    if (!others.length) return;
+    if (!others.length || g === 'torneo') return;
     (async () => {
       let el = {}; try { el = await NET.getElos([pid, ...others], g); } catch (e) { }
       const base = el[pid] || eloOf(stRef.current, g);
@@ -414,17 +424,19 @@ function Room({ st, set, claude, code, pid, R, players, me, hostP, amHost, gs: r
   const exit = async () => { if (gs && (gs.ph === 'q' || gs.ph === 'rev') && !(await confirm({ title: '¿Salir de la sala?', body: amHost ? 'Eres el anfitrión: otro jugador tomará el control.' : 'Si vuelves con el mismo código recuperas tus puntos.', ok: 'Salir' }))) return; R.say({ host: false, gs: null }); onLeave(); };
 
   const meta = GAMES.find(g => g.id === (gs?.g || 'g4'));
+  const tour = gs ? tourGames(gs.e) : null;
+  const where = tour && (gs.ph === 'q' || gs.ph === 'rev') ? `Torneo ${legOf(gs.r, gs.n, tour.length) + 1}/${tour.length} · ${meta.title}` : tour ? 'Torneo' : meta.title;
   return <div data-playing className="max-w-3xl lg:max-w-4xl mx-auto relative">
     <Burst k={burst} />
     <div className="pointer-events-none fixed inset-0 z-50 overflow-hidden">{floats.map(f => <div key={f.id} className="absolute bottom-24 text-4xl float-up" style={{ left: f.x + '%' }}>{f.e}<div className="text-[10px] font-bold text-center bg-black/50 text-white rounded px-1">{f.nm}</div></div>)}</div>
     <div className="flex items-center gap-2 mb-3">
       <button type="button" onClick={exit} aria-label="Salir de la sala" className="h-11 w-11 grid place-items-center rounded-xl glass"><LogOut className="w-5 h-5" /></button>
-      <div className="flex-1 min-w-0 h-11 px-4 rounded-xl glass flex items-center gap-2 text-sm font-bold">{R.conn ? <Wifi className="w-4 h-4 text-emerald-500 shrink-0" /> : <WifiOff className="w-4 h-4 text-amber-500 shrink-0 animate-pulse" />}<span className="truncate">{R.conn ? <>Sala {code}{gs && gs.ph !== 'lobby' ? ` · ${meta.title}` : ''}</> : 'Reconectando…'}</span></div>
+      <div className="flex-1 min-w-0 h-11 px-4 rounded-xl glass flex items-center gap-2 text-sm font-bold">{R.conn ? <Wifi className="w-4 h-4 text-emerald-500 shrink-0" /> : <WifiOff className="w-4 h-4 text-amber-500 shrink-0 animate-pulse" />}<span className="truncate">{R.conn ? <>Sala {code}{gs && gs.ph !== 'lobby' ? ` · ${where}` : ''}</> : 'Reconectando…'}</span></div>
       {gs && (gs.ph === 'q' || gs.ph === 'rev') && <div className="h-11 px-3 rounded-xl glass flex items-center font-bold text-sm tabular-nums">{gs.r + 1}/{gs.n}</div>}
     </div>
     {!gs ? <div className="py-20 text-center opacity-70"><Loader2 className="w-8 h-8 mx-auto animate-spin" /><div className="mt-3 font-semibold">Esperando al anfitrión…</div></div>
       : gs.ph === 'lobby' ? <Lobby st={st} set={set} claude={claude} code={code} link={link} gs={gs} amHost={amHost} hostP={hostP} roster={roster} onSet={(p) => publish({ ...hgsRef.current, ...p })} onStart={() => start()} onShare={share} onCopy={copy} />
-      : gs.ph === 'end' ? <Podium series={(() => { const pl = Object.keys(gs.sc || {}).map(k => ({ n: roster.find(r => r.pid === k)?.nm || gs.nm?.[k] || 'Jugador', s: gs.sc[k] })); return seriesText(seriesOf(st.history, gs.g, pl.map(p => p.n)), pl.sort((a, b) => b.s - a.s).map(p => p.n)); })()} gs={gs} roster={roster} pid={pid} amHost={amHost} elo={eloRes} onAgain={() => start(hgsRef.current.g, hgsRef.current.n, hgsRef.current.tl)} onLobby={() => publish({ ...hgsRef.current, ph: 'lobby', r: 0, res: {} })} />
+      : gs.ph === 'end' ? <Podium series={(() => { const pl = Object.keys(gs.sc || {}).map(k => ({ n: roster.find(r => r.pid === k)?.nm || gs.nm?.[k] || 'Jugador', s: gs.sc[k] })); return seriesText(seriesOf(st.history, tourGames(gs.e) ? 'torneo' : gs.g, pl.map(p => p.n)), pl.sort((a, b) => b.s - a.s).map(p => p.n)); })()} gs={gs} roster={roster} pid={pid} amHost={amHost} elo={eloRes} onAgain={() => start(hgsRef.current.g, hgsRef.current.n, hgsRef.current.tl)} onLobby={() => publish({ ...hgsRef.current, ph: 'lobby', r: 0, res: {} })} />
       : <Question gs={gs} roster={roster} me={me} myAns={myAns} left={left} answer={answer} amHost={amHost} pid={pid} onNext={advance} onReveal={reveal} st={st} onReport={(why, d) => sendReportNow(set, toast, { g: gs.q.g, id: gs.q.id, q: d.q, a: d.a, why })} />}
     {gs && gs.ph !== 'lobby' && <div className="mt-4 flex justify-center gap-1.5">{REACTS.map(e => <button type="button" key={e} onClick={() => react(e)} aria-label={`Reaccionar ${e}`} className="h-11 w-11 grid place-items-center rounded-full glass text-xl active:scale-90 transition">{e}</button>)}</div>}
   </div>;
@@ -441,7 +453,16 @@ function QR({ text }) {
 function Lobby({ st, set, claude, code, link, gs, amHost, hostP, roster, onSet, onStart, onShare, onCopy }) {
   const [showQR, setShowQR] = useState(false);
   const [step, setStep] = useState(1);
-  const hasStep2 = ['g1', 'g2', 'g3', 'g4', 'g8'].includes(gs.g);
+  const tour = tourGames(gs.e);
+  const picked = tour || [gs.g];   // juegos de la partida
+  const has = id => picked.includes(id);
+  const [aiGame, setAiGame] = useState(null);
+  const aiGames = picked.filter(id => ['g1', 'g2', 'g3', 'g4', 'g8'].includes(id));
+  const aiId = aiGames.includes(aiGame) ? aiGame : aiGames[0];
+  const hasStep2 = !!tour || ['g1', 'g2', 'g3', 'g4', 'g8'].includes(gs.g);
+  const setTour = games => onSet({ e: tourE(games), g: games[0] });
+  const toggle = id => { if (!tour) return onSet({ g: id }); const games = has(id) ? tour.filter(x => x !== id) : tour.concat(id).slice(0, TOUR_MAX); if (games.length) setTour(games); };
+  const short = id => GAMES.find(x => x.id === id).short;
   const two = amHost && hasStep2, first = !two || step === 1;
   const go = (x) => { setStep(x); window.scrollTo({ top: 0 }); };
   return <div className="space-y-4 animate-rise">
@@ -466,25 +487,29 @@ function Lobby({ st, set, claude, code, link, gs, amHost, hostP, roster, onSet, 
     <div className="p-5 rounded-3xl bg-white/80 dark:bg-white/5 border border-black/5 dark:border-white/10 space-y-4">
       <div className="flex items-center justify-between"><div className="font-bold">Partida</div>{!amHost && <span className="text-xs opacity-60">La elige {hostP?.nm || 'el anfitrión'}</span>}</div>
       {two && <Steps step={step} go={go} />}
-      {first && <><div className="text-xs font-bold uppercase tracking-[0.16em] opacity-60">Modo de juego</div>
-      <div className="grid grid-cols-2 gap-2">{ONLINE_GAMES.map(id => { const g = GAMES.find(x => x.id === id); const Icon = g.icon; const on = gs.g === id;
-        return <button type="button" key={id} disabled={!amHost} onClick={() => onSet({ g: id })} className={`relative overflow-clip min-h-[72px] p-3 rounded-2xl text-left text-white bg-gradient-to-br ${POSTER[id].bg} transition ${on ? 'ring-4 ring-offset-2 ring-emerald-400 ring-offset-white dark:ring-offset-slate-900' : 'opacity-60'} ${amHost ? 'hover:opacity-100' : ''}`}>
-          <Icon className="w-5 h-5" /><div className="font-display font-extrabold text-lg leading-tight mt-1">{g.title}</div></button>; })}</div>
-      <Pick label="Número de rondas" opts={ROUNDS} val={gs.n} on={amHost ? n => onSet({ n }) : null} />
+      {first && <><Pick label="Tipo de partida" opts={[[false, 'Un juego'], [true, '🏆 Torneo']]} val={!!tour} on={amHost ? v => { if (v && !tour) onSet({ e: tourE([gs.g]), n: gs.n < 10 ? 10 : gs.n }); else if (!v && tour) onSet({ e: 0 }); } : null} />
+      <div className="text-xs font-bold uppercase tracking-[0.16em] opacity-60">{tour ? `Juegos del torneo, en orden (${TOUR_MIN} a ${TOUR_MAX})` : 'Modo de juego'}</div>
+      <div className="grid grid-cols-2 gap-2">{ONLINE_GAMES.map(id => { const g = GAMES.find(x => x.id === id); const Icon = g.icon; const on = has(id); const k = tour ? tour.indexOf(id) : -1;
+        return <button type="button" key={id} disabled={!amHost} onClick={() => toggle(id)} className={`relative overflow-clip min-h-[72px] p-3 rounded-2xl text-left text-white bg-gradient-to-br ${POSTER[id].bg} transition ${on ? 'ring-4 ring-offset-2 ring-emerald-400 ring-offset-white dark:ring-offset-slate-900' : 'opacity-60'} ${amHost ? 'hover:opacity-100' : ''}`}>
+          <Icon className="w-5 h-5" /><div className="font-display font-extrabold text-lg leading-tight mt-1">{g.title}</div>
+          {k >= 0 && <span className="absolute right-2 top-2 h-7 w-7 grid place-items-center rounded-full bg-white text-slate-900 font-black text-sm">{k + 1}</span>}</button>; })}</div>
+      <Pick label={tour ? 'Preguntas en total (se reparten entre los juegos)' : 'Número de rondas'} opts={tour ? [10, 15] : ROUNDS} val={gs.n} on={amHost ? n => onSet({ n }) : null} />
       <Pick cols label="Tiempo por pregunta" opts={TIMES.map(t => [t, t === 0 ? 'Sin tiempo' : `${t} s`])} val={gs.tl} on={amHost ? tl => onSet({ tl }) : null} />
       </>}
-      {gs.g === 'g4' && (amHost ? step === 2 && <>
+      {has('g4') && (amHost ? step === 2 && <>
         <Pick wrap label="Tema" opts={['Mixto', ...CATS].map(c => [c, c === 'Mixto' ? '🎲 Mixto' : c])} val={st.triviaCat || 'Mixto'} on={c => set(x => ({ ...x, triviaCat: c }))} />
         <Pick wrap label="Dificultad" opts={['Todas', 'Fácil', 'Media', 'Difícil']} val={st.triviaDiff || 'Todas'} on={c => set(x => ({ ...x, triviaDiff: c }))} />
-      </> : <p className="text-xs opacity-60">La categoría y la dificultad las elige el anfitrión.</p>)}
-      {two && step === 2 && gs.g === 'g1' && <Pick wrap label="Dificultad" opts={[[false, 'Normal'], [true, 'Difícil · país oculto']]} val={!!st.dosHard} on={v => set(x => ({ ...x, dosHard: v }))} />}
-      {two && step === 2 && gs.g === 'g8' && <Pick wrap label="Dificultad" opts={[[false, 'Normal'], [true, 'Difícil · banderas parecidas']]} val={!!st.flagHard} on={v => set(x => ({ ...x, flagHard: v }))} />}
-      <p className="text-sm font-semibold opacity-80 text-center">{gs.n} preguntas · {gs.tl ? `${gs.tl} s por pregunta` : 'sin tiempo'}{amHost && ((gs.g === 'g1' && st.dosHard) || (gs.g === 'g8' && st.flagHard)) ? ' · difícil' : ''}{amHost && st.topicOnly?.[gs.g] ? ` · tema «${st.topicOnly[gs.g]}»` : ''}{gs.g === 'g4' && amHost ? ` · ${st.triviaCat && st.triviaCat !== 'Mixto' ? st.triviaCat : 'todas las categorías'}${st.triviaDiff && st.triviaDiff !== 'Todas' ? ' · ' + st.triviaDiff : ''}` : ''}</p>
-      {two && step === 2 && <AIPanel gid={gs.g} st={st} set={set} claude={claude} />}
-      {!amHost && ['g1', 'g2', 'g3', 'g4', 'g8'].includes(gs.g) && <p className="text-xs opacity-60">El modo IA (preguntas nuevas con Gemini) lo activa solo el anfitrión con su clave; tú no necesitas ninguna.</p>}
+      </> : !tour && <p className="text-xs opacity-60">La categoría y la dificultad las elige el anfitrión.</p>)}
+      {two && step === 2 && has('g1') && <Pick wrap label={tour ? 'Dificultad · Dos verdades' : 'Dificultad'} opts={[[false, 'Normal'], [true, 'Difícil · país oculto']]} val={!!st.dosHard} on={v => set(x => ({ ...x, dosHard: v }))} />}
+      {two && step === 2 && has('g8') && <Pick wrap label={tour ? 'Dificultad · Banderas' : 'Dificultad'} opts={[[false, 'Normal'], [true, 'Difícil · banderas parecidas']]} val={!!st.flagHard} on={v => set(x => ({ ...x, flagHard: v }))} />}
+      {tour ? <p className="text-sm font-semibold opacity-80 text-center">🏆 {tour.map(short).join(' → ')} · {gs.n} preguntas · {gs.tl ? `${gs.tl} s por pregunta` : 'sin tiempo'}{tour.length < TOUR_MIN ? ' · elige al menos ' + TOUR_MIN + ' juegos' : ''}</p>
+      : <p className="text-sm font-semibold opacity-80 text-center">{gs.n} preguntas · {gs.tl ? `${gs.tl} s por pregunta` : 'sin tiempo'}{amHost && ((gs.g === 'g1' && st.dosHard) || (gs.g === 'g8' && st.flagHard)) ? ' · difícil' : ''}{amHost && st.topicOnly?.[gs.g] ? ` · tema «${st.topicOnly[gs.g]}»` : ''}{gs.g === 'g4' && amHost ? ` · ${st.triviaCat && st.triviaCat !== 'Mixto' ? st.triviaCat : 'todas las categorías'}${st.triviaDiff && st.triviaDiff !== 'Todas' ? ' · ' + st.triviaDiff : ''}` : ''}</p>}
+      {two && step === 2 && tour && aiGames.length > 1 && <Pick wrap label="Preguntas nuevas con IA para" opts={aiGames.map(id => [id, short(id)])} val={aiId} on={setAiGame} />}
+      {two && step === 2 && aiId && <AIPanel key={aiId} gid={aiId} st={st} set={set} claude={claude} />}
+      {!amHost && aiGames.length > 0 && <p className="text-xs opacity-60">El modo IA (preguntas nuevas con Gemini) lo activa solo el anfitrión con su clave; tú no necesitas ninguna.</p>}
       {two && step === 2 && <button type="button" onClick={() => go(1)} className="w-full h-12 rounded-2xl border-2 border-stone-300 dark:border-white/15 font-bold flex items-center justify-center gap-1"><ChevronLeft className="w-5 h-5" />Atrás</button>}
       {two && step === 1 ? <button type="button" onClick={() => go(2)} className="w-full h-14 rounded-2xl bg-stone-900 dark:bg-white dark:text-stone-900 text-white font-display text-xl font-extrabold flex items-center justify-center gap-2">Siguiente<ChevronRight className="w-5 h-5" /></button>
-        : amHost ? <button type="button" onClick={onStart} className="w-full h-14 rounded-2xl bg-stone-900 dark:bg-white dark:text-stone-900 text-white font-display text-xl font-extrabold flex items-center justify-center gap-2 hover:scale-[1.01] active:scale-[.99] transition"><Play className="w-5 h-5 fill-current" />Empezar</button>
+        : amHost ? <button type="button" onClick={onStart} disabled={!!tour && tour.length < TOUR_MIN} className="disabled:opacity-40 w-full h-14 rounded-2xl bg-stone-900 dark:bg-white dark:text-stone-900 text-white font-display text-xl font-extrabold flex items-center justify-center gap-2 hover:scale-[1.01] active:scale-[.99] transition"><Play className="w-5 h-5 fill-current" />Empezar</button>
         : <div className="h-14 rounded-2xl bg-stone-100 dark:bg-white/5 grid place-items-center font-semibold opacity-70">Esperando a que {hostP?.nm || 'el anfitrión'} empiece…</div>}
     </div>
   </div>;
@@ -497,6 +522,10 @@ function Question({ gs, roster, me, myAns, left, answer, amHost, pid, onNext, on
   const frac = rev ? 0 : gs.tl ? left / gs.tl : 1;
   const myRes = gs.res?.[pid];
   const ranking = [...roster].sort((a, b) => b.score - a.score);
+  const tour = tourGames(gs.e);
+  const legEnd = tour && gs.r + 1 < gs.n && lastOfLeg(gs.r, gs.n, tour.length);
+  const leg = tour ? legOf(gs.r, gs.n, tour.length) : 0;
+  const nextGame = legEnd ? GAMES.find(g => g.id === tour[leg + 1]).title : '';
   return <div className="animate-rise" key={gs.e + ':' + gs.r}>
     <div className={`relative overflow-clip rounded-[28px] bg-gradient-to-br ${POSTER[q.g].bg} text-white p-5 sm:p-7 shadow-xl`}>
       <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.18em] text-white/80"><span>{meta.title}</span>{q.ai && <span className="ml-1 px-1.5 py-0.5 rounded bg-white/20 normal-case tracking-normal"><Sparkles className="inline w-3 h-3" /> IA</span>}
@@ -526,10 +555,11 @@ function Question({ gs, roster, me, myAns, left, answer, amHost, pid, onNext, on
         <div className="font-display text-2xl font-black tabular-nums">+{myRes?.p || 0}</div>
       </div>
       {(['g1', 'g2', 'g3', 'g4'].includes(q.g) || q.ai) && (() => { const d = q.num ? { q: q.p, a: `${q.v} ${q.u}` } : { q: q.p, a: q.o?.[q.a]?.t || '' }; return <ReportButton st={st} gid={q.g} id={q.id} q={d.q} a={d.a} onReport={why => onReport(why, d)} />; })()}
-      <div className="p-3 rounded-2xl bg-white/80 dark:bg-white/5 border border-black/5 dark:border-white/10 space-y-1.5">{ranking.slice(0, 8).map((p, k) => <div key={p.pid} className={`flex items-center gap-2 px-2 h-11 rounded-xl ${p.me ? 'bg-emerald-500/10' : ''}`}>
+      {legEnd && <div className="p-4 rounded-2xl bg-amber-400/20 border-2 border-amber-400 text-center animate-rise"><div className="text-xs font-bold uppercase tracking-widest opacity-70">Terminado el juego {leg + 1} de {tour.length}</div><div className="font-display text-2xl font-extrabold">Clasificación del torneo</div><div className="text-sm font-semibold">Ahora toca: {nextGame}</div></div>}
+      <div className="p-3 rounded-2xl bg-white/80 dark:bg-white/5 border border-black/5 dark:border-white/10 space-y-1.5">{ranking.slice(0, legEnd ? MAX_PLAYERS : 8).map((p, k) => <div key={p.pid} className={`flex items-center gap-2 px-2 h-11 rounded-xl ${p.me ? 'bg-emerald-500/10' : ''}`}>
         <span className="w-5 text-sm font-black opacity-60">{k + 1}</span><Avatar p={p} size={30} /><span className="flex-1 font-bold truncate">{p.nm}</span>
         {gs.res?.[p.pid]?.p > 0 && <span className="text-xs font-bold text-emerald-700 dark:text-emerald-400">+{gs.res[p.pid].p}</span>}<span className="font-display font-extrabold tabular-nums w-14 text-right">{p.score}</span></div>)}</div>
-      {amHost ? <button type="button" onClick={onNext} className="w-full h-14 rounded-2xl bg-stone-900 dark:bg-white dark:text-stone-900 text-white font-bold text-lg flex items-center justify-center gap-2">{gs.r + 1 >= gs.n ? 'Ver el podio' : 'Siguiente'}<ChevronRight className="w-5 h-5" /></button>
+      {amHost ? <button type="button" onClick={onNext} className="w-full h-14 rounded-2xl bg-stone-900 dark:bg-white dark:text-stone-900 text-white font-bold text-lg flex items-center justify-center gap-2">{gs.r + 1 >= gs.n ? 'Ver el podio' : legEnd ? `Siguiente juego: ${nextGame}` : 'Siguiente'}<ChevronRight className="w-5 h-5" /></button>
         : <div className="text-center text-sm opacity-60">La siguiente empieza en unos segundos…</div>}
     </div>}
   </div>;
@@ -561,21 +591,23 @@ function NumAnswer({ q, gs, rev, myAns, myRes, left, answer, roster }) {
 function Podium({ series, gs, roster, pid, amHost, onAgain, onLobby, elo }) {
   const rows = Object.keys(gs.sc).map(k => { const p = roster.find(r => r.pid === k); return { pid: k, nm: p?.nm || gs.nm[k] || 'Jugador', emo: p?.emo || '👋', col: p?.col || COLORS[7], score: gs.sc[k], here: !!p }; }).sort((a, b) => b.score - a.score);
   const top = [rows[1], rows[0], rows[2]];
+  const tour = tourGames(gs.e);
+  const name = tour ? 'Torneo (' + tour.map(id => GAMES.find(g => g.id === id).short).join(' + ') + ')' : GAMES.find(g => g.id === gs.g)?.short || '';
   return <div className="animate-rise">
     <div className="rounded-[28px] bg-gradient-to-br from-amber-300 via-orange-500 to-rose-600 text-white p-6 sm:p-8 shadow-2xl text-center">
-      <div className="text-xs font-bold uppercase tracking-[0.25em] text-white/80">Fin de la partida</div>
+      <div className="text-xs font-bold uppercase tracking-[0.25em] text-white/80">{tour ? 'Fin del torneo' : 'Fin de la partida'}</div>{tour && <div className="text-sm font-semibold text-white/85">{name}</div>}
       <div className="font-display text-4xl font-extrabold mt-1">{rows[0] ? `¡${rows[0].pid === pid ? 'Has ganado' : 'Gana ' + rows[0].nm}!` : 'Partida terminada'}</div>
       <div className="mt-6 flex items-end justify-center gap-2 sm:gap-4">{top.map((p, k) => p ? <div key={p.pid} className="flex flex-col items-center w-24 sm:w-28">
         <Avatar p={p} size={k === 1 ? 64 : 48} /><div className="mt-1 font-bold truncate max-w-full text-sm">{p.nm}</div><div className="font-display font-black tabular-nums">{p.score}</div>
         <div className={`mt-1 w-full rounded-t-xl podium-${k === 1 ? 1 : k === 0 ? 2 : 3} grid place-items-center font-display text-2xl font-black ${k === 1 ? 'h-24' : k === 0 ? 'h-16' : 'h-12'}`}>{k === 1 ? 1 : k === 0 ? 2 : 3}</div></div> : <div key={k} className="w-24 sm:w-28" />)}</div>
     </div>
-    <button type="button" onClick={() => shareOut(podiumText(GAMES.find(g => g.id === gs.g)?.short || '', rows.map(r => ({ n: r.nm, s: r.score }))))} className="mt-3 w-full h-12 rounded-2xl bg-emerald-600 text-white font-bold flex items-center justify-center gap-2"><Share2 className="w-5 h-5" />Compartir podio</button>
+    <button type="button" onClick={() => shareOut(podiumText(name, rows.map(r => ({ n: r.nm, s: r.score }))))} className="mt-3 w-full h-12 rounded-2xl bg-emerald-600 text-white font-bold flex items-center justify-center gap-2"><Share2 className="w-5 h-5" />Compartir podio</button>
     {series && <div className="mt-3 p-3 rounded-2xl bg-amber-500/10 border border-amber-400/40 text-center font-bold">{series}</div>}
     {elo && <div className="mt-3 p-3 rounded-2xl bg-indigo-500/10 border border-indigo-400/30 text-center font-semibold">Tu Elo en {GAMES.find(g => g.id === gs.g)?.short}: <b className="font-display text-xl tabular-nums">{elo.r}</b> <span className={elo.d >= 0 ? 'text-emerald-700 dark:text-emerald-400' : 'text-rose-600'}>({elo.d >= 0 ? '+' : ''}{elo.d})</span></div>}
     {rows.length > 3 && <div className="mt-3 p-3 rounded-2xl bg-white/80 dark:bg-white/5 border border-black/5 dark:border-white/10 space-y-1">{rows.slice(3).map((p, k) => <div key={p.pid} className="flex items-center gap-2 px-2 h-10"><span className="w-5 text-sm font-black opacity-60">{k + 4}</span><Avatar p={p} size={28} dim={!p.here} /><span className="flex-1 font-bold truncate">{p.nm}</span><span className="font-display font-extrabold tabular-nums">{p.score}</span></div>)}</div>}
     {amHost ? <div className="mt-4 grid sm:grid-cols-2 gap-2">
       <button type="button" onClick={onAgain} className="h-14 rounded-2xl bg-stone-900 dark:bg-white dark:text-stone-900 text-white font-bold text-lg flex items-center justify-center gap-2"><RotateCcw className="w-5 h-5" />Jugar otra vez</button>
-      <button type="button" onClick={onLobby} className="h-14 rounded-2xl glass font-bold text-lg">Cambiar de juego</button></div>
+      <button type="button" onClick={onLobby} className="h-14 rounded-2xl glass font-bold text-lg">{tour ? 'Cambiar juegos' : 'Cambiar de juego'}</button></div>
       : <div className="mt-4 text-center text-sm opacity-60">El anfitrión decide si jugáis otra vez.</div>}
   </div>;
 }

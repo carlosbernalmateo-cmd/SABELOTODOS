@@ -173,6 +173,15 @@ export default function Portal({ st, open, q = '' }) {
           </span>
           <span className="shrink-0 inline-flex h-11 px-5 items-center gap-2 rounded-xl bg-white text-green-900 font-extrabold shadow group-hover:scale-105 transition"><Play className="w-4 h-4 fill-current" />Jugar</span>
         </button>
+        <button type="button" onClick={() => window.dispatchEvent(new CustomEvent('sbl:torneo'))} aria-label="Torneo con amigos"
+          className="group w-full min-h-[88px] rounded-[20px] p-4 sm:p-5 flex items-center gap-4 text-left text-white bg-gradient-to-r from-[#D97706] via-[#C2410C] to-[#9F1239] border border-white/10 shadow-lg hover:brightness-110 active:scale-[.99] transition">
+          <span className="text-4xl sm:text-5xl shrink-0" aria-hidden="true">🏆</span>
+          <span className="flex-1 min-w-0">
+            <span className="block font-display text-2xl sm:text-3xl font-extrabold tracking-tight leading-none">Torneo</span>
+            <span className="block mt-1 text-sm text-white/90 leading-snug">{st.torneo && st.torneo.i < st.torneo.games.length ? `Tienes uno a medias: juego ${st.torneo.i + 1} de ${st.torneo.games.length}.` : 'Varios juegos seguidos con amigos y un solo ganador. También en las salas online.'}</span>
+          </span>
+          <span className="shrink-0 inline-flex h-11 px-5 items-center gap-2 rounded-xl bg-white text-orange-900 font-extrabold shadow group-hover:scale-105 transition"><Play className="w-4 h-4 fill-current" />{st.torneo && st.torneo.i < st.torneo.games.length ? 'Seguir' : 'Jugar'}</span>
+        </button>
       </section>
 
       <Progress st={st} open={open} streak={streak} />
