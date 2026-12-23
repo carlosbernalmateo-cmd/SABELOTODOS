@@ -32,7 +32,6 @@ export default function CronologiaGame({ st, set, onExit }) {
     set(x => ({ ...x, seen: { ...x.seen, g16: markSeen(x.seen?.g16, d.map(e => e[0])) } }));
     setItems(d.map(e => ({ t: e[0], y: e[1] }))); setPhase('play');
   };
-  const newRound = deal;
   const begin = () => { setRd(0); setScore(0); setHits(0); setIsRec(false); deal(); };
   const move = (i, d) => { const j = i + d; if (j < 0 || j >= items.length) return; const a = [...items]; [a[i], a[j]] = [a[j], a[i]]; setItems(a); sfx('tick', st.sound); };
   const sorted = useMemo(() => [...items].sort((a, b) => a.y - b.y), [items]);
@@ -42,11 +41,10 @@ export default function CronologiaGame({ st, set, onExit }) {
     setScore(s => s + pts); setHits(x => x + h); setPhase('check'); sfx(h === items.length ? 'great' : h >= 3 ? 'ok' : 'bad', st.sound);
   };
   const advance = () => {
-    items.forEach(i => used.add(i.t));
     if (rd + 1 >= ROUNDS) {
       const better = score > (rec.best || 0); if (better) upd(() => ({ best: score })); setIsRec(better); setBurst(b => b + 1); setPhase('end'); sfx('end', st.sound); return;
     }
-    setRd(rd + 1); setItems(draw(GAPS[lvl][1], used).map(e => ({ t: e[0], y: e[1] }))); setPhase('play');
+    setRd(rd + 1); deal();
   };
 
   if (phase === 'menu') return <Frame gid="g16" onExit={onExit}>
