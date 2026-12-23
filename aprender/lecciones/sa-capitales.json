@@ -1,7 +1,7 @@
 {
  "id": "sa-capitales",
  "title": "Sudamérica: las capitales",
- "minutes": 4,
+ "minutes": 6,
  "cards": [
   {
    "type": "text",
@@ -106,6 +106,42 @@
    ],
    "a": 2,
    "x": "Georgetown."
+  },
+  {
+   "q": "Capital de Perú",
+   "o": [
+    "Lima",
+    "Quito",
+    "La Paz",
+    "Bogotá"
+   ],
+   "a": 0,
+   "x": "Lima.",
+   "n": 1
+  },
+  {
+   "q": "Capital de Venezuela",
+   "o": [
+    "Maracaibo",
+    "Paramaribo",
+    "Cayena",
+    "Caracas"
+   ],
+   "a": 3,
+   "x": "Caracas.",
+   "n": 1
+  },
+  {
+   "q": "¿Qué dos capitales miran al Río de la Plata?",
+   "o": [
+    "Lima y Santiago",
+    "Caracas y Bogotá",
+    "Buenos Aires y Montevideo",
+    "Quito y Asunción"
+   ],
+   "a": 2,
+   "x": "A un lado y a otro.",
+   "n": 1
   }
  ],
  "sources": [
@@ -118,5 +154,81 @@
    "u": "https://en.wikipedia.org/wiki/South_America"
   }
  ],
- "checked": "2026-12-23"
+ "checked": "2026-12-23",
+ "article": {
+  "kicker": "Países · Sudamérica",
+  "headline": "Vuelta a Sudamérica capital a capital",
+  "standfirst": "Costa a costa, de Bogotá a Buenos Aires, con un país que tiene dos.",
+  "facts": [
+   [
+    "Países soberanos",
+    "12"
+   ],
+   [
+    "Con dos capitales",
+    "Bolivia"
+   ],
+   [
+    "Capital más alta del mundo",
+    "La Paz"
+   ],
+   [
+    "Frente a frente",
+    "Buenos Aires y Montevideo"
+   ]
+  ],
+  "sections": [
+   {
+    "h": "Por el Pacífico",
+    "p": [
+     "Colombia: Bogotá. Ecuador: Quito. Perú: Lima. Chile: Santiago."
+    ],
+    "flags": [
+     "CO",
+     "EC",
+     "PE",
+     "CL"
+    ]
+   },
+   {
+    "h": "Por el Atlántico",
+    "p": [
+     "Brasil: Brasília. Uruguay: Montevideo. Argentina: Buenos Aires. Las dos últimas se miran a ambos lados del Río de la Plata."
+    ],
+    "flags": [
+     "BR",
+     "UY",
+     "AR"
+    ]
+   },
+   {
+    "h": "El norte",
+    "p": [
+     "Venezuela: Caracas. Guyana: Georgetown. Surinam: Paramaribo. La Guayana Francesa no es un país independiente: pertenece a Francia y su capital es Cayena."
+    ],
+    "flags": [
+     "VE",
+     "GY",
+     "SR"
+    ]
+   },
+   {
+    "h": "El interior",
+    "p": [
+     "Paraguay: Asunción. Bolivia tiene dos capitales: Sucre y La Paz, considerada la capital más alta del mundo."
+    ],
+    "flags": [
+     "PY",
+     "BO"
+    ]
+   },
+   {
+    "h": "Ojo a la trampa",
+    "p": [
+     "Muchos creen que la capital de Brasil es su ciudad más famosa."
+    ],
+    "card": 4
+   }
+  ]
+ }
 }

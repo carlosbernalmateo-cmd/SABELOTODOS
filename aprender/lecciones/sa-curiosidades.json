@@ -1,7 +1,7 @@
 {
  "id": "sa-curiosidades",
  "title": "Sudamérica: curiosidades",
- "minutes": 4,
+ "minutes": 6,
  "cards": [
   {
    "type": "text",
@@ -86,6 +86,42 @@
    ],
    "a": 1,
    "x": "En Perú."
+  },
+  {
+   "q": "¿Cuál es el lago navegable comercialmente más alto?",
+   "o": [
+    "El Maracaibo",
+    "El Poopó",
+    "El Argentino",
+    "El Titicaca"
+   ],
+   "a": 3,
+   "x": "El Titicaca.",
+   "n": 1
+  },
+  {
+   "q": "¿Cuántos años vive la Puya raimondii, aproximadamente?",
+   "o": [
+    "Unos 5",
+    "Unos 1000",
+    "Unos 100",
+    "Uno"
+   ],
+   "a": 2,
+   "x": "Cerca de un siglo.",
+   "n": 1
+  },
+  {
+   "q": "¿Hacia cuándo se fecha Caral-Supe?",
+   "o": [
+    "500 d. C.",
+    "3500 a. C.",
+    "1492",
+    "100 a. C."
+   ],
+   "a": 1,
+   "x": "Hacia 3500 a. C.",
+   "n": 1
   }
  ],
  "sources": [
@@ -98,5 +134,65 @@
    "u": "https://en.wikipedia.org/wiki/South_America"
   }
  ],
- "checked": "2026-12-23"
+ "checked": "2026-12-23",
+ "article": {
+  "kicker": "Países · Sudamérica",
+  "headline": "Récords del sur",
+  "standfirst": "El lugar casi sin lluvia, la hierba gigante y una ciudad de hace 5500 años.",
+  "facts": [
+   [
+    "Desierto",
+    "Atacama, cerca de 1 mm de lluvia al año"
+   ],
+   [
+    "Selva",
+    "Cerca de la mitad de la tropical del planeta"
+   ],
+   [
+    "Planta",
+    "Puya raimondii, más de 9 m"
+   ],
+   [
+    "Ciudad antigua",
+    "Caral-Supe, Perú"
+   ]
+  ],
+  "sections": [
+   {
+    "h": "Sequísimo",
+    "p": [
+     "El desierto de Atacama se considera la región más seca del mundo: de media cae alrededor de 1 mm de lluvia al año y en algunos puntos no hay lluvia registrada."
+    ],
+    "card": 0
+   },
+   {
+    "h": "Selva",
+    "p": [
+     "La Amazonia supone cerca de la mitad de la selva tropical del planeta. En apenas 0,4 hectáreas pueden crecer hasta 100 especies de árboles."
+    ],
+    "card": 1
+   },
+   {
+    "h": "La reina de los Andes",
+    "p": [
+     "La Puya raimondii, considerada la hierba más grande del mundo, supera los 9 metros y vive alrededor de un siglo. En el Orinoco hay cocodrilos de más de 6 metros."
+    ],
+    "card": 2
+   },
+   {
+    "h": "Ciudades antiquísimas",
+    "p": [
+     "Caral-Supe, en la costa de Perú, es una de las primeras ciudades del mundo: se suele fechar hacia 3500 a. C. El lago Titicaca es el lago navegable comercialmente más alto."
+    ],
+    "card": 3
+   },
+   {
+    "h": "Comprueba",
+    "p": [
+     "Una sobre historia."
+    ],
+    "card": 4
+   }
+  ]
+ }
 }

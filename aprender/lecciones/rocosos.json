@@ -1,7 +1,7 @@
 {
  "id": "rocosos",
  "title": "Los planetas rocosos",
- "minutes": 4,
+ "minutes": 6,
  "cards": [
   {
    "type": "text",
@@ -84,6 +84,42 @@
    ],
    "a": 1,
    "x": "Superficie sólida."
+  },
+  {
+   "q": "¿Qué planeta tiene el monte Olimpo?",
+   "o": [
+    "Venus",
+    "Mercurio",
+    "La Tierra",
+    "Marte"
+   ],
+   "a": 3,
+   "x": "Marte.",
+   "n": 1
+  },
+  {
+   "q": "¿Qué planeta gira al revés que la mayoría?",
+   "o": [
+    "La Tierra",
+    "Marte",
+    "Venus",
+    "Mercurio"
+   ],
+   "a": 2,
+   "x": "Venus.",
+   "n": 1
+  },
+  {
+   "q": "¿Cuánto dura un día en Marte?",
+   "o": [
+    "10 horas",
+    "24,6 horas",
+    "88 días",
+    "687 días"
+   ],
+   "a": 1,
+   "x": "Muy parecido al nuestro.",
+   "n": 1
   }
  ],
  "sources": [
@@ -104,5 +140,62 @@
    "u": "https://science.nasa.gov/mars/facts/"
   }
  ],
- "checked": "2026-12-23"
+ "checked": "2026-12-23",
+ "article": {
+  "kicker": "Ciencia · Sistema solar",
+  "headline": "Cuatro planetas con suelo firme",
+  "standfirst": "Mercurio, Venus, la Tierra y Marte son de roca, pero no se parecen tanto.",
+  "facts": [
+   [
+    "Más pequeño",
+    "Mercurio"
+   ],
+   [
+    "Año más corto",
+    "Mercurio, 88 días"
+   ],
+   [
+    "Mayor volcán",
+    "Olimpo, en Marte, unos 40 km de alto"
+   ],
+   [
+    "Con vida conocida",
+    "La Tierra"
+   ]
+  ],
+  "sections": [
+   {
+    "h": "Mercurio, el veloz",
+    "p": [
+     "Es el más pequeño y el más cercano al Sol; le da una vuelta cada 88 días. Casi no tiene atmósfera y, aun así, el radar sugiere que hay hielo en cráteres polares siempre en sombra."
+    ]
+   },
+   {
+    "h": "Venus, el nublado",
+    "p": [
+     "Segundo desde el Sol y de tamaño parecido a la Tierra. Lo tapa una atmósfera densa de dióxido de carbono, con una presión 92 veces la nuestra. Gira al revés que la mayoría."
+    ]
+   },
+   {
+    "h": "La Tierra",
+    "p": [
+     "Tercera desde el Sol, con unos 12 756 km de diámetro. Es el único rocoso con un campo magnético global importante."
+    ]
+   },
+   {
+    "h": "Marte, el rojo",
+    "p": [
+     "Mide más o menos la mitad que la Tierra. Su día dura 24,6 horas y su año 687 días. Se ve rojo por el hierro oxidado.",
+     "Tiene el monte Olimpo, el mayor volcán del sistema solar, y el Valle Marineris, de unos 3870 km de largo. Hoy guarda agua en forma de hielo."
+    ]
+   },
+   {
+    "h": "Ordénalos",
+    "p": [
+     "Desde el Sol hacia fuera: Mercurio, Venus, Tierra y Marte."
+    ],
+    "card": 3
+   }
+  ]
+ }
 }

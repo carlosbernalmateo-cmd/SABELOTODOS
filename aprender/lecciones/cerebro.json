@@ -1,7 +1,7 @@
 {
  "id": "cerebro",
  "title": "El cerebro",
- "minutes": 4,
+ "minutes": 6,
  "cards": [
   {
    "type": "text",
@@ -81,6 +81,42 @@
    ],
    "a": 1,
    "x": "Anterior, media y posterior."
+  },
+  {
+   "q": "¿Qué lóbulos procesan la vista?",
+   "o": [
+    "Los frontales",
+    "Los temporales",
+    "Los parietales",
+    "Los occipitales"
+   ],
+   "a": 3,
+   "x": "Los occipitales.",
+   "n": 1
+  },
+  {
+   "q": "¿Qué parte del cuerpo controla el hemisferio derecho?",
+   "o": [
+    "El lado derecho",
+    "Solo las piernas",
+    "El lado izquierdo",
+    "Solo la cara"
+   ],
+   "a": 2,
+   "x": "El lado contrario.",
+   "n": 1
+  },
+  {
+   "q": "¿Cómo se llama el hueco entre dos neuronas?",
+   "o": [
+    "Axón",
+    "Sinapsis",
+    "Dendrita",
+    "Mielina"
+   ],
+   "a": 1,
+   "x": "La sinapsis.",
+   "n": 1
   }
  ],
  "sources": [
@@ -89,5 +125,59 @@
    "u": "https://www.ninds.nih.gov/health-information/public-education/brain-basics/brain-basics-know-your-brain"
   }
  ],
- "checked": "2026-12-23"
+ "checked": "2026-12-23",
+ "article": {
+  "kicker": "Ciencia · Cuerpo humano",
+  "headline": "Menos de kilo y medio al mando",
+  "standfirst": "Es la parte más compleja del cuerpo: piensa, recuerda, coordina y vigila que respires.",
+  "facts": [
+   [
+    "Peso",
+    "Alrededor de 1,4 kg"
+   ],
+   [
+    "Partes",
+    "Anterior, media y posterior"
+   ],
+   [
+    "Célula básica",
+    "La neurona"
+   ],
+   [
+    "Mensajeros",
+    "Neurotransmisores"
+   ]
+  ],
+  "sections": [
+   {
+    "h": "Tres bloques",
+    "p": [
+     "El encéfalo se divide en anterior, medio y posterior. El posterior, con el tronco y el cerebelo, controla funciones vitales como respirar y el ritmo cardíaco. El cerebelo coordina el movimiento, como al tocar el piano."
+    ],
+    "card": 0
+   },
+   {
+    "h": "El cerebro propiamente dicho",
+    "p": [
+     "Es la parte más grande y la fuente de pensamientos y actos conscientes. Tiene dos hemisferios, y cada uno controla el lado contrario del cuerpo.",
+     "Su capa exterior, la corteza, está plegada para caber más superficie."
+    ],
+    "card": 1
+   },
+   {
+    "h": "Reparto de tareas",
+    "p": [
+     "Los lóbulos frontales planean y razonan; los occipitales procesan lo que ven los ojos; los temporales oyen y ayudan a recordar. El hipocampo archiva los recuerdos."
+    ],
+    "card": 3
+   },
+   {
+    "h": "Neuronas que hablan",
+    "p": [
+     "Cada neurona recibe señales por las dendritas y las envía por el axón. Entre una y otra hay un hueco, la sinapsis, que cruzan los neurotransmisores. Unos activan y otros frenan."
+    ],
+    "card": 2
+   }
+  ]
+ }
 }

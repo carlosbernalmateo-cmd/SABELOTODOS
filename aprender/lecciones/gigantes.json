@@ -1,7 +1,7 @@
 {
  "id": "gigantes",
  "title": "Los planetas gigantes",
- "minutes": 4,
+ "minutes": 6,
  "cards": [
   {
    "type": "text",
@@ -81,6 +81,42 @@
    ],
    "a": 1,
    "x": "Son anillos de hielo."
+  },
+  {
+   "q": "¿Cuánto tarda Neptuno en dar la vuelta al Sol?",
+   "o": [
+    "Unos 164 años",
+    "1 año",
+    "12 años",
+    "1000 años"
+   ],
+   "a": 0,
+   "x": "Unos 164 años.",
+   "n": 1
+  },
+  {
+   "q": "¿Qué son las lunas pastoras?",
+   "o": [
+    "Las más grandes",
+    "Las que tienen mares",
+    "Las capturadas por el Sol",
+    "Las que mantienen los anillos en su sitio"
+   ],
+   "a": 3,
+   "x": "Ordenan los anillos.",
+   "n": 1
+  },
+  {
+   "q": "¿Cuánto dura un día en Júpiter?",
+   "o": [
+    "24 horas",
+    "100 horas",
+    "Unas 10 horas",
+    "1 mes"
+   ],
+   "a": 2,
+   "x": "9,9 horas.",
+   "n": 1
   }
  ],
  "sources": [
@@ -97,5 +133,55 @@
    "u": "https://science.nasa.gov/solar-system/planets/planet-sizes-and-locations-in-our-solar-system/"
   }
  ],
- "checked": "2026-12-23"
+ "checked": "2026-12-23",
+ "article": {
+  "kicker": "Ciencia · Sistema solar",
+  "headline": "Gigantes sin suelo donde pisar",
+  "standfirst": "Dos de gas y dos de hielo: todos con anillos y muchas lunas.",
+  "facts": [
+   [
+    "Más grande",
+    "Júpiter, unas 11 veces el ancho de la Tierra"
+   ],
+   [
+    "Día más corto",
+    "Júpiter, unas 10 horas"
+   ],
+   [
+    "Más lejano",
+    "Neptuno"
+   ],
+   [
+    "Tumbado",
+    "Urano"
+   ]
+  ],
+  "sections": [
+   {
+    "h": "Júpiter",
+    "p": [
+     "Es el mayor: tiene más masa que todos los demás planetas juntos y mide unos 143 000 km de diámetro. Su Gran Mancha Roja es una de sus señas."
+    ]
+   },
+   {
+    "h": "Saturno",
+    "p": [
+     "Segundo en tamaño, con unos anillos de hielo que se ven con un telescopio pequeño. Se extienden cientos de miles de kilómetros y, sin embargo, son delgadísimos."
+    ],
+    "card": 3
+   },
+   {
+    "h": "Urano y Neptuno",
+    "p": [
+     "Son los gigantes de hielo, de unas cuatro veces el ancho de la Tierra. Urano gira de lado y tarda unos 84 años en dar la vuelta al Sol. Neptuno, el más lejano, unos 164."
+    ]
+   },
+   {
+    "h": "Lo que comparten",
+    "p": [
+     "Ninguno tiene superficie dura: son gases girando sobre un núcleo. Los cuatro tienen campo magnético, anillos y muchos satélites. Algunas lunas pequeñas, las «pastoras», mantienen los anillos en su sitio."
+    ]
+   }
+  ]
+ }
 }
