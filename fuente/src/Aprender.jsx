@@ -129,7 +129,7 @@ function Article({ l, back, test }) {
       <h2 className="text-xl font-black mb-1.5 break-after-avoid" style={SERIF}>{sec.h}</h2>
       {sec.p.map(t => <p key={t} className="mb-2.5 leading-relaxed" style={SERIF}>{t}</p>)}
       {sec.flags && <div className="flex flex-wrap gap-2 mb-2.5">{sec.flags.map(f => <Flag key={f} iso={f} className="h-12" />)}</div>}
-      {sec.card != null && sec.card !== lead && <div className="break-inside-avoid max-w-md"><LessonCard c={l.cards[sec.card]} lesson={l} ready={noop} /></div>}</section>)}</div>
+      {sec.card != null && sec.card !== lead && l.cards[sec.card].type !== 'text' && <div className="break-inside-avoid max-w-md"><LessonCard c={l.cards[sec.card]} lesson={l} ready={noop} /></div>}</section>)}</div>
     <button type="button" onClick={test} className={`${BTN} !bg-[#111] !text-white max-w-md mx-auto block`}>Ponte a prueba ({l.quiz.length} preguntas)</button>
     <Sources lesson={l} />
   </article>;
