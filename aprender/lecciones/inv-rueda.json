@@ -1,7 +1,7 @@
 {
  "id": "inv-rueda",
  "title": "La rueda",
- "minutes": 6,
+ "minutes": 12,
  "cards": [
   {
    "type": "truth",
@@ -136,6 +136,36 @@
     "h": "Aire dentro",
     "p": [
      "En los años 1870 llegaron las ruedas de radios de alambre y los neumáticos."
+    ]
+   },
+   {
+    "h": "Juguetes sin carros",
+    "p": [
+     "En México se han hallado juguetes de barro con ruedas de hacia 1500 a. C. Sin embargo, en Mesoamérica la rueda no se usó con fines prácticos antes del siglo XVI."
+    ]
+   },
+   {
+    "h": "Huellas muy antiguas",
+    "p": [
+     "Las pruebas indirectas más viejas de vehículos con ruedas son ruedecitas de arcilla halladas al norte del mar Negro, anteriores al 4000 a. C. En Bronocice, en el sur de Polonia, una vasija lleva dibujado un vehículo con ruedas, de entre 3631 y 3380 a. C."
+    ]
+   },
+   {
+    "h": "La rueda de Must Farm",
+    "p": [
+     "En 2016 apareció en el este de Inglaterra una rueda de madera de un metro, de entre 1100 y 800 a. C. Cerca había una columna de caballo, que hace pensar en un carro. El poblado estaba levantado sobre pilotes en un humedal."
+    ]
+   },
+   {
+    "h": "Radios de alambre",
+    "p": [
+     "El ingeniero aeronáutico George Cayley inventó las ruedas de alambre, y James Starley fue el primero en ponerlas en bicicletas."
+    ]
+   },
+   {
+    "h": "Sin ruedas",
+    "p": [
+     "En el antiguo Tíbet los vehículos con ruedas estaban prohibidos, por lo difícil del terreno."
     ]
    }
   ]

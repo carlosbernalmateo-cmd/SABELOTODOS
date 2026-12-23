@@ -1,7 +1,7 @@
 {
  "id": "inv-imprenta",
  "title": "La imprenta",
- "minutes": 6,
+ "minutes": 12,
  "cards": [
   {
    "type": "truth",
@@ -126,6 +126,36 @@
     "h": "A vapor",
     "p": [
      "Friedrich Koenig construyó prensas de vapor, y el periódico The Times las usó desde 1814: 1100 hojas por hora. En 1843 Richard Hoe creó la rotativa."
+    ]
+   },
+   {
+    "h": "Antes de Gutenberg",
+    "p": [
+     "Hacia 1300, el chino Wang Zhen fabricó tipos móviles de madera colocados en mesas giratorias y con ellos imprimió una crónica local."
+    ]
+   },
+   {
+    "h": "El taller de Maguncia",
+    "p": [
+     "Gutenberg empezó a trabajar hacia 1436 con un tallador de gemas y un fabricante de papel. La primera noticia de su invento es un pleito de 1439 que describe sus tipos y moldes. Su caja de letras debía de tener unas 290 casillas, y para su Biblia todavía usó pergamino."
+    ]
+   },
+   {
+    "h": "Libros por miles",
+    "p": [
+     "Al principio su taller era el único de Europa; a finales del siglo XV unas 270 ciudades tenían imprenta. De las obras de Erasmo se vendieron al menos 750 000 ejemplares en vida del autor, y de las de Lutero se repartieron unos 300 000 entre 1518 y 1520."
+    ]
+   },
+   {
+    "h": "Imprimir propaganda",
+    "p": [
+     "En los años 1530, Thomas Cromwell usó la imprenta para defender la ruptura de Enrique VIII con Roma: fue la primera vez que un gobierno europeo la empleó como propaganda."
+    ]
+   },
+   {
+    "h": "Cada vez más rápido",
+    "p": [
+     "Hacia 1800, la prensa de hierro de Lord Stanhope daba 480 páginas por hora, el doble que la antigua. En 1891 algunos periódicos de Estados Unidos sacaban 90 000 pliegos de cuatro páginas por hora."
     ]
    }
   ]
