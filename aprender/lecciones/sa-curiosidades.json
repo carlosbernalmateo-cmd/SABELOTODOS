@@ -88,18 +88,6 @@
    "x": "En Perú."
   },
   {
-   "q": "¿Cuál es el lago navegable comercialmente más alto?",
-   "o": [
-    "El Maracaibo",
-    "El Poopó",
-    "El Argentino",
-    "El Titicaca"
-   ],
-   "a": 3,
-   "x": "El Titicaca.",
-   "n": 1
-  },
-  {
    "q": "¿Cuántos años vive la Puya raimondii, aproximadamente?",
    "o": [
     "Unos 5",
@@ -182,7 +170,7 @@
    {
     "h": "Ciudades antiquísimas",
     "p": [
-     "Caral-Supe, en la costa de Perú, es una de las primeras ciudades del mundo: se suele fechar hacia 3500 a. C. El lago Titicaca es el lago navegable comercialmente más alto."
+     "Caral-Supe, en la costa de Perú, es una de las primeras ciudades del mundo: se suele fechar hacia 3500 a. C."
     ],
     "card": 3
    },

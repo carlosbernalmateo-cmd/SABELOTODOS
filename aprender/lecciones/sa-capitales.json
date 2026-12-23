@@ -150,6 +150,10 @@
    "u": "https://en.wikipedia.org/wiki/List_of_national_capitals_in_South_America"
   },
   {
+   "t": "Wikipedia: List of national capitals",
+   "u": "https://en.wikipedia.org/wiki/List_of_national_capitals"
+  },
+  {
    "t": "Wikipedia: South America",
    "u": "https://en.wikipedia.org/wiki/South_America"
   }
@@ -169,7 +173,7 @@
     "Bolivia"
    ],
    [
-    "Capital más alta del mundo",
+    "Capital administrativa más alta del mundo",
     "La Paz"
    ],
    [
@@ -215,7 +219,7 @@
    {
     "h": "El interior",
     "p": [
-     "Paraguay: Asunción. Bolivia tiene dos capitales: Sucre y La Paz, considerada la capital más alta del mundo."
+     "Paraguay: Asunción. Bolivia tiene dos capitales: Sucre y La Paz, considerada la capital administrativa más alta del mundo."
     ],
     "flags": [
      "PY",
