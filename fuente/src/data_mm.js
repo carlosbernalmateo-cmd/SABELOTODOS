@@ -1,6 +1,22 @@
 // «Mayor o menor»: cada grupo es un tema; solo se comparan elementos del mismo grupo.
 // Etiquetas cortas, sin cifras ni paréntesis. Valores aproximados (redondeados) de fuentes habituales.
 const GR = [
+  ['gestacion', 'Animales', '¿Qué gestación dura MÁS?', 'días', [
+    ['Elefante africano', 645], ['Jirafa', 450], ['Caballo', 340], ['Vaca', 283], ['Ser humano', 270], ['Oveja', 150], ['Gata', 65], ['Perra', 63], ['Coneja', 31], ['Rata', 22]]],
+  ['densidad', 'Ciencia', '¿Qué material es MÁS DENSO?', 'g/cm³', [
+    ['Osmio', 22.6], ['Oro', 19.3], ['Mercurio', 13.5], ['Plomo', 11.3], ['Plata', 10.5], ['Cobre', 8.96], ['Hierro', 7.87], ['Aluminio', 2.7], ['Magnesio', 1.74], ['Litio', 0.53]]],
+  ['atomico', 'Ciencia', '¿Qué elemento tiene MAYOR número atómico?', '', [
+    ['Hidrógeno', 1], ['Carbono', 6], ['Oxígeno', 8], ['Sodio', 11], ['Calcio', 20], ['Hierro', 26], ['Cobre', 29], ['Plata', 47], ['Estaño', 50], ['Oro', 79], ['Plomo', 82], ['Uranio', 92]]],
+  ['orbitas', 'Espacio', '¿Qué planeta tarda MÁS en dar la vuelta al Sol?', 'días', [
+    ['Mercurio', 88], ['Venus', 225], ['Tierra', 365], ['Marte', 687], ['Júpiter', 4333], ['Saturno', 10759], ['Urano', 30687], ['Neptuno', 60190]]],
+  ['altitud', 'Geografía', '¿Qué ciudad está a MÁS altitud?', 'm', [
+    ['La Paz', 3640], ['Cuzco', 3400], ['Quito', 2850], ['Bogotá', 2640], ['Adís Abeba', 2355], ['Ciudad de México', 2240], ['Katmandú', 1400], ['Brasilia', 1170], ['Madrid', 660], ['Berna', 540], ['Múnich', 520]]],
+  ['tuneles', 'Construcciones', '¿Qué túnel es MÁS LARGO?', 'km', [
+    ['Base de San Gotardo', 57], ['Seikan', 54], ['Eurotúnel', 50], ['Base de Lötschberg', 34.6], ['Guadarrama', 28.4], ['Simplón', 19.8], ['Mont Blanc', 11.6], ['Cadí', 5]]],
+  ['guerras', 'Historia', '¿Qué conflicto duró MÁS años?', 'años', [
+    ['Reconquista', 781], ['Guerra de los Cien Años', 116], ['Guerra de los Treinta Años', 30], ['Guerra de Vietnam', 20], ['Guerra del Peloponeso', 27], ['Guerra de los Siete Años', 7], ['Segunda Guerra Mundial', 6], ['Primera Guerra Mundial', 4], ['Guerra Civil española', 3]]],
+  ['cuerpo', 'Ciencia', '¿Qué cifra del cuerpo humano es MAYOR?', '', [
+    ['Huesos de un adulto', 206], ['Huesos de un recién nacido', 300], ['Dientes de un adulto', 32], ['Dientes de leche', 20], ['Vértebras cervicales', 7], ['Pares de costillas', 12], ['Huesos de una mano', 27], ['Cromosomas humanos', 46]]],
   ['montanas', 'Cultura general', '¿Qué montaña es MÁS ALTA?', 'm', [
     ['Everest', 8849], ['K2', 8611], ['Mont Blanc', 4806], ['Kilimanjaro', 5895], ['Mulhacén', 3479], ['Teide', 3715], ['Aconcagua', 6961],
     ['Monte Fuji', 3776], ['Elbrús', 5642], ['Denali', 6190], ['Matterhorn', 4478], ['Ben Nevis', 1345], ['Vesubio', 1281], ['Etna', 3357], ['Aneto', 3404], ['Pico de Orizaba', 5636]]],

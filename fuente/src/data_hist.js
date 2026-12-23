@@ -1,3 +1,4 @@
+import { HIST2 } from './data_lote_crono.js';
 // Orden cronológico: [suceso, año] (años a. C. en negativo). Solo hechos con fecha comúnmente aceptada.
 export const HIST = [
   ['Primeros Juegos Olímpicos de la Antigüedad', -776], ['Fundación legendaria de Roma', -753], ['Batalla de Maratón', -490], ['Batalla de Salamina', -480],
@@ -38,3 +39,5 @@ export const HIST = [
   ['Presentación del primer iPhone', 2007], ['Quiebra de Lehman Brothers', 2008], ['España gana el Mundial de fútbol', 2010], ['Abdicación de Juan Carlos I', 2014],
   ['Referéndum del Brexit', 2016], ['La OMS declara la pandemia de COVID-19', 2020],
 ];
+
+HIST.push(...HIST2.filter(([e]) => !HIST.some(h => h[0] === e)));
