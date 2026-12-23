@@ -1,7 +1,7 @@
 {
  "id": "mov-barroco",
  "title": "El Barroco",
- "minutes": 6,
+ "minutes": 12,
  "cards": [
   {
    "type": "truth",
@@ -136,6 +136,24 @@
     "h": "Dibujo o color",
     "p": [
      "Hacia 1636 se debatió en Roma qué importaba más: el dibujo y la claridad, con Andrea Sacchi, o el color y las multitudes, con Cortona."
+    ]
+   },
+   {
+    "h": "Una ciudad en forma de estrella",
+    "p": [
+     "El papa Sixto V imaginó una Roma con forma de estrella. Inocencio X reformó la plaza Navona y encargó a Borromini la fachada de Santa Inés. La escalinata de la plaza de España se terminó en 1726."
+    ]
+   },
+   {
+    "h": "Caravaggio por una deuda",
+    "p": [
+     "La «Negación de san Pedro» se pintó en los últimos meses de Caravaggio. En 1613 la tenía el pintor Guido Reni, que la había recibido de un grabador como pago de deudas. El dedo del soldado y los dos de la mujer aluden a las tres acusaciones y las tres negaciones."
+    ]
+   },
+   {
+    "h": "Teatro de piedra",
+    "p": [
+     "Pietro da Cortona curvó la fachada de Santa Maria della Pace para que pareciera inflarse hacia la plaza. Bernini representó a santa Teresa en éxtasis mientras un ángel la hiere con una flecha de amor divino."
     ]
    }
   ]

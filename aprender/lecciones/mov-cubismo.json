@@ -1,7 +1,7 @@
 {
  "id": "mov-cubismo",
  "title": "El cubismo",
- "minutes": 6,
+ "minutes": 12,
  "cards": [
   {
    "type": "truth",
@@ -132,6 +132,18 @@
     "h": "La herencia",
     "p": [
      "Lo siguieron pintores como Juan Gris y Fernand Léger, y escultores como Lipchitz. Influyó en el dadaísmo, el surrealismo y el arte abstracto. No mostramos las obras porque siguen protegidas por derechos en las colecciones consultadas."
+    ]
+   },
+   {
+    "h": "El museo del Trocadero",
+    "p": [
+     "Picasso vio por primera vez arte africano en 1907, en el museo etnográfico del Trocadero, en París."
+    ]
+   },
+   {
+    "h": "Letras y esculturas",
+    "p": [
+     "El cubismo analítico mezclaba objetos con letras y casi no pintaba paisajes. Hasta 1910 el tema solía reconocerse todavía. Hubo escultores cubistas, como Archipenko o Lipchitz, y pintores como Diego Rivera adoptaron el nuevo lenguaje."
     ]
    }
   ]

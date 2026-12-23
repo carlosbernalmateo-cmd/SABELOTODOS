@@ -1,7 +1,7 @@
 {
  "id": "color",
  "title": "El color",
- "minutes": 6,
+ "minutes": 12,
  "image": {
   "src": "aprender/img/color.jpg",
   "alt": "Campo amarillo, cipreses verdes y cielo con nubes en remolino",
@@ -197,6 +197,18 @@
     "p": [
      "El crítico Félix Fénéon usó por primera vez el término «neoimpresionismo» en 1886. Georges Seurat presentó «Un domingo en La Grande Jatte», el manifiesto de la técnica. Van Gogh visitó su estudio y admiró su paleta.",
      "Tras la muerte de Seurat en 1891, Paul Signac mantuvo vivo el movimiento. En 1904 Matisse pintó con él en Saint-Tropez."
+    ]
+   },
+   {
+    "h": "Una idea que corrió",
+    "p": [
+     "El neoimpresionismo se presentó en Bélgica en 1887, en el grupo de Los XX, y Théo van Rysselberghe adoptó la técnica. Camille Pissarro dijo que el sistema de Seurat era una nueva fase en la marcha lógica del impresionismo, y Signac lo defendió en un tratado de 1899."
+    ]
+   },
+   {
+    "h": "Hasta las vanguardias",
+    "p": [
+     "En 1904 Matisse pintó «Lujo, calma y voluptuosidad» con pinceladas divididas. Los fauves buscaron en Seurat la pureza del color, y también Mondrian y Kandinsky probaron el puntillismo. La gran obra de Seurat, «Una tarde de domingo en la isla de la Grande Jatte», está en el Art Institute de Chicago."
     ]
    }
   ]

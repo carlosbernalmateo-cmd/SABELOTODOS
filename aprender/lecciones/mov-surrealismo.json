@@ -1,7 +1,7 @@
 {
  "id": "mov-surrealismo",
  "title": "El surrealismo",
- "minutes": 6,
+ "minutes": 12,
  "cards": [
   {
    "type": "truth",
@@ -132,6 +132,24 @@
     "h": "Cine y frases",
     "p": [
      "Buñuel y Dalí rodaron «Un perro andaluz» en 1929. Magritte pintó una pipa con la frase «Esto no es una pipa». Dalí decía que entre un loco y él solo había una diferencia: que él no estaba loco."
+    ]
+   },
+   {
+    "h": "Una palabra disputada",
+    "p": [
+     "Apollinaire llamó «surrealista» al ballet «Parade» en 1917. Dos semanas antes del manifiesto de Breton, Yvan Goll publicó el suyo; los dos llegaron a pelearse en un teatro."
+    ]
+   },
+   {
+    "h": "El grupo",
+    "p": [
+     "Breton, Aragon y Soupault fundaron la revista «Littérature», donde publicaban sueños y textos automáticos. En 1927 Magritte se mudó a París y se unió a ellos."
+    ]
+   },
+   {
+    "h": "Rupturas",
+    "p": [
+     "Buñuel y Dalí hicieron «La edad de oro» en 1930. Más tarde el círculo de Breton consideró que Dalí había traicionado al surrealismo al apoyar a Franco. Artaud, expulsado del movimiento, creó el «teatro de la crueldad»."
     ]
    }
   ]

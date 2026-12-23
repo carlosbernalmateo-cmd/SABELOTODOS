@@ -1,7 +1,7 @@
 {
  "id": "gran-ola",
  "title": "La gran ola de Kanagawa",
- "minutes": 6,
+ "minutes": 12,
  "image": {
   "src": "aprender/img/gran-ola.jpg",
   "alt": "Estampa japonesa: una ola enorme sobre unas barcas, con un monte al fondo",
@@ -223,6 +223,13 @@
      "Su fuerza no se quedó en el papel. Se dice que la composición inspiró «La mer» (El mar), del compositor Claude Debussy, y «Der Berg» (La montaña), de Rainer Maria Rilke."
     ],
     "card": 2
+   },
+   {
+    "h": "El azul que lo cambió",
+    "p": [
+     "El azul de Prusia, junto con el índigo, hizo posible y popular el paisaje en las estampas de Edo. La imagen se ha convertido en sinónimo del arte japonés, tanto en Oriente como en Occidente.",
+     "La impresión doble de los colores deja un escalón en cada uno, y eso ayuda a dar sensación de profundidad."
+    ]
    }
   ]
  }
