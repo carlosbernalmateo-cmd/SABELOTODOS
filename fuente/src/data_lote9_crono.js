@@ -1,0 +1,23 @@
+// Cronología, tanda 9 (23-dic-2026): [suceso, año]. De memoria (pv).
+export const HIST3 = [
+  ['Construcción de la Gran Pirámide de Keops', -2560], ['Batalla de Qadesh entre egipcios e hititas', -1274], ['Fundación legendaria de Cartago', -814], ['Nabucodonosor II destruye Jerusalén', -587],
+  ['Fundación de la República romana', -509], ['Batalla de las Termópilas', -480], ['Muerte de Pericles', -429], ['Saqueo de Roma por los galos de Breno', -390],
+  ['Qin Shi Huang unifica China', -221], ['Termina la segunda guerra púnica en Zama', -202], ['Batalla de Farsalia', -48], ['Batalla de Teutoburgo', 9],
+  ['Comienza el reinado de Trajano', 98], ['Se construye el Muro de Adriano', 122], ['Diocleciano instaura la Tetrarquía', 293], ['Coronación de Clodoveo como rey de los francos', 481],
+  ['Justiniano publica su código de leyes', 529], ['Batalla del río Talas', 751], ['Abderramán I toma Córdoba', 756],
+  ['Los vikingos saquean Lindisfarne', 793], ['Otón I es coronado emperador', 962], ['Almanzor saquea Santiago de Compostela', 997], ['Primera cruzada predicada en Clermont', 1095],
+  ['Gengis Kan es proclamado gran kan', 1206], ['Los mongoles saquean Bagdad', 1258], ['Comienza el Cisma de Occidente', 1378], ['Batalla de Aljubarrota', 1385],
+  ['Juana de Arco libera Orleans', 1429], ['Batalla de Bosworth', 1485], ['Descubrimiento del cabo de Buena Esperanza', 1488], ['Magallanes zarpa de Sevilla', 1519],
+  ['Revuelta de las Comunidades en Villalar', 1521], ['Solimán asedia Viena', 1529], ['Acta de Supremacía de Enrique VIII', 1534], ['Batalla de Mühlberg', 1547],
+  ['Paz de Augsburgo', 1555], ['Matanza de San Bartolomé', 1572], ['Fundación de la Compañía inglesa de las Indias Orientales', 1600], ['Batalla de Rocroi', 1643],
+  ['Ejecución de Carlos I de Inglaterra', 1649], ['Asedio de Viena y victoria de Sobieski', 1683], ['Acta de Unión de Inglaterra y Escocia', 1707], ['Tratado de Aquisgrán que cierra la guerra de Sucesión austriaca', 1748],
+  ['Motín del Té de Boston', 1773], ['Haití proclama su independencia', 1804], ['Fusilamiento de Torrijos en Málaga', 1831], ['Primera guerra del Opio comienza', 1839],
+  ['Abrazo de Vergara', 1839], ['Comienza la guerra de Secesión estadounidense', 1861], ['Abolición de la servidumbre en Rusia', 1861], ['Guerra franco-prusiana', 1870],
+  ['Coronación de Victoria como emperatriz de la India', 1877], ['Guerra ruso-japonesa', 1904], ['Revolución mexicana comienza', 1910], ['Revolución china acaba con el imperio', 1911],
+  ['Gripe de 1918 se declara pandemia', 1918], ['Tratado de Letrán', 1929], ['Larga Marcha en China', 1934], ['Pacto germano-soviético', 1939],
+  ['Batalla de Stalingrado termina', 1943], ['Puente aéreo de Berlín', 1948], ['Muerte de Stalin', 1953], ['Conferencia de Bandung', 1955],
+  ['Revolución húngara aplastada', 1956], ['Independencia de Argelia', 1962], ['Guerra de los Seis Días', 1967], ['Crisis del petróleo', 1973],
+  ['Acuerdos de Camp David', 1978], ['Thatcher llega a primera ministra', 1979], ['Masacre de Tiananmén', 1989], ['Genocidio de Ruanda', 1994],
+  ['Acuerdos de Dayton', 1995], ['Protocolo de Kioto firmado', 1997], ['Acuerdo de Viernes Santo', 1998], ['Invasión de Irak', 2003],
+  ['Tsunami del océano Índico', 2004], ['Entra en vigor el Tratado de Lisboa', 2009], ['Terremoto y accidente de Fukushima', 2011], ['Acuerdo de París sobre el clima', 2015],
+];

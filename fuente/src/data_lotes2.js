@@ -11,3 +11,12 @@ export const G1M = DOS5.map(([country, iso, c, t1, t2, lie, x], i) => {
 const TIPO = { L: 'Ley vigente', S: 'Suceso histórico', T: 'Tradición' };
 const es = new Intl.DisplayNames(['es'], { type: 'region' });
 export const g2Tanda = nombres => DONDE5.map(([t, q, a, b, c, d, x], i) => ({ id: 'g2-m' + n3(i), cat: TIPO[t], difficulty: 'Alta', q, o: [a, b, c, d].map(k => [nombres[k] || es.of(k), k]), a: 0, x: x || '', pv: true }));
+
+import { TRIV6 } from './data_lote6_triv.js';
+const CAT = { G: 'Geografía', H: 'Historia', C: 'Ciencia', A: 'Arte y cultura', K: 'Curiosidades' };
+export const G4M = TRIV6.map(([c, q, o1, o2, o3, o4, x], i) => ({ id: 'g4-m' + n3(i), cat: CAT[c], d: 'Difícil', q, o: [o1, o2, o3, o4], a: 0, x: x || '', pv: true }));
+
+import { NIVEL7 } from './data_lote7_nivel.js';
+import { NIVEL8 } from './data_lote8_nivel.js';
+const CAT7 = { ...CAT, U: 'Fútbol' }, NIV = { F: 'Fácil', M: 'Media' };
+export const G4N = NIVEL7.concat(NIVEL8).map(([c, d, q, o1, o2, o3, o4], i) => ({ id: 'g4-p' + n3(i), cat: CAT7[c], d: NIV[d], q, o: [o1, o2, o3, o4], a: 0, x: '', ...(c === 'U' ? { t: 'O' } : {}), pv: true }));
