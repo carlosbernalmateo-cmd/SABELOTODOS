@@ -55,13 +55,13 @@ export function markSeen(list, ids) {
   const add = new Set(ids); const out = (list || []).filter(i => !add.has(i)).concat([...add]);
   return out.length > SEEN_CAP ? out.slice(out.length - SEEN_CAP) : out;
 }
-// Candidatos para sacar la siguiente pregunta: las no vistas; si no queda ninguna, el cuarto más antiguo (mín. `min`).
+// Candidatos para sacar la siguiente pregunta: las no vistas; si no queda ninguna, el 10 % más antiguo (mín. `min`).
 export function freshCandidates(pool, seenList, min = 8) {
   const pos = new Map((seenList || []).map((id, i) => [id, i]));
   const unseen = pool.filter(r => !pos.has(r.id));
   if (unseen.length) return { cand: unseen, exhausted: false };
   const old = pool.slice().sort((a, b) => pos.get(a.id) - pos.get(b.id));
-  return { cand: old.slice(0, Math.max(min, Math.ceil(old.length / 4))), exhausted: true };
+  return { cand: old.slice(0, Math.max(min, Math.ceil(old.length / 10))), exhausted: true };
 }
 export function save(s) { try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) { } }
 export const emptyStat = () => ({ points: 0, games: 0, answered: 0, correct: 0, bestStreak: 0 });

@@ -10,7 +10,8 @@ import { Flag, Burst, useUI, shareOut } from './ui.jsx';
 import { recordQ, recordEnd, eloUpdate, eloOf, withPeriods, addMatch, seriesOf, seriesText, podiumText } from './profile.js';
 import { ReportButton, sendReportNow } from './Perfil.jsx';
 import { Silhouette, flagOptions } from './Choice.jsx';
-import { sfx, shuffle, buzz, estimateScore, timesOff, fmt, topicKey, markSeen, freshCandidates } from './core.js';
+import { sfx, shuffle, buzz, estimateScore, timesOff, fmt, topicKey, markSeen } from './core.js';
+import { pickFresh } from './antirep.js';
 import * as NET from './net.js';
 import { TOUR_MIN, TOUR_MAX, tourE, tourGames, legOf, legRounds, lastOfLeg } from './torneo.js';
 
@@ -106,12 +107,8 @@ function makeDeck(g, n, st, set) {
   const pool = poolOf(g, n, st);
   // anti-repetición: primero lo no visto; si no queda, lo visto hace más tiempo (el orden de st.seen es de antiguo a reciente)
   const sl = st.seen?.[g] || [];
-  const { cand, exhausted } = freshCandidates(pool, sl, n);
-  let deck = shuffle(cand).slice(0, n);
-  if (!exhausted && deck.length < n) { // quedan pocas sin ver: se completan con las vistas hace más tiempo
-    const pos = new Map(sl.map((id, i) => [id, i])); const have = new Set(deck.map(r => r.id));
-    deck = deck.concat(pool.filter(r => !have.has(r.id)).sort((a, b) => pos.get(a.id) - pos.get(b.id)).slice(0, n - deck.length));
-  }
+  // sin repetidas ni parecidas; cuando se acaban las nuevas, siguen las vistas hace más tiempo
+  let deck = pickFresh(g, pool, sl, n, all);
   if (deck.length < n) { const have = new Set(deck.map(r => r.id)); deck = deck.concat(shuffle(all.filter(r => !have.has(r.id))).slice(0, n - deck.length)); } // pocas con ese filtro: se completa con otras
   const ids = deck.map(r => r.id);
   set(s => ({ ...s, seen: { ...s.seen, [g]: markSeen(s.seen?.[g], ids) } }));
