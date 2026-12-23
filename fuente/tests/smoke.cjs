@@ -34,17 +34,18 @@ const SOLO_END = {
 
 const rnd = (() => { let s = 7; return n => { s = (s * 48271) % 2147483647; return s % n; }; })();
 
-async function open(browser, { clock } = {}) {
+async function open(browser, { clock, url = URL, state = STATE } = {}) {
   const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, reducedMotion: 'reduce' });
-  await ctx.route(/^https?:/, r => r.abort());          // nada de internet: ni Firebase ni IA
-  await ctx.addInitScript(s => { try { if (!localStorage.getItem('geo-logic-hub:v1')) localStorage.setItem('geo-logic-hub:v1', s); } catch {} }, JSON.stringify(STATE));
+  await ctx.route(/^https?:\/\/(?!127\.0\.0\.1)/, r => r.abort());          // nada de internet: ni Firebase ni IA
+  await ctx.addInitScript(s => { try { if (!localStorage.getItem('geo-logic-hub:v1')) localStorage.setItem('geo-logic-hub:v1', s); } catch {} }, JSON.stringify(state));
+  await ctx.addInitScript(() => { window.__GLH_FIREBASE__ = { apiKey: 'x', databaseURL: 'http://x', projectId: 'x' }; });
   const page = await ctx.newPage();
   page.setDefaultTimeout(5000);
   const errors = [];
   page.on('pageerror', e => errors.push('error: ' + e.message));
   page.on('console', m => { if (m.type() === 'error' && !/net::|Failed to load resource|WebSocket|firebase/i.test(m.text())) errors.push('consola: ' + m.text()); });
   if (clock) await page.clock.install();
-  await page.goto(URL);
+  await page.goto(url);
   await page.waitForSelector('[aria-label^="Jugar a "]', { state: 'attached', timeout: 20000 });
   return { ctx, page, errors };
 }
@@ -159,6 +160,35 @@ const scenarios = titles => {
   return list;
 };
 
+// Salas online contra el Firebase falso (compila aparte con FAKE_FB=1): crear sala, entrar y empezar cada juego
+async function fakeServer() {
+  const { execSync, spawn } = require('child_process'), root = path.join(__dirname, '..');
+  execSync('node build.js', { cwd: root, env: { ...process.env, FAKE_FB: '1' }, stdio: 'pipe' });
+  const port = 8791 + (process.pid % 100);
+  const srv = spawn('node', ['tests/fake/server.mjs', 'dist', String(port)], { cwd: root, stdio: 'ignore' });
+  const url = `http://127.0.0.1:${port}/test-fake.html`;
+  for (let i = 0; i < 50; i++) { try { if ((await fetch(url)).ok) return { url, srv }; } catch {} await new Promise(r => setTimeout(r, 200)); }
+  srv.kill(); throw new Error('el servidor falso no arranca');
+}
+const ONLINE = ['Trivia', 'Ojímetro', 'Banderas', 'Formas de países', 'Dos verdades y una mentira', '¿Dónde ocurre esto?'];
+async function onlineRoom(browser, url, title, errors) {
+  const who = nm => ({ ...STATE, me: { nm, emo: '🐼', col: '#0ea5e9' } });
+  const a = await open(browser, { url, state: who('Ana') }), b = await open(browser, { url, state: who('Beto') });
+  try {
+    await btn(a.page, /online/i).first().click();
+    await btn(a.page, 'Crear sala').first().click();
+    await a.page.waitForSelector('text=Código de la sala', { timeout: 15000 });
+    const code = ((await text(a.page)).match(/\n([A-Z]{4})\n/) || [])[1];
+    if (!code) throw new Error('no se ve el código de la sala');
+    await b.page.goto(url + '#sala=' + code); await b.page.reload();
+    await a.page.waitForSelector('text=Jugadores (2)', { timeout: 15000 });
+    await a.page.locator('button').filter({ hasText: title }).first().click();
+    await tap(btn(a.page, /^Siguiente/)); await a.page.waitForTimeout(400);
+    await btn(a.page, /^Empezar/).first().click();
+    for (const p of [a.page, b.page]) await p.locator('button.quiz-opt, input[inputmode="decimal"]').or(p.getByText('Bloquear respuesta')).first().waitFor({ timeout: 25000 });
+  } finally { errors.push(...a.errors, ...b.errors); await a.ctx.close(); await b.ctx.close(); }
+}
+
 (async () => {
   const t0 = Date.now();
   const browser = await chromium.launch();
@@ -166,7 +196,8 @@ const scenarios = titles => {
   const titles = await first.page.$$eval('[aria-label^="Jugar a "]', els => [...new Set(els.map(e => e.getAttribute('aria-label').slice(8)))]);
   await first.ctx.close();
   if (titles.length < 20) { console.error('Solo veo', titles.length, 'juegos en la portada'); process.exit(1); }
-  const queue = scenarios(titles).filter(([n]) => n.toLowerCase().includes(only)), total = queue.length, failed = [];
+  const online = ONLINE.map(t => [`Online · ${t}`]).filter(([n]) => n.toLowerCase().includes(only));
+  const queue = scenarios(titles).filter(([n]) => n.toLowerCase().includes(only)), total = queue.length + online.length, failed = [];
   const worker = async () => {
     for (let s; (s = queue.shift());) {
       const [name, run, opts] = s; let ctx, errors = [], note = '';
@@ -181,6 +212,20 @@ const scenarios = titles => {
     }
   };
   await Promise.all(Array.from({ length: 4 }, worker));
+  if (online.length) {
+    let fake;
+    try {
+      fake = await fakeServer();
+      for (const [name] of online) {
+        const errors = [];
+        try { await onlineRoom(browser, fake.url, name.slice(9), errors); } catch (e) { errors.push(e.message.split('\n')[0]); }
+        // el servidor falso deniega a propósito algunas escrituras según las reglas (403)
+        if (errors.length) failed.push(name);
+        console.log(errors.length ? 'FALLA' : 'ok   ', name, errors.slice(0, 3).join(' | '));
+      }
+    } catch (e) { failed.push('salas online'); console.log('FALLA salas online', e.message.split('\n')[0]); }
+    fake?.srv.kill();
+  }
   await browser.close();
   console.log(`\n${total - failed.length} de ${total} recorridos bien en ${Math.round((Date.now() - t0) / 1000)} s` + (failed.length ? `. Fallan: ${failed.join(', ')}` : ''));
   process.exit(failed.length || !total ? 1 : 0);

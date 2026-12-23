@@ -49,4 +49,4 @@ Las preguntas están escritas de memoria y solo se ha verificado una muestra con
 
 1. `cd fuente && npm ci && node build.js` (se detiene si hay nombres sin definir o errores en las preguntas).
 2. Copia la compilación a `index.html` como siempre.
-3. `NODE_PATH=$(npm root -g) npm run smoke` juega todos los juegos y modos (solo, «Con amigos», torneo) hasta el resultado y falla si hay pantalla en blanco o errores de consola. Necesita Playwright; tarda un par de minutos. No cubre las salas online: para eso están `tests/e2e-*.py`.
+3. `NODE_PATH=$(npm root -g) npm run smoke` juega todos los juegos y modos (solo, «Con amigos», torneo) hasta el resultado y falla si hay pantalla en blanco o errores de consola. Necesita Playwright; tarda un par de minutos. También crea una sala online y empieza cada juego (contra un Firebase falso); las rondas online completas están en `tests/e2e-*.py`.
