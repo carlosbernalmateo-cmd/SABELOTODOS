@@ -1,0 +1,133 @@
+{
+ "id": "inv-imprenta",
+ "title": "La imprenta",
+ "minutes": 6,
+ "cards": [
+  {
+   "type": "truth",
+   "title": "¿Verdadero o falso?",
+   "text": "Antes de Gutenberg ya existían los tipos móviles en Asia.",
+   "answer": true,
+   "why": "Verdadero: Bi Sheng en China, en el siglo XI."
+  }
+ ],
+ "quiz": [
+  {
+   "q": "¿En qué ciudad trabajó Gutenberg su prensa?",
+   "o": [
+    "Maguncia",
+    "Venecia",
+    "París",
+    "Londres"
+   ],
+   "a": 0,
+   "x": "En Maguncia.",
+   "n": 1
+  },
+  {
+   "q": "¿Quién creó tipos móviles de arcilla en China?",
+   "o": [
+    "Confucio",
+    "Wang Wei",
+    "Marco Polo",
+    "Bi Sheng"
+   ],
+   "a": 3,
+   "x": "Bi Sheng.",
+   "n": 1
+  },
+  {
+   "q": "¿Qué periódico usó la prensa de Koenig en 1814?",
+   "o": [
+    "Le Monde",
+    "El Sol",
+    "The Times",
+    "The New York Times"
+   ],
+   "a": 2,
+   "x": "The Times.",
+   "n": 1
+  },
+  {
+   "q": "¿Qué metales llevaban los tipos de Gutenberg?",
+   "o": [
+    "Oro y plata",
+    "Plomo, estaño y antimonio",
+    "Hierro y cobre",
+    "Bronce puro"
+   ],
+   "a": 1,
+   "x": "La aleación.",
+   "n": 1
+  },
+  {
+   "q": "¿Qué libro coreano de 1377 se conserva?",
+   "o": [
+    "El Jikji",
+    "El Popol Vuh",
+    "El Gilgamesh",
+    "El Corán azul"
+   ],
+   "a": 0,
+   "x": "El Jikji.",
+   "n": 1
+  }
+ ],
+ "sources": [
+  {
+   "t": "Wikipedia: Printing press",
+   "u": "https://en.wikipedia.org/wiki/The_printing_press"
+  }
+ ],
+ "checked": "2026-12-23",
+ "article": {
+  "kicker": "Sociedad · Inventos",
+  "headline": "La máquina que multiplicó los libros",
+  "standfirst": "Gutenberg juntó cuatro técnicas que ya existían y los libros dejaron de copiarse a mano.",
+  "facts": [
+   [
+    "Inventor",
+    "Johannes Gutenberg"
+   ],
+   [
+    "Fecha",
+    "Hacia 1440"
+   ],
+   [
+    "Lugar",
+    "Maguncia"
+   ],
+   [
+    "Para 1500",
+    "Más de 20 millones de ejemplares en Europa occidental"
+   ]
+  ],
+  "sections": [
+   {
+    "h": "Antes",
+    "p": [
+     "En China, Bi Sheng creó tipos móviles de arcilla cocida en el siglo XI. En Corea se imprimió en 1377 el Jikji, el libro más antiguo conservado hecho con tipos móviles de metal."
+    ]
+   },
+   {
+    "h": "Gutenberg",
+    "p": [
+     "Este orfebre alemán unió la prensa de tornillo, los tipos móviles, el formato de libro encuadernado y la producción mecanizada de papel. Usó una aleación de plomo, estaño y antimonio y tinta al aceite."
+    ],
+    "card": 0
+   },
+   {
+    "h": "Explosión",
+    "p": [
+     "Hacia 1500 ya había más de 20 millones de ejemplares impresos en Europa occidental. Llegó a México en 1539 y a Goa en 1556."
+    ]
+   },
+   {
+    "h": "A vapor",
+    "p": [
+     "Friedrich Koenig construyó prensas de vapor, y el periódico The Times las usó desde 1814: 1100 hojas por hora. En 1843 Richard Hoe creó la rotativa."
+    ]
+   }
+  ]
+ }
+}

@@ -1,0 +1,143 @@
+{
+ "id": "esp-estaciones",
+ "title": "Estaciones espaciales",
+ "minutes": 6,
+ "cards": [
+  {
+   "type": "truth",
+   "title": "¿Verdadero o falso?",
+   "text": "La primera estación espacial fue soviética.",
+   "answer": true,
+   "why": "Verdadero: Salyut 1, en 1971."
+  }
+ ],
+ "quiz": [
+  {
+   "q": "¿Cuál fue la primera estación espacial?",
+   "o": [
+    "Mir",
+    "Skylab",
+    "Salyut 1",
+    "ISS"
+   ],
+   "a": 2,
+   "x": "Salyut 1.",
+   "n": 1
+  },
+  {
+   "q": "¿Cuántos días seguidos pasó Poliakov?",
+   "o": [
+    "30",
+    "437,7",
+    "100",
+    "1000"
+   ],
+   "a": 1,
+   "x": "437,7 días.",
+   "n": 1
+  },
+  {
+   "q": "¿Cómo se llama el primer módulo de la ISS?",
+   "o": [
+    "Zarya",
+    "Tiangong",
+    "Columbia",
+    "Eagle"
+   ],
+   "a": 0,
+   "x": "Zarya.",
+   "n": 1
+  },
+  {
+   "q": "¿Cómo se llama la estación china?",
+   "o": [
+    "Zhurong",
+    "Mir",
+    "Hope",
+    "Tiangong"
+   ],
+   "a": 3,
+   "x": "Tiangong.",
+   "n": 1
+  },
+  {
+   "q": "¿Qué verdura comieron en 2015?",
+   "o": [
+    "Tomate",
+    "Zanahoria",
+    "Lechuga",
+    "Espinaca"
+   ],
+   "a": 2,
+   "x": "Lechuga.",
+   "n": 1
+  }
+ ],
+ "sources": [
+  {
+   "t": "Wikipedia: Space exploration",
+   "u": "https://en.wikipedia.org/wiki/Space_exploration"
+  },
+  {
+   "t": "Wikipedia: Timeline of space exploration",
+   "u": "https://en.wikipedia.org/wiki/Timeline_of_space_exploration"
+  }
+ ],
+ "checked": "2026-12-23",
+ "article": {
+  "kicker": "Ciencia · Espacio",
+  "headline": "Vivir dando vueltas a la Tierra",
+  "standfirst": "De la primera Salyut a una estación habitada sin interrupción desde el año 2000.",
+  "facts": [
+   [
+    "Primera",
+    "Salyut 1, 1971"
+   ],
+   [
+    "Mir",
+    "Desde 1986"
+   ],
+   [
+    "ISS",
+    "Primer módulo en 1998"
+   ],
+   [
+    "Habitada sin pausa",
+    "Desde noviembre de 2000"
+   ]
+  ],
+  "sections": [
+   {
+    "h": "Salyut",
+    "p": [
+     "La Unión Soviética lanzó la Salyut 1 el 19 de abril de 1971. En la Salyut 7 Svetlana Savítskaya fue la primera mujer en hacer un paseo espacial, en 1984."
+    ]
+   },
+   {
+    "h": "Mir",
+    "p": [
+     "Puesta en órbita en 1986, fue la primera estación de investigación habitada de forma continuada. Allí Valeri Poliakov pasó 437,7 días seguidos."
+    ],
+    "card": 0
+   },
+   {
+    "h": "La ISS",
+    "p": [
+     "El primer módulo, Zarya, se lanzó en 1998, y la estación se construyó hasta 2011. Participan Rusia, Estados Unidos, Europa, Japón y Canadá. Hay gente a bordo sin interrupción desde el 2 de noviembre de 2000."
+    ]
+   },
+   {
+    "h": "China",
+    "p": [
+     "China tiene su propia estación, Tiangong."
+    ]
+   },
+   {
+    "h": "Curiosidades",
+    "p": [
+     "En 2015 los astronautas comieron por primera vez lechuga cultivada en el espacio."
+    ]
+   }
+  ]
+ }
+}
