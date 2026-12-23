@@ -1,7 +1,7 @@
 {
  "id": "es-andalus",
  "title": "Al-Ándalus",
- "minutes": 6,
+ "minutes": 14,
  "cards": [
   {
    "type": "order",
@@ -74,6 +74,54 @@
    "a": 2,
    "x": "El nazarí.",
    "n": 1
+  },
+  {
+   "q": "¿En qué batalla fueron frenados al norte de los Pirineos?",
+   "o": [
+    "Guadalete",
+    "Tours, 732",
+    "Zalaca",
+    "Alarcos"
+   ],
+   "a": 1,
+   "x": "Tours, 732.",
+   "n": 1
+  },
+  {
+   "q": "¿Cómo se llamaba a los cristianos de Al-Ándalus?",
+   "o": [
+    "Mozárabes",
+    "Mudéjares",
+    "Muladíes",
+    "Moriscos"
+   ],
+   "a": 0,
+   "x": "Mozárabes.",
+   "n": 1
+  },
+  {
+   "q": "¿Qué taifa fue la más fuerte?",
+   "o": [
+    "La de Albarracín",
+    "La de Sevilla",
+    "La de Tortosa",
+    "La de Alpuente"
+   ],
+   "a": 1,
+   "x": "La de Sevilla.",
+   "n": 1
+  },
+  {
+   "q": "¿Quiénes ganaron en Zalaca?",
+   "o": [
+    "Los almohades",
+    "Los castellanos",
+    "Los almorávides",
+    "Los francos"
+   ],
+   "a": 2,
+   "x": "Los almorávides.",
+   "n": 1
   }
  ],
  "sources": [
@@ -111,28 +159,52 @@
   ],
   "sections": [
    {
-    "h": "711",
+    "h": "La conquista",
     "p": [
-     "La conquista empezó en 711 y Rodrigo, el rey visigodo, murió en la batalla de Guadalete. Hacia 718 los musulmanes controlaban casi toda la península. Cristianos y judíos vivían como grupos protegidos pero subordinados."
+     "En 711 Tariq ibn Ziyad cruzó el estrecho para intervenir en una guerra civil visigoda y derrotó al rey Rodrigo en Guadalete. Hacia 718 los musulmanes dominaban casi toda la península. Los francos los frenaron al otro lado de los Pirineos, en Tours, en 732."
     ]
    },
    {
-    "h": "Córdoba",
+    "h": "Una sociedad mezclada",
     "p": [
-     "Abderramán I hizo independiente el emirato en 756. Abderramán III proclamó el califato en el siglo X, y la ciudad palatina de Medina Azahara se convirtió en símbolo del nuevo poder. Córdoba fue la ciudad más poblada."
+     "Había árabes, bereberes y conversos, llamados muladíes, con tensiones entre ellos. Cristianos y judíos podían conservar su fe como protegidos, pero subordinados; los cristianos que vivían allí se llamaron mozárabes. En los siglos IX y X la mayoría de la población se hizo musulmana."
+    ]
+   },
+   {
+    "h": "El emirato",
+    "p": [
+     "En 756 Abderramán I hizo independiente el emirato de Córdoba del califa de Bagdad en lo político. No fue un reino tranquilo: la rebelión de Umar ibn Hafsun duró de 880 a 918."
+    ]
+   },
+   {
+    "h": "El califato",
+    "p": [
+     "En 912 llegó al poder Abderramán III, que después se proclamó califa. Córdoba se convirtió en una de las grandes ciudades de su tiempo y se levantó Medina Azahara."
     ],
     "card": 0
    },
    {
-    "h": "Taifas y norteafricanos",
+    "h": "Los reinos de taifas",
     "p": [
-     "En 1031 el califato se rompió en reinos de taifas. Alfonso VI tomó Toledo en 1085. Llegaron los almorávides y después los almohades, vencidos en Las Navas de Tolosa en 1212."
+     "Una guerra civil acabó con el califato, abolido en 1031, y Al-Ándalus se partió en reinos pequeños. El de Sevilla fue el más fuerte. Esa división la aprovecharon los cristianos: en 1085 Alfonso VI tomó Toledo."
     ]
    },
    {
-    "h": "Granada",
+    "h": "Almorávides y almohades",
     "p": [
-     "El reino nazarí de Granada se fundó en 1237. Córdoba cayó en 1236 y Sevilla en 1248. Granada resistió hasta 1492."
+     "Las taifas pidieron ayuda a los almorávides, del norte de África, que vencieron en Zalaca en 1086 y luego se quedaron con todo. Les sucedieron los almohades, con capital en Sevilla, que ganaron en Alarcos (1195)."
+    ]
+   },
+   {
+    "h": "Las Navas y el avance cristiano",
+    "p": [
+     "En 1212 una coalición cristiana venció en Las Navas de Tolosa. En pocas décadas cayeron Baeza, Córdoba (1236), Jaén y Sevilla (1248)."
+    ]
+   },
+   {
+    "h": "El reino de Granada",
+    "p": [
+     "Muhammad I fundó el reino nazarí en la década de 1230. Desde mediados del siglo XIII era el único estado musulmán de la península y pagaba tributo a Castilla. Duró hasta 1492."
     ]
    }
   ]

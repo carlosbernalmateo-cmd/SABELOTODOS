@@ -1,7 +1,7 @@
 {
  "id": "es-transicion",
  "title": "La Transición",
- "minutes": 6,
+ "minutes": 14,
  "cards": [
   {
    "type": "order",
@@ -74,6 +74,42 @@
    "a": 1,
    "x": "El PSOE.",
    "n": 1
+  },
+  {
+   "q": "¿Quién redactó la Ley para la Reforma Política?",
+   "o": [
+    "Manuel Fraga",
+    "Santiago Carrillo",
+    "Felipe González",
+    "Torcuato Fernández-Miranda"
+   ],
+   "a": 3,
+   "x": "Torcuato Fernández-Miranda.",
+   "n": 1
+  },
+  {
+   "q": "¿Qué partido se legalizó en abril de 1977?",
+   "o": [
+    "UCD",
+    "Alianza Popular",
+    "El PSOE",
+    "El Comunista"
+   ],
+   "a": 3,
+   "x": "El Comunista.",
+   "n": 1
+  },
+  {
+   "q": "¿En qué año entró España en la OTAN?",
+   "o": [
+    "1975",
+    "1978",
+    "1982",
+    "1992"
+   ],
+   "a": 2,
+   "x": "1982.",
+   "n": 1
   }
  ],
  "sources": [
@@ -107,34 +143,52 @@
   ],
   "sections": [
    {
-    "h": "Arranque",
+    "h": "El heredero",
     "p": [
-     "Franco murió el 20 de noviembre de 1975 y Juan Carlos I fue proclamado rey dos días después. En julio de 1976 el rey nombró presidente a Adolfo Suárez."
+     "En 1969 Franco nombró sucesor a Juan Carlos, que juró lealtad a los principios del régimen. Franco murió el 20 de noviembre de 1975 y dos días después Juan Carlos fue proclamado rey."
     ]
    },
    {
-    "h": "Desmontar desde dentro",
+    "h": "Un primer intento que no basta",
     "p": [
-     "Las Cortes aprobaron la Ley para la Reforma Política por 425 votos contra 59, y en diciembre de 1976 la respaldó el 94 % en referéndum. En abril de 1977 se legalizó el Partido Comunista."
+     "El presidente Arias Navarro prometió una «democracia a la española», pero su reforma se atascó en las Cortes en junio de 1976. En julio el rey nombró a Adolfo Suárez."
     ]
    },
    {
-    "h": "Las urnas",
+    "h": "Las Cortes se disuelven solas",
     "p": [
-     "En junio de 1977 hubo las primeras elecciones libres desde 1936. Ganó UCD (165 escaños), por delante del PSOE (119). Ese otoño se firmaron los Pactos de la Moncloa, y en 1978 se aprobó la Constitución."
+     "Suárez presentó la Ley para la Reforma Política, redactada por Torcuato Fernández-Miranda. Las Cortes franquistas la aprobaron por 425 votos contra 59, y en referéndum obtuvo un 94 % de síes."
+    ]
+   },
+   {
+    "h": "Libertades y violencia",
+    "p": [
+     "Se disolvió el Tribunal de Orden Público, se reconocieron la huelga y los sindicatos y hubo amnistía. En enero de 1977 la matanza de Atocha dejó cinco muertos; en abril se legalizó el Partido Comunista, pese al rechazo militar. ETA, los GRAPO y la ultraderecha mataron en esos años."
+    ]
+   },
+   {
+    "h": "Las primeras elecciones",
+    "p": [
+     "El 15 de junio de 1977 hubo las primeras elecciones libres desde 1936. Ganó UCD con 165 escaños; el PSOE logró 119, el PCE 19 y Alianza Popular 16."
     ],
     "card": 0
    },
    {
-    "h": "Sustos",
+    "h": "Pactos y Constitución",
     "p": [
-     "Fueron años de violencia: la matanza de Atocha dejó cinco muertos en enero de 1977 y ETA vivió sus años más mortíferos. El 23 de febrero de 1981 el teniente coronel Tejero asaltó el Congreso; el rey se opuso al golpe."
+     "En octubre de 1977 se firmaron los Pactos de la Moncloa para afrontar la crisis. El 6 de diciembre de 1978 la Constitución se aprobó en referéndum."
     ]
    },
    {
-    "h": "El cierre",
+    "h": "El 23-F",
     "p": [
-     "El PSOE ganó por mayoría absoluta en octubre de 1982. Muchos dan ahí por cerrada la Transición, aunque no hay acuerdo sobre la fecha."
+     "Suárez, con su partido dividido, dimitió en enero de 1981. El 23 de febrero el teniente coronel Tejero ocupó el Congreso con guardias civiles. El rey se opuso y el golpe fracasó."
+    ]
+   },
+   {
+    "h": "El cambio de gobierno",
+    "p": [
+     "En 1982 España entró en la OTAN y el PSOE ganó por mayoría absoluta, mientras UCD se hundía. Muchos dan ahí por terminada la Transición, aunque se discute."
     ]
    }
   ]

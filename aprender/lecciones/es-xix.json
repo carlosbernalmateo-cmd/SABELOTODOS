@@ -1,7 +1,7 @@
 {
  "id": "es-xix",
  "title": "España en el siglo XIX",
- "minutes": 6,
+ "minutes": 14,
  "cards": [
   {
    "type": "truth",
@@ -71,6 +71,42 @@
    "a": 2,
    "x": "Con EE. UU.",
    "n": 1
+  },
+  {
+   "q": "¿Qué batalla de 1813 fue decisiva contra los franceses?",
+   "o": [
+    "Trafalgar",
+    "Lepanto",
+    "Vitoria",
+    "Rocroi"
+   ],
+   "a": 2,
+   "x": "Vitoria.",
+   "n": 1
+  },
+  {
+   "q": "¿Qué rey italiano reinó tras 1868?",
+   "o": [
+    "Víctor Manuel",
+    "Amadeo de Saboya",
+    "Humberto I",
+    "Carlos de Borbón"
+   ],
+   "a": 1,
+   "x": "Amadeo de Saboya.",
+   "n": 1
+  },
+  {
+   "q": "¿Cómo se llamó la generación marcada por 1898?",
+   "o": [
+    "Del 27",
+    "Del 14",
+    "Del 98",
+    "Del 50"
+   ],
+   "a": 2,
+   "x": "Del 98.",
+   "n": 1
   }
  ],
  "sources": [
@@ -108,28 +144,46 @@
   ],
   "sections": [
    {
-    "h": "Napoleón",
+    "h": "Napoleón invade",
     "p": [
-     "En 1808 José Bonaparte ocupó el trono. Ese año la victoria de Bailén fue un duro golpe para los ejércitos napoleónicos. Las Cortes de Cádiz aprobaron la Constitución de 1812."
+     "En 1808 Napoleón puso en el trono a su hermano José. La resistencia logró una victoria sonada en Bailén y, con los británicos de Wellington, otra decisiva en Vitoria en 1813. Fernando VII volvió en 1814."
+    ]
+   },
+   {
+    "h": "La Pepa",
+    "p": [
+     "Mientras tanto, las Cortes reunidas en Cádiz aprobaron en 1812 una Constitución liberal. Fernando VII la rechazó al volver."
     ],
     "card": 0
    },
    {
-    "h": "Ida y vuelta",
+    "h": "Liberales contra absolutistas",
     "p": [
-     "Fernando VII regresó en 1814. El Trienio Liberal (1820–1823) acabó con una intervención francesa. En esos años casi toda la América española se independizó."
+     "Entre 1820 y 1823 gobernaron los liberales (el Trienio), hasta que tropas francesas devolvieron al rey el poder absoluto. En los mismos años se fue perdiendo América: hacia 1826 solo quedaban Cuba y Puerto Rico."
     ]
    },
    {
-    "h": "Carlistas y revolución",
+    "h": "Las guerras carlistas",
     "p": [
-     "La primera guerra carlista (1833–1839) acabó con el convenio de Vergara. La revolución de 1868 mandó al exilio a Isabel II."
+     "Fernando VII cambió las reglas para que pudiera reinar su hija Isabel. Los partidarios de su hermano Carlos se levantaron: la primera guerra carlista (1833–1839) terminó con el convenio de Vergara. El reinado de Isabel II estuvo lleno de pronunciamientos militares."
     ]
    },
    {
-    "h": "República y Restauración",
+    "h": "Seis años de vértigo",
     "p": [
-     "La Primera República se proclamó en 1873 y duró muy poco. En diciembre de 1874 volvieron los Borbones con Alfonso XII; la Constitución es de 1876. En 1898 la guerra con Estados Unidos costó Cuba, Puerto Rico y Filipinas."
+     "La revolución de 1868 mandó a Isabel II al exilio. Se probó con un rey italiano, Amadeo de Saboya, que abdicó, y con la Primera República (1873–1874), que acabó con un golpe."
+    ]
+   },
+   {
+    "h": "La Restauración",
+    "p": [
+     "En 1874 volvieron los Borbones con Alfonso XII. La Constitución de 1876 organizó dos grandes partidos que se turnaban, con fraude electoral y caciques."
+    ]
+   },
+   {
+    "h": "El desastre del 98",
+    "p": [
+     "La guerra con Estados Unidos costó Cuba, Puerto Rico, Guam y Filipinas. El golpe moral inspiró a la Generación del 98, mientras crecía el anarquismo."
     ]
    }
   ]
