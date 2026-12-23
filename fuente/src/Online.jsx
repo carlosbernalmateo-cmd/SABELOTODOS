@@ -1,7 +1,7 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import qrcode from 'qrcode-generator';
 import { Users, Wifi, WifiOff, Loader2, Copy, Share2, QrCode, Crown, Check, X, Play, RotateCcw, Home, Timer, LogOut, ChevronLeft, ChevronRight, Sparkles, Target } from 'lucide-react';
-import { BASE, GAMES, RULES, Pick, Steps, AIPanel } from './shared.jsx';
+import { BASE, GAMES, Pick, Steps, AIPanel } from './shared.jsx';
 import { RoundG3 } from './Ojimetro.jsx';
 import { CATS } from './data4.js';
 import { POSTER } from './art.jsx';
