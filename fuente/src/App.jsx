@@ -26,6 +26,7 @@ import WordleGame from './Wordle.jsx';
 import SudokuGame from './Sudoku.jsx';
 import CalculoGame from './Calculo.jsx';
 import Portal from './Portal.jsx';
+import Semana from './Semana.jsx';
 import { countOpen } from './progress.js';
 import { isDino, DEFAULT_DINO, outfitOf } from './DinoIcon.jsx';
 import { guardarRopaPuesta } from './ropa.js';
@@ -504,7 +505,7 @@ function Shell() {
   useEffect(() => { const h = () => { setModal(null); go('torneo'); }; window.addEventListener('sbl:torneo', h); return () => window.removeEventListener('sbl:torneo', h); });
   const framed = inGame || view === 'online';
   const [duel, setDuel] = useState(null);
-  useEffect(() => { const h = () => { if (/sala=[A-Za-z]{4}/.test(location.hash)) { setView('online'); return; } const d = parseDuel(location.hash); if (!d) return; try { history.replaceState(history.state, '', location.pathname + location.search); } catch (e) { } setDuel(d); go(d.g); }; h(); window.addEventListener('hashchange', h); return () => window.removeEventListener('hashchange', h); }, []);
+  useEffect(() => { const h = () => { if (/sala=[A-Za-z]{4}/.test(location.hash)) { setView('online'); return; } if (/^#semana/.test(location.hash)) { try { history.replaceState(history.state, '', location.pathname + location.search); } catch (e) { } setView('semana'); return; } const d = parseDuel(location.hash); if (!d) return; try { history.replaceState(history.state, '', location.pathname + location.search); } catch (e) { } setDuel(d); go(d.g); }; h(); window.addEventListener('hashchange', h); return () => window.removeEventListener('hashchange', h); }, []);
   useEffect(() => { const h = e => { const g = e.detail; set(s => ({ ...s, review: { ...(s.review || {}), [g]: true } })); setModal(null); go(g); }; window.addEventListener('sbl:repasar', h); return () => window.removeEventListener('sbl:repasar', h); });
   const jump = id => { setQuery(''); window.dispatchEvent(new Event('sbl:reset')); if (view !== 'home') setView('home'); setTimeout(() => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 80); };
 
@@ -543,6 +544,7 @@ function Shell() {
       {view === 'home' && <Dashboard st={st} open={go} q={query} />}
       {view === 'aprender' && <Aprender st={st} set={set} />}
       {datos !== 'ok' && CON_DATOS.includes(view) && !((datos === 'preguntas' || datos === 'sin-resto') && SOLO_PREGUNTAS.includes(view)) ? <Espera estado={datos} reintentar={reintentar} onExit={() => go('home')} /> : <>
+      {view === 'semana' && <Semana st={st} set={set} onExit={() => go('home')} claude={claude} />}
       {['g1', 'g2', 'g3', 'g4', 'g7', 'g8', 'g10', 'g11', 'g22'].includes(view) && <GameShell abrirReto={reto === view} key={view + (duel && duel.g === view ? '-duelo' : '') + (tour ? '-torneo' : '')} gid={view} st={st} set={set} tour={tour} onTourEnd={s => tourEnd(view, s)} onExit={() => { setDuel(null); go(tour ? 'torneo' : 'home'); }} claude={claude} duel={duel && duel.g === view ? duel : null} onDuelEnd={() => setDuel(null)} />}
       {view === 'g5' && <WordleGame st={st} set={set} onExit={() => go('home')} claude={claude} />}
       {view === 'g12' && <CalculoGame st={st} set={set} onExit={() => go('home')} />}
@@ -579,8 +581,8 @@ function NavBar({ active, go }) {
   </nav>;
 }
 // pantallas que necesitan las preguntas o las banderas (llegan en archivos aparte, ver datos.js)
-const CON_DATOS = ['g1', 'g2', 'g3', 'g4', 'g7', 'g8', 'g10', 'g11', 'g14', 'g18', 'g20', 'g22', 'torneo', 'online'];
-const SOLO_PREGUNTAS = ['g3', 'g4'];   // no enseñan banderas ni mapa: basta con las preguntas
+const CON_DATOS = ['g1', 'g2', 'g3', 'g4', 'g7', 'g8', 'g10', 'g11', 'g14', 'g18', 'g20', 'g22', 'torneo', 'online', 'semana'];
+const SOLO_PREGUNTAS = ['g3', 'g4', 'semana'];   // no enseñan banderas ni mapa: basta con las preguntas
 function Espera({ estado, reintentar, onExit }) {
   return <div className="max-w-md mx-auto mt-16 p-6 text-center rounded-[24px] border-2 border-black bg-white text-black shadow-xl space-y-4" role={estado === 'error' || estado === 'sin-resto' ? 'alert' : 'status'}>
     {estado === 'error' || estado === 'sin-resto' ? <>
