@@ -1,0 +1,159 @@
+{
+ "id": "exp-seda",
+ "title": "Las rutas de la seda",
+ "minutes": 9,
+ "cards": [
+  {
+   "type": "truth",
+   "title": "¿Verdadero o falso?",
+   "text": "El nombre «Ruta de la Seda» se popularizó en el siglo XIX.",
+   "answer": true,
+   "why": "Verdadero: en 1877."
+  },
+  {
+   "type": "order",
+   "title": "En orden",
+   "text": "Ordénalos del más antiguo al más reciente.",
+   "items": [
+    "Embajadas de Zhang Qian",
+    "La seda triunfa en Roma",
+    "Fin aproximado de la red",
+    "Richthofen populariza el nombre"
+   ]
+  }
+ ],
+ "quiz": [
+  {
+   "q": "¿Quién popularizó el nombre «Ruta de la Seda»?",
+   "o": [
+    "Richthofen",
+    "Marco Polo",
+    "Zhang Qian",
+    "Heródoto"
+   ],
+   "a": 0,
+   "x": "Richthofen.",
+   "n": 1
+  },
+  {
+   "q": "¿Qué material viajaba antes que la seda hacia China?",
+   "o": [
+    "Cacao",
+    "Jade",
+    "Tabaco",
+    "Caucho"
+   ],
+   "a": 1,
+   "x": "Jade.",
+   "n": 1
+  },
+  {
+   "q": "¿Qué dinastía se expandió hacia Asia Central?",
+   "o": [
+    "Ming",
+    "Qing",
+    "Han",
+    "Yuan"
+   ],
+   "a": 2,
+   "x": "Han.",
+   "n": 1
+  },
+  {
+   "q": "¿Qué pueblo fue intermediario clave entre los siglos IV y X?",
+   "o": [
+    "Los vikingos",
+    "Los fenicios",
+    "Los mayas",
+    "Los sogdianos"
+   ],
+   "a": 3,
+   "x": "Los sogdianos.",
+   "n": 1
+  },
+  {
+   "q": "¿Qué marinos llevaron sobre todo la ruta marítima?",
+   "o": [
+    "Austronesios",
+    "Vikingos",
+    "Romanos",
+    "Portugueses"
+   ],
+   "a": 0,
+   "x": "Austronesios.",
+   "n": 1
+  },
+  {
+   "q": "¿Qué organismo declaró Patrimonio un corredor en 2014?",
+   "o": [
+    "La UNESCO",
+    "La OTAN",
+    "La FIFA",
+    "El FMI"
+   ],
+   "a": 0,
+   "x": "La UNESCO.",
+   "n": 1
+  }
+ ],
+ "sources": [
+  {
+   "t": "Wikipedia: Silk Road",
+   "u": "https://en.wikipedia.org/wiki/Silk_Road"
+  }
+ ],
+ "checked": "2026-12-24",
+ "article": {
+  "kicker": "Exploraciones",
+  "headline": "Caminos que unieron Asia y Europa",
+  "standfirst": "Jade, seda e ideas viajaron durante siglos por tierra y por mar.",
+  "facts": [
+   [
+    "Expansión Han a Asia Central",
+    "hacia 114 a. C."
+   ],
+   [
+    "Fin aproximado de la red",
+    "hacia 1450"
+   ],
+   [
+    "El nombre se populariza",
+    "1877"
+   ]
+  ],
+  "sections": [
+   {
+    "h": "Antes de la seda",
+    "p": [
+     "Mucho antes de que se hablara de seda, el jade ya viajaba desde las minas de Jotán y Yarkand hacia China. En una tumba cercana a Stuttgart, del siglo VI a. C., aparecieron bronces griegos y seda china."
+    ]
+   },
+   {
+    "h": "China mira al oeste",
+    "p": [
+     "Hacia el siglo II a. C., la dinastía Han se extendió hacia Asia Central, con las embajadas de Zhang Qian. Por las mismas fechas empezó una ruta marítima, llevada sobre todo por marinos austronesios."
+    ]
+   },
+   {
+    "h": "Lujo en Roma",
+    "p": [
+     "En el siglo I la seda china era muy apreciada en Roma, Egipto y Grecia. Entre los siglos IV y X los sogdianos fueron intermediarios clave, y su lengua servía para comerciar por Asia."
+    ],
+    "card": 0
+   },
+   {
+    "h": "Se cierra un camino",
+    "p": [
+     "Desde 1453 el Imperio otomano competía por las rutas de tierra, y los europeos buscaron otras: fue uno de los impulsos de la era de los descubrimientos."
+    ]
+   },
+   {
+    "h": "Un nombre moderno",
+    "p": [
+     "El nombre «Ruta de la Seda» lo popularizó el alemán Ferdinand von Richthofen en 1877. En 2014 la UNESCO declaró Patrimonio de la Humanidad uno de sus corredores."
+    ],
+    "card": 1
+   }
+  ]
+ }
+}

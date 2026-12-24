@@ -1,0 +1,163 @@
+{
+ "id": "imp-otomano",
+ "title": "El Imperio otomano",
+ "minutes": 9,
+ "cards": [
+  {
+   "type": "truth",
+   "title": "¿Verdadero o falso?",
+   "text": "Los otomanos conquistaron Constantinopla en 1453.",
+   "answer": true,
+   "why": "Verdadero."
+  },
+  {
+   "type": "order",
+   "title": "En orden",
+   "text": "Ordénalos del más antiguo al más reciente.",
+   "items": [
+    "Toma de Bursa",
+    "Toma de Constantinopla",
+    "Batalla de Lepanto",
+    "Segundo asedio de Viena"
+   ]
+  }
+ ],
+ "quiz": [
+  {
+   "q": "¿Qué sultán conquistó Constantinopla?",
+   "o": [
+    "Mehmed II",
+    "Solimán",
+    "Osmán I",
+    "Bayaceto I"
+   ],
+   "a": 0,
+   "x": "Mehmed II.",
+   "n": 1
+  },
+  {
+   "q": "¿Qué imperio desapareció en 1453?",
+   "o": [
+    "El persa",
+    "El bizantino",
+    "El romano de Occidente",
+    "El mongol"
+   ],
+   "a": 1,
+   "x": "El bizantino.",
+   "n": 1
+  },
+  {
+   "q": "¿Quién capturó a Bayaceto I?",
+   "o": [
+    "Gengis Kan",
+    "Tamerlán",
+    "Saladino",
+    "Carlos V"
+   ],
+   "a": 1,
+   "x": "Tamerlán.",
+   "n": 1
+  },
+  {
+   "q": "¿Qué batalla ganaron en 1526?",
+   "o": [
+    "Mohács",
+    "Lepanto",
+    "Varna",
+    "Ankara"
+   ],
+   "a": 0,
+   "x": "Mohács.",
+   "n": 1
+  },
+  {
+   "q": "¿Ante qué ciudad fracasaron en 1529 y 1683?",
+   "o": [
+    "Viena",
+    "Roma",
+    "Venecia",
+    "Moscú"
+   ],
+   "a": 0,
+   "x": "Viena.",
+   "n": 1
+  },
+  {
+   "q": "¿Qué alianza venció en Lepanto?",
+   "o": [
+    "La Triple Alianza",
+    "La Liga Hanseática",
+    "La Liga Santa",
+    "La Santa Alianza"
+   ],
+   "a": 2,
+   "x": "La Liga Santa.",
+   "n": 1
+  }
+ ],
+ "sources": [
+  {
+   "t": "Wikipedia: Ottoman Empire",
+   "u": "https://en.wikipedia.org/wiki/Ottoman_Empire"
+  }
+ ],
+ "checked": "2026-12-24",
+ "article": {
+  "kicker": "Imperios",
+  "headline": "De un pequeño señorío a las puertas de Viena",
+  "standfirst": "Los otomanos tomaron Constantinopla y dominaron tres continentes.",
+  "facts": [
+   [
+    "Osmán funda el señorío",
+    "hacia 1299"
+   ],
+   [
+    "Toma de Constantinopla",
+    "29 de mayo de 1453"
+   ],
+   [
+    "Batalla de Mohács",
+    "1526"
+   ],
+   [
+    "Segundo asedio de Viena",
+    "1683"
+   ]
+  ],
+  "sections": [
+   {
+    "h": "Osmán",
+    "p": [
+     "Hacia 1299 Osmán I fundó un pequeño señorío en el noroeste de Anatolia. Su hijo Orhan conquistó Bursa en 1326 y la hizo capital."
+    ]
+   },
+   {
+    "h": "Caída y recuperación",
+    "p": [
+     "En 1389 la victoria de Kosovo acabó con el poder serbio. Pero en 1402 Tamerlán derrotó y capturó al sultán Bayaceto I, y sus hijos se pelearon durante once años."
+    ]
+   },
+   {
+    "h": "Constantinopla",
+    "p": [
+     "El 29 de mayo de 1453 Mehmed II conquistó Constantinopla y puso fin al Imperio bizantino."
+    ],
+    "card": 0
+   },
+   {
+    "h": "Solimán",
+    "p": [
+     "Solimán tomó Belgrado en 1521, venció en Mohács en 1526 y fracasó ante Viena en 1529. En 1535 tomó Bagdad. Murió en 1566 durante el asedio de Szigetvár."
+    ]
+   },
+   {
+    "h": "Los límites",
+    "p": [
+     "En 1571 la Liga Santa venció en Lepanto, un golpe sobre todo simbólico. En 1683 un segundo asedio de Viena también fracasó."
+    ],
+    "card": 1
+   }
+  ]
+ }
+}

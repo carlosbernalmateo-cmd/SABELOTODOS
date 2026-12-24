@@ -1,0 +1,163 @@
+{
+ "id": "imp-mongol",
+ "title": "El Imperio mongol",
+ "minutes": 9,
+ "cards": [
+  {
+   "type": "truth",
+   "title": "¿Verdadero o falso?",
+   "text": "Karakorum fue capital del Imperio mongol.",
+   "answer": true,
+   "why": "Verdadero."
+  },
+  {
+   "type": "order",
+   "title": "En orden",
+   "text": "Ordénalos del más antiguo al más reciente.",
+   "items": [
+    "Proclamación de Gengis Kan",
+    "Batalla del río Sajo",
+    "Dinastía Yuan",
+    "Los Ming toman China"
+   ]
+  }
+ ],
+ "quiz": [
+  {
+   "q": "¿Cómo se llamaba Gengis Kan de nacimiento?",
+   "o": [
+    "Kublai",
+    "Ögedei",
+    "Timur",
+    "Temüjin"
+   ],
+   "a": 3,
+   "x": "Temüjin.",
+   "n": 1
+  },
+  {
+   "q": "¿Cómo se llama la asamblea que elegía al gran kan?",
+   "o": [
+    "Duma",
+    "Diván",
+    "Kurultai",
+    "Senado"
+   ],
+   "a": 2,
+   "x": "Kurultai.",
+   "n": 1
+  },
+  {
+   "q": "¿Qué nieto suyo fundó la dinastía Yuan?",
+   "o": [
+    "Batu",
+    "Möngke",
+    "Kublai",
+    "Hulagu"
+   ],
+   "a": 2,
+   "x": "Kublai.",
+   "n": 1
+  },
+  {
+   "q": "¿Qué dinastía expulsó a los Yuan de China?",
+   "o": [
+    "Han",
+    "Tang",
+    "Ming",
+    "Qing"
+   ],
+   "a": 2,
+   "x": "Ming.",
+   "n": 1
+  },
+  {
+   "q": "¿Qué ciudad fue capital desde 1235?",
+   "o": [
+    "Karakorum",
+    "Samarcanda",
+    "Bagdad",
+    "Kiev"
+   ],
+   "a": 0,
+   "x": "Karakorum.",
+   "n": 1
+  },
+  {
+   "q": "¿A quién derrotaron junto al río Sajo?",
+   "o": [
+    "A los rusos",
+    "A los japoneses",
+    "A los persas",
+    "A los húngaros"
+   ],
+   "a": 3,
+   "x": "A los húngaros.",
+   "n": 1
+  }
+ ],
+ "sources": [
+  {
+   "t": "Wikipedia: Mongol Empire",
+   "u": "https://en.wikipedia.org/wiki/Mongol_Empire"
+  }
+ ],
+ "checked": "2026-12-24",
+ "article": {
+  "kicker": "Imperios",
+  "headline": "De la estepa a medio mundo",
+  "standfirst": "En pocas décadas los jinetes de Gengis Kan llegaron del Pacífico al Caspio y más allá.",
+  "facts": [
+   [
+    "Gengis Kan proclamado",
+    "1206"
+   ],
+   [
+    "Muerte de Gengis Kan",
+    "1227"
+   ],
+   [
+    "Dinastía Yuan",
+    "1271"
+   ],
+   [
+    "Los Yuan pierden China",
+    "1368"
+   ]
+  ],
+  "sections": [
+   {
+    "h": "Temüjin",
+    "p": [
+     "Temüjin nació hacia 1162. Sufrió derrotas, pero fue venciendo a sus rivales, y en 1206 una gran asamblea, el kurultai, lo proclamó Gengis Kan."
+    ]
+   },
+   {
+    "h": "La expansión",
+    "p": [
+     "A su muerte, en 1227, el imperio iba del Pacífico al mar Caspio. Le sucedió su hijo Ögedei. En 1234 cayó la dinastía Jin del norte de China, y en 1235 Karakorum se convirtió en capital."
+    ]
+   },
+   {
+    "h": "Hasta Europa",
+    "p": [
+     "Los mongoles tomaron Riazán en 1237 y en 1241 derrotaron a los húngaros junto al río Sajo. La muerte de Ögedei, ese mismo año, detuvo el avance sobre Europa."
+    ],
+    "card": 0
+   },
+   {
+    "h": "Se divide",
+    "p": [
+     "Tras una guerra civil, Kublai se impuso en 1264. En 1271 dio a su dinastía china el nombre de Yuan. A su muerte, en 1294, el imperio ya estaba repartido en cuatro grandes reinos."
+    ]
+   },
+   {
+    "h": "El final en China",
+    "p": [
+     "En 1368 los Yuan perdieron China ante los Ming y se retiraron a Mongolia."
+    ],
+    "card": 1
+   }
+  ]
+ }
+}
