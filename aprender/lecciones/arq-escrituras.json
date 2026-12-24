@@ -1,0 +1,163 @@
+{
+ "id": "arq-escrituras",
+ "title": "Escrituras antiguas",
+ "minutes": 9,
+ "cards": [
+  {
+   "type": "truth",
+   "title": "¿Verdadero o falso?",
+   "text": "El lineal B resultó ser griego.",
+   "answer": true,
+   "why": "Verdadero."
+  },
+  {
+   "type": "order",
+   "title": "En orden",
+   "text": "Ordénalos del más antiguo al más reciente.",
+   "items": [
+    "Nacen los jeroglíficos",
+    "Último texto jeroglífico en Filae",
+    "Se halla la piedra de Rosetta",
+    "Ventris descifra el lineal B"
+   ]
+  }
+ ],
+ "quiz": [
+  {
+   "q": "¿Qué francés fue clave en descifrar los jeroglíficos egipcios?",
+   "o": [
+    "Ventris",
+    "Schliemann",
+    "Carter",
+    "Champollion"
+   ],
+   "a": 3,
+   "x": "Champollion.",
+   "n": 1
+  },
+  {
+   "q": "¿Quién descifró el lineal B en 1952?",
+   "o": [
+    "Champollion",
+    "Arthur Evans",
+    "Michael Ventris",
+    "Thomas Young"
+   ],
+   "a": 2,
+   "x": "Michael Ventris.",
+   "n": 1
+  },
+  {
+   "q": "¿Qué lengua resultó estar escrita en lineal B?",
+   "o": [
+    "Egipcio",
+    "Latín",
+    "Fenicio",
+    "Griego"
+   ],
+   "a": 3,
+   "x": "Griego.",
+   "n": 1
+  },
+  {
+   "q": "¿Cuál de estas escrituras de Creta sigue sin descifrarse?",
+   "o": [
+    "El lineal A",
+    "El lineal B",
+    "El alfabeto griego",
+    "El demótico"
+   ],
+   "a": 0,
+   "x": "El lineal A.",
+   "n": 1
+  },
+  {
+   "q": "¿Cuántas escrituras tiene el texto de la piedra de Rosetta?",
+   "o": [
+    "Una",
+    "Dos",
+    "Tres",
+    "Cinco"
+   ],
+   "a": 2,
+   "x": "Tres.",
+   "n": 1
+  },
+  {
+   "q": "¿Qué lengua conocida de la piedra de Rosetta sirvió de guía?",
+   "o": [
+    "El latín",
+    "El hebreo",
+    "El árabe",
+    "El griego"
+   ],
+   "a": 3,
+   "x": "El griego.",
+   "n": 1
+  }
+ ],
+ "sources": [
+  {
+   "t": "Wikipedia: Decipherment of ancient Egyptian scripts",
+   "u": "https://en.wikipedia.org/wiki/Decipherment_of_ancient_Egyptian_scripts"
+  }
+ ],
+ "checked": "2026-12-24",
+ "article": {
+  "kicker": "Arqueología",
+  "headline": "Volver a leer",
+  "standfirst": "Cómo se descifraron los jeroglíficos egipcios y la escritura griega más antigua.",
+  "facts": [
+   [
+    "Último texto jeroglífico",
+    "394"
+   ],
+   [
+    "Piedra de Rosetta",
+    "1799"
+   ],
+   [
+    "Champollion",
+    "primeros años 1820"
+   ],
+   [
+    "Ventris descifra el lineal B",
+    "1952"
+   ]
+  ],
+  "sections": [
+   {
+    "h": "Se olvidan",
+    "p": [
+     "Los jeroglíficos nacieron hacia 3200 a. C. El último texto conocido se grabó en el templo de Filae en el año 394, y después nadie supo leerlos."
+    ]
+   },
+   {
+    "h": "La piedra",
+    "p": [
+     "La piedra de Rosetta lleva un decreto de 197 a. C. en tres escrituras: jeroglífica, demótica y griega. Como el griego se entendía, servía de guía."
+    ]
+   },
+   {
+    "h": "Young y Champollion",
+    "p": [
+     "Thomas Young identificó signos con sonido en el nombre de Ptolomeo. Champollion entendió a principios de los años 1820 que el sistema mezclaba signos de sonido y de idea."
+    ],
+    "card": 0
+   },
+   {
+    "h": "Lineal B",
+    "p": [
+     "Son tablillas halladas sobre todo en Cnosos y Pilos. No había texto bilingüe, pero Michael Ventris lo descifró en 1952: era griego. Alice Kober había preparado el camino contando signos."
+    ]
+   },
+   {
+    "h": "Lo que falta",
+    "p": [
+     "El lineal A, hallado también en Creta, sigue sin descifrarse."
+    ],
+    "card": 1
+   }
+  ]
+ }
+}

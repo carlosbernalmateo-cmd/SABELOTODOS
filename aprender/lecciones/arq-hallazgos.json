@@ -1,0 +1,163 @@
+{
+ "id": "arq-hallazgos",
+ "title": "Grandes hallazgos",
+ "minutes": 9,
+ "cards": [
+  {
+   "type": "truth",
+   "title": "¿Verdadero o falso?",
+   "text": "La cueva de Lascaux la encontraron unos adolescentes.",
+   "answer": true,
+   "why": "Verdadero: en 1940."
+  },
+  {
+   "type": "order",
+   "title": "En orden",
+   "text": "Ordénalos del más antiguo al más reciente.",
+   "items": [
+    "Piedra de Rosetta",
+    "Venus de Milo",
+    "Cueva de Lascaux",
+    "Ejército de terracota"
+   ]
+  }
+ ],
+ "quiz": [
+  {
+   "q": "¿En qué país está la cueva prehistórica de Lascaux?",
+   "o": [
+    "España",
+    "Italia",
+    "Grecia",
+    "Francia"
+   ],
+   "a": 3,
+   "x": "Francia.",
+   "n": 1
+  },
+  {
+   "q": "¿Qué buscaban los jóvenes beduinos que hallaron los manuscritos del mar Muerto?",
+   "o": [
+    "Una mina de oro",
+    "Un pozo de agua",
+    "Una cabra perdida",
+    "Una ciudad antigua"
+   ],
+   "a": 2,
+   "x": "Una cabra perdida.",
+   "n": 1
+  },
+  {
+   "q": "¿En qué isla griega apareció la famosa Venus del Louvre en 1820?",
+   "o": [
+    "Creta",
+    "Melos",
+    "Rodas",
+    "Lesbos"
+   ],
+   "a": 1,
+   "x": "Melos.",
+   "n": 1
+  },
+  {
+   "q": "¿Para qué emperador chino se hizo el ejército de terracota?",
+   "o": [
+    "Kublai Kan",
+    "Wu de Han",
+    "Qin Shi Huang",
+    "Puyi"
+   ],
+   "a": 2,
+   "x": "Qin Shi Huang.",
+   "n": 1
+  },
+  {
+   "q": "¿Qué estaban haciendo los agricultores que descubrieron los guerreros de terracota en 1974?",
+   "o": [
+    "Arando un campo",
+    "Construyendo un puente",
+    "Buscando setas",
+    "Cavando un pozo"
+   ],
+   "a": 3,
+   "x": "Cavando un pozo.",
+   "n": 1
+  },
+  {
+   "q": "¿En qué país está la ciudad subterránea de Derinkuyu?",
+   "o": [
+    "Irán",
+    "Jordania",
+    "Perú",
+    "Turquía"
+   ],
+   "a": 3,
+   "x": "Turquía.",
+   "n": 1
+  }
+ ],
+ "sources": [
+  {
+   "t": "History.com: 7 Historical Treasures Discovered by Accident",
+   "u": "https://www.history.com/articles/7-historical-treasures-discovered-by-accident"
+  }
+ ],
+ "checked": "2026-12-24",
+ "article": {
+  "kicker": "Arqueología",
+  "headline": "Por casualidad",
+  "standfirst": "Algunos de los tesoros más famosos aparecieron cuando nadie los buscaba.",
+  "facts": [
+   [
+    "Piedra de Rosetta",
+    "1799"
+   ],
+   [
+    "Venus de Milo",
+    "1820"
+   ],
+   [
+    "Lascaux",
+    "1940"
+   ],
+   [
+    "Guerreros de Xian",
+    "1974"
+   ]
+  ],
+  "sections": [
+   {
+    "h": "Una piedra y una estatua",
+    "p": [
+     "En 1799 unos soldados franceses encontraron la piedra de Rosetta en Egipto. En 1820 un campesino halló media Venus en la isla griega de Melos; hoy está en el Louvre."
+    ]
+   },
+   {
+    "h": "La cueva del perro",
+    "p": [
+     "En septiembre de 1940 cuatro adolescentes franceses descubrieron Lascaux después de que su perro husmeara un agujero. Tiene unas 2000 pinturas y grabados."
+    ]
+   },
+   {
+    "h": "Jarras y cabras",
+    "p": [
+     "En 1947 unos jóvenes beduinos que buscaban una cabra perdida dieron con los manuscritos del mar Muerto."
+    ],
+    "card": 0
+   },
+   {
+    "h": "Un pozo en China",
+    "p": [
+     "En 1974 unos agricultores que cavaban un pozo toparon con la cabeza de una estatua. Era parte del ejército de terracota del primer emperador, con unas 8000 figuras."
+    ]
+   },
+   {
+    "h": "Bajo el mar y bajo casa",
+    "p": [
+     "En 1963 un vecino derribó una pared y halló la ciudad subterránea de Derinkuyu, en Turquía. En 1982 un buceador de esponjas encontró el pecio de Uluburun, de unos 3300 años."
+    ],
+    "card": 1
+   }
+  ]
+ }
+}

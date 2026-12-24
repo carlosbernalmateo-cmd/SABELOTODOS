@@ -1,0 +1,163 @@
+{
+ "id": "arq-museos",
+ "title": "Los museos",
+ "minutes": 9,
+ "cards": [
+  {
+   "type": "truth",
+   "title": "¿Verdadero o falso?",
+   "text": "El Louvre abrió al público durante la Revolución francesa.",
+   "answer": true,
+   "why": "Verdadero: en 1793."
+  },
+  {
+   "type": "order",
+   "title": "En orden",
+   "text": "Ordénalos del más antiguo al más reciente.",
+   "items": [
+    "Abre el Ashmolean",
+    "Los Capitolinos abren al público",
+    "Abre el Museo Británico",
+    "Abre el Louvre"
+   ]
+  }
+ ],
+ "quiz": [
+  {
+   "q": "¿De qué idioma viene la palabra «museo»?",
+   "o": [
+    "Del griego",
+    "Del árabe",
+    "Del alemán",
+    "Del chino"
+   ],
+   "a": 0,
+   "x": "Del griego.",
+   "n": 1
+  },
+  {
+   "q": "¿A quiénes estaba dedicado el «mouseion» griego?",
+   "o": [
+    "A los héroes",
+    "A las musas",
+    "A los faraones",
+    "A los gladiadores"
+   ],
+   "a": 1,
+   "x": "A las musas.",
+   "n": 1
+  },
+  {
+   "q": "¿En qué ciudad británica está el museo Ashmolean?",
+   "o": [
+    "Liverpool",
+    "Edimburgo",
+    "Bristol",
+    "Oxford"
+   ],
+   "a": 3,
+   "x": "Oxford.",
+   "n": 1
+  },
+  {
+   "q": "¿Qué gran museo de París abrió al público en 1793?",
+   "o": [
+    "El Prado",
+    "El Louvre",
+    "El Británico",
+    "El Hermitage"
+   ],
+   "a": 1,
+   "x": "El Louvre.",
+   "n": 1
+  },
+  {
+   "q": "¿Qué había que hacer para visitar el Museo Británico cuando abrió en 1759?",
+   "o": [
+    "Pagar en oro",
+    "Pedirlo por escrito",
+    "Ser diputado",
+    "Llevar peluca blanca"
+   ],
+   "a": 1,
+   "x": "Pedirlo por escrito.",
+   "n": 1
+  },
+  {
+   "q": "¿En qué ciudad están los Museos Capitolinos?",
+   "o": [
+    "Atenas",
+    "Florencia",
+    "Nápoles",
+    "Roma"
+   ],
+   "a": 3,
+   "x": "Roma.",
+   "n": 1
+  }
+ ],
+ "sources": [
+  {
+   "t": "Wikipedia: Museum",
+   "u": "https://en.wikipedia.org/wiki/Museum"
+  }
+ ],
+ "checked": "2026-12-24",
+ "article": {
+  "kicker": "Arqueología",
+  "headline": "La casa de las musas",
+  "standfirst": "De las colecciones privadas a los edificios abiertos a todo el mundo.",
+  "facts": [
+   [
+    "Abre el Ashmolean",
+    "1683"
+   ],
+   [
+    "Capitolinos abren al público",
+    "1734"
+   ],
+   [
+    "Abre el Museo Británico",
+    "1759"
+   ],
+   [
+    "Abre el Louvre",
+    "1793"
+   ]
+  ],
+  "sections": [
+   {
+    "h": "El nombre",
+    "p": [
+     "La palabra viene del griego «mouseion», un lugar dedicado a las musas. En Alejandría hubo un célebre Museo hacia 280 a. C."
+    ]
+   },
+   {
+    "h": "Muy antiguos",
+    "p": [
+     "El museo más antiguo que se conoce es el de Ennigaldi-Nanna, en el actual Irak, de hacia 530 a. C."
+    ]
+   },
+   {
+    "h": "Colecciones",
+    "p": [
+     "Al principio eran colecciones privadas. Los Museos Capitolinos de Roma nacen de unas esculturas de bronce donadas en 1471 y abrieron al público en 1734."
+    ],
+    "card": 0
+   },
+   {
+    "h": "Abrir las puertas",
+    "p": [
+     "El Ashmolean de Oxford abrió en 1683. Cuando abrió el Museo Británico en 1759 había que pedir la entrada por escrito. El Louvre abrió en 1793, en plena Revolución francesa."
+    ]
+   },
+   {
+    "h": "Hoy",
+    "p": [
+     "Un museo conserva y muestra objetos de valor cultural o científico. En él trabajan conservadores, restauradores y educadores, entre otros."
+    ],
+    "card": 1
+   }
+  ]
+ }
+}

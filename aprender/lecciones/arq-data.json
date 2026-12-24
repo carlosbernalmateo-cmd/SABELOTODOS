@@ -1,0 +1,163 @@
+{
+ "id": "arq-data",
+ "title": "Cómo se data el pasado",
+ "minutes": 9,
+ "cards": [
+  {
+   "type": "truth",
+   "title": "¿Verdadero o falso?",
+   "text": "El carbono 14 sirve para datar materia orgánica.",
+   "answer": true,
+   "why": "Verdadero."
+  },
+  {
+   "type": "order",
+   "title": "En orden",
+   "text": "Ordénalos del más antiguo al más reciente.",
+   "items": [
+    "Libby desarrolla el método",
+    "Se publican fechas de dos tumbas egipcias, 1949",
+    "Nobel de Libby, 1960",
+    "Máximo de carbono 14 por ensayos nucleares, hacia 1964-1966"
+   ]
+  }
+ ],
+ "quiz": [
+  {
+   "q": "¿Qué científico desarrolló la datación por radiocarbono?",
+   "o": [
+    "Marie Curie",
+    "Willard Libby",
+    "Albert Einstein",
+    "Charles Darwin"
+   ],
+   "a": 1,
+   "x": "Willard Libby.",
+   "n": 1
+  },
+  {
+   "q": "¿Qué método de datación se basa en el carbono 14?",
+   "o": [
+    "La dendrocronología",
+    "La termoluminiscencia",
+    "La estratigrafía",
+    "El radiocarbono"
+   ],
+   "a": 3,
+   "x": "El radiocarbono.",
+   "n": 1
+  },
+  {
+   "q": "¿Qué se usa para calibrar las fechas de radiocarbono?",
+   "o": [
+    "Las fases de la luna",
+    "Las mareas",
+    "Las monedas modernas",
+    "Los anillos de los árboles"
+   ],
+   "a": 3,
+   "x": "Los anillos de los árboles.",
+   "n": 1
+  },
+  {
+   "q": "¿Cuál es aproximadamente la vida media del carbono 14?",
+   "o": [
+    "Unos 5700 años",
+    "Unos 57 años",
+    "Unos 570 000 años",
+    "Un millón de años"
+   ],
+   "a": 0,
+   "x": "Unos 5700 años.",
+   "n": 1
+  },
+  {
+   "q": "¿Cómo se llama la datación que solo dice si algo es anterior o posterior a otra cosa?",
+   "o": [
+    "Relativa",
+    "Absoluta",
+    "Radiactiva",
+    "Orgánica"
+   ],
+   "a": 0,
+   "x": "Relativa.",
+   "n": 1
+  },
+  {
+   "q": "¿Hasta qué antigüedad aproximada sirve el carbono 14 en materia orgánica?",
+   "o": [
+    "Unos 50 000 años",
+    "Unos 500 años",
+    "Unos 50 millones de años",
+    "Toda la historia de la Tierra"
+   ],
+   "a": 0,
+   "x": "Unos 50 000 años.",
+   "n": 1
+  }
+ ],
+ "sources": [
+  {
+   "t": "Wikipedia: Radiocarbon dating",
+   "u": "https://en.wikipedia.org/wiki/Radiocarbon_dating"
+  }
+ ],
+ "checked": "2026-12-24",
+ "article": {
+  "kicker": "Arqueología",
+  "headline": "Poner fecha",
+  "standfirst": "Capas, anillos de árboles y átomos radiactivos ayudan a saber cuándo ocurrió algo.",
+  "facts": [
+   [
+    "Radiocarbono",
+    "finales de los años 40"
+   ],
+   [
+    "Inventor",
+    "Willard Libby"
+   ],
+   [
+    "Alcance aproximado",
+    "unos 50 000 años"
+   ],
+   [
+    "Nobel de Química a Libby",
+    "1960"
+   ]
+  ],
+  "sections": [
+   {
+    "h": "Relativa o absoluta",
+    "p": [
+     "La datación relativa dice qué es anterior o posterior. La absoluta intenta dar una fecha en años."
+    ]
+   },
+   {
+    "h": "Las capas",
+    "p": [
+     "Si un nivel queda encerrado entre dos niveles de fecha conocida, su fecha cae entre ambas."
+    ]
+   },
+   {
+    "h": "El carbono 14",
+    "p": [
+     "Los rayos cósmicos crean carbono 14 en la atmósfera sin parar. Los seres vivos lo incorporan y, al morir, se va desintegrando: la mitad desaparece en unos 5700 años."
+    ],
+    "card": 0
+   },
+   {
+    "h": "Libby",
+    "p": [
+     "Willard Libby desarrolló el método en la Universidad de Chicago a finales de los años cuarenta y recibió el Nobel en 1960. Sirve para materia orgánica de hasta unos 50 000 años."
+    ]
+   },
+   {
+    "h": "Afinar",
+    "p": [
+     "Los anillos de los árboles permiten calibrar las fechas. También hay otros métodos, como la termoluminiscencia, usada para datar ladrillos."
+    ],
+    "card": 1
+   }
+  ]
+ }
+}

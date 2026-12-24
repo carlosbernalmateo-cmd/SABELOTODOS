@@ -1,0 +1,163 @@
+{
+ "id": "arq-excava",
+ "title": "Cómo se excava",
+ "minutes": 9,
+ "cards": [
+  {
+   "type": "truth",
+   "title": "¿Verdadero o falso?",
+   "text": "En general, las capas de abajo son más antiguas que las de arriba.",
+   "answer": true,
+   "why": "Verdadero: es la ley de la superposición."
+  },
+  {
+   "type": "order",
+   "title": "En orden",
+   "text": "Ordénalos del más antiguo al más reciente.",
+   "items": [
+    "Nabónido excava un templo",
+    "El método sustituye a los anticuarios en el siglo XIX",
+    "Excavadora en Durrington Walls",
+    "Registro por contextos en Londres"
+   ]
+  }
+ ],
+ "quiz": [
+  {
+   "q": "¿Qué ley dice que en una excavación lo de abajo suele ser más antiguo?",
+   "o": [
+    "La ley de la gravitación",
+    "La ley de Ohm",
+    "La ley de la superposición",
+    "La ley de la oferta"
+   ],
+   "a": 2,
+   "x": "La ley de la superposición.",
+   "n": 1
+  },
+  {
+   "q": "¿Qué aparato permite detectar restos bajo tierra sin excavar?",
+   "o": [
+    "El telescopio",
+    "El barómetro",
+    "El georradar",
+    "El sismógrafo"
+   ],
+   "a": 2,
+   "x": "El georradar.",
+   "n": 1
+  },
+  {
+   "q": "¿Qué técnica arqueológica permite recuperar semillas y huesos diminutos?",
+   "o": [
+    "El tamizado",
+    "El dinamitado",
+    "El pulido",
+    "El barnizado"
+   ],
+   "a": 0,
+   "x": "El tamizado.",
+   "n": 1
+  },
+  {
+   "q": "¿Por qué es tan importante registrarlo todo en una excavación?",
+   "o": [
+    "Porque no se puede repetir",
+    "Porque los objetos desaparecen al sol",
+    "Porque se paga por ficha",
+    "Porque el suelo vuelve a crecer"
+   ],
+   "a": 0,
+   "x": "Porque no se puede repetir.",
+   "n": 1
+  },
+  {
+   "q": "¿Qué rey de Babilonia excavó el suelo de un templo en el siglo VI a. C.?",
+   "o": [
+    "Hammurabi",
+    "Nabónido",
+    "Ramsés II",
+    "Ciro"
+   ],
+   "a": 1,
+   "x": "Nabónido.",
+   "n": 1
+  },
+  {
+   "q": "¿Cómo se llama el proceso de excavar retirando el terreno capa por capa?",
+   "o": [
+    "Excavación estratigráfica",
+    "Excavación submarina",
+    "Excavación a cielo cerrado",
+    "Excavación vertical libre"
+   ],
+   "a": 0,
+   "x": "Excavación estratigráfica.",
+   "n": 1
+  }
+ ],
+ "sources": [
+  {
+   "t": "Wikipedia: Archaeological excavation",
+   "u": "https://en.wikipedia.org/wiki/Archaeological_excavation"
+  }
+ ],
+ "checked": "2026-12-24",
+ "article": {
+  "kicker": "Arqueología",
+  "headline": "Capa a capa",
+  "standfirst": "Una excavación saca a la luz restos del pasado y, a la vez, destruye el lugar tal como estaba.",
+  "facts": [
+   [
+    "Excavación de Nabónido",
+    "siglo VI a. C."
+   ],
+   [
+    "Se impone el método",
+    "siglo XIX"
+   ],
+   [
+    "Registro por contextos, Londres",
+    "años 70"
+   ],
+   [
+    "Excavadora en Durrington Walls",
+    "1967"
+   ]
+  ],
+  "sections": [
+   {
+    "h": "Qué se busca",
+    "p": [
+     "Excavar es descubrir, tratar y registrar restos arqueológicos. Salen objetos, estructuras como tumbas u hogares, restos naturales como huesos o polen y, sobre todo, el contexto en que aparecen."
+    ]
+   },
+   {
+    "h": "Antes de cavar",
+    "p": [
+     "Un georradar puede indicar si hay restos sin tocar el suelo."
+    ]
+   },
+   {
+    "h": "Capa a capa",
+    "p": [
+     "Se retira una capa cada vez. Según la ley de la superposición, en general lo que está debajo es más antiguo que lo de encima."
+    ],
+    "card": 0
+   },
+   {
+    "h": "Anotarlo todo",
+    "p": [
+     "Cada unidad excavada recibe un número y una ficha. Los objetos se guardan en bolsas etiquetadas y el tamizado rescata semillas y huesecillos."
+    ]
+   },
+   {
+    "h": "Solo una vez",
+    "p": [
+     "El mismo terreno no se puede excavar dos veces, por eso registrar bien es tan importante. Unas excavaciones se hacen para investigar y otras porque se va a construir."
+    ],
+    "card": 1
+   }
+  ]
+ }
+}

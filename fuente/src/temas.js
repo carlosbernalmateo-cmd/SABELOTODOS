@@ -86,6 +86,11 @@ export const FAMILIAS = [
 ];
 /* lecciones ya escritas: 'Tema/Lección' → id del archivo */
 export const LISTAS = {
+  'Arqueología/Museos': 'arq-museos',
+  'Arqueología/Escrituras antiguas': 'arq-escrituras',
+  'Arqueología/Grandes hallazgos': 'arq-hallazgos',
+  'Arqueología/Cómo se data': 'arq-data',
+  'Arqueología/Cómo se excava': 'arq-excava',
   'Historia de Asia/El sudeste asiático': 'asia-sudeste',
   'Historia de Asia/Corea': 'asia-corea',
   'Historia de Asia/China imperial': 'asia-china',
@@ -195,4 +200,4 @@ export const LISTAS = {
 export const PORTADA = { id: 'gran-ola', tema: 'Mirar un cuadro', img: 'aprender/img/gran-ola.jpg', kicker: 'Arte y cultura', headline: 'La ola que dio la vuelta al mundo',
   standfirst: 'Es poco más grande que un folio, la imprimieron artesanos anónimos y hoy es una de las imágenes más famosas del arte. Quién la hizo, cómo y el secreto de su azul.' };
 /* temas con lecciones, en el orden de la portada, con su miniatura */
-export const PUBLICADOS = [['Mirar un cuadro', 'color'], ['Grandes civilizaciones', 'egipto'], ['Filosofía: grandes preguntas', 'aristoteles'], ['Mitología', 'chalchiuhtlicue'], ['Sudamérica'], ['Sistema solar'], ['Cuerpo humano'], ['Europa'], ['La Tierra'], ['Movimientos artísticos', 'epifania'], ['Historia de España'], ['Inventos'], ['Exploración espacial'], ['África'], ['Asia'], ['Revoluciones'], ['Siglo XX'], ['Exploraciones'], ['Imperios'], ['Edad Media'], ['Culturas de América'], ['Historia de África'], ['Religiones del mundo'], ['Historia de Asia']];
+export const PUBLICADOS = [['Mirar un cuadro', 'color'], ['Grandes civilizaciones', 'egipto'], ['Filosofía: grandes preguntas', 'aristoteles'], ['Mitología', 'chalchiuhtlicue'], ['Sudamérica'], ['Sistema solar'], ['Cuerpo humano'], ['Europa'], ['La Tierra'], ['Movimientos artísticos', 'epifania'], ['Historia de España'], ['Inventos'], ['Exploración espacial'], ['África'], ['Asia'], ['Revoluciones'], ['Siglo XX'], ['Exploraciones'], ['Imperios'], ['Edad Media'], ['Culturas de América'], ['Historia de África'], ['Religiones del mundo'], ['Historia de Asia'], ['Arqueología']];
