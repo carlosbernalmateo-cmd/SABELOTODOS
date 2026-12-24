@@ -1,7 +1,7 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { DinoTemas } from './DinoTemas.jsx';
 import { Timer, Trophy, Lightbulb } from 'lucide-react';
-import { sfx, buzz } from './core.js';
+import { sfx, buzz, dinoReacciona } from './core.js';
 import { useFx, useShake } from './juice.jsx';
 import { COUNTRIES } from './world.js';
 import { Frame, Stat, Chips, EndCard, BTN_MAIN, BTN_SOFT, CARD, Seguir, flechas, useRecord, useClock, fmtTime, shuffle, rnd } from './arcade.jsx';
@@ -74,7 +74,7 @@ export default function SopaGame({ st, set, onExit }) {
     const nf = [...found, { w: hit.w, cells: hit.cells, col: found.length % COLORS.length }]; setFound(nf); setHintW(null);
     // palabras seguidas en menos de 15 s: racha
     const now = performance.now(); const c = combo.current; c.n = now - c.t < 15000 ? c.n + 1 : 1; c.t = now;
-    sfx('combo', st.sound, c.n + 1); buzz(nf.length === pz.words.length ? [30, 40, 30, 40, 100] : 20);
+    sfx('combo', st.sound, c.n + 1); dinoReacciona(true); buzz(nf.length === pz.words.length ? [30, 40, 30, 40, 100] : 20);
     say(nf.length === pz.words.length ? '¡Todas!' : c.n >= 2 ? `¡Racha x${c.n}!` : `¡${hit.w}!`, { banner: true });
     if (nf.length === pz.words.length) { const t = Math.round(exact()); setFin(t); const better = !rec.best || t < rec.best; if (better) upd(() => ({ best: t })); setIsRec(better); setWin(true); setBurst(b => b + 1); sfx('end', st.sound); }
     return true;

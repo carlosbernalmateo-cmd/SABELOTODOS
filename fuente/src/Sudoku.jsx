@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import { ShareButton } from './share.jsx';
 import { ChevronLeft, Undo2, Eraser, Pencil, Lightbulb, Timer, Heart, Trophy, RotateCcw, Grid3x3, Play } from 'lucide-react';
 import { generate, BOX, cluesForLevel, techForLevel, TECH_NAME } from './sudoku.js';
 import { Wand2, Loader2 } from 'lucide-react';
@@ -210,6 +211,7 @@ export default function SudokuGame({ st, set, onExit }) {
               {game.status === 'won' && game.level < 15 && <button type="button" onClick={() => start(game.level + 1, game.pid)} className="h-12 px-5 rounded-2xl bg-rose-600 text-white font-bold">Nivel {game.level + 1}</button>}
               <button type="button" onClick={() => start(game.level, game.pid)} className="h-12 px-5 rounded-2xl bg-stone-900 text-white dark:bg-white dark:text-slate-900 font-bold flex items-center justify-center gap-2"><RotateCcw className="w-4 h-4" />Otro de nivel {game.level}</button>
               <button type="button" onClick={() => setPick(true)} className="h-12 px-5 rounded-2xl border border-stone-300 dark:border-slate-700 font-bold">Niveles</button>
+              {game.status === 'won' && <ShareButton card={{ title: '¡Resuelto!', big: mmss(game.secs), lines: [`Nivel ${game.level} · ${fmt(game.pts || 0)} puntos`] }} className="h-12 px-5 rounded-2xl border border-stone-300 dark:border-slate-700 font-bold flex items-center justify-center gap-2" />}
             </div>
           </div></div>}
       </div>

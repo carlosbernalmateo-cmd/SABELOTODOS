@@ -31,6 +31,17 @@ function duplicates(g, rows, ans, text = r => r.q) {
   }
 }
 
+// ¿Quién soy? (g23): 5 pistas cortas, 4 nombres distintos y ninguna pista que diga el nombre.
+const g23 = QBANK.g23; uniqueIds('g23', g23);
+const nombres = new Set();
+for (const r of g23) {
+  if (!Array.isArray(r.h) || r.h.length !== 5 || !r.h.every(nonEmpty)) { err('g23', r.id, 'no tiene 5 pistas'); continue; }
+  if (r.h.some(t => t.length > 80 || t.includes('¦')) || r.h.join('¦').length > 420) err('g23', r.id, 'pista demasiado larga');
+  if (!Array.isArray(r.o) || r.o.length !== 4 || new Set(r.o.map(fold)).size !== 4) err('g23', r.id, 'los 4 nombres deben ser distintos');
+  const name = r.o[r.a]; if (nombres.has(fold(name))) err('g23', r.id, `personaje repetido: ${name}`); nombres.add(fold(name));
+  for (const w of words(name)) if (r.h.some(t => words(t).has(w))) err('g23', r.id, `una pista dice el nombre («${w}»)`);
+}
+
 // Trivia (g4): 4 opciones distintas, índice de respuesta válido.
 const g4 = QBANK.g4; uniqueIds('g4', g4);
 for (const r of g4) {

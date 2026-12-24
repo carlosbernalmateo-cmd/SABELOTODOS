@@ -3,7 +3,7 @@ import { Flag as FlagIcon, Check, Copy, Trash2, Lock, Loader2 } from 'lucide-rea
 import { GAMES } from './shared.jsx';
 import { Avatar, useUI } from './ui.jsx';
 import { isDino, DEFAULT_DINO } from './DinoIcon.jsx';
-import { Vestuario } from './Vestuario.jsx';
+import { Vestuario, prendaDe } from './Vestuario.jsx';
 import { BASE } from './shared.jsx';
 import { useDatos } from './datos.js';
 import { SyncPanel } from './Sync.jsx';
@@ -108,7 +108,7 @@ function Identity({ st, set }) {
           className="w-full h-12 px-4 rounded-2xl bg-stone-100 dark:bg-white/10 outline-none focus:ring-2 ring-emerald-400 text-base font-bold" /></label>
     </div>
     <button type="button" aria-expanded={open} onClick={() => setOpen(o => !o)} className="w-full min-h-12 rounded-2xl bg-emerald-700 text-white font-bold">{open ? 'Cerrar el vestuario' : 'Vestuario: vestir a mi dino'}</button>
-    {open && <Vestuario value={emo} onChange={e => set(s => applyProfile(s, { nm: s.me ? s.me.nm : nm.trim(), emo: e }))} />}
+    {open && <Vestuario st={st} value={emo} onChange={e => set(s => applyProfile(s, { nm: s.me ? s.me.nm : nm.trim(), emo: e }))} />}
   </section>;
 }
 
@@ -116,7 +116,7 @@ function Identity({ st, set }) {
 function BankPanel({ st }) {
   const [datos] = useDatos();
   if (datos === 'cargando' || datos === 'error') return null;
-  const rows = ['g4', 'g3', 'g2', 'g1', 'g11'].map(g => ({ g, ...bankProgress(BASE[g], st.seen?.[g]) })).filter(r => r.total > 0);
+  const rows = ['g4', 'g3', 'g2', 'g1', 'g11', 'g23'].map(g => ({ g, ...bankProgress(BASE[g], st.seen?.[g]) })).filter(r => r.total > 0);
   const seen = rows.reduce((a, r) => a + r.n, 0), total = rows.reduce((a, r) => a + r.total, 0);
   const pct = (n, t) => n > 0 && n * 100 < t ? '<1%' : Math.floor(100 * n / t) + '%';
   return <section className="space-y-2">
@@ -165,7 +165,8 @@ function ProfileBody({ st, set }) {
       <div className="grid grid-cols-2 gap-2">{ACHIEVEMENTS.map(a => { const on = !!ach[a.id];
         return <div key={a.id} className={`p-3 rounded-2xl border ${on ? 'border-amber-400/60 bg-amber-400/10' : 'border-transparent bg-stone-100 dark:bg-white/5 opacity-60'}`}>
           <div className="flex items-center gap-2"><span className="text-2xl" aria-hidden="true">{on ? a.ico : <Lock className="w-5 h-5" />}</span><span className="font-bold leading-tight">{a.t}</span></div>
-          <p className="mt-1 text-xs text-stone-600 dark:text-slate-400">{a.d}</p></div>; })}</div>
+          <p className="mt-1 text-xs text-stone-600 dark:text-slate-400">{a.d}</p>
+          <p className="mt-1 text-xs font-bold">🎁 {prendaDe(a.id)}</p></div>; })}</div>
     </section>
     <section className="space-y-2">
       <h3 className="font-display text-base font-bold">Preguntas reportadas ({nrep})</h3>

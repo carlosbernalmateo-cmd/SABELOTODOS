@@ -283,7 +283,8 @@ test('torneo con amigos: puntos por puesto y avance', () => {
   assert.equal(tourAdvance(t, 'g8', { a: 1 }), t);   // otro juego no cuenta
   t = tourAdvance(t, 'g4', { a: 3, b: 1 }); t = tourAdvance(t, 'g3', { a: 100, b: 900 });
   assert.equal(t.i, 2); assert.deepEqual(t.pts, { a: 3, b: 3 });
-  assert.equal(TOUR_GAMES.length, 6);
+  assert.equal(TOUR_GAMES.length, 7);
+  for (const g of [['g23', 'g4'], ['g2', 'g23', 'g1'], ['g23', 'g23', 'g23', 'g23', 'g23']]) assert.deepEqual(tourGames(tourE(g)), g);   // la 7.ª cifra
 });
 
 test('el resultado de una partida con amigos se pinta sin errores', () => {
@@ -398,4 +399,40 @@ test('Sincronizar: vincular dos dispositivos suma lo de ambos y repetirlo no lo 
   pc = await sync({ ...after, history: [{ t: 1, g: 'g4', m: 'local', p: [] }] }); pc = await sync({ ...pc, history: [] }); movil = await sync(movil);
   assert.equal(movil.history.length, 0); assert.equal(movil.stats.g4.q, 20);
   await assert.rejects(syncOnce({ ...pc, sync: { code, base: {} } }, { get: async () => null, put: async () => true }, { mustExist: true }), { code: 'missing' });
+});
+
+import { PREMIOS, libre, tienePrenda, guardarRopaPuesta } from '../src/ropa.js';
+import { SLOTS as ROPA_SLOTS, outfitOf as ropaDe, emoOf as ropaEmo } from '../src/DinoIcon.jsx';
+import { ACHIEVEMENTS as LOGROS } from '../src/profile.js';
+import { merge3 as unir } from '../src/sync.js';
+
+test('ropa: cada logro premia una prenda distinta que existe', () => {
+  assert.deepEqual(Object.keys(PREMIOS).sort(), LOGROS.map(a => a.id).sort());
+  assert.equal(new Set(Object.values(PREMIOS)).size, LOGROS.length);
+  for (const k of Object.values(PREMIOS)) { const [s, n] = k.split(':').map(Number); assert.ok(n > 0 && ROPA_SLOTS[s][1][n], k); }
+});
+test('ropa: lo que ya se llevaba puesto sigue siendo tuyo; lo demás se gana', () => {
+  const st = guardarRopaPuesta({ players: [{ emo: ropaEmo([2, 5, 1, 0]) }, {}], me: { emo: 'd:pirata' } }, ropaDe);
+  assert.ok(tienePrenda(st, 1, 5) && tienePrenda(st, 1, 3) && tienePrenda(st, 2, 2) && tienePrenda(st, 0, 7));
+  assert.ok(!tienePrenda(st, 1, 1) && libre(1, 10));
+  assert.ok(tienePrenda({ ...st, ach: { prueba21: '2026-12-24' } }, 1, 1));
+  assert.equal(guardarRopaPuesta(st, () => [0, 1, 0, 0]), st);
+});
+test('ropa: al sincronizar dos dispositivos se juntan las prendas', () => {
+  assert.deepEqual(unir({}, { ropa: ['1:5'] }, { ropa: ['1:3'] }).ropa, ['1:3', '1:5']);
+  assert.ok(!('ropa' in unir({}, {}, {})));
+});
+
+/* ---------- reto de la semana ---------- */
+import { preguntasDe, puntos, casilla, tabla, juntarSemana } from '../src/semana.js';
+import { RETOS } from '../src/data_retos.js';
+import { QBANK as BANCO_SEMANA } from '../src/banks.js';
+test('reto semanal: 10 preguntas fijas, puntos dentro del límite de las reglas y casillas alternas', () => {
+  const ids = preguntasDe('2026-W52', BANCO_SEMANA.g4).map(r => r.id);
+  assert.equal(new Set(ids).size, 10); assert.deepEqual(ids, RETOS['2026-W52']);
+  assert.equal(preguntasDe('2040-W01', BANCO_SEMANA.g4).length, 10);
+  assert.ok(puntos(true, 1) * 10 <= 64); assert.equal(puntos(false, 1), 0);
+  assert.notEqual(casilla('2026-W52'), casilla('2026-W53')); assert.notEqual(casilla('2026-W53'), casilla('2027-W01'));
+  assert.deepEqual(tabla([{ nm: 'b', wk: 'w', wp: 5, n: 1 }, { nm: 'a', wk: 'w', wp: 9, n: 1 }, { nm: 'c', wk: 'x', wp: 50, n: 1 }, { nm: 'd', wk: 'w', wp: 9, n: 1 }], 'w').map(e => [e.nm, e.pos]), [['a', 1], ['d', 1], ['b', 3]]);
+  assert.equal(juntarSemana({ wk: 'b', n: 1 }, { wk: 'a', n: 10 }).wk, 'b');
 });

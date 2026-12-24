@@ -1,9 +1,11 @@
 import React, { useEffect, useMemo, useRef, useState, useCallback } from 'react';
+import { yoShare } from './share.jsx';
+import { InstallButton } from './Install.jsx';
 import { DinoTemas } from './DinoTemas.jsx';
 import { UpdateNotice, VersionLine } from './Update.jsx';
 import { Trophy, Sun, Moon, Settings, Settings2, Users, User, Plus, Pencil, Trash2, Check, X, Zap, Sparkles, ChevronLeft, ChevronRight, Medal, Crown, RotateCcw, ArrowRight, GraduationCap, Skull, Volume2, VolumeX, Play, Timer, Shuffle, Gauge, Target, Loader2, PlugZap, CircleCheck, CircleAlert, Search, Gamepad2, Home } from 'lucide-react';
 import { CATS } from './data4.js';
-import { uid, fmt, PLAYER_COLORS, DEFAULT, load, save, sfx, setBuzz, AI_PROMPTS, normalizeAI, claudeGenerate, topicKey, markSeen, freshCandidates, KEY } from './core.js';
+import { uid, fmt, PLAYER_COLORS, DEFAULT, load, save, sfx, setBuzz, dinoDe, AI_PROMPTS, normalizeAI, claudeGenerate, topicKey, markSeen, freshCandidates, KEY } from './core.js';
 import { spaced, recentRows } from './antirep.js';
 import { useDatos } from './datos.js';
 import { Avatar, Modal, Burst, UIProvider, useUI, useClaude, Logo, shareOut, SITE } from './ui.jsx';
@@ -12,7 +14,8 @@ import { POSTER, PosterArt, HeroCollage } from './art.jsx';
 import { AddPlayer, WhoPlays, useTeam } from './players.jsx';
 import { usePartida, leerPartida, borrarPartida } from './partida.js';
 import { Scoreboard, Handoff, Results } from './Match.jsx';
-import { RoundG1, RoundG2, RoundG4, RoundG8, RoundG10, RoundG11, RoundG22 } from './Choice.jsx';
+import { RoundG1, RoundG2, RoundG4, RoundG8, RoundG10, RoundG11, RoundG22, RoundG23 } from './Choice.jsx';
+import { QUIEN_CATS } from './data_quien.js';
 import { RoundG7, MAP_REGIONS, inRegion, prepararMapa } from './Mapa.jsx';
 import MurdokuGame from './Murdoku.jsx';
 import Aprender from './Aprender.jsx';
@@ -26,8 +29,12 @@ import WordleGame from './Wordle.jsx';
 import SudokuGame from './Sudoku.jsx';
 import CalculoGame from './Calculo.jsx';
 import Portal from './Portal.jsx';
+import Semana from './Semana.jsx';
 import { countOpen } from './progress.js';
-import { isDino, DEFAULT_DINO } from './DinoIcon.jsx';
+import { isDino, DEFAULT_DINO, outfitOf } from './DinoIcon.jsx';
+import { guardarRopaPuesta } from './ropa.js';
+import { Reaccion } from './Reaccion.jsx';
+import { prendaDe } from './Vestuario.jsx';
 import { useSync } from './Sync.jsx';
 import { recordQ, recordEnd, newAchievements, describeQ, addMatch, addSolo, DUEL_GAMES, encodeDuel, parseDuel, syncProfile } from './profile.js';
 import { ProfilePanel, ReportButton, sendReportNow } from './Perfil.jsx';
@@ -88,7 +95,8 @@ function OfflineCopy() {
     } catch (e) { if (e && e.code === 'declined') return; toast('No se pudo descargar desde aquí. Prueba desde un ordenador o con el navegador.'); }
   };
   if (!window.claude?.use) return <section className="space-y-2"><h3 className="font-display text-base font-bold">Jugar sin conexión</h3>
-    <p className="text-sm text-stone-600 dark:text-slate-400">Añade la web a la pantalla de inicio: en iPhone, botón Compartir de Safari y «Añadir a pantalla de inicio»; en Android, menú de Chrome y «Añadir a pantalla de inicio». Lo que ya has abierto funciona sin internet.</p></section>;
+    <InstallButton />
+    <p className="text-sm text-stone-600 dark:text-slate-400">Instálala como app y tendrás su icono en la pantalla de inicio. Lo que ya has abierto funciona sin internet.</p></section>;
   return <section className="space-y-2"><h3 className="font-display text-base font-bold">Jugar sin conexión</h3>
     <button type="button" onClick={go} className="w-full min-h-11 px-4 py-2 rounded-2xl bg-stone-100 dark:bg-white/5 text-left font-semibold hover:bg-stone-200 dark:hover:bg-white/10">Descargar una copia de la página<span className="block text-xs font-normal text-stone-600 dark:text-slate-400">Todos los juegos funcionan sin internet. Las salas con amigos y la IA necesitan conexión; tus puntos se guardan en cada dispositivo.</span></button></section>;
 }
@@ -136,6 +144,7 @@ function poolFilter(gid, st) {
   const hid = st.hidden?.[gid]; if (hid?.length) all = all.filter(r => !hid.includes(r.id));
   if (st.review?.[gid]) { const mm = st.missed?.[gid] || []; const only = all.filter(r => mm.includes(r.id)); if (only.length) all = only; }
   if (gid === 'g7' || gid === 'g8' || gid === 'g10' || gid === 'g22') all = all.filter(c => c.ai || inRegion(c, st.mapRegion || 'Mundo'));
+  if (gid === 'g23' && st.quienCat && st.quienCat !== 'Mixto') all = all.filter(r => r.cat === st.quienCat);
   if (gid === 'g4') {
     if (st.triviaCat && st.triviaCat !== 'Mixto') all = all.filter(r => r.cat === st.triviaCat);
     else all = all.filter(r => r.cat !== 'Fútbol');   // «Mixto» no incluye el fútbol: tiene su propia sección
@@ -144,6 +153,7 @@ function poolFilter(gid, st) {
   return all;
 }
 const RULES = {
+  g23: ['Cinco pistas sobre un personaje, de la más difícil a la más fácil. Pide solo las que necesites.', 'Acertar con 1 pista da 200 pts; cada pista extra resta: 170, 140, 120 y 100.'],
   g1: ['Un país, tres afirmaciones muy concretas. Dos son ciertas. Una es mentira.', '150 pts por acierto y hasta 50 más si respondes rápido.'],
   g2: ['Una ley, una tradición o un suceso real. ¿En qué país ocurre?', '100 pts por acierto (150 en dificultad alta) y hasta 50 más por rapidez.'],
   g3: ['Nadie sabe el número. Tú tampoco. Arrastra la regla hasta donde te diga el ojo.', 'La regla es logarítmica: cuenta cuántas VECES fallas. Clavarla da 1.000 pts; fallar ×10, cero.'],
@@ -175,7 +185,7 @@ function useAutoFill(gid, st, set, claude, ready) {
   const ai = st.ai[gid] || []; const seen = st.seen[gid] || [];
   const aiLeft = ai.filter(r => !seen.includes(r.id) && topicKey(r.topic) === topicKey(topic)).length;
   useEffect(() => {
-    if (!ready || !claude || st.autoFill === false || !['g1', 'g2', 'g3', 'g4'].includes(gid)) return;
+    if (!ready || !claude || st.autoFill === false || !['g1', 'g2', 'g3', 'g4', 'g23'].includes(gid)) return;
     if (seen.length === 0 || aiLeft >= AI_LOW || ai.length >= AI_CAP || busy.current || Date.now() < wait.current) return;
     busy.current = true;
     (async () => {
@@ -203,7 +213,7 @@ function GameShell({ gid, st, set, onExit, claude, duel, onDuelEnd, tour, onTour
   const { toast } = useUI();
   useEffect(() => { if (gid !== 'g7') return; const t = setTimeout(prepararMapa, 350); return () => clearTimeout(t); }, [gid]);
   const pool = poolFilter(gid, st);
-  const QG = ['g1', 'g2', 'g3', 'g4', 'g8', 'g10', 'g11', 'g22'].includes(gid);
+  const QG = ['g1', 'g2', 'g3', 'g4', 'g8', 'g10', 'g11', 'g22', 'g23'].includes(gid);
   const tlRaw = QG ? st.tl?.[gid] : undefined;
   const timedPref = tlRaw !== undefined ? tlRaw > 0 : !!(st.timed[gid] ?? (gid === 'g4'));   // Trivia trae tiempo de serie: «Auto»
   const [mode, setMode] = useState(null);            // null | 'crono' (60 s) | 'muerte' (hasta el primer fallo)
@@ -237,6 +247,8 @@ function GameShell({ gid, st, set, onExit, claude, duel, onDuelEnd, tour, onTour
   const [answered, setAnswered] = useState(false); const [handoff, setHandoff] = useState(false);
   const players = team.map(id => st.players.find(p => p.id === id)).filter(Boolean);
   const player = players[turn % Math.max(1, players.length)] || st.players[0];
+  // por turnos, reacciona el dino de quien juega
+  useEffect(() => { dinoDe(isDino(player?.emo) ? player.emo : null); return () => dinoDe(null); }, [player?.emo, player?.id]);
   const multi = players.length > 1;
 
   const today = () => new Date().toLocaleDateString('sv-SE');
@@ -262,7 +274,7 @@ function GameShell({ gid, st, set, onExit, claude, duel, onDuelEnd, tour, onTour
       const want = gid === 'g4' ? (p < 0.5 ? 1 : 2) : (p < 0.5 ? 1 : 2);
       const near = cand.filter(r => tier(r) === want); if (near.length) cand = near;
     }
-    if ((gid === 'g3' || gid === 'g2') && !st.review?.[gid]) {
+    if ((gid === 'g3' || gid === 'g2' || gid === 'g23') && !st.review?.[gid]) {
       // Ojímetro y ¿Dónde ocurre?: primero se elige categoría (peso √n) para que ninguna acapare la partida
       const by = {}; for (const c of cand) (by[c.cat] = by[c.cat] || []).push(c);
       const ks = Object.keys(by); const w = ks.map(k => Math.sqrt(by[k].length)); let t = Math.random() * w.reduce((a, b) => a + b, 0);
@@ -342,10 +354,10 @@ function GameShell({ gid, st, set, onExit, claude, duel, onDuelEnd, tour, onTour
         <div className="flex gap-2"><button type="button" onClick={() => begin([st.soloId], false, null, true)} className="flex-1 h-12 rounded-xl bg-emerald-600 text-white font-bold">Aceptar el reto</button>
           <button type="button" onClick={onDuelEnd} className="h-12 px-4 rounded-xl font-bold opacity-70">No, gracias</button></div></div>}
       {!solo && (tour ? <p className="p-3 rounded-2xl bg-amber-400/20 font-bold text-sm">🏆 Torneo · juegan {tour.ids.map(id => st.players.find(p => p.id === id)?.name).filter(Boolean).join(', ')}</p> : <WhoPlays st={st} set={set} {...T} />)}
-      {!tour && (DUEL_GAMES.includes(gid) || ['g1', 'g2', 'g3', 'g4', 'g8', 'g10', 'g22'].includes(gid)) && <div>
+      {!tour && (DUEL_GAMES.includes(gid) || ['g1', 'g2', 'g3', 'g4', 'g8', 'g10', 'g22', 'g23'].includes(gid)) && <div>
         <div className="text-xs font-bold uppercase tracking-[0.16em] opacity-60 mb-2">Modo de juego</div>
         <div className="grid grid-cols-2 gap-2">{[['normal', 'Normal', 'Partida con tus ajustes'],
-          ...(['g1', 'g2', 'g3', 'g4', 'g8', 'g10', 'g22'].includes(gid) ? [['daily', 'Reto del día', st.dailyDone?.[gid] === today() ? '¡Hecho hoy! Puedes repetirlo' : T.mode === 'grupo' ? '5 rondas, distintas para cada jugador' : '5 rondas, las mismas para todos']] : []),
+          ...(['g1', 'g2', 'g3', 'g4', 'g8', 'g10', 'g22', 'g23'].includes(gid) ? [['daily', 'Reto del día', st.dailyDone?.[gid] === today() ? '¡Hecho hoy! Puedes repetirlo' : T.mode === 'grupo' ? '5 rondas, distintas para cada jugador' : '5 rondas, las mismas para todos']] : []),
           ...(DUEL_GAMES.includes(gid) ? [['crono', 'Contrarreloj', 'En solitario, 60 s'], ['muerte', 'Muerte súbita', 'En solitario, un fallo y fuera']] : [])].map(([m, t, d]) =>
           <button type="button" key={m} aria-pressed={sel === m} onClick={() => setSel(m)} className={`min-h-14 p-3 rounded-2xl border-2 text-left font-semibold leading-tight active:scale-[.98] transition ${sel === m ? 'border-violet-600 bg-violet-500/15' : 'border-stone-200 dark:border-white/10'}`}>{(([I, bg]) => <span className={`h-8 w-8 mb-1.5 grid place-items-center rounded-xl text-white ${bg}`}><I className="w-[18px] h-[18px]" /></span>)(MODE_ICON[m])}{t}<span className="block text-xs font-normal opacity-70">{d}{st.best?.[`${gid}:${m}`] ? ` · récord ${st.best[`${gid}:${m}`]}` : ''}</span></button>)}
         </div>
@@ -366,6 +378,7 @@ function GameShell({ gid, st, set, onExit, claude, duel, onDuelEnd, tour, onTour
         {!futbol && <DinoTemas opts={['Mixto', ...CATS]} val={st.triviaCat || 'Mixto'} on={c => set(s => ({ ...s, triviaCat: c }))} />}
         <Pick wrap label="Dificultad" opts={['Todas', 'Fácil', 'Media', 'Difícil']} val={st.triviaDiff || 'Todas'} on={c => set(s => ({ ...s, triviaDiff: c }))} />
       </div>}
+      {gid === 'g23' && <Pick wrap label="Categoría" opts={['Mixto', ...QUIEN_CATS]} val={st.quienCat || 'Mixto'} on={c => set(s => ({ ...s, quienCat: c }))} />}
       {gid === 'g1' && <div><div className="text-xs font-bold uppercase tracking-[0.16em] opacity-60 mb-2">Dificultad</div>
         <div className="flex flex-wrap gap-2">{[[false, 'Normal'], [true, 'Difícil · país oculto']].map(([v, l]) => <button type="button" key={l} aria-pressed={!!st.dosHard === v} onClick={() => set(s => ({ ...s, dosHard: v }))} className={`min-h-11 px-4 rounded-xl text-sm font-semibold border transition ${!!st.dosHard === v ? 'bg-slate-900 border-slate-900 text-white dark:bg-white dark:text-slate-900' : 'border-stone-300 dark:border-white/15'}`}>{l}</button>)}</div>
         {st.dosHard && <p className="text-xs text-stone-600 dark:text-slate-400 mt-2">No verás el nombre, la bandera ni el continente. Tendrás que deducir el país a partir de las tres afirmaciones.</p>}</div>}
@@ -422,14 +435,15 @@ function GameShell({ gid, st, set, onExit, claude, duel, onDuelEnd, tour, onTour
       {gid === 'g2' && <RoundG2 {...props} />}
       {gid === 'g3' && <RoundG3 {...props} />}
       {gid === 'g4' && <RoundG4 {...props} />}
+      {gid === 'g23' && <RoundG23 {...props} />}
       {gid === 'g7' && <RoundG7 {...props} region={st.mapRegion || 'Mundo'} />}
       {gid === 'g8' && (q.ai ? <RoundG4 {...props} /> : <RoundG8 {...props} hard={!!st.flagHard} />)}
       {gid === 'g10' && <RoundG10 {...props} />}
       {gid === 'g22' && <RoundG22 {...props} />}
       {gid === 'g11' && <RoundG11 {...props} pool={BASE.g11} />}
     </>}
-    {answered && !handoff && q && ['g1', 'g2', 'g3', 'g4'].includes(gid) && <button type="button" onClick={() => { set(x => ({ ...x, hidden: { ...(x.hidden || {}), [gid]: [...(x.hidden?.[gid] || []), q.id] } })); toast('Pregunta ocultada. Puedes recuperarlas en Ajustes.'); }} className="mt-3 mx-auto flex min-h-11 px-4 items-center rounded-xl text-sm font-semibold text-stone-700 dark:text-slate-300 underline decoration-dotted underline-offset-4 hover:text-rose-700">No mostrar más esta pregunta</button>}
-    {answered && !handoff && q && (['g1', 'g2', 'g3', 'g4', 'g11'].includes(gid) || q.ai) && (() => { const d = describeQ(gid, q); return <ReportButton st={st} gid={gid} id={q.id} q={d.q} a={d.a} onReport={why => sendReportNow(set, toast, { g: gid, id: q.id, q: d.q, a: d.a, why })} />; })()}
+    {answered && !handoff && q && ['g1', 'g2', 'g3', 'g4', 'g23'].includes(gid) && <button type="button" onClick={() => { set(x => ({ ...x, hidden: { ...(x.hidden || {}), [gid]: [...(x.hidden?.[gid] || []), q.id] } })); toast('Pregunta ocultada. Puedes recuperarlas en Ajustes.'); }} className="mt-3 mx-auto flex min-h-11 px-4 items-center rounded-xl text-sm font-semibold text-stone-700 dark:text-slate-300 underline decoration-dotted underline-offset-4 hover:text-rose-700">No mostrar más esta pregunta</button>}
+    {answered && !handoff && q && (['g1', 'g2', 'g3', 'g4', 'g11', 'g23'].includes(gid) || q.ai) && (() => { const d = describeQ(gid, q); return <ReportButton st={st} gid={gid} id={q.id} q={d.q} a={d.a} onReport={why => sendReportNow(set, toast, { g: gid, id: q.id, q: d.q, a: d.a, why })} />; })()}
   </div>;
 }
 
@@ -439,6 +453,7 @@ function Dashboard({ st, open, q }) {
   const friends = useRef(null);
   return <div className="space-y-8">
     <Portal st={st} open={open} q={q} />
+    <InstallButton home />
 
     <section id="modo-fiesta" ref={friends} className="relative overflow-clip rounded-[32px] p-7 sm:p-10 bg-white/80 dark:bg-white/[0.04] border border-stone-200/80 dark:border-white/10 scroll-mt-28">
       <div className="absolute -right-20 -top-20 w-72 h-72 rounded-full bg-gradient-to-br from-emerald-400/30 to-fuchsia-500/20 blur-3xl pointer-events-none" />
@@ -458,7 +473,7 @@ function Dashboard({ st, open, q }) {
 
 /* =================== APP =================== */
 function Shell() {
-  const [st, setSt] = useState(() => syncProfile(withSolo(load())));
+  const [st, setSt] = useState(() => guardarRopaPuesta(syncProfile(withSolo(load())), outfitOf));
   const set = useCallback((f) => setSt(s => withSolo(f(s))), []);
   const [view, setView] = useState(() => { try { return /sala=[A-Za-z]{4}/.test(location.hash + location.search) ? 'online' : 'home'; } catch (e) { return 'home'; } });
   const [modal, setModal] = useState(null);
@@ -468,6 +483,7 @@ function Shell() {
   useEffect(() => { if (/perfil=[A-Za-z0-9-]{16}/.test(location.hash)) { setProfTab('perfil'); setModal('profile'); } }, []);
   const solo = st.players.find(p => p.id === st.soloId);
   const yo = { name: solo?.name || 'Tú', color: solo?.color || '#10b981', emo: isDino(solo?.emo) ? solo.emo : DEFAULT_DINO };   // mi personaje, en la cabecera
+  yoShare.emo = yo.emo; yoShare.game = GAMES.find(g => g.id === view)?.title || '';
   const [query, setQuery] = useState('');
   const claude = useClaude();
   const [datos, reintentar] = useDatos();
@@ -475,10 +491,10 @@ function Shell() {
   useEffect(() => setBuzz(st.vibrate), [st.vibrate]);
   useEffect(() => { const h = e => { setProfTab(e?.detail?.tab || 'perfil'); setModal('profile'); }; window.addEventListener('sbl:profile', h); return () => window.removeEventListener('sbl:profile', h); }, []);
   // logros: se comprueban cada vez que cambia el progreso y se avisa de los nuevos
-  useEffect(() => { const n = newAchievements(st); if (!n.length) return; const d = new Date().toLocaleDateString('sv-SE'); set(s => ({ ...s, ach: { ...(s.ach || {}), ...Object.fromEntries(n.map(x => [x.id, d])) } })); n.forEach((x, i) => setTimeout(() => shellToast(`${x.ico} Logro: ${x.t}`, 'ok'), i * 1800)); }, [st.stats, st.elo, st.reports, st.opens, st.streak, st.dailyDone]);
+  useEffect(() => { const n = newAchievements(st); if (!n.length) return; const d = new Date().toLocaleDateString('sv-SE'); set(s => ({ ...s, ach: { ...(s.ach || {}), ...Object.fromEntries(n.map(x => [x.id, d])) } })); n.forEach((x, i) => setTimeout(() => shellToast(`${x.ico} Logro: ${x.t}${prendaDe(x.id) ? ` · Prenda nueva: ${prendaDe(x.id)} 🎁` : ''}`, 'ok'), i * 1800)); }, [st.stats, st.elo, st.reports, st.opens, st.streak, st.dailyDone]);
   const ajeno = useRef(null);
   useEffect(() => { if (st !== ajeno.current) save(st); }, [st]);
-  useEffect(() => { const h = e => { if (e.key !== KEY || !e.newValue) return; const n = withSolo(load()); ajeno.current = n; setSt(n); }; window.addEventListener('storage', h); return () => window.removeEventListener('storage', h); }, []);
+  useEffect(() => { const h = e => { if (e.key !== KEY || !e.newValue) return; const n = guardarRopaPuesta(withSolo(load()), outfitOf); ajeno.current = n; setSt(n); }; window.addEventListener('storage', h); return () => window.removeEventListener('storage', h); }, []);
   const [sysDark, setSysDark] = useState(() => window.matchMedia?.('(prefers-color-scheme: dark)').matches);
   useEffect(() => { const m = window.matchMedia?.('(prefers-color-scheme: dark)'); if (!m) return; const h = e => setSysDark(e.matches); m.addEventListener?.('change', h); return () => m.removeEventListener?.('change', h); }, []);
   const dark = st.theme === 'dark';
@@ -499,7 +515,7 @@ function Shell() {
   useEffect(() => { const h = () => { setModal(null); go('torneo'); }; window.addEventListener('sbl:torneo', h); return () => window.removeEventListener('sbl:torneo', h); });
   const framed = inGame || view === 'online';
   const [duel, setDuel] = useState(null);
-  useEffect(() => { const h = () => { if (/sala=[A-Za-z]{4}/.test(location.hash)) { setView('online'); return; } const d = parseDuel(location.hash); if (!d) return; try { history.replaceState(history.state, '', location.pathname + location.search); } catch (e) { } setDuel(d); go(d.g); }; h(); window.addEventListener('hashchange', h); return () => window.removeEventListener('hashchange', h); }, []);
+  useEffect(() => { const h = () => { if (/sala=[A-Za-z]{4}/.test(location.hash)) { setView('online'); return; } if (/^#semana/.test(location.hash)) { try { history.replaceState(history.state, '', location.pathname + location.search); } catch (e) { } setView('semana'); return; } const d = parseDuel(location.hash); if (!d) return; try { history.replaceState(history.state, '', location.pathname + location.search); } catch (e) { } setDuel(d); go(d.g); }; h(); window.addEventListener('hashchange', h); return () => window.removeEventListener('hashchange', h); }, []);
   useEffect(() => { const h = e => { const g = e.detail; set(s => ({ ...s, review: { ...(s.review || {}), [g]: true } })); setModal(null); go(g); }; window.addEventListener('sbl:repasar', h); return () => window.removeEventListener('sbl:repasar', h); });
   const jump = id => { setQuery(''); window.dispatchEvent(new Event('sbl:reset')); if (view !== 'home') setView('home'); setTimeout(() => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 80); };
 
@@ -538,7 +554,8 @@ function Shell() {
       {view === 'home' && <Dashboard st={st} open={go} q={query} />}
       {view === 'aprender' && <Aprender st={st} set={set} />}
       {datos !== 'ok' && CON_DATOS.includes(view) && !((datos === 'preguntas' || datos === 'sin-resto') && SOLO_PREGUNTAS.includes(view)) ? <Espera estado={datos} reintentar={reintentar} onExit={() => go('home')} /> : <>
-      {['g1', 'g2', 'g3', 'g4', 'g7', 'g8', 'g10', 'g11', 'g22'].includes(view) && <GameShell abrirReto={reto === view} key={view + (duel && duel.g === view ? '-duelo' : '') + (tour ? '-torneo' : '')} gid={view} st={st} set={set} tour={tour} onTourEnd={s => tourEnd(view, s)} onExit={() => { setDuel(null); go(tour ? 'torneo' : 'home'); }} claude={claude} duel={duel && duel.g === view ? duel : null} onDuelEnd={() => setDuel(null)} />}
+      {view === 'semana' && <Semana st={st} set={set} onExit={() => go('home')} claude={claude} />}
+      {['g1', 'g2', 'g3', 'g4', 'g7', 'g8', 'g10', 'g11', 'g22', 'g23'].includes(view) && <GameShell abrirReto={reto === view} key={view + (duel && duel.g === view ? '-duelo' : '') + (tour ? '-torneo' : '')} gid={view} st={st} set={set} tour={tour} onTourEnd={s => tourEnd(view, s)} onExit={() => { setDuel(null); go(tour ? 'torneo' : 'home'); }} claude={claude} duel={duel && duel.g === view ? duel : null} onDuelEnd={() => setDuel(null)} />}
       {view === 'g5' && <WordleGame st={st} set={set} onExit={() => go('home')} claude={claude} />}
       {view === 'g12' && <CalculoGame st={st} set={set} onExit={() => go('home')} />}
       {view === 'g13' && <Game2048 st={st} set={set} onExit={() => go('home')} />}
@@ -557,6 +574,7 @@ function Shell() {
       </>}
       </Stage>
     </main>
+    <Reaccion emo={yo.emo} />
     <UpdateNotice hidden={framed} />
     {!inGame && (view === 'home' || view === 'aprender') && <NavBar active={modal === 'profile' ? (profTab === 'rank' ? 'rank' : 'perfil') : view === 'aprender' ? 'aprender' : 'inicio'} go={k => { if (k === 'aprender') { setModal(null); go('aprender'); } else if (k === 'inicio') { if (view !== 'home') go('home'); setModal(null); setQuery(''); window.dispatchEvent(new Event('sbl:reset')); window.scrollTo({ top: 0, behavior: 'smooth' }); } else { setProfTab(k); setModal('profile'); } }} />}
     {!framed && <footer className="relative max-w-6xl mx-auto px-4 pb-28 text-xs text-stone-600 dark:text-slate-400 flex flex-wrap gap-x-4 gap-y-1 justify-between">
@@ -573,8 +591,8 @@ function NavBar({ active, go }) {
   </nav>;
 }
 // pantallas que necesitan las preguntas o las banderas (llegan en archivos aparte, ver datos.js)
-const CON_DATOS = ['g1', 'g2', 'g3', 'g4', 'g7', 'g8', 'g10', 'g11', 'g14', 'g18', 'g20', 'g22', 'torneo', 'online'];
-const SOLO_PREGUNTAS = ['g3', 'g4'];   // no enseñan banderas ni mapa: basta con las preguntas
+const CON_DATOS = ['g23', 'g1', 'g2', 'g3', 'g4', 'g7', 'g8', 'g10', 'g11', 'g14', 'g18', 'g20', 'g22', 'torneo', 'online', 'semana'];
+const SOLO_PREGUNTAS = ['g3', 'g4', 'semana'];   // no enseñan banderas ni mapa: basta con las preguntas
 function Espera({ estado, reintentar, onExit }) {
   return <div className="max-w-md mx-auto mt-16 p-6 text-center rounded-[24px] border-2 border-black bg-white text-black shadow-xl space-y-4" role={estado === 'error' || estado === 'sin-resto' ? 'alert' : 'status'}>
     {estado === 'error' || estado === 'sin-resto' ? <>

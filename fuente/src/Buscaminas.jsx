@@ -146,6 +146,6 @@ export default function BuscaminasGame({ st, set, onExit }) {
       <button type="button" aria-pressed={flagMode} onClick={() => setFlagMode(f => !f)} className={`${BTN_SOFT} ${flagMode ? '!bg-stone-900 !text-white dark:!bg-white dark:!text-stone-900' : ''}`}><FlagIcon className="w-4 h-4" />Modo bandera</button>
       <button type="button" onClick={begin} className={BTN_SOFT}>Reiniciar</button></div>}
     {phase === 'won' && <EndCard title="¡Campo despejado!" big={fmtTime(fin)} lines={[`Nivel ${L.n}`]} record={isRec ? '¡Nuevo récord!' : ''} onAgain={begin} onExit={() => setPhase('menu')} burst={burst} />}
-    {lost && settled && <div ref={endRef} className="bm-end"><EndCard title="¡Boom!" lines={['Has pisado una mina.', `Habías abierto ${opened} de ${L.c * L.r - L.m} casillas seguras.`]} onAgain={begin} onExit={() => setPhase('menu')} burst={0} againLabel="Reintentar" /></div>}
+    {lost && settled && <div ref={endRef} className="bm-end"><EndCard win={false} title="¡Boom!" lines={['Has pisado una mina.', `Habías abierto ${opened} de ${L.c * L.r - L.m} casillas seguras.`]} onAgain={begin} onExit={() => setPhase('menu')} burst={0} againLabel="Reintentar" /></div>}
   </Frame>;
 }

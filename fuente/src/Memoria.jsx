@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Timer, Trophy, Hand } from 'lucide-react';
-import { sfx, buzz } from './core.js';
+import { sfx, buzz, dinoReacciona } from './core.js';
 import { useFx } from './juice.jsx';
 import { COUNTRIES } from './world.js';
 import { Flag } from './ui.jsx';
@@ -50,7 +50,7 @@ export default function MemoriaGame({ st, set, onExit }) {
     if (cards[a].pair === cards[b].pair) {
       const nd = new Set(done); nd.add(a); nd.add(b); setDone(nd); setOpen([]); setLast(o);
       // parejas seguidas sin fallar: la nota sube
-      combo.current += 1; sfx('combo', st.sound, combo.current); buzz(20);
+      combo.current += 1; sfx('combo', st.sound, combo.current); buzz(20); dinoReacciona(true); 
       if (nd.size === cards.length) say('¡Todas!', { banner: true });
       else if (combo.current >= 2) say(`¡Racha x${combo.current}!`, { banner: true });
       else say(`¡${cards[a].cap ? cards[b].label : cards[a].label}!`, { banner: true });

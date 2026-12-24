@@ -8,12 +8,12 @@ const STOPW = new Set('cual quien donde como cuando cuantos cuantas cuanto cuant
 // se guardan por texto: cada sorteo compara cientos de enunciados
 const WORDS = new Map();
 const words = t => { let w = WORDS.get(t); if (!w) WORDS.set(t, w = new Set(FOLD(t).match(/[a-z0-9]+/g)?.filter(x => x.length > 4 && !STOPW.has(x)) || [])); return w; };
-export const answerOf = (gid, r) => gid === 'g1' ? FOLD(r.iso || r.country) : gid === 'g2' ? FOLD(r.o?.[r.a]?.[1] || r.o?.[r.a]?.[0]) : gid === 'g4' ? FOLD(r.o?.[r.a]).replace(/^(el|la|los|las|en) /, '').trim() : '';
+export const answerOf = (gid, r) => gid === 'g1' ? FOLD(r.iso || r.country) : gid === 'g2' ? FOLD(r.o?.[r.a]?.[1] || r.o?.[r.a]?.[0]) : gid === 'g23' ? FOLD(r.o?.[r.a]) : gid === 'g4' ? FOLD(r.o?.[r.a]).replace(/^(el|la|los|las|en) /, '').trim() : '';
 const alike = (a, b) => { const wa = words(a.q), wb = words(b.q); let k = 0; for (const w of wa) if (wb.has(w)) k++; return k >= 2 || (k >= 1 && Math.min(wa.size, wb.size) <= 2); };
 // ¿son dos rondas demasiado parecidas para salir en la misma partida?
 export function tooClose(gid, a, b) {
   const x = answerOf(gid, a); if (x && x === answerOf(gid, b)) return true;
-  return gid === 'g1' ? false : alike(a, b);
+  return gid === 'g1' || gid === 'g23' ? false : alike(a, b);   // las pistas comparten muchas palabras
 }
 
 const RECENT_ANSWER = 15, RECENT_TEXT = 30;
@@ -28,7 +28,7 @@ export function spaced(gid, cand, picked, recent) {
   const mine = new Set(picked.map(r => answerOf(gid, r)).filter(Boolean));
   const late = new Set(recent.slice(-RECENT_ANSWER).map(r => answerOf(gid, r)).filter(Boolean));
   const tests = [c => !mine.has(answerOf(gid, c)), c => !picked.some(o => tooClose(gid, c, o)), c => !late.has(answerOf(gid, c))];
-  if (gid !== 'g1') tests.push(c => !recent.some(o => alike(c, o)));
+  if (gid !== 'g1' && gid !== 'g23') tests.push(c => !recent.some(o => alike(c, o)));
   let out = cand;
   for (const t of tests) { const ok = out.filter(t); if (ok.length) out = ok; }
   return out;
