@@ -24,7 +24,7 @@
  ],
  "quiz": [
   {
-   "q": "¿Qué país invadió Alemania el 1 de septiembre de 1939?",
+   "q": "¿Qué país fue invadido por Alemania el 1 de septiembre de 1939?",
    "o": [
     "Polonia",
     "Bélgica",
@@ -141,7 +141,7 @@
    {
     "h": "La guerra se extiende",
     "p": [
-     "Francia cayó en junio de 1940. En junio de 1941 Alemania atacó a la Unión Soviética, y en diciembre Japón bombardeó Pearl Harbor, lo que metió a Estados Unidos en la guerra."
+     "Francia cayó en junio de 1940. En junio de 1941 Alemania atacó a la Unión Soviética, y en diciembre Japón atacó Pearl Harbor, lo que metió a Estados Unidos en la guerra."
     ],
     "card": 0
    },

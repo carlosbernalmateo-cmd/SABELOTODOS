@@ -84,12 +84,12 @@
    "n": 1
   },
   {
-   "q": "¿Qué país hispanoamericano se declaró independiente en 1811?",
+   "q": "¿Cuál de estos territorios se declaró independiente en 1811?",
    "o": [
     "Paraguay",
-    "Cuba",
+    "Chile",
     "Puerto Rico",
-    "España"
+    "Río de la Plata"
    ],
    "a": 0,
    "x": "Paraguay.",
