@@ -28,7 +28,7 @@
    "o": [
     "La Duma",
     "El Sóviet Supremo",
-    "El Senado",
+    "El Reichstag",
     "El Politburó"
    ],
    "a": 0,
@@ -84,7 +84,7 @@
    "n": 1
   },
   {
-   "q": "¿Cómo se llamó la policía secreta creada en 1918?",
+   "q": "¿Cómo se llamó la policía secreta de los bolcheviques?",
    "o": [
     "KGB",
     "Ojrana",
@@ -154,7 +154,7 @@
    {
     "h": "Octubre y después",
     "p": [
-     "El 7 de noviembre los bolcheviques derribaron al gobierno provisional. En 1918 firmaron la paz con Alemania en Brest-Litovsk y crearon una policía secreta, la Checa. El zar y su familia fueron ejecutados ese año, y la guerra civil terminó en 1922."
+     "El 7 de noviembre los bolcheviques derribaron al gobierno provisional. En 1918 firmaron la paz con Alemania en Brest-Litovsk. Para vigilar el país crearon una policía secreta, la Checa. El zar y su familia fueron ejecutados ese año, y la guerra civil terminó en 1922."
     ],
     "card": 1
    }
