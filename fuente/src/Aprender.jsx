@@ -29,7 +29,7 @@ function Daily({ openLesson }) {
   const d = new Date(), day = Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5);
   const [id, tema] = ALL[(day * STEP) % ALL.length];
   const [item, setItem] = useState(null);
-  useEffect(() => { let on = true; loadLesson(id).then(l => { const ss = l.article?.sections || []; const s = ss[Math.floor(day / ALL.length) % ss.length]; if (on && s) setItem({ id, kicker: l.title, h: s.h, p: s.p[0] }); }).catch(() => {}); return () => { on = false; }; }, [id]);
+  useEffect(() => { if (location.protocol === 'file:') return; let on = true; loadLesson(id).then(l => { const ss = l.article?.sections || []; const s = ss[Math.floor(day / ALL.length) % ss.length]; if (on && s) setItem({ id, kicker: l.title, h: s.h, p: s.p[0] }); }).catch(() => {}); return () => { on = false; }; }, [id]);
   if (!item || item.id !== id) return null;
   return <section aria-label="Una cosa al día" className={`${CARD} !bg-[#FFD23F] p-4 sm:p-5`}>
     <Kicker>Una cosa al día · {item.kicker}</Kicker>
