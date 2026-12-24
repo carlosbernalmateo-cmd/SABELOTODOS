@@ -219,6 +219,72 @@ const scenarios = titles => {
     const t = await text(p) + await p.evaluate(() => document.body.innerText);
     if (!/En solitario/.test(t) || !/Mismo móvil/.test(t)) throw new Error('el historial no enseña las dos clases de partida');
   }, { state: { ...STATE, history: [{ t: 1, g: 'g4', m: 'local', p: [{ n: 'Ana', s: 3, me: true }, { n: 'Beto', s: 1 }] }] } }]);
+  // Juegos que el robot no sabe terminar: se deja la partida a un paso del final, se da ese paso y tiene que quedar apuntada
+  const PARTIDA = 'sbl:partida:', MAIN = 'geo-logic-hub:v1';
+  const leer = (p, k) => p.evaluate(k => JSON.parse(localStorage.getItem(k)), k);
+  const poner = (p, k, v) => p.evaluate(([k, v]) => localStorage.setItem(k, JSON.stringify(v)), [k, v]);
+  const jugar = p => btn(p, /^Jugar$/).first().click();
+  const seguir = async (p, title) => { await p.goto(URL); await openGame(p, title); await btn(p, 'Continuar').first().click(); };
+  const casi = {
+    '2048': ['g13', async p => {
+      await poner(p, PARTIDA + 'g13', { tiles: [{ id: 1, r: 0, c: 0, v: 1024 }, { id: 2, r: 0, c: 1, v: 1024 }], score: 0, won: false, keep: false });
+      await p.goto(URL); await openGame(p, '2048'); await p.locator('button[aria-label="Izquierda"]').click();
+    }],
+    'Memoria de parejas': ['g14', async p => {
+      await openGame(p, 'Memoria de parejas'); await jugar(p);
+      const carta = i => p.locator('[aria-label="Cartas"] button').nth(i);
+      await carta(0).click(); await carta(1).click(); await p.waitForTimeout(1200);
+      const f = await leer(p, PARTIDA + 'g14'), ultima = f.cards[0].pair;
+      const par = f.cards.map((c, i) => [c.pair, i]).filter(x => x[0] === ultima).map(x => x[1]);
+      await poner(p, PARTIDA + 'g14', { ...f, done: f.cards.map((c, i) => i).filter(i => !par.includes(i)) });
+      await seguir(p, 'Memoria de parejas'); for (const i of par) await carta(i).click();
+    }],
+    'Nonogramas': ['g17', async p => {
+      await openGame(p, 'Nonogramas'); await jugar(p);
+      const celda = rc => p.locator(`[data-rc="${rc}"]`);
+      await celda('0,0').press('Enter');
+      const f = await leer(p, PARTIDA + 'g17'), r = f.pz.sol.findIndex(x => x.includes(1)), c = f.pz.sol[r].indexOf(1);
+      const grid = f.pz.sol.map(x => x.map(v => (v === 1 ? 1 : 0))); grid[r][c] = 0;
+      await poner(p, PARTIDA + 'g17', { ...f, grid });
+      await seguir(p, 'Nonogramas'); await celda(`${r},${c}`).press('Enter');
+    }],
+    'Sopa de letras': ['g19', async p => {
+      await openGame(p, 'Sopa de letras'); await jugar(p); await p.waitForTimeout(400);
+      const f = await leer(p, PARTIDA + 'g19'), falta = f.pz.words[0];
+      await poner(p, PARTIDA + 'g19', { ...f, found: f.pz.words.slice(1).map(w => ({ w: w.w, cells: w.cells, col: 0 })) });
+      await seguir(p, 'Sopa de letras');
+      for (const x of [falta.cells[0], falta.cells[falta.cells.length - 1]]) await p.locator(`[data-rc="${x[0]},${x[1]}"]`).press('Enter');
+    }],
+    'Solitario': ['g21', async p => {
+      await openGame(p, 'Solitario'); await jugar(p); await p.waitForTimeout(400);
+      const f = await leer(p, PARTIDA + 'g21');
+      const palo = (s, n) => Array.from({ length: n }, (_, i) => ({ id: s * 13 + i, s, r: i + 1, up: true }));
+      await poner(p, PARTIDA + 'g21', { ...f, hist: [], g: { stock: [], waste: [], found: [palo(0, 13), palo(1, 13), palo(2, 13), palo(3, 12)], tab: [[{ id: 51, s: 3, r: 13, up: true }], [], [], [], [], [], []], moves: 100 } });
+      await seguir(p, 'Solitario');
+      const rey = p.locator('button[aria-pressed][aria-label="rey de tréboles"]');
+      await rey.click(); await rey.click();
+    }],
+    'Orden cronológico': ['g16', async p => {
+      await poner(p, PARTIDA + 'g16', { lvl: 1, rd: 5, items: [1, 2, 3, 4, 5].map(i => ({ t: 'Suceso ' + i, y: 1000 + i })), score: 100, hits: 5, phase: 'check' });
+      await seguir(p, 'Orden cronológico'); await btn(p, 'Ver resultado').first().click();
+    }],
+    'Sudoku': ['g6', async p => {
+      await openGame(p, 'Sudoku'); await p.locator('button.group').first().click();
+      await p.waitForFunction(k => JSON.parse(localStorage.getItem(k)).sudoku, MAIN);
+      const m = await leer(p, MAIN), g = m.sudoku, sel = g.puzzle.findIndex(v => !v);
+      const values = g.solution.slice(); values[sel] = 0;
+      await poner(p, MAIN, { ...m, sudoku: { ...g, values, sel } });
+      await p.goto(URL); await openGame(p, 'Sudoku'); await p.waitForTimeout(400); await p.keyboard.press(String(g.solution[sel]));
+    }],
+  };
+  for (const [title, [gid, acabar]] of Object.entries(casi)) list.push([`${title} · al terminar queda en el historial`, async p => {
+    const apuntadas = async () => ((await leer(p, MAIN)).solo || []).filter(x => x.g === gid).length;
+    await acabar(p);
+    await p.waitForTimeout(1500);
+    if (await apuntadas() !== 1) throw new Error('no se apunta la partida terminada');
+    await p.goto(URL); await openGame(p, title); await p.waitForTimeout(700);
+    if (await apuntadas() !== 1) throw new Error('al volver a entrar se apunta otra vez');
+  }]);
   list.push(['Pantallas: perfil, historial, ranking, ajustes, online, aprender', async p => {
     for (const tab of ['perfil', 'hist', 'rank']) { await p.evaluate(t => window.dispatchEvent(new CustomEvent('sbl:profile', { detail: { tab: t } })), tab); await p.waitForTimeout(400); await alive(p, 'en perfil'); }
     await p.goto(URL); await p.locator('button[aria-label="Ajustes"]').click(); await p.waitForTimeout(400); await alive(p, 'en ajustes');
