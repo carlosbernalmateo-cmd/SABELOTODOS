@@ -1,7 +1,7 @@
 // Caché sencilla: la web se guarda la primera vez y luego abre sin conexión.
-const V = 'glh-v98', FILES = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
+const V = 'glh-v99', FILES = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
 // preguntas y banderas (los pone publicar.mjs); el nombre cambia si cambia el contenido
-const DATOS = [];
+const DATOS = ["datos/preguntas.52ae0762a1.json","datos/banderas.90c446a02d.txt"];
 self.addEventListener('install', e => { e.waitUntil(caches.open(V).then(c => c.addAll(FILES.map(f => new Request(f, { cache: 'reload' })).concat(DATOS))).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== V).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
 self.addEventListener('fetch', e => {
