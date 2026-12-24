@@ -1,0 +1,165 @@
+{
+ "id": "pc-sesgos",
+ "title": "Los sesgos cognitivos",
+ "minutes": 9,
+ "cards": [
+  {
+   "type": "truth",
+   "title": "¿Verdadero o falso?",
+   "text": "El efecto halo hace que una buena impresión influya en otros juicios.",
+   "answer": true,
+   "why": "Verdadero."
+  },
+  {
+   "type": "order",
+   "title": "En orden",
+   "text": "Ordénalos del más antiguo al más reciente.",
+   "items": [
+    "Tversky y Kahneman proponen la idea, 1972",
+    "Publican su artículo, 1974",
+    "Frederick presenta su test, 2005",
+    "Estudio sobre noticias de 2016, publicado en 2018"
+   ]
+  }
+ ],
+ "quiz": [
+  {
+   "q": "¿Cómo se llama la tendencia a buscar solo lo que confirma lo que ya creemos?",
+   "o": [
+    "Efecto halo",
+    "Anclaje",
+    "Sesgo de confirmación",
+    "Sesgo retrospectivo"
+   ],
+   "a": 2,
+   "x": "Sesgo de confirmación.",
+   "n": 1
+  },
+  {
+   "q": "¿Qué sesgo consiste en quedarse pegado al primer número que se oye?",
+   "o": [
+    "El efecto halo",
+    "El anclaje",
+    "El sesgo de autoridad",
+    "El efecto marco"
+   ],
+   "a": 1,
+   "x": "El anclaje.",
+   "n": 1
+  },
+  {
+   "q": "¿Cómo se llama creer, después de ocurrido, que era fácil preverlo?",
+   "o": [
+    "Sesgo de confirmación",
+    "Anclaje",
+    "Sesgo retrospectivo",
+    "Representatividad"
+   ],
+   "a": 2,
+   "x": "Sesgo retrospectivo.",
+   "n": 1
+  },
+  {
+   "q": "¿Qué dos investigadores impulsaron el estudio de los sesgos en los años setenta?",
+   "o": [
+    "Watson y Crick",
+    "Marx y Engels",
+    "Tversky y Kahneman",
+    "Curie y Curie"
+   ],
+   "a": 2,
+   "x": "Tversky y Kahneman.",
+   "n": 1
+  },
+  {
+   "q": "¿Cómo se llama el efecto de que el mismo problema reciba respuestas distintas según cómo se cuente?",
+   "o": [
+    "Efecto halo",
+    "Efecto marco",
+    "Efecto mariposa",
+    "Efecto Doppler"
+   ],
+   "a": 1,
+   "x": "Efecto marco.",
+   "n": 1
+  },
+  {
+   "q": "En el problema de Linda, ¿qué es más probable?",
+   "o": [
+    "Que sea cajera y feminista",
+    "Las dos por igual",
+    "Ninguna de las dos es posible",
+    "Que sea cajera de banco"
+   ],
+   "a": 3,
+   "x": "Que sea cajera de banco.",
+   "n": 1
+  }
+ ],
+ "sources": [
+  {
+   "t": "Wikipedia: Cognitive bias",
+   "u": "https://en.wikipedia.org/wiki/Cognitive_bias"
+  }
+ ],
+ "checked": "2026-12-24",
+ "article": {
+  "kicker": "Pensamiento crítico",
+  "headline": "Atajos que engañan",
+  "standfirst": "El cerebro decide rápido con atajos, y a veces se equivoca siempre del mismo modo.",
+  "facts": [
+   [
+    "Tversky y Kahneman",
+    "idea de 1972"
+   ],
+   [
+    "Artículo clave",
+    "1974"
+   ],
+   [
+    "Test de reflexión",
+    "Frederick, 2005"
+   ],
+   [
+    "Noticias falsas estudiadas",
+    "elecciones de 2016"
+   ]
+  ],
+  "sections": [
+   {
+    "h": "Qué son",
+    "p": [
+     "Un sesgo cognitivo es una desviación sistemática del juicio. Algunos son útiles porque permiten decidir deprisa.",
+     "La idea la introdujeron Tversky y Kahneman en 1972, y su artículo más conocido es de 1974."
+    ]
+   },
+   {
+    "h": "Atajos",
+    "p": [
+     "Tversky y Kahneman estudiaron cómo juzgamos con atajos: por parecido con un caso típico, por lo fácil que es recordar un ejemplo o quedándonos con la primera cifra que oímos (anclaje)."
+    ]
+   },
+   {
+    "h": "El problema de Linda",
+    "p": [
+     "Muchas personas creyeron más probable que Linda fuera cajera de banco y feminista que solo cajera. Es imposible: el grupo de las dos cosas es más pequeño."
+    ],
+    "card": 0
+   },
+   {
+    "h": "Los que más conocemos",
+    "p": [
+     "El sesgo de confirmación busca lo que ya creemos. El retrospectivo hace pensar «lo sabía desde el principio». El efecto halo hace que una buena impresión contamine lo demás."
+    ]
+   },
+   {
+    "h": "Reducirlos",
+    "p": [
+     "Formarse y entrenar con juegos puede reducir algunos sesgos. Un estudio sobre las noticias de 2016 halló que las falsas se difundían más deprisa que las verdaderas.",
+     "En 2005 Shane Frederick presentó un breve test que mide cuánto nos dejamos llevar por algunos sesgos. El estudio sobre las noticias de 2016 se publicó en 2018."
+    ],
+    "card": 1
+   }
+  ]
+ }
+}

@@ -1,0 +1,164 @@
+{
+ "id": "pc-fuentes",
+ "title": "Evaluar una fuente",
+ "minutes": 9,
+ "cards": [
+  {
+   "type": "truth",
+   "title": "¿Verdadero o falso?",
+   "text": "Varias fuentes independientes que coinciden aumentan la credibilidad.",
+   "answer": true,
+   "why": "Verdadero."
+  },
+  {
+   "type": "order",
+   "title": "En orden",
+   "text": "Ordénalos del más antiguo al más reciente.",
+   "items": [
+    "Bodin propone contrastar, 1566",
+    "Ranke, siglo XIX",
+    "Manual de Bernheim, 1889",
+    "Loftus estudia a los testigos, 1996"
+   ]
+  }
+ ],
+ "quiz": [
+  {
+   "q": "¿Qué tipo de fuente suele ser más fiable para un hecho: la cercana o la lejana?",
+   "o": [
+    "La lejana",
+    "La más larga",
+    "La más repetida en redes",
+    "La cercana"
+   ],
+   "a": 3,
+   "x": "La cercana.",
+   "n": 1
+  },
+  {
+   "q": "¿Qué aumenta mucho la credibilidad de un mensaje?",
+   "o": [
+    "Que tenga muchas mayúsculas",
+    "Que coincidan fuentes independientes",
+    "Que venga sin autor",
+    "Que se comparta mucho"
+   ],
+   "a": 1,
+   "x": "Que coincidan fuentes independientes.",
+   "n": 1
+  },
+  {
+   "q": "¿Qué historiador alemán hizo de la crítica de fuentes un método estándar?",
+   "o": [
+    "Bodin",
+    "Ranke",
+    "Heródoto",
+    "Freud"
+   ],
+   "a": 1,
+   "x": "Ranke.",
+   "n": 1
+  },
+  {
+   "q": "¿A quién mandó borrar Stalin de una fotografía de 1920?",
+   "o": [
+    "A Lenin",
+    "A Marx",
+    "A Trotski",
+    "A Gorbachov"
+   ],
+   "a": 2,
+   "x": "A Trotski.",
+   "n": 1
+  },
+  {
+   "q": "¿Cuál de estas es una buena pregunta al evaluar una fuente?",
+   "o": [
+    "Qué motivos tiene para deformar",
+    "Cuántos colores usa",
+    "Si es divertida",
+    "Si te da la razón"
+   ],
+   "a": 0,
+   "x": "Qué motivos tiene para deformar.",
+   "n": 1
+  },
+  {
+   "q": "¿Qué autor propuso en 1566 verificar unas fuentes contra otras?",
+   "o": [
+    "Leopold von Ranke",
+    "Voltaire",
+    "Jean Bodin",
+    "Montaigne"
+   ],
+   "a": 2,
+   "x": "Jean Bodin.",
+   "n": 1
+  }
+ ],
+ "sources": [
+  {
+   "t": "Wikipedia: Source criticism",
+   "u": "https://en.wikipedia.org/wiki/Source_criticism"
+  }
+ ],
+ "checked": "2026-12-24",
+ "article": {
+  "kicker": "Pensamiento crítico",
+  "headline": "¿De dónde sale?",
+  "standfirst": "Antes de creer algo conviene mirar quién lo dice, cuándo, con qué interés y si otros coinciden.",
+  "facts": [
+   [
+    "Bodin propone contrastar",
+    "1566"
+   ],
+   [
+    "Ranke",
+    "1795-1886"
+   ],
+   [
+    "Foto retocada",
+    "la de Stalin, de 1920"
+   ],
+   [
+    "Testimonios",
+    "pueden fallar"
+   ]
+  ],
+  "sections": [
+   {
+    "h": "Qué es",
+    "p": [
+     "La crítica de fuentes evalúa si un documento, una persona o una foto son válidos y fiables para lo que queremos saber."
+    ]
+   },
+   {
+    "h": "Una vieja idea",
+    "p": [
+     "En 1566 Jean Bodin propuso verificar unas fuentes contra otras. Leopold von Ranke convirtió la crítica de fuentes en método normal de la historia."
+    ]
+   },
+   {
+    "h": "Cercanía y número",
+    "p": [
+     "Una fuente cercana al hecho suele ser más fiable, y varias independientes que coinciden pesan mucho más. Aun así, que la mayoría coincida no basta.",
+     "Ya en 1889 el manual de Ernst Bernheim fijaba reglas para esto, y en 1996 Elizabeth Loftus mostró hasta qué punto fallan los testigos."
+    ],
+    "card": 0
+   },
+   {
+    "h": "Preguntas útiles",
+    "p": [
+     "¿Quién lo ha escrito y qué sabe? ¿Cuándo y dónde se publicó? ¿Qué reputación tiene quien lo publica? ¿Tiene motivos para deformarlo?"
+    ]
+   },
+   {
+    "h": "Ojo con lo que se ve",
+    "p": [
+     "Stalin mandó borrar a Trotski de una fotografía de 1920. Y los testigos pueden recordar mal: hasta la forma de preguntar puede crear recuerdos."
+    ],
+    "card": 1
+   }
+  ]
+ }
+}

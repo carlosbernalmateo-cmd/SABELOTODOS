@@ -1,0 +1,163 @@
+{
+ "id": "pc-argumentar",
+ "title": "Argumentar",
+ "minutes": 9,
+ "cards": [
+  {
+   "type": "truth",
+   "title": "¿Verdadero o falso?",
+   "text": "Un argumento puede ser válido y tener premisas falsas.",
+   "answer": true,
+   "why": "Verdadero."
+  },
+  {
+   "type": "order",
+   "title": "En orden",
+   "text": "Ordena los pasos para revisar un argumento deductivo.",
+   "items": [
+    "Planteas las premisas",
+    "Compruebas si la conclusión se sigue",
+    "Compruebas si las premisas son verdaderas",
+    "Decides si el argumento es sólido"
+   ]
+  }
+ ],
+ "quiz": [
+  {
+   "q": "¿Cómo se llaman las frases de partida de un argumento?",
+   "o": [
+    "Conclusiones",
+    "Premisas",
+    "Hipótesis nulas",
+    "Axiomas finales"
+   ],
+   "a": 1,
+   "x": "Premisas.",
+   "n": 1
+  },
+  {
+   "q": "¿Qué argumento garantiza la conclusión si las premisas son verdaderas y es válido?",
+   "o": [
+    "El inductivo",
+    "El analógico",
+    "El deductivo",
+    "El retórico"
+   ],
+   "a": 2,
+   "x": "El deductivo.",
+   "n": 1
+  },
+  {
+   "q": "¿Cómo se llama un argumento deductivo válido con premisas verdaderas?",
+   "o": [
+    "Sólido",
+    "Probable",
+    "Falaz",
+    "Implícito"
+   ],
+   "a": 0,
+   "x": "Sólido.",
+   "n": 1
+  },
+  {
+   "q": "¿Qué tipo de argumento da probabilidad pero no certeza?",
+   "o": [
+    "El deductivo",
+    "El circular",
+    "El inductivo",
+    "El silogístico"
+   ],
+   "a": 2,
+   "x": "El inductivo.",
+   "n": 1
+  },
+  {
+   "q": "«Los metales se dilatan, así que el hierro se dilatará» da por supuesto que…",
+   "o": [
+    "El hierro es un metal",
+    "El hierro está frío",
+    "Los metales son caros",
+    "El calor no existe"
+   ],
+   "a": 0,
+   "x": "El hierro es un metal.",
+   "n": 1
+  },
+  {
+   "q": "¿Cuántas conclusiones tiene un argumento?",
+   "o": [
+    "Dos",
+    "Una",
+    "Ninguna",
+    "Tantas como premisas"
+   ],
+   "a": 1,
+   "x": "Una.",
+   "n": 1
+  }
+ ],
+ "sources": [
+  {
+   "t": "Wikipedia: Argument",
+   "u": "https://en.wikipedia.org/wiki/Argument"
+  }
+ ],
+ "checked": "2026-12-24",
+ "article": {
+  "kicker": "Pensamiento crítico",
+  "headline": "Premisas y conclusión",
+  "standfirst": "Un argumento ofrece razones para llegar a una conclusión.",
+  "facts": [
+   [
+    "Partes",
+    "premisas y una conclusión"
+   ],
+   [
+    "Miradas",
+    "lógica, dialéctica y retórica"
+   ],
+   [
+    "Deductivo",
+    "puede ser válido y sólido"
+   ],
+   [
+    "Inductivo",
+    "da probabilidad"
+   ]
+  ],
+  "sections": [
+   {
+    "h": "Qué es",
+    "p": [
+     "Un argumento tiene una o más premisas y una conclusión. Sirve para justificar, explicar o convencer."
+    ]
+   },
+   {
+    "h": "Deductivo",
+    "p": [
+     "Es válido si la conclusión se sigue necesariamente. Es sólido si además las premisas son verdaderas. «Todos los griegos son humanos y todos los humanos son mortales; luego todos los griegos son mortales»."
+    ]
+   },
+   {
+    "h": "Válido pero falso",
+    "p": [
+     "Si decimos que todo lo que vuela es un ave y que los murciélagos vuelan, concluir que son aves es válido, pero no sólido."
+    ],
+    "card": 0
+   },
+   {
+    "h": "Inductivo",
+    "p": [
+     "Da probabilidad, no certeza. «Tweety es un pájaro y los pájaros suelen volar» se derrumba si Tweety resulta ser un pingüino."
+    ]
+   },
+   {
+    "h": "Lo que se calla",
+    "p": [
+     "A veces falta una premisa: «los metales se dilatan con el calor, así que el hierro se dilatará» da por hecho que el hierro es un metal."
+    ],
+    "card": 1
+   }
+  ]
+ }
+}
