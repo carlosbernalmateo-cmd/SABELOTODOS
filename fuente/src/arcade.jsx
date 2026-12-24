@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { ShareButton } from './share.jsx';
 import { ChevronLeft, RotateCcw, Trophy, Timer } from 'lucide-react';
 import { GAMES } from './shared.jsx';
 import { Burst } from './ui.jsx';
@@ -96,6 +97,7 @@ export function EndCard({ win = true, title, big, lines = [], record, onAgain, o
     {record && <div className="mt-3 inline-flex items-center gap-2 px-3 h-9 rounded-full bg-amber-500/15 text-amber-800 dark:text-amber-300 text-sm font-bold"><Trophy className="w-4 h-4" />{record}</div>}
     <div className="mt-5 flex gap-2 justify-center flex-wrap">
       <button type="button" onClick={onAgain} className={`${BTN_MAIN} h-12 px-6`}><RotateCcw className="w-5 h-5" />{againLabel}</button>
+      {win && title !== 'Solución' && <ShareButton card={{ title, big: big == null ? '' : String(big), lines: lines.filter(l => typeof l === 'string') }} className={`${BTN_SOFT} h-12 px-5`} />}
       {onExit && <button type="button" onClick={onExit} className={`${BTN_SOFT} h-12 px-5`}>Menú</button>}
     </div>
   </div>;

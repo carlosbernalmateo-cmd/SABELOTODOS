@@ -1,8 +1,9 @@
 import React, { useEffect, useState } from 'react';
-import { ChevronLeft, Trophy, Share2, Play } from 'lucide-react';
+import { ChevronLeft, Trophy, Play } from 'lucide-react';
 import { RoundG4 } from './Choice.jsx';
 import { BASE } from './shared.jsx';
-import { shareOut, SITE } from './ui.jsx';
+import { SITE } from './ui.jsx';
+import { ShareButton } from './share.jsx';
 import { markSeen } from './core.js';
 import { weekKey, applyProfile } from './profile.js';
 import * as NET from './net.js';
@@ -86,7 +87,7 @@ export default function Semana({ st, set, onExit, claude }) {
       <p className="text-sm text-white/90">10 preguntas, las mismas para todos. Un solo intento. Acertar rápido da más puntos (máximo 60). {domingo ? 'Hoy es domingo: último día, el podio se cierra a medianoche.' : `El podio se cierra el domingo (${faltan === 1 ? 'mañana' : `faltan ${faltan} días`}).`}</p>
       {hecho ? <>
         <p className="text-xl font-extrabold">Tu resultado: {mia.pts} puntos · {mia.ok} de {PREGUNTAS}</p>
-        <button type="button" onClick={() => shareOut(`🏆 Sabelotodos · Reto de la semana: ${mia.pts} puntos (${mia.ok}/${PREGUNTAS}). ¿Me superas?`, SITE + '#semana')} className="w-full min-h-12 rounded-2xl bg-white text-violet-900 font-extrabold inline-flex items-center justify-center gap-2"><Share2 className="w-5 h-5" />Retar a mis amigos</button>
+        <ShareButton url={SITE + '#semana'} text={`🏆 Sabelotodos · Reto de la semana: ${mia.pts} puntos (${mia.ok}/${PREGUNTAS}). ¿Me superas?`} card={{ game: 'Reto de la semana', title: 'Mi resultado', big: `${mia.pts} puntos`, lines: [`${mia.ok} de ${PREGUNTAS} aciertos`] }} className="w-full min-h-12 rounded-2xl bg-white text-violet-900 font-extrabold inline-flex items-center justify-center gap-2">Retar a mis amigos</ShareButton>
       </> : <>
         <label className="block text-sm font-bold">Tu nombre en la clasificación
           <input value={nm} onChange={e => setNm(e.target.value)} maxLength={16} placeholder="Tu nombre" className="mt-1 w-full h-12 px-3 rounded-xl text-base text-stone-900 bg-white outline-none focus-visible:ring-2 focus-visible:ring-amber-300" /></label>

@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { ShareButton } from './share.jsx';
 import { ChevronLeft, Play, RotateCcw, Timer, Trophy, Settings2, Plus, Minus, X as Times, Divide } from 'lucide-react';
 import { sfx } from './core.js';
 import { Avatar, Burst, useUI } from './ui.jsx';
@@ -153,9 +154,10 @@ export default function CalculoGame({ st, set, onExit }) {
         <div className="mt-1 text-stone-600 dark:text-slate-300">{score === 1 ? 'operación correcta' : 'operaciones correctas'}{log.length ? ` · ${avg.toFixed(1).replace('.', ',')} s de media` : ''}</div>
         <div className="mt-3 inline-flex items-center gap-2 px-3 h-9 rounded-full bg-orange-500/10 text-orange-700 dark:text-orange-300 text-sm font-bold">
           {player && <Avatar p={player} size={24} />}{record ? '¡Nuevo récord!' : `Récord: ${best}`}{!isDefault(cfg) && <span className="font-normal opacity-80">· con estos ajustes</span>}</div>
-        <div className="mt-5 flex gap-2 justify-center">
+        <div className="mt-5 flex gap-2 justify-center flex-wrap">
           <button type="button" onClick={start} className="h-12 px-6 rounded-2xl bg-orange-600 hover:bg-orange-500 text-white font-bold flex items-center gap-2"><RotateCcw className="w-5 h-5" />Otra vez</button>
           <button type="button" onClick={() => setPhase('setup')} className="h-12 px-5 rounded-2xl border border-stone-300 dark:border-white/15 font-bold flex items-center gap-2"><Settings2 className="w-5 h-5" />Ajustes</button>
+          <ShareButton emo={player?.emo} card={{ title: `Tiempo · ${cfg.secs} s`, big: String(score), lines: [score === 1 ? 'operación correcta' : 'operaciones correctas'] }} className="h-12 px-5 rounded-2xl border border-stone-300 dark:border-white/15 font-bold flex items-center gap-2" />
         </div>
       </div>
       {byOp.length > 0 && <div className={card}>
