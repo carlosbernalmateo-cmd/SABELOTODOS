@@ -18,4 +18,9 @@ Cuerpo humano|¿Cuántos litros de saliva produce una persona al día, aproximad
 Cuerpo humano|¿Cuántos litros de aire caben en los pulmones de un hombre adulto?|litros|6
 Animales|¿Cuántas veces por segundo puede batir las alas un colibrí pequeño?|aleteos|70
 Animales|¿Cuántas toneladas pesa al nacer una cría de ballena azul?|toneladas|2.5
+Naturaleza|¿Cuántos kilómetros mide aproximadamente la Gran Barrera de Coral?|km|2300
+Naturaleza|¿Cuántos años puede llegar a tener el pino longevo más viejo conocido, en cifras redondas?|años|4800
+Construcciones|¿Cuántos metros mide la cúpula del Panteón de Roma de diámetro interior?|m|43
+Cultura|¿Cuántas obras de teatro se suelen atribuir a Shakespeare?|obras|37
+Historia|¿Cuántos años duró el Imperio Romano de Oriente, del 395 a 1453?|años|1058
 `.trim().split('\n').map(l => l.split('|'));
