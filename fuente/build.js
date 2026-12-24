@@ -10,7 +10,7 @@ const banks=JSON.parse(execSync('node --no-warnings -e "import(\'./src/banks.js\
 const QCOUNT=Object.fromEntries(Object.entries(banks).map(([g,r])=>[g,r.length]));
 const lazyBanks={name:'lazy-banks',setup(b){b.onResolve({filter:/\/banks\.js$/},a=>({path:'lazy-banks',namespace:'lb'}));
   b.onLoad({filter:/.*/,namespace:'lb'},()=>({loader:'js',contents:`const C={};export const QCOUNT=${JSON.stringify(QCOUNT)};export const QBANK={};
-for(const g of Object.keys(QCOUNT))Object.defineProperty(QBANK,g,{enumerable:true,get(){return C[g]||(C[g]=JSON.parse(document.getElementById('qb-'+g).textContent))}});`}))}};
+for(const g of Object.keys(QCOUNT))Object.defineProperty(QBANK,g,{enumerable:true,get(){return C[g]||(C[g]=window.__BANKS?window.__BANKS[g]:JSON.parse(document.getElementById('qb-'+g).textContent))}});`}))}};
 const bankTags=Object.entries(banks).map(([g,r])=>`<script type="application/json" id="qb-${g}">${JSON.stringify(r).replace(/</g,'\\u003c')}</script>`).join('');
 (async()=>{await require('esbuild').build({entryPoints:['src/main.jsx'],plugins:[lazyBanks],bundle:true,minify:!process.env.NOMIN,outfile:'dist/app.js',loader:{'.js':'jsx','.webp':'dataurl','.png':'dataurl'},jsx:'automatic',alias:process.env.FAKE_FB?{'firebase/app':require('path').join(__dirname,'tests/fake/firebase-fake.js'),'firebase/auth':require('path').join(__dirname,'tests/fake/firebase-fake.js'),'firebase/database':require('path').join(__dirname,'tests/fake/firebase-fake.js')}:undefined,define:{'process.env.NODE_ENV':'"production"',__BUILD__:JSON.stringify(new Date().toISOString())},external:['*.css']});
 execSync('npx tailwindcss -i src/styles.css -o dist/app.css --minify',{stdio:'pipe'});

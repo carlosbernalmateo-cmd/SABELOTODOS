@@ -8,7 +8,45 @@ try { ({ chromium } = require('playwright')); } catch { console.error('Falta Pla
 const args = process.argv.slice(2);
 const only = (args.find(a => a.startsWith('--solo=')) || '').slice(7).toLowerCase();
 const file = path.resolve(args.find(a => !a.startsWith('--')) || path.join(__dirname, '../../index.html'));
-const URL = pathToFileURL(file).href;
+// con las preguntas en archivos aparte hace falta un servidor (con file:// el navegador no deja leerlos)
+const fs = require('fs'), http = require('http');
+const APARTE = /window\.__DATOS=\{/.test(fs.readFileSync(file, 'utf8'));
+let URL = pathToFileURL(file).href;
+const TIPOS = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.json': 'application/json', '.txt': 'text/plain', '.webmanifest': 'application/manifest+json', '.png': 'image/png', '.jpg': 'image/jpeg' };
+async function servir() {
+  const dir = path.dirname(file);
+  const srv = http.createServer((req, res) => {
+    let ruta = path.join(dir, decodeURIComponent(req.url.split(/[?#]/)[0]));
+    if (/[\\/]$/.test(ruta)) ruta = path.join(ruta, 'index.html');
+    fs.readFile(ruta.startsWith(dir) ? ruta : '', (err, data) => { res.writeHead(err ? 404 : 200, { 'content-type': TIPOS[path.extname(ruta)] || 'application/octet-stream' }); res.end(err ? 'no está' : data); });
+  });
+  await new Promise(r => srv.listen(0, '127.0.0.1', r));
+  URL = `http://127.0.0.1:${srv.address().port}/${path.basename(file)}`;
+  return srv;
+}
+// Web guardada: tiene que abrir y jugar sin conexión, y si falta un archivo de datos, avisar en vez de romperse
+async function comprobarDatos(browser) {
+  const sin = await browser.newContext({ serviceWorkers: 'block' }), a = await sin.newPage(), errA = [];
+  a.on('pageerror', e => errA.push(e.message));
+  await a.route(/\/datos\//, r => r.fulfill({ status: 404, body: 'no está' }));
+  await a.goto(URL); await a.locator('[aria-label="Jugar a Trivia"]').first().click();
+  await a.getByText('No se han podido cargar las preguntas').waitFor({ timeout: 10000 });
+  await a.unroute(/\/datos\//); await a.getByRole('button', { name: 'Reintentar' }).click();
+  await a.getByRole('button', { name: /^(Siguiente|¡A jugar!)$/ }).first().waitFor({ timeout: 10000 });
+  await sin.close();
+  if (errA.length) throw new Error('falta un archivo: ' + errA[0]);
+  const con = await browser.newContext(), b = await con.newPage(), errB = [];
+  b.on('pageerror', e => errB.push(e.message));
+  await b.goto(URL);
+  const guardada = await b.evaluate(() => Promise.race([navigator.serviceWorker.ready.then(() => true), new Promise(r => setTimeout(r, 20000, false))]));
+  if (!guardada) throw new Error('la web no llega a guardarse (¿falta un archivo de la lista de sw.js?)');
+  await b.waitForTimeout(1000);
+  await con.setOffline(true); await b.reload();
+  await b.locator('[aria-label="Jugar a Trivia"]').first().click();
+  await b.getByRole('button', { name: /^(Siguiente|¡A jugar!)$/ }).first().waitFor({ timeout: 10000 });
+  await con.close();
+  if (errB.length) throw new Error('sin conexión: ' + errB[0]);
+}
 const PLAYERS = [{ id: 'p1', name: 'Ana', color: '#10b981', streak: 0 }, { id: 'p2', name: 'Beto', color: '#f43f5e', streak: 0 }];
 const STATE = { players: PLAYERS, activeId: 'p1', soloId: 'p1', roundLen: 5, skin: 1, sound: false };
 
@@ -35,7 +73,7 @@ const SOLO_END = {
 const rnd = (() => { let s = 7; return n => { s = (s * 48271) % 2147483647; return s % n; }; })();
 
 async function open(browser, { clock, url = URL, state = STATE } = {}) {
-  const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, reducedMotion: 'reduce' });
+  const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, reducedMotion: 'reduce', serviceWorkers: 'block' });
   await ctx.route(/^https?:\/\/(?!127\.0\.0\.1)/, r => r.abort());          // nada de internet: ni Firebase ni IA
   await ctx.addInitScript(s => { try { if (!localStorage.getItem('geo-logic-hub:v1')) localStorage.setItem('geo-logic-hub:v1', s); } catch {} }, JSON.stringify(state));
   await ctx.addInitScript(() => { window.__GLH_FIREBASE__ = { apiKey: 'x', databaseURL: 'http://x', projectId: 'x' }; });
@@ -192,12 +230,14 @@ async function onlineRoom(browser, url, title, errors) {
 (async () => {
   const t0 = Date.now();
   const browser = await chromium.launch();
+  const web = APARTE ? await servir() : null;
   const first = await open(browser);
   const titles = await first.page.$$eval('[aria-label^="Jugar a "]', els => [...new Set(els.map(e => e.getAttribute('aria-label').slice(8)))]);
   await first.ctx.close();
   if (titles.length < 20) { console.error('Solo veo', titles.length, 'juegos en la portada'); process.exit(1); }
   const online = ONLINE.map(t => [`Online · ${t}`]).filter(([n]) => n.toLowerCase().includes(only));
-  const queue = scenarios(titles).filter(([n]) => n.toLowerCase().includes(only)), total = queue.length + online.length, failed = [];
+  const queue = scenarios(titles).filter(([n]) => n.toLowerCase().includes(only)), failed = [];
+  let total = queue.length + online.length;
   const worker = async () => {
     for (let s; (s = queue.shift());) {
       const [name, run, opts] = s; let ctx, errors = [], note = '';
@@ -226,6 +266,12 @@ async function onlineRoom(browser, url, title, errors) {
     } catch (e) { failed.push('salas online'); console.log('FALLA salas online', e.message.split('\n')[0]); }
     fake?.srv.kill();
   }
+  if (APARTE && !only) {
+    try { await comprobarDatos(browser); console.log('ok    Web guardada: sin conexión y con un archivo que falta'); }
+    catch (e) { failed.push('web guardada'); console.log('FALLA Web guardada', e.message.split('\n')[0]); }
+    total++;
+  }
+  web?.close();
   await browser.close();
   console.log(`\n${total - failed.length} de ${total} recorridos bien en ${Math.round((Date.now() - t0) / 1000)} s` + (failed.length ? `. Fallan: ${failed.join(', ')}` : ''));
   process.exit(failed.length || !total ? 1 : 0);
