@@ -55,7 +55,7 @@
    "x": "Zenón de Citio."
   },
   {
-   "q": "¿De dónde viene el nombre?",
+   "q": "¿De dónde viene el nombre del estoicismo?",
    "o": [
     "De un pórtico de Atenas",
     "De un río",
@@ -66,7 +66,7 @@
    "x": "De la stoa."
   },
   {
-   "q": "¿Cuáles son las tres partes de su filosofía?",
+   "q": "¿Cuáles son las tres partes de la filosofía estoica?",
    "o": [
     "Música, gimnasia y retórica",
     "Álgebra, geometría y astronomía",
@@ -180,7 +180,7 @@
    {
     "h": "Vivir según la naturaleza",
     "p": [
-     "La virtud basta para ser feliz. La salud y el dinero son «indiferentes»: se pueden preferir, pero no te hacen bueno ni malo. Las pasiones que arrastran nacen de juicios equivocados. Para un estoico, el dinero es algo indiferente."
+     "La virtud basta para ser feliz. La salud y el dinero son «indiferentes»: se pueden preferir, pero no te hacen bueno ni malo. Las pasiones que arrastran nacen de juicios equivocados."
     ],
     "card": 4
    },
@@ -194,7 +194,7 @@
     "h": "Lo que está en tu mano",
     "p": [
      "Para Epicteto, el cuerpo, los bienes y la fama son externos; tu capacidad de decidir no puede bloquearla nadie desde fuera. Su consejo ante una impresión fuerte: «espérame un poco».",
-     "Ponía el ejemplo de quienes juegan a la pelota: la pelota no vale nada, pero juegan con toda su energía. La voluntad, según él, no puede bloquearla nadie desde fuera."
+     "Ponía el ejemplo de quienes juegan a la pelota: la pelota no vale nada, pero juegan con toda su energía."
     ]
    },
    {
@@ -213,7 +213,7 @@
    {
     "h": "Consejos de Epicteto",
     "p": [
-     "A un alumno que pedía ayuda a los dioses porque le goteaba la nariz le venía a decir que se limpiara. Recomendaba repasar el día antes de dormir, una costumbre tomada de los pitagóricos."
+     "A un alumno que pedía ayuda a los dioses porque le goteaba la nariz le decía que se limpiara. Recomendaba repasar el día antes de dormir, una costumbre tomada de los pitagóricos."
     ]
    },
    {

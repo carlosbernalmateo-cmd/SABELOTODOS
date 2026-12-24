@@ -29,7 +29,7 @@
    "text": "Un amigo está muy seguro de algo que te parece dudoso. ¿Qué haces?",
    "options": [
     "Le digo que se equivoca",
-    "Le hago preguntas hasta que lo examine",
+    "Le hago preguntas hasta que él mismo examine su idea",
     "Lo dejo estar"
    ],
    "reply": "Sócrates habría preguntado: intentaba que los demás pensaran por sí mismos. (Es una lectura para pensar, no la única respuesta.)"
@@ -55,7 +55,7 @@
    "x": "No escribió nada."
   },
   {
-   "q": "¿Quién es una de las principales fuentes sobre él?",
+   "q": "¿Quién es una de las principales fuentes sobre Sócrates?",
    "o": [
     "Platón",
     "Descartes",
@@ -66,7 +66,7 @@
    "x": "Platón, además de Jenofonte y Aristófanes."
   },
   {
-   "q": "¿En qué año fue juzgado y ejecutado?",
+   "q": "¿En qué año fue juzgado y ejecutado Sócrates?",
    "o": [
     "469 a. C.",
     "322 a. C.",
@@ -77,7 +77,7 @@
    "x": "En el 399 a. C."
   },
   {
-   "q": "¿Cobraba por sus conversaciones?",
+   "q": "¿Cobraba Sócrates por sus conversaciones?",
    "o": [
     "Sí, mucho",
     "Solo a extranjeros",
@@ -99,7 +99,7 @@
    "x": "La duda sobre cómo fue realmente."
   },
   {
-   "q": "¿Qué veneno bebió?",
+   "q": "¿Qué veneno bebió Sócrates?",
    "o": [
     "Cicuta",
     "Arsénico",
@@ -111,7 +111,7 @@
    "n": 1
   },
   {
-   "q": "¿Qué le ofreció su amigo Critón?",
+   "q": "¿Qué le ofreció Critón a Sócrates?",
    "o": [
     "Un abogado",
     "Dinero por sus clases",
