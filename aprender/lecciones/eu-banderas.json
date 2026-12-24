@@ -1,7 +1,7 @@
 {
  "id": "eu-banderas",
  "title": "Europa: cuatro banderas",
- "minutes": 6,
+ "minutes": 12,
  "cards": [
   {
    "type": "truth",
@@ -157,6 +157,30 @@
      "Una rápida."
     ],
     "card": 0
+   },
+   {
+    "h": "De la Revolución francesa",
+    "p": [
+     "En 1790 la bandera francesa llevaba el rojo junto al asta; en 1794 se invirtió el orden. La milicia de París usaba escarapelas azules y rojas, y se les añadió el blanco. Con la restauración de los Borbones (1815–1830) volvió la bandera blanca, hasta que la revolución de julio recuperó la tricolor."
+    ]
+   },
+   {
+    "h": "Italia",
+    "p": [
+     "Mazzini escogió la tricolor como emblema de la Joven Italia en 1831, y en 1861, al proclamarse el reino, pasó a ser la bandera nacional. El Día de la Tricolor se creó por ley en 1996."
+    ]
+   },
+   {
+    "h": "Alemania",
+    "p": [
+     "En 1867 la Confederación del Norte usó una bandera negra, blanca y roja, que los nazis recuperaron en 1933. La Ley Fundamental dice hoy que la bandera federal es negra, roja y oro."
+    ]
+   },
+   {
+    "h": "Grecia",
+    "p": [
+     "Se adoptó oficialmente en la asamblea de Epidauro, el 13 de enero de 1822. Durante la ocupación de la Segunda Guerra Mundial estuvo prohibida y se convirtió en símbolo de resistencia."
+    ]
    }
   ]
  }
