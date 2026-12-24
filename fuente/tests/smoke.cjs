@@ -194,7 +194,7 @@ const scenarios = titles => {
     for (let leg = 0; leg < 6; leg++) {
       await p.waitForTimeout(300);
       if (END.torneo.test(await alive(p, 'en el torneo'))) return;
-      await btn(p, /^Jugar /).first().click(); await p.waitForTimeout(300);
+      await btn(p, /^Jugar (?!online)/).first().click(); await p.waitForTimeout(300);
       await launch(p);
       await playQuiz(p, e, /Juego \d de \d|Fin del torneo/i);
       if (e.length) return;
