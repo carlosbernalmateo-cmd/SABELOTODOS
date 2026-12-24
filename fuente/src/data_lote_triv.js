@@ -20,7 +20,7 @@ G|¿A qué Estado pertenece la isla de Bornholm?|Dinamarca|Suecia|Polonia|Aleman
 G|¿A qué país pertenece la isla de Gotland?|Suecia|Finlandia|Estonia|Letonia|
 G|¿Cuál es la capital de Tayikistán?|Dusambé|Biskek|Samarcanda|Asjabad|
 G|¿Cuál es la capital de Lesoto?|Maseru|Mbabane|Gaborone|Windhoek|
-G|¿Cuál es la capital de Guinea Ecuatorial en la isla de Bioko?|Malabo|Bata|Libreville|Santo Tomé|
+G|¿Cuál es la principal ciudad de Guinea Ecuatorial en la isla de Bioko?|Malabo|Bata|Libreville|Santo Tomé|Fue la capital hasta enero de 2026.
 G|¿Cuál es la capital de Papúa Nueva Guinea?|Port Moresby|Lae|Honiara|Suva|
 G|¿Cuál es la capital de las islas Salomón?|Honiara|Port Vila|Apia|Nukualofa|
 G|¿Cuál es la capital de Tonga?|Nukualofa|Apia|Funafuti|Suva|
