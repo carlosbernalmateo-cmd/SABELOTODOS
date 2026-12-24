@@ -1,0 +1,167 @@
+{
+ "id": "gp-gobernantes",
+ "title": "Gobernantes",
+ "minutes": 9,
+ "cards": [
+  {
+   "type": "truth",
+   "title": "¿Verdadero o falso?",
+   "text": "Isabel I de Inglaterra nunca se casó.",
+   "answer": true,
+   "why": "Verdadero."
+  },
+  {
+   "type": "order",
+   "title": "En orden",
+   "text": "Ordénalos del más antiguo al más reciente.",
+   "items": [
+    "Batalla de Accio",
+    "Octavio recibe el título de Augusto",
+    "Isabel I sube al trono",
+    "Fracasa la Armada española"
+   ]
+  }
+ ],
+ "quiz": [
+  {
+   "q": "¿Quién fue el primer emperador romano?",
+   "o": [
+    "Julio César",
+    "Nerón",
+    "Tiberio",
+    "Augusto"
+   ],
+   "a": 3,
+   "x": "Augusto.",
+   "n": 1
+  },
+  {
+   "q": "¿Qué mes del año lleva el nombre del primer emperador romano?",
+   "o": [
+    "Agosto",
+    "Julio",
+    "Marzo",
+    "Junio"
+   ],
+   "a": 0,
+   "x": "Agosto.",
+   "n": 1
+  },
+  {
+   "q": "¿En qué batalla del 31 a. C. fue vencido Marco Antonio?",
+   "o": [
+    "Filipos",
+    "Accio",
+    "Cannas",
+    "Maratón"
+   ],
+   "a": 1,
+   "x": "Accio.",
+   "n": 1
+  },
+  {
+   "q": "¿A qué dinastía pertenecía Isabel I de Inglaterra?",
+   "o": [
+    "Estuardo",
+    "Windsor",
+    "Tudor",
+    "Borbón"
+   ],
+   "a": 2,
+   "x": "Tudor.",
+   "n": 1
+  },
+  {
+   "q": "¿Quién fue la madre de Isabel I de Inglaterra?",
+   "o": [
+    "Catalina de Aragón",
+    "Ana Bolena",
+    "María Estuardo",
+    "Juana Seymour"
+   ],
+   "a": 1,
+   "x": "Ana Bolena.",
+   "n": 1
+  },
+  {
+   "q": "¿Qué emperador sucedió a Augusto?",
+   "o": [
+    "Calígula",
+    "Claudio",
+    "Tiberio",
+    "Trajano"
+   ],
+   "a": 2,
+   "x": "Tiberio.",
+   "n": 1
+  }
+ ],
+ "sources": [
+  {
+   "t": "Wikipedia: Augustus",
+   "u": "https://en.wikipedia.org/wiki/Augustus"
+  },
+  {
+   "t": "Wikipedia: Elizabeth I",
+   "u": "https://en.wikipedia.org/wiki/Elizabeth_I"
+  }
+ ],
+ "checked": "2026-12-24",
+ "article": {
+  "kicker": "Grandes personajes",
+  "headline": "Quienes mandaron",
+  "standfirst": "Dos figuras que marcaron su época: Augusto en Roma e Isabel I en Inglaterra.",
+  "facts": [
+   [
+    "Augusto",
+    "emperador desde el 27 a. C."
+   ],
+   [
+    "Muerte de Augusto",
+    "año 14"
+   ],
+   [
+    "Isabel I",
+    "reinó 1558-1603"
+   ],
+   [
+    "Armada española",
+    "1588"
+   ]
+  ],
+  "sections": [
+   {
+    "h": "Un heredero",
+    "p": [
+     "Cayo Octavio nació en el año 63 a. C. y heredó el nombre y la fortuna de Julio César. En el 42 a. C., en Filipos, fueron derrotados los asesinos de César."
+    ]
+   },
+   {
+    "h": "Primer emperador",
+    "p": [
+     "En el 31 a. C., en Accio, su general Agripa venció a Marco Antonio. En el 27 a. C. el Senado le dio el título de Augusto: fue el primer emperador romano."
+    ]
+   },
+   {
+    "h": "La paz romana",
+    "p": [
+     "Con él empezó la «Pax Romana». Creó un ejército profesional permanente, reformó impuestos y moneda y apoyó a poetas como Virgilio. El mes de agosto lleva su nombre."
+    ],
+    "card": 0
+   },
+   {
+    "h": "Una reina",
+    "p": [
+     "Isabel I, hija de Enrique VIII y Ana Bolena, nació en 1533 y reinó desde 1558. Fue la última de los Tudor y nunca se casó."
+    ]
+   },
+   {
+    "h": "Religión y guerra",
+    "p": [
+     "Quedó al frente de la Iglesia de Inglaterra. En 1588 fracasó la Armada enviada por España. Murió en 1603, tras unos 44 años de reinado."
+    ],
+    "card": 1
+   }
+  ]
+ }
+}

@@ -1,0 +1,171 @@
+{
+ "id": "gp-inventoras",
+ "title": "Inventoras",
+ "minutes": 9,
+ "cards": [
+  {
+   "type": "truth",
+   "title": "¿Verdadero o falso?",
+   "text": "Mary Anderson se hizo rica con su limpiaparabrisas.",
+   "answer": false,
+   "why": "Falso: su patente caducó sin que se fabricara en masa."
+  },
+  {
+   "type": "order",
+   "title": "En orden",
+   "text": "Ordénalos del más antiguo al más reciente.",
+   "items": [
+    "Knight obtiene la patente de las bolsas",
+    "Anderson patenta el limpiaparabrisas",
+    "Caduca la patente de Anderson",
+    "Lamarr y Antheil reciben su patente"
+   ]
+  }
+ ],
+ "quiz": [
+  {
+   "q": "¿Qué fabricaba la máquina de Margaret Knight patentada en 1871?",
+   "o": [
+    "Cajas de metal",
+    "Sobres para cartas",
+    "Botellas de vidrio",
+    "Bolsas de papel de fondo plano"
+   ],
+   "a": 3,
+   "x": "Bolsas de papel de fondo plano.",
+   "n": 1
+  },
+  {
+   "q": "¿Qué inventó Mary Anderson?",
+   "o": [
+    "El lavavajillas",
+    "El cinturón de seguridad",
+    "El limpiaparabrisas",
+    "El semáforo"
+   ],
+   "a": 2,
+   "x": "El limpiaparabrisas.",
+   "n": 1
+  },
+  {
+   "q": "¿Qué actriz diseñó un guiado de torpedos con salto de frecuencia?",
+   "o": [
+    "Greta Garbo",
+    "Marlene Dietrich",
+    "Hedy Lamarr",
+    "Ingrid Bergman"
+   ],
+   "a": 2,
+   "x": "Hedy Lamarr.",
+   "n": 1
+  },
+  {
+   "q": "¿Con qué compositor patentó Hedy Lamarr su sistema de radio?",
+   "o": [
+    "George Antheil",
+    "George Gershwin",
+    "Igor Stravinsky",
+    "Cole Porter"
+   ],
+   "a": 0,
+   "x": "George Antheil.",
+   "n": 1
+  },
+  {
+   "q": "¿En qué máquina quiso evitar accidentes Margaret Knight a los 12 años?",
+   "o": [
+    "En un telar",
+    "En un molino",
+    "En una locomotora",
+    "En una imprenta"
+   ],
+   "a": 0,
+   "x": "En un telar.",
+   "n": 1
+  },
+  {
+   "q": "¿Qué marca de coches ponía limpiaparabrisas de serie en 1922?",
+   "o": [
+    "Ford",
+    "Fiat",
+    "Renault",
+    "Cadillac"
+   ],
+   "a": 3,
+   "x": "Cadillac.",
+   "n": 1
+  }
+ ],
+ "sources": [
+  {
+   "t": "Wikipedia: Margaret E. Knight",
+   "u": "https://en.wikipedia.org/wiki/Margaret_E._Knight"
+  },
+  {
+   "t": "Wikipedia: Mary Anderson (inventor)",
+   "u": "https://en.wikipedia.org/wiki/Mary_Anderson_(inventor)"
+  },
+  {
+   "t": "Wikipedia: Hedy Lamarr",
+   "u": "https://en.wikipedia.org/wiki/Hedy_Lamarr"
+  }
+ ],
+ "checked": "2026-12-24",
+ "article": {
+  "kicker": "Grandes personajes",
+  "headline": "Ideas con patente",
+  "standfirst": "Tres inventoras y sus ideas: bolsas de papel, limpiaparabrisas y señales de radio.",
+  "facts": [
+   [
+    "Margaret Knight",
+    "patente de 1871"
+   ],
+   [
+    "Mary Anderson",
+    "patente de 1903"
+   ],
+   [
+    "Hedy Lamarr",
+    "patente de 1942"
+   ],
+   [
+    "Patentes de Knight",
+    "al menos 27"
+   ]
+  ],
+  "sections": [
+   {
+    "h": "La niña del telar",
+    "p": [
+     "Margaret Knight (1838-1914), estadounidense, ideó con 12 años un dispositivo de seguridad para telares tras ver un accidente."
+    ]
+   },
+   {
+    "h": "Bolsas de papel",
+    "p": [
+     "En 1868 creó una máquina que cortaba, doblaba y pegaba bolsas de papel de fondo plano. Otro hombre patentó antes el diseño; ella ganó el pleito y obtuvo la patente en 1871."
+    ]
+   },
+   {
+    "h": "Lluvia y nieve",
+    "p": [
+     "Mary Anderson, al ver a un conductor de tranvía de Nueva York limpiar el cristal a mano en plena nevada, ideó un limpiaparabrisas que patentó en 1903."
+    ],
+    "card": 0
+   },
+   {
+    "h": "Sin ganancias",
+    "p": [
+     "Una empresa canadiense lo rechazó en 1905 y la patente caducó en 1920 sin fabricarse en masa. En 1922 Cadillac ya los ponía de serie."
+    ]
+   },
+   {
+    "h": "Actriz e inventora",
+    "p": [
+     "Hedy Lamarr, actriz nacida en Austria, diseñó con el compositor George Antheil un guiado de torpedos por radio que saltaba de frecuencia. Lo patentaron en 1942; la Armada lo rechazó."
+    ],
+    "card": 1
+   }
+  ]
+ }
+}

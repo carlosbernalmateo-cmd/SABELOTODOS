@@ -1,0 +1,167 @@
+{
+ "id": "gp-cientificas",
+ "title": "Científicas",
+ "minutes": 9,
+ "cards": [
+  {
+   "type": "truth",
+   "title": "¿Verdadero o falso?",
+   "text": "Marie Curie ganó dos premios Nobel.",
+   "answer": true,
+   "why": "Verdadero: uno de Física y otro de Química."
+  },
+  {
+   "type": "order",
+   "title": "En orden",
+   "text": "Ordénalos del más antiguo al más reciente.",
+   "items": [
+    "Hipatia enseña en Alejandría",
+    "Laura Bassi se doctora",
+    "Ada Lovelace escribe sus notas",
+    "Grace Hopper publica su compilador"
+   ]
+  }
+ ],
+ "quiz": [
+  {
+   "q": "¿Qué matemática y astrónoma de Alejandría murió en el año 415?",
+   "o": [
+    "Hildegarda",
+    "Hipatia",
+    "Cleopatra",
+    "Ada Lovelace"
+   ],
+   "a": 1,
+   "x": "Hipatia.",
+   "n": 1
+  },
+  {
+   "q": "¿Qué elementos descubrió Marie Curie?",
+   "o": [
+    "Radio y polonio",
+    "Oxígeno e hidrógeno",
+    "Uranio y plutonio",
+    "Helio y neón"
+   ],
+   "a": 0,
+   "x": "Radio y polonio.",
+   "n": 1
+  },
+  {
+   "q": "¿Quién descubrió ocho cometas entre 1786 y 1797?",
+   "o": [
+    "Caroline Herschel",
+    "Marie Curie",
+    "Lise Meitner",
+    "Maria Sibylla Merian"
+   ],
+   "a": 0,
+   "x": "Caroline Herschel.",
+   "n": 1
+  },
+  {
+   "q": "¿Qué científica escribió notas sobre la máquina de Babbage?",
+   "o": [
+    "Grace Hopper",
+    "Ada Lovelace",
+    "Laura Bassi",
+    "Émilie du Châtelet"
+   ],
+   "a": 1,
+   "x": "Ada Lovelace.",
+   "n": 1
+  },
+  {
+   "q": "¿A qué país sudamericano viajó Merian a estudiar insectos?",
+   "o": [
+    "Brasil",
+    "Surinam",
+    "Perú",
+    "Colombia"
+   ],
+   "a": 1,
+   "x": "Surinam.",
+   "n": 1
+  },
+  {
+   "q": "¿Qué fenómeno ayudó a explicar Lise Meitner?",
+   "o": [
+    "La fotosíntesis",
+    "La fisión nuclear",
+    "La deriva continental",
+    "La gravedad"
+   ],
+   "a": 1,
+   "x": "La fisión nuclear.",
+   "n": 1
+  }
+ ],
+ "sources": [
+  {
+   "t": "Wikipedia: Women in science",
+   "u": "https://en.wikipedia.org/wiki/Women_in_science"
+  }
+ ],
+ "checked": "2026-12-24",
+ "article": {
+  "kicker": "Grandes personajes",
+  "headline": "Ciencia con nombre de mujer",
+  "standfirst": "Muchas mujeres hicieron avanzar la ciencia, a menudo con las puertas cerradas.",
+  "facts": [
+   [
+    "Hipatia",
+    "c. 350-415"
+   ],
+   [
+    "Laura Bassi",
+    "doctora en 1732"
+   ],
+   [
+    "Caroline Herschel",
+    "ocho cometas"
+   ],
+   [
+    "Marie Curie",
+    "radio y polonio"
+   ]
+  ],
+  "sections": [
+   {
+    "h": "Antiguas",
+    "p": [
+     "Hipatia, en Alejandría, fue filósofa, matemática y astrónoma. Es la primera matemática de la que se conservan detalles. Murió en 415.",
+     "Hildegarda de Bingen, abadesa alemana que vivió hacia 1098-1179, escribió sobre medicina, botánica e historia natural."
+    ]
+   },
+   {
+    "h": "Abriendo puertas",
+    "p": [
+     "Maria Sibylla Merian (1647-1717) viajó a Surinam para estudiar insectos y plantas, y los publicó con dibujos detallados.",
+     "Laura Bassi se doctoró en Bolonia en 1732 y en 1776 fue catedrática de física experimental."
+    ]
+   },
+   {
+    "h": "Cielo y números",
+    "p": [
+     "Caroline Herschel descubrió ocho cometas entre 1786 y 1797, y en 1787 la corona británica empezó a pagarle por su trabajo científico.",
+     "Émilie du Châtelet tradujo al francés los «Principia» de Newton; la obra apareció en 1749."
+    ],
+    "card": 0
+   },
+   {
+    "h": "El siglo de los átomos",
+    "p": [
+     "Marie Curie descubrió el radio y el polonio, y ganó dos premios Nobel: Física y Química.",
+     "Lise Meitner ayudó a explicar la fisión nuclear junto a su sobrino Otto Frisch."
+    ]
+   },
+   {
+    "h": "Ordenadores",
+    "p": [
+     "Ada Lovelace escribió en 1842-1843 unas notas sobre la máquina de Babbage, donde vio que podría servir para mucho más que calcular. Grace Hopper desarrolló el primer compilador, publicado en 1952."
+    ],
+    "card": 1
+   }
+  ]
+ }
+}
