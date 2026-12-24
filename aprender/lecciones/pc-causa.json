@@ -1,0 +1,163 @@
+{
+ "id": "pc-causa",
+ "title": "Correlación y causa",
+ "minutes": 9,
+ "cards": [
+  {
+   "type": "truth",
+   "title": "¿Verdadero o falso?",
+   "text": "Si dos cosas están correlacionadas, una causa la otra.",
+   "answer": false,
+   "why": "Falso: puede haber una tercera causa o ser casualidad."
+  },
+  {
+   "type": "order",
+   "title": "En orden",
+   "text": "Ordénalos del más antiguo al más reciente.",
+   "items": [
+    "Fisher discute el vínculo del tabaco, 1957",
+    "Estudio sobre luz y miopía, 1999",
+    "Estudio que no lo confirma, 2000"
+   ]
+  }
+ ],
+ "quiz": [
+  {
+   "q": "En verano suben a la vez los helados y los ahogamientos. ¿Cuál es la causa común más probable?",
+   "o": [
+    "El azúcar",
+    "El cloro de las piscinas",
+    "La publicidad de helados",
+    "El calor"
+   ],
+   "a": 3,
+   "x": "El calor.",
+   "n": 1
+  },
+  {
+   "q": "¿Cómo se llama el tercer factor que influye en dos cosas que parecen relacionadas?",
+   "o": [
+    "Variable de confusión",
+    "Variable dependiente",
+    "Grupo de control",
+    "Muestra"
+   ],
+   "a": 0,
+   "x": "Variable de confusión.",
+   "n": 1
+  },
+  {
+   "q": "«Los molinos giran rápido, así que provocan el viento» es un caso de causalidad…",
+   "o": [
+    "Directa",
+    "Múltiple",
+    "Inversa",
+    "Estadística"
+   ],
+   "a": 2,
+   "x": "Inversa.",
+   "n": 1
+  },
+  {
+   "q": "En el estudio sobre miopía y dormir con luz, ¿qué influía de verdad?",
+   "o": [
+    "El color de la lámpara",
+    "La edad del niño al andar",
+    "La miopía de los padres",
+    "La dieta"
+   ],
+   "a": 2,
+   "x": "La miopía de los padres.",
+   "n": 1
+  },
+  {
+   "q": "¿Cuántos criterios propuso Bradford Hill para valorar la causalidad?",
+   "o": [
+    "Tres",
+    "Nueve",
+    "Cinco",
+    "Doce"
+   ],
+   "a": 1,
+   "x": "Nueve.",
+   "n": 1
+  },
+  {
+   "q": "¿Qué método ayuda más a comprobar si algo causa otra cosa?",
+   "o": [
+    "Las encuestas de opinión",
+    "Contar titulares",
+    "Los experimentos controlados",
+    "Preguntar a un experto famoso"
+   ],
+   "a": 2,
+   "x": "Los experimentos controlados.",
+   "n": 1
+  }
+ ],
+ "sources": [
+  {
+   "t": "Wikipedia: Correlation does not imply causation",
+   "u": "https://en.wikipedia.org/wiki/Correlation_does_not_imply_causation"
+  }
+ ],
+ "checked": "2026-12-24",
+ "article": {
+  "kicker": "Pensamiento crítico",
+  "headline": "Ir juntos no es causar",
+  "standfirst": "Que dos cosas suban a la vez no demuestra que una provoque la otra.",
+  "facts": [
+   [
+    "Helados y ahogamientos",
+    "causa común: el calor"
+   ],
+   [
+    "Estudio de miopía",
+    "1999"
+   ],
+   [
+    "Estudio que no lo confirma",
+    "2000"
+   ],
+   [
+    "Criterios de Bradford Hill",
+    "nueve"
+   ]
+  ],
+  "sections": [
+   {
+    "h": "La trampa",
+    "p": [
+     "Creer que una correlación demuestra causa es un error conocido como «cum hoc»: «con esto, luego por esto»."
+    ]
+   },
+   {
+    "h": "Tercera causa",
+    "p": [
+     "En verano se venden más helados y hay más ahogamientos. No es el helado: es el calor, que lleva a más gente al agua."
+    ]
+   },
+   {
+    "h": "Al revés",
+    "p": [
+     "«Cuanto más rápido giran los molinos, más viento hay»: la causa va en sentido contrario."
+    ],
+    "card": 0
+   },
+   {
+    "h": "Un caso real",
+    "p": [
+     "En 1999 un estudio relacionó dormir con luz con la miopía. En 2000 otro no lo confirmó: influía la miopía de los padres."
+    ]
+   },
+   {
+    "h": "Cómo comprobarlo",
+    "p": [
+     "Hace falta que la causa vaya antes, que haya un mecanismo creíble y descartar otras explicaciones, a menudo con experimentos. En epidemiología, los nueve criterios de Bradford Hill pueden ayudar a valorarlo.",
+     "Ojo también con quien niega pruebas: en 1957 y 1958 el estadístico Ronald Fisher discutió el vínculo entre tabaco y cáncer de pulmón apoyándose en que era una correlación."
+    ],
+    "card": 1
+   }
+  ]
+ }
+}

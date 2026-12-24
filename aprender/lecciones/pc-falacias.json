@@ -1,0 +1,163 @@
+{
+ "id": "pc-falacias",
+ "title": "Las falacias",
+ "minutes": 9,
+ "cards": [
+  {
+   "type": "truth",
+   "title": "¿Verdadero o falso?",
+   "text": "Si un argumento tiene una falacia, su conclusión es siempre falsa.",
+   "answer": false,
+   "why": "Falso: la conclusión puede ser cierta aunque el razonamiento falle."
+  },
+  {
+   "type": "order",
+   "title": "En orden",
+   "text": "Ordena los pasos para analizar un argumento sospechoso.",
+   "items": [
+    "Escuchas un argumento",
+    "Separas las frases de partida de la conclusión",
+    "Buscas el fallo en el razonamiento",
+    "Compruebas aparte si la conclusión es cierta"
+   ]
+  }
+ ],
+ "quiz": [
+  {
+   "q": "¿Cómo se llama atacar a la persona en lugar de su argumento?",
+   "o": [
+    "Post hoc",
+    "Ad populum",
+    "Ad hominem",
+    "Falsa dicotomía"
+   ],
+   "a": 2,
+   "x": "Ad hominem.",
+   "n": 1
+  },
+  {
+   "q": "¿Qué falacia consiste en deformar la postura del otro para refutarla mejor?",
+   "o": [
+    "El hombre de paja",
+    "La falsa dicotomía",
+    "La generalización apresurada",
+    "La apelación a la mayoría"
+   ],
+   "a": 0,
+   "x": "El hombre de paja.",
+   "n": 1
+  },
+  {
+   "q": "«O estás conmigo o estás contra mí» es un ejemplo de…",
+   "o": [
+    "Ad hominem",
+    "Post hoc",
+    "Falsa dicotomía",
+    "Ignorancia"
+   ],
+   "a": 2,
+   "x": "Falsa dicotomía.",
+   "n": 1
+  },
+  {
+   "q": "«Todo el mundo lo cree, así que es verdad» es una apelación…",
+   "o": [
+    "A la autoridad de un experto",
+    "A la compasión",
+    "A la mayoría",
+    "A la tradición escrita"
+   ],
+   "a": 2,
+   "x": "A la mayoría.",
+   "n": 1
+  },
+  {
+   "q": "¿Qué falacia supone que algo causó otra cosa solo porque ocurrió antes?",
+   "o": [
+    "Ad hominem",
+    "Hombre de paja",
+    "Post hoc",
+    "Falsa dicotomía"
+   ],
+   "a": 2,
+   "x": "Post hoc.",
+   "n": 1
+  },
+  {
+   "q": "¿Qué filósofo griego reunió una primera lista de trece falacias?",
+   "o": [
+    "Platón",
+    "Aristóteles",
+    "Sócrates",
+    "Epicuro"
+   ],
+   "a": 1,
+   "x": "Aristóteles.",
+   "n": 1
+  }
+ ],
+ "sources": [
+  {
+   "t": "Wikipedia: Fallacy",
+   "u": "https://en.wikipedia.org/wiki/Fallacy"
+  }
+ ],
+ "checked": "2026-12-24",
+ "article": {
+  "kicker": "Pensamiento crítico",
+  "headline": "Parecen razones y no lo son",
+  "standfirst": "Una falacia es un fallo de razonamiento que puede pasar por un buen argumento.",
+  "facts": [
+   [
+    "Aristóteles",
+    "384-322 a. C."
+   ],
+   [
+    "Primera lista",
+    "13 falacias"
+   ],
+   [
+    "Formales",
+    "fallo de estructura"
+   ],
+   [
+    "Informales",
+    "otros fallos"
+   ]
+  ],
+  "sections": [
+   {
+    "h": "Qué es",
+    "p": [
+     "Es un razonamiento defectuoso dentro de un argumento. Puede usarse a propósito para engañar o cometerse sin querer. Que un argumento sea falaz no significa que la conclusión sea falsa."
+    ]
+   },
+   {
+    "h": "Una lista antigua",
+    "p": [
+     "Aristóteles, en sus «Refutaciones sofísticas», reunió trece falacias."
+    ]
+   },
+   {
+    "h": "Contra la persona",
+    "p": [
+     "La falacia «ad hominem» ataca a quien habla en vez de su argumento. El «hombre de paja» refuta una postura exagerada que el otro no defendió."
+    ],
+    "card": 0
+   },
+   {
+    "h": "Saltos",
+    "p": [
+     "«Todo el mundo lo piensa» no prueba nada. La falsa dicotomía reduce un asunto a dos opciones. La generalización apresurada saca reglas de muy pocos casos."
+    ]
+   },
+   {
+    "h": "Después no es por culpa",
+    "p": [
+     "«Comí un bocadillo y luego me sentó mal, así que fue el bocadillo»: eso es «post hoc». Pudo ser otra comida."
+    ],
+    "card": 1
+   }
+  ]
+ }
+}
