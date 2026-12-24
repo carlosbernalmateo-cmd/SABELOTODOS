@@ -149,7 +149,7 @@ async function joinFirebase(code, prof) {
   const base = `rooms/${code}`; const R = (p) => D.ref(db, base + '/' + p);
   const T = (step, pr) => pr.catch(e => { if (e && !e.step) e.step = step; throw e; });  // para saber en qué paso falla
   const meta = await T('leer sala', withTimeout(D.get(R('meta')), 12000, 'offline'));
-  if (!meta.exists()) throw err('no_room');
+  if (!meta.exists() || meta.val()?.createdAt < Date.now() - 86400000) throw err('no_room');   // caducadas: las reglas ya no dejan entrar
 
   const first = await T('leer jugadores', withTimeout(D.get(R('players')), 12000, 'offline'));
   const here = Object.entries(first.val() || {}).filter(([k, v]) => k !== me && v && v.online === true).length;
