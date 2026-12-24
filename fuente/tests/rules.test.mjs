@@ -144,18 +144,37 @@ test('reportes: cada uno escribe el suyo (uno por pregunta), con motivo válido,
   assert.equal(new World().at(0).w(null, `/reports/g4/g4-d25/${A.uid}`, rep()), false, 'sin sesión');
   assert.equal(w.r(A, `/reports/g4/g4-d23/${A.uid}`), false, 'no se leen desde la app');
 });
-test('elo: solo el mío, parte de ~1000 y no se mueve más de 64 de golpe', () => {
-  const w = new World().at(0);
-  assert.ok(w.w(A, `/elo/${A.uid}/g4`, { r: 1000, n: 0 }));
-  assert.equal(w.w(B, `/elo/${A.uid}/g4`, { r: 1000, n: 0 }), false, 'no se escribe el Elo de otro');
-  assert.equal(new World().at(0).w(A, `/elo/${A.uid}/g4`, { r: 1500, n: 1 }), false, 'el primer valor debe estar cerca de 1000');
-  assert.ok(w.r(B, `/elo/${A.uid}/g4`), 'cualquiera con sesión lo lee');
-  assert.equal(new World().at(0).r(null, `/elo/${A.uid}/g4`), false, 'sin sesión no se lee');
-  assert.ok(w.w(A, `/elo/${A.uid}/g4`, { r: 1032, n: 1 }));
-  assert.equal(w.w(A, `/elo/${A.uid}/g4`, { r: 1200, n: 2 }), false, 'salto de más de 64');
-  assert.equal(w.w(A, `/elo/${A.uid}/g4`, { r: 1040, n: 9 }), false, 'n solo sube de uno en uno');
-  assert.ok(w.w(A, `/elo/${A.uid}/g4`, { r: 1000, n: 2 }), 'bajar dentro del límite');
-  assert.equal(w.w(A, `/elo/${A.uid}/g4`, { r: 1000.5, n: 3 }), false, 'entero');
+test('elo: solo el mío, parte de ~1000, de partida en partida y con espera entre una y otra', () => {
+  const w = new World().at(0), path = `/elo/${A.uid}/g4`, fila = (r, n) => ({ r, n, t: SV });
+  assert.ok(w.w(A, path, fila(1000, 0)));
+  assert.equal(w.w(B, path, fila(1000, 1)), false, 'no se escribe el Elo de otro');
+  assert.equal(new World().at(0).w(A, path, fila(1500, 1)), false, 'el primer valor debe estar cerca de 1000');
+  assert.ok(w.r(B, path), 'cualquiera con sesión lo lee');
+  assert.equal(new World().at(0).r(null, path), false, 'sin sesión no se lee');
+  assert.equal(w.at(5000).w(A, path, fila(1032, 1)), false, 'demasiado seguido');
+  assert.ok(w.at(31000).w(A, path, fila(1032, 1)));
+  w.at(70000);
+  assert.equal(w.w(A, path, fila(1200, 2)), false, 'salto de más de 64');
+  assert.equal(w.w(A, path, fila(1040, 9)), false, 'n solo sube de uno en uno');
+  assert.equal(w.w(A, path, fila(1096, 1)), false, 'sin partida nueva no hay puntos');
+  assert.equal(w.w(A, path, { r: 1040, n: 2 }), false, 'sin hora');
+  assert.equal(w.w(A, path, { r: 1040, n: 2, t: 5 }), false, 'la hora la pone el servidor');
+  assert.equal(w.w(A, `${path}/r`, 1096), false, 'tampoco cambiando solo el número');
+  assert.ok(w.w(A, path, fila(1000, 2)), 'bajar dentro del límite');
+  assert.equal(w.at(120000).w(A, path, fila(1000.5, 3)), false, 'entero');
+});
+test('una fila de Elo anterior (sin hora) sigue valiendo', () => {
+  const w = new World();
+  w.db = targaryen.database(rules, { elo: { [A.uid]: { g4: { r: 1200, n: 7 } } } }, T0);
+  assert.ok(w.at(0).w(A, `/elo/${A.uid}/g4`, { r: 1230, n: 8, t: SV }));
+});
+test('salas caducadas: cualquiera con sesión puede borrarlas y el código queda libre', () => {
+  const w = new World().setup();
+  assert.equal(w.at(3600000).w(C, '/rooms/ABCD', null), false, 'una sala viva no se borra');
+  w.at(25 * 3600000);
+  assert.equal(w.w(C, '/rooms/ABCD', { meta: { createdAt: SV, owner: C.uid } }), false, 'no se sobrescribe: primero se borra');
+  assert.ok(w.w(C, '/rooms/ABCD', null));
+  assert.ok(w.w(C, '/rooms/ABCD/meta', { createdAt: SV, owner: C.uid }));
 });
 test('formas de países (g22) se puede jugar online: el juego y la silueta pasan la validación', () => {
   const w = new World().setup();
@@ -165,15 +184,19 @@ test('formas de países (g22) se puede jugar online: el juego y la silueta pasan
 
 /* ---- ranking global ---- */
 test('ranking: cada uno publica su fila; todos con sesión la leen; el periodo no salta más de 64', () => {
-  const row = (o = {}) => ({ nm: 'Ana', r: 1016, n: 1, wk: '2026-W52', wp: 16, mo: '2026-12', mp: 16, ...o });
+  const row = (o = {}) => ({ nm: 'Ana', r: 1016, n: 1, wk: '2026-W52', wp: 16, mo: '2026-12', mp: 16, t: SV, ...o });
   const w = new World().at(0);
   assert.ok(w.w(A, `/ranking/g4/${A.uid}`, row()));
   assert.equal(w.w(B, `/ranking/g4/${A.uid}`, row()), false, 'no se escribe la fila de otro');
   assert.ok(w.r(B, '/ranking/g4'), 'cualquiera con sesión lee la tabla del juego');
   assert.equal(new World().at(0).r(null, '/ranking/g4'), false, 'sin sesión no se lee');
+  assert.equal(w.at(5000).w(A, `/ranking/g4/${A.uid}`, row({ r: 1040, n: 2, wp: 40, mp: 40 })), false, 'demasiado seguido');
+  assert.equal(w.at(31000).w(A, `/ranking/g4/${A.uid}`, row({ r: 1070, n: 1, wp: 70, mp: 70 })), false, 'sin partida nueva no hay puntos');
   assert.ok(w.w(A, `/ranking/g4/${A.uid}`, row({ r: 1040, n: 2, wp: 40, mp: 40 })));
+  w.at(70000);
   assert.equal(w.w(A, `/ranking/g4/${A.uid}`, row({ r: 1050, n: 3, wp: 400, mp: 400 })), false, 'puntos de la semana inflados');
   assert.ok(w.w(A, `/ranking/g4/${A.uid}`, row({ r: 1060, n: 3, wk: '2026-W53', wp: 20, mp: 60 })), 'semana nueva: vuelve a empezar');
+  w.at(110000);
   assert.equal(w.w(A, `/ranking/g4/${A.uid}`, row({ r: 1060, n: 3, wk: '2026-W54', wp: 20 })), false, 'semana mal formada');
   assert.equal(w.w(A, `/ranking/g4/${A.uid}`, row({ nm: '<b>x</b>' })), false, 'apodo con etiquetas');
   assert.equal(w.w(A, `/ranking/g4/${A.uid}`, row({ nm: 'x'.repeat(17) })), false, 'apodo largo');

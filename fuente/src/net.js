@@ -71,6 +71,13 @@ export const myPidNow = () => myPid;
 /** Con Firebase: inicia sesión anónima y devuelve el pid. Con Claude: null. */
 export async function ready() { if (backend() !== 'firebase') return null; return (await signIn()).pid; }
 
+const denegado = (e) => e?.code === 'PERMISSION_DENIED' || e?.code === 'permission_denied' || /permission_denied/i.test(String(e?.message));
+/* Las reglas nuevas piden la hora (t); las anteriores la rechazan: se prueba con ella y, si no la admiten, sin ella. */
+async function conHora(f, ref, val) {
+  try { await withTimeout(f.D.set(ref, { ...val, t: f.D.serverTimestamp() }), 10000, 'offline'); }
+  catch (e) { if (!denegado(e)) throw e; await withTimeout(f.D.set(ref, val), 10000, 'offline'); }
+}
+
 /** Crea una sala con código único (la regla de meta solo deja crearla si no existe). */
 export async function createRoom() {
   if (backend() !== 'firebase') return newCode();
@@ -78,7 +85,11 @@ export async function createRoom() {
   for (let i = 0; i < 12; i++) {
     const code = newCode();
     try { await withTimeout(f.D.set(f.D.ref(f.db, `rooms/${code}/meta`), { createdAt: f.D.serverTimestamp(), owner: pid }), 10000, 'offline'); return code; }
-    catch (e) { if (e?.code !== 'PERMISSION_DENIED' && e?.code !== 'permission_denied' && !/permission_denied/i.test(String(e?.message))) throw e; }
+    catch (e) {
+      if (!denegado(e)) throw e;
+      // el código es de una sala caducada: se borra y se reutiliza (con reglas antiguas no deja, y se prueba otro)
+      try { await withTimeout(f.D.remove(f.D.ref(f.db, `rooms/${code}`)), 8000, 'offline'); await withTimeout(f.D.set(f.D.ref(f.db, `rooms/${code}/meta`), { createdAt: f.D.serverTimestamp(), owner: pid }), 10000, 'offline'); return code; } catch (x) { }
+    }
   }
   throw err('no_code', 'No se ha podido reservar un código libre');
 }
@@ -103,14 +114,14 @@ export async function getElos(pids, gid) {
 export async function putElo(gid, e) {
   if (backend() !== 'firebase') return false;
   const { f, pid } = await signIn();
-  await withTimeout(f.D.set(f.D.ref(f.db, `elo/${pid}/${kid(gid)}`), { r: e.r, n: e.n }), 10000, 'offline');
+  await conHora(f, f.D.ref(f.db, `elo/${pid}/${kid(gid)}`), { r: e.r, n: e.n });
   return true;
 }
 
 /** Las reglas solo dejan subir una partida y 64 puntos por escritura. */
 export function ajustarFila(antes, e) {
   if (!antes || typeof antes.n !== 'number' || typeof antes.r !== 'number') return e;
-  return { ...e, n: Math.min(e.n, antes.n + 1), r: Math.max(antes.r - 64, Math.min(antes.r + 64, e.r)) };
+  return { ...e, n: antes.n + 1, r: Math.max(antes.r - 64, Math.min(antes.r + 64, e.r)) };
 }
 /** Publica mi fila del ranking de un juego: {nm, r, n, wk, wp, mo, mp}. */
 export async function putRank(gid, e) {
@@ -118,7 +129,7 @@ export async function putRank(gid, e) {
   const { f, pid } = await signIn();
   const ref = f.D.ref(f.db, `ranking/${kid(gid)}/${pid}`);
   try { const s = await withTimeout(f.D.get(ref), 8000, 'offline'); e = ajustarFila(s.val(), e); } catch (x) { }
-  await withTimeout(f.D.set(ref, { nm: String(e.nm || 'Jugador').replace(/[<>]/g, '').slice(0, 16) || 'Jugador', r: e.r, n: e.n, wk: e.wk, wp: e.wp, mo: e.mo, mp: e.mp }), 10000, 'offline');
+  await conHora(f, ref, { nm: String(e.nm || 'Jugador').replace(/[<>]/g, '').slice(0, 16) || 'Jugador', r: e.r, n: e.n, wk: e.wk, wp: e.wp, mo: e.mo, mp: e.mp });
   return true;
 }
 /** Ranking de un juego: [{pid, nm, r, n, wk, wp, mo, mp}] (vacío si no hay Firebase). */

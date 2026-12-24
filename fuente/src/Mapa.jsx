@@ -77,7 +77,7 @@ export function RoundG7({ r, timed, sound, onResult, onNext, nextLabel, claude, 
     const z = d3zoom().scaleExtent([1, 40]).translateExtent([[-W * 0.1, -H * 0.1], [W * 1.1, H * 1.1]]).clickDistance(6)
       .on('zoom', (e) => { select(gRef.current).attr('transform', e.transform); lastTransform = e.transform; setK(e.transform.k); });
     // con `slice` en móvil solo se ve el centro del lienzo: el zoom tiene que saberlo para dejar llegar a los bordes
-    z.extent(() => { const el = svgRef.current, r = el.getBoundingClientRect(), s = Math.max(r.width / W, r.height / H) || 1, w = r.width / s || W, h = r.height / s || H;
+    z.extent(function () { const r = this.getBoundingClientRect(), s = Math.max(r.width / W, r.height / H) || 1, w = r.width / s || W, h = r.height / s || H;
       return [[(W - w) / 2, (H - h) / 2], [(W + w) / 2, (H + h) / 2]]; });
     zoomRef.current = z; svg.call(z).on('dblclick.zoom', null);
     const box = MAP_REGIONS[region];
@@ -109,6 +109,18 @@ export function RoundG7({ r, timed, sound, onResult, onNext, nextLabel, claude, 
     const cx = (bx[0][0] + bx[1][0]) / 2, cy = (bx[0][1] + bx[1][1]) / 2;
     select(svgRef.current).transition().duration(900).call(zoomRef.current.transform, zoomIdentity.translate(W / 2 - kk * cx, H / 2 - kk * cy).scale(kk));
   }
+  // teclado (F21): flechas mueven el mapa, +/− acercan y Enter elige lo que queda en la mira del centro
+  const teclado = (e) => {
+    const z = zoomRef.current, svg = select(svgRef.current), paso = 40 / (lastTransform?.k || 1);
+    const d = { ArrowLeft: [paso, 0], ArrowRight: [-paso, 0], ArrowUp: [0, paso], ArrowDown: [0, -paso] }[e.key];
+    if (d) { e.preventDefault(); svg.call(z.translateBy, ...d); return; }
+    if (e.key === '+' || e.key === '-') { e.preventDefault(); svg.call(z.scaleBy, e.key === '+' ? 1.5 : 1 / 1.5); return; }
+    if (e.key !== 'Enter' && e.key !== ' ') return;
+    e.preventDefault(); e.stopPropagation(); if (answer) return;   // sin esto, el mismo Enter pasa de pregunta
+    const caja = svgRef.current.getBoundingClientRect(), bajo = document.elementFromPoint(caja.left + caja.width / 2, caja.top + caja.height / 2);
+    const t = lastTransform || zoomIdentity;
+    submit(bajo?.dataset?.code || null, proj.invert([(W / 2 - t.x) / t.k, (H / 2 - t.y) / t.k]));
+  };
   const onMapClick = (e, code) => {
     if (answer) return;
     const [px, py] = pointer(e, svgRef.current); const t = lastTransform || zoomIdentity;
@@ -131,21 +143,22 @@ export function RoundG7({ r, timed, sound, onResult, onNext, nextLabel, claude, 
     </div>
     {limit > 0 && <div className="h-1.5 rounded-full bg-black/10 dark:bg-white/10 overflow-clip mb-3"><div className={`h-full ${limit ? 'bg-sky-500' : 'bg-gradient-to-r from-yellow-400 to-sky-500'} transition-[width] duration-100 ease-linear`} style={{ width: `${(answer ? 0 : frac) * 100}%` }} /></div>}
     <div className="relative rounded-[24px] overflow-clip border border-sky-900/10 dark:border-white/10 shadow-xl map-ocean select-none touch-none">
-      <svg ref={svgRef} viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="xMidYMid slice" className="block w-full h-[min(56dvh,460px)] sm:h-auto sm:aspect-[2/1] cursor-crosshair" role="img" aria-label="Mapamundi: toca el país">
+      <svg ref={svgRef} viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="xMidYMid slice" className="peer block w-full h-[min(56dvh,460px)] sm:h-auto sm:aspect-[2/1] cursor-crosshair" role="img" aria-label="Mapamundi: toca el país. Con teclado: flechas para moverte, más y menos para acercar, Enter para elegir el centro" tabIndex={0} onKeyDown={teclado}>
         <rect width={W} height={H} fill="transparent" onClick={e => onMapClick(e, null)} />
         <g ref={gRef}>
           <path d={pathGen({ type: 'Sphere' })} className="map-sphere" onClick={e => onMapClick(e, null)} />
-          {FEATURES.map((x, i) => <path key={i} d={x.d} vectorEffect="non-scaling-stroke" onClick={e => onMapClick(e, x.code)} style={landVars(x.code)}
+          {FEATURES.map((x, i) => <path key={i} d={x.d} data-code={x.code || undefined} vectorEffect="non-scaling-stroke" onClick={e => onMapClick(e, x.code)} style={landVars(x.code)}
             className={`map-land ${!x.code ? 'map-np' : ''} ${answer && x.code === r.c ? 'map-ok' : ''} ${answer && !answer.ok && x.code && x.code === answer.code ? 'map-bad' : ''}`} />)}
           {MARKERS.map(m => <g key={m.c}>
             <circle cx={m.p[0]} cy={m.p[1]} r={Math.max(1.2, 4.5 / k)} vectorEffect="non-scaling-stroke" style={landVars(m.c)} className={`map-mk ${answer && m.c === r.c ? 'map-ok' : ''} ${answer && !answer.ok && m.c === answer.code ? 'map-bad' : ''}`} />
-            <circle cx={m.p[0]} cy={m.p[1]} r={12 / k} fill="transparent" onClick={e => onMapClick(e, m.c)} />
+            <circle cx={m.p[0]} cy={m.p[1]} r={12 / k} data-code={m.c} fill="transparent" onClick={e => onMapClick(e, m.c)} />
           </g>)}
           {lineD && <path d={lineD} fill="none" className="map-line" vectorEffect="non-scaling-stroke" />}
           {clickP && !answer.ok && <circle cx={clickP[0]} cy={clickP[1]} r={5 / k} className="map-click" vectorEffect="non-scaling-stroke" />}
           {answer && (() => { const p = proj(CENTER[r.c]); return <g transform={`translate(${p[0]} ${p[1]}) scale(${1 / k})`} className="pointer-events-none"><circle r="16" className="map-pulse" /><path d="M0 0c-6-8-10-12-10-18a10 10 0 1 1 20 0c0 6-4 10-10 18z" className="map-pin" /><circle cy="-18" r="3.5" fill="white" /></g>; })()}
         </g>
       </svg>
+      <div aria-hidden="true" className="hidden peer-focus-visible:block pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-6 h-6 rounded-full border-2 border-black ring-2 ring-white" />
       <div className="absolute right-3 top-3 flex flex-col gap-1.5">
         {[[Plus, () => zoomBy(2), 'Acercar'], [Minus, () => zoomBy(0.5), 'Alejar'], [Maximize2, reset, 'Ver toda la región']].map(([I, f, l]) => <button type="button" key={l} onClick={f} aria-label={l} className="h-11 w-11 grid place-items-center rounded-xl glass-strong shadow-md active:scale-95"><I className="w-4 h-4" /></button>)}
       </div>
