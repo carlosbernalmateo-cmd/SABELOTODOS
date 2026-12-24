@@ -1,0 +1,163 @@
+{
+ "id": "rel-hinduismo",
+ "title": "El hinduismo",
+ "minutes": 9,
+ "cards": [
+  {
+   "type": "truth",
+   "title": "¿Verdadero o falso?",
+   "text": "El hinduismo no tiene un único fundador.",
+   "answer": true,
+   "why": "Verdadero."
+  },
+  {
+   "type": "order",
+   "title": "En orden",
+   "text": "Ordénalos del más antiguo al más reciente.",
+   "items": [
+    "Los brahmanes y culturas de la India se mezclan",
+    "Se componen las grandes epopeyas",
+    "Desde el siglo XIX gana seguidores en Occidente",
+    "Hoy, unos 1170 millones"
+   ]
+  }
+ ],
+ "quiz": [
+  {
+   "q": "¿Cuál de estos textos es una epopeya del hinduismo?",
+   "o": [
+    "El Ramayana",
+    "La Odisea",
+    "El Corán",
+    "El Talmud"
+   ],
+   "a": 0,
+   "x": "El Ramayana.",
+   "n": 1
+  },
+  {
+   "q": "En el hinduismo, ¿cómo se llama el ciclo de muertes y renacimientos?",
+   "o": [
+    "Samsara",
+    "Nirvana",
+    "Dharma",
+    "Puja"
+   ],
+   "a": 0,
+   "x": "Samsara.",
+   "n": 1
+  },
+  {
+   "q": "¿En qué epopeya hindú se incluye la Bhagavad Gita?",
+   "o": [
+    "El Ramayana",
+    "El Mahabharata",
+    "La Ilíada",
+    "Los Vedas"
+   ],
+   "a": 1,
+   "x": "El Mahabharata.",
+   "n": 1
+  },
+  {
+   "q": "¿A qué dios se centra el shivaísmo?",
+   "o": [
+    "Vishnu",
+    "Brahma",
+    "Ganesha",
+    "Shiva"
+   ],
+   "a": 3,
+   "x": "Shiva.",
+   "n": 1
+  },
+  {
+   "q": "¿De qué río deriva la palabra «hindú»?",
+   "o": [
+    "Del Indo",
+    "Del Nilo",
+    "Del Brahmaputra",
+    "Del Éufrates"
+   ],
+   "a": 0,
+   "x": "Del Indo.",
+   "n": 1
+  },
+  {
+   "q": "¿Qué nombre recibe la liberación del ciclo de renacimientos en el hinduismo?",
+   "o": [
+    "Karma",
+    "Artha",
+    "Moksha",
+    "Kama"
+   ],
+   "a": 2,
+   "x": "Moksha.",
+   "n": 1
+  }
+ ],
+ "sources": [
+  {
+   "t": "Wikipedia: Hinduism",
+   "u": "https://en.wikipedia.org/wiki/Hinduism"
+  }
+ ],
+ "checked": "2026-12-24",
+ "article": {
+  "kicker": "Religiones del mundo",
+  "headline": "Muchas tradiciones, un nombre",
+  "standfirst": "No tiene fundador ni autoridad central, y reúne creencias muy distintas de la India.",
+  "facts": [
+   [
+    "Fundador",
+    "ninguno concreto"
+   ],
+   [
+    "Síntesis",
+    "hacia 500 a. C. - 300 d. C."
+   ],
+   [
+    "Seguidores",
+    "unos 1170 millones"
+   ],
+   [
+    "Puesto mundial",
+    "tercera religión"
+   ]
+  ],
+  "sections": [
+   {
+    "h": "Un nombre amplio",
+    "p": [
+     "«Hinduismo» agrupa muchas tradiciones de la India unidas por la idea de dharma, el orden del universo. La palabra «hindú» viene del río Indo. Muchos fieles lo ven como una religión eterna."
+    ]
+   },
+   {
+    "h": "Sin fundador",
+    "p": [
+     "Los estudiosos lo explican como una mezcla de la religión de los antiguos sacerdotes, los brahmanes, con culturas de toda la India. No tiene una autoridad ni un credo común."
+    ]
+   },
+   {
+    "h": "Los textos",
+    "p": [
+     "Están los Vedas y las Upanishads, y también las Puranas y dos grandes epopeyas, el Mahabharata, que incluye la Bhagavad Gita, y el Ramayana."
+    ],
+    "card": 0
+   },
+   {
+    "h": "Ideas clave",
+    "p": [
+     "El karma, el samsara o ciclo de muertes y renacimientos, y la liberación o moksha. Se practica con devoción, ofrendas, meditación y yoga."
+    ]
+   },
+   {
+    "h": "Corrientes",
+    "p": [
+     "Las cuatro grandes son el vishnuismo, centrado en Vishnu; el shivaísmo, en Shiva; el shaktismo, en la Diosa; y el smartismo, que venera a cinco deidades por igual."
+    ],
+    "card": 1
+   }
+  ]
+ }
+}

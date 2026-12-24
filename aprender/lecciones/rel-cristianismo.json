@@ -1,0 +1,163 @@
+{
+ "id": "rel-cristianismo",
+ "title": "El cristianismo",
+ "minutes": 9,
+ "cards": [
+  {
+   "type": "truth",
+   "title": "¿Verdadero o falso?",
+   "text": "El cristianismo empezó como un grupo dentro del judaísmo.",
+   "answer": true,
+   "why": "Verdadero."
+  },
+  {
+   "type": "order",
+   "title": "En orden",
+   "text": "Ordénalos del más antiguo al más reciente.",
+   "items": [
+    "Muerte de Jesús",
+    "Edicto de Milán",
+    "Cisma de 1054",
+    "Tesis de Lutero"
+   ]
+  }
+ ],
+ "quiz": [
+  {
+   "q": "¿En qué provincia romana nació el cristianismo?",
+   "o": [
+    "Hispania",
+    "Judea",
+    "Galia",
+    "Britania"
+   ],
+   "a": 1,
+   "x": "Judea.",
+   "n": 1
+  },
+  {
+   "q": "¿Qué concilio aprobó en 325 un credo cristiano que aún se usa?",
+   "o": [
+    "Trento",
+    "Letrán",
+    "Nicea",
+    "Clermont"
+   ],
+   "a": 2,
+   "x": "Nicea.",
+   "n": 1
+  },
+  {
+   "q": "¿Quién publicó en 1517 las 95 tesis?",
+   "o": [
+    "Calvino",
+    "Erasmo",
+    "Ignacio de Loyola",
+    "Lutero"
+   ],
+   "a": 3,
+   "x": "Lutero.",
+   "n": 1
+  },
+  {
+   "q": "¿Cómo se llama el libro sagrado del cristianismo?",
+   "o": [
+    "El Corán",
+    "La Torá oral",
+    "Los Vedas",
+    "La Biblia"
+   ],
+   "a": 3,
+   "x": "La Biblia.",
+   "n": 1
+  },
+  {
+   "q": "¿Cuál de estos es uno de los cuatro evangelios del Nuevo Testamento?",
+   "o": [
+    "Tomás de Aquino",
+    "Lucas",
+    "Moisés",
+    "Isaías"
+   ],
+   "a": 1,
+   "x": "Lucas.",
+   "n": 1
+  },
+  {
+   "q": "¿Cuál es la rama cristiana con más fieles?",
+   "o": [
+    "El protestantismo",
+    "La Iglesia ortodoxa",
+    "Las Iglesias ortodoxas orientales",
+    "El catolicismo"
+   ],
+   "a": 3,
+   "x": "El catolicismo.",
+   "n": 1
+  }
+ ],
+ "sources": [
+  {
+   "t": "Wikipedia: Christianity",
+   "u": "https://en.wikipedia.org/wiki/Christianity"
+  }
+ ],
+ "checked": "2026-12-24",
+ "article": {
+  "kicker": "Religiones del mundo",
+  "headline": "Nacido en Judea",
+  "standfirst": "Surgió en el siglo I a partir de Jesús y hoy es la religión con más seguidores.",
+  "facts": [
+   [
+    "Origen",
+    "siglo I, Judea"
+   ],
+   [
+    "Edicto de Milán",
+    "313"
+   ],
+   [
+    "Cisma de Oriente y Occidente",
+    "1054"
+   ],
+   [
+    "Seguidores",
+    "más de 2300 millones"
+   ]
+  ],
+  "sections": [
+   {
+    "h": "El comienzo",
+    "p": [
+     "El cristianismo empezó en el siglo I, tras la muerte de Jesús, como un grupo judío en la provincia romana de Judea. Sus primeros fieles se llamaban a sí mismos «el Camino»."
+    ]
+   },
+   {
+    "h": "Lo que creen",
+    "p": [
+     "La mayoría de las Iglesias creen que Jesús es el Hijo de Dios, que murió en la cruz y resucitó para salvar a la humanidad. Su libro sagrado es la Biblia, con Antiguo y Nuevo Testamento, y cuatro evangelios: Mateo, Marcos, Lucas y Juan."
+    ]
+   },
+   {
+    "h": "De perseguidos a permitidos",
+    "p": [
+     "En 313 el Edicto de Milán puso fin a la persecución del Estado romano. En 325 el Concilio de Nicea aprobó un credo que muchas Iglesias siguen usando."
+    ],
+    "card": 0
+   },
+   {
+    "h": "Las grandes divisiones",
+    "p": [
+     "En 1054 se separaron ortodoxos y católicos. En 1517 Lutero publicó sus 95 tesis y nació el protestantismo."
+    ]
+   },
+   {
+    "h": "Hoy",
+    "p": [
+     "Los católicos son unos 1300 millones, los protestantes unos 800 millones y los ortodoxos unos 300 millones."
+    ],
+    "card": 1
+   }
+  ]
+ }
+}
