@@ -1,0 +1,163 @@
+{
+ "id": "s20-1gm",
+ "title": "La Primera Guerra Mundial",
+ "minutes": 9,
+ "cards": [
+  {
+   "type": "truth",
+   "title": "¿Verdadero o falso?",
+   "text": "El armisticio de la Primera Guerra Mundial se firmó el 11 de noviembre de 1918.",
+   "answer": true,
+   "why": "Verdadero."
+  },
+  {
+   "type": "order",
+   "title": "En orden",
+   "text": "Ordénalos del más antiguo al más reciente.",
+   "items": [
+    "Atentado de Sarajevo",
+    "Batalla del Marne",
+    "Entra Estados Unidos",
+    "Armisticio"
+   ]
+  }
+ ],
+ "quiz": [
+  {
+   "q": "¿Quién mató a Francisco Fernando?",
+   "o": [
+    "Lee Oswald",
+    "Gavrilo Princip",
+    "Mata Hari",
+    "Rasputín"
+   ],
+   "a": 1,
+   "x": "Gavrilo Princip.",
+   "n": 1
+  },
+  {
+   "q": "¿En qué ciudad ocurrió el atentado?",
+   "o": [
+    "Viena",
+    "Belgrado",
+    "Sarajevo",
+    "Praga"
+   ],
+   "a": 2,
+   "x": "Sarajevo.",
+   "n": 1
+  },
+  {
+   "q": "¿Qué país invadió Alemania para atacar Francia?",
+   "o": [
+    "Suiza",
+    "España",
+    "Dinamarca",
+    "Bélgica"
+   ],
+   "a": 3,
+   "x": "Bélgica.",
+   "n": 1
+  },
+  {
+   "q": "¿Qué batalla frenó a Alemania en 1914?",
+   "o": [
+    "La de Waterloo",
+    "La del Marne",
+    "La de Stalingrado",
+    "La de Trafalgar"
+   ],
+   "a": 1,
+   "x": "La del Marne.",
+   "n": 1
+  },
+  {
+   "q": "¿Qué tratado impuso reparaciones a Alemania?",
+   "o": [
+    "Utrecht",
+    "Versalles",
+    "Tordesillas",
+    "Roma"
+   ],
+   "a": 1,
+   "x": "Versalles.",
+   "n": 1
+  },
+  {
+   "q": "¿En qué año entró Estados Unidos?",
+   "o": [
+    "1914",
+    "1915",
+    "1917",
+    "1919"
+   ],
+   "a": 2,
+   "x": "1917.",
+   "n": 1
+  }
+ ],
+ "sources": [
+  {
+   "t": "Wikipedia: World War I",
+   "u": "https://en.wikipedia.org/wiki/World_War_I"
+  }
+ ],
+ "checked": "2026-12-24",
+ "article": {
+  "kicker": "Siglo XX",
+  "headline": "La guerra que empezó en Sarajevo",
+  "standfirst": "Alianzas, un atentado y un mes de declaraciones de guerra.",
+  "facts": [
+   [
+    "Atentado de Sarajevo",
+    "28 de junio de 1914"
+   ],
+   [
+    "Entra Estados Unidos",
+    "abril de 1917"
+   ],
+   [
+    "Armisticio",
+    "11 de noviembre de 1918"
+   ],
+   [
+    "Conferencia de París",
+    "1919-1920"
+   ]
+  ],
+  "sections": [
+   {
+    "h": "Un tablero de alianzas",
+    "p": [
+     "Antes de 1914 Europa estaba dividida en bloques: Alemania, Austria-Hungría e Italia formaban la Triple Alianza, y Francia, Rusia y Reino Unido se habían ido acercando. En 1906 el acorazado británico «Dreadnought» dejó anticuados a los demás."
+    ]
+   },
+   {
+    "h": "Los Balcanes",
+    "p": [
+     "En 1908 Austria se anexionó Bosnia. En 1912 y 1913 hubo dos guerras balcánicas que redibujaron la región. El 28 de junio de 1914 Gavrilo Princip mató en Sarajevo al heredero austriaco, Francisco Fernando, y a su esposa Sofía."
+    ]
+   },
+   {
+    "h": "Un mes decisivo",
+    "p": [
+     "El 23 de julio Austria envió un ultimátum a Serbia y el 28 le declaró la guerra. Rusia movilizó, Alemania declaró la guerra a Francia e invadió Bélgica, y Reino Unido entró. En septiembre, la batalla del Marne frenó el avance alemán."
+    ],
+    "card": 0
+   },
+   {
+    "h": "Se amplía",
+    "p": [
+     "El Imperio otomano se unió a las potencias centrales en noviembre de 1914 y la campaña de Galípoli contra él fracasó. En abril de 1917, tras la guerra submarina sin restricciones, entró Estados Unidos."
+    ]
+   },
+   {
+    "h": "El final",
+    "p": [
+     "En 1917 Rusia salió tras la revolución. Alemania lanzó una ofensiva en 1918, pero los aliados contraatacaron en agosto. El káiser abdicó el 9 de noviembre y el 11 se firmó el armisticio. El Tratado de Versalles impuso a Alemania reparaciones y desarme."
+    ],
+    "card": 1
+   }
+  ]
+ }
+}

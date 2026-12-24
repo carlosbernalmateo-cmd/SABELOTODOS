@@ -1,0 +1,163 @@
+{
+ "id": "s20-descol",
+ "title": "La descolonización",
+ "minutes": 9,
+ "cards": [
+  {
+   "type": "truth",
+   "title": "¿Verdadero o falso?",
+   "text": "Ghana se llamaba antes Costa de Oro.",
+   "answer": true,
+   "why": "Verdadero."
+  },
+  {
+   "type": "order",
+   "title": "En orden",
+   "text": "Ordénalos del más antiguo al más reciente.",
+   "items": [
+    "Independencia de Haití",
+    "Partición de la India",
+    "Independencia de Ghana",
+    "Nacimiento de Bangladés"
+   ]
+  }
+ ],
+ "quiz": [
+  {
+   "q": "¿En qué dos países se dividió la India británica en 1947?",
+   "o": [
+    "India y China",
+    "India y Nepal",
+    "India y Pakistán",
+    "India y Birmania"
+   ],
+   "a": 2,
+   "x": "India y Pakistán.",
+   "n": 1
+  },
+  {
+   "q": "¿Cómo se llama hoy la Costa de Oro?",
+   "o": [
+    "Ghana",
+    "Nigeria",
+    "Malí",
+    "Senegal"
+   ],
+   "a": 0,
+   "x": "Ghana.",
+   "n": 1
+  },
+  {
+   "q": "¿Quién encabezó la guerra del Rif?",
+   "o": [
+    "Gandhi",
+    "Abd el-Krim",
+    "Ho Chi Minh",
+    "Nasser"
+   ],
+   "a": 1,
+   "x": "Abd el-Krim.",
+   "n": 1
+  },
+  {
+   "q": "¿En qué año fue independiente Haití?",
+   "o": [
+    "1776",
+    "1898",
+    "1947",
+    "1804"
+   ],
+   "a": 3,
+   "x": "1804.",
+   "n": 1
+  },
+  {
+   "q": "¿Qué país luchó por independizarse de 1954 a 1962?",
+   "o": [
+    "Egipto",
+    "Sudán",
+    "Argelia",
+    "Irak"
+   ],
+   "a": 2,
+   "x": "Argelia.",
+   "n": 1
+  },
+  {
+   "q": "¿Qué acuerdos dividieron Vietnam en 1954?",
+   "o": [
+    "Los de Ginebra",
+    "Los de Versalles",
+    "Los de Yalta",
+    "Los de París"
+   ],
+   "a": 0,
+   "x": "Los de Ginebra.",
+   "n": 1
+  }
+ ],
+ "sources": [
+  {
+   "t": "Wikipedia: Decolonization",
+   "u": "https://en.wikipedia.org/wiki/Decolonization"
+  }
+ ],
+ "checked": "2026-12-24",
+ "article": {
+  "kicker": "Siglo XX",
+  "headline": "Los imperios se deshacen",
+  "standfirst": "De Haití a Ghana: cómo muchos territorios dejaron de ser colonias.",
+  "facts": [
+   [
+    "Independencia de Haití",
+    "1804"
+   ],
+   [
+    "Partición de la India",
+    "1947"
+   ],
+   [
+    "Guerra de Argelia",
+    "1954-1962"
+   ],
+   [
+    "Independencia de Ghana",
+    "1957"
+   ]
+  ],
+  "sections": [
+   {
+    "h": "Los primeros",
+    "p": [
+     "Las colonias de Norteamérica y Haití abrieron el camino. En Haití hubo una sublevación de esclavos en 1791 y la independencia llegó en 1804. Poco después se rebeló la América española."
+    ]
+   },
+   {
+    "h": "Entre guerras mundiales",
+    "p": [
+     "En 1919 la matanza de Amritsar marcó a la India. Egipto obtuvo la independencia formal en 1922 e Irak en 1932. En Marruecos, Abd el-Krim encabezó la guerra del Rif."
+    ]
+   },
+   {
+    "h": "Asia",
+    "p": [
+     "En 1947 la India británica se dividió en India y Pakistán. En 1946 empezó la guerra de Indochina, y en 1954 los acuerdos de Ginebra dividieron Vietnam."
+    ],
+    "card": 0
+   },
+   {
+    "h": "África",
+    "p": [
+     "Sudán, Marruecos y Túnez fueron independientes en 1956, y la Costa de Oro pasó a llamarse Ghana en 1957. En 1960 nacieron ocho países del África Occidental Francesa. Argelia necesitó una guerra de 1954 a 1962."
+    ]
+   },
+   {
+    "h": "Precios y cabos sueltos",
+    "p": [
+     "No todo fue pacífico: en la represión de la revuelta de Madagascar, en 1947, murieron entre 11 000 y 40 000 personas. Bangladés nació en 1971."
+    ],
+    "card": 1
+   }
+  ]
+ }
+}

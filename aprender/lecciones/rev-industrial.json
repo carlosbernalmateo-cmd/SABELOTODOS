@@ -1,0 +1,163 @@
+{
+ "id": "rev-industrial",
+ "title": "La Revolución industrial",
+ "minutes": 9,
+ "cards": [
+  {
+   "type": "truth",
+   "title": "¿Verdadero o falso?",
+   "text": "La Revolución industrial empezó en Gran Bretaña.",
+   "answer": true,
+   "why": "Verdadero: hacia 1760."
+  },
+  {
+   "type": "order",
+   "title": "En orden",
+   "text": "Ordénalos del más antiguo al más reciente.",
+   "items": [
+    "Lanzadera volante",
+    "Spinning jenny",
+    "Mula de hilar",
+    "Telar mecánico"
+   ]
+  }
+ ],
+ "quiz": [
+  {
+   "q": "¿Quién inventó la lanzadera volante?",
+   "o": [
+    "James Watt",
+    "Arkwright",
+    "John Kay",
+    "Darby"
+   ],
+   "a": 2,
+   "x": "John Kay.",
+   "n": 1
+  },
+  {
+   "q": "¿Con qué consiguió Darby fundir hierro?",
+   "o": [
+    "Con gas",
+    "Con coque",
+    "Con electricidad",
+    "Con petróleo"
+   ],
+   "a": 1,
+   "x": "Con coque.",
+   "n": 1
+  },
+  {
+   "q": "¿Qué movía la máquina de Arkwright?",
+   "o": [
+    "El viento",
+    "Caballos",
+    "La electricidad",
+    "El agua"
+   ],
+   "a": 3,
+   "x": "El agua.",
+   "n": 1
+  },
+  {
+   "q": "¿Quién patentó el telar mecánico en 1785?",
+   "o": [
+    "Cartwright",
+    "Kay",
+    "Cort",
+    "Savery"
+   ],
+   "a": 0,
+   "x": "Cartwright.",
+   "n": 1
+  },
+  {
+   "q": "¿En qué país empezó la Revolución industrial?",
+   "o": [
+    "Francia",
+    "Alemania",
+    "Gran Bretaña",
+    "Estados Unidos"
+   ],
+   "a": 2,
+   "x": "Gran Bretaña.",
+   "n": 1
+  },
+  {
+   "q": "¿Para qué servía la bomba de Savery?",
+   "o": [
+    "Para sacar agua",
+    "Para hilar",
+    "Para mover barcos",
+    "Para fundir hierro"
+   ],
+   "a": 0,
+   "x": "Para sacar agua.",
+   "n": 1
+  }
+ ],
+ "sources": [
+  {
+   "t": "Wikipedia: Industrial Revolution",
+   "u": "https://en.wikipedia.org/wiki/Industrial_Revolution"
+  }
+ ],
+ "checked": "2026-12-24",
+ "article": {
+  "kicker": "Revoluciones",
+  "headline": "Cuando las máquinas empezaron a trabajar",
+  "standfirst": "Telares, carbón y hierro cambiaron la manera de fabricar, primero en Gran Bretaña.",
+  "facts": [
+   [
+    "Comienzo",
+    "hacia 1760, en Gran Bretaña"
+   ],
+   [
+    "Máquina de hilar de Hargreaves",
+    "1764"
+   ],
+   [
+    "Puente de hierro",
+    "1778"
+   ],
+   [
+    "Telar mecánico",
+    "1785"
+   ]
+  ],
+  "sections": [
+   {
+    "h": "Antes del gran salto",
+    "p": [
+     "En 1698 Savery patentó una bomba de vapor para sacar agua, y en 1709 Abraham Darby consiguió fundir hierro con coque en vez de carbón vegetal. En 1733 la lanzadera volante de John Kay duplicó lo que producía un tejedor."
+    ]
+   },
+   {
+    "h": "Hilar más deprisa",
+    "p": [
+     "En 1764 Hargreaves creó la «spinning jenny», que hilaba con varios husos a la vez. Arkwright patentó en 1769 una máquina movida por agua y abrió su fábrica de Cromford en 1771. En 1779 Crompton inventó la «mula» de hilar."
+    ]
+   },
+   {
+    "h": "Vapor y telares",
+    "p": [
+     "En 1782 Watt desarrolló una máquina de vapor que producía movimiento giratorio, y en 1785 Cartwright patentó un telar mecánico. El consumo británico de algodón en bruto llegó a 22 millones de libras en 1787."
+    ],
+    "card": 0
+   },
+   {
+    "h": "El hierro",
+    "p": [
+     "Henry Cort introdujo el laminado y el «pudelado» del hierro. Era un trabajo durísimo: se decía que pocos pudeladores llegaban a los 40 años. En 1778 se levantó el primer gran puente de hierro fundido."
+    ]
+   },
+   {
+    "h": "El nombre",
+    "p": [
+     "La expresión «revolución industrial» aparece ya en 1799, en boca de un enviado francés. Engels la usó en 1844 al hablar de la clase obrera inglesa, y Arnold Toynbee la popularizó en unas conferencias en 1881."
+    ],
+    "card": 1
+   }
+  ]
+ }
+}

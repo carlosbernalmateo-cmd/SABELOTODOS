@@ -1,0 +1,163 @@
+{
+ "id": "rev-rusa",
+ "title": "La Revolución rusa",
+ "minutes": 9,
+ "cards": [
+  {
+   "type": "truth",
+   "title": "¿Verdadero o falso?",
+   "text": "La revolución de «febrero» de 1917 ocurrió en marzo según nuestro calendario.",
+   "answer": true,
+   "why": "Verdadero: Rusia usaba otro calendario."
+  },
+  {
+   "type": "order",
+   "title": "En orden",
+   "text": "Ordénalos del más antiguo al más reciente.",
+   "items": [
+    "Domingo Sangriento",
+    "Abdicación del zar",
+    "Revolución de Octubre",
+    "Fin de la guerra civil"
+   ]
+  }
+ ],
+ "quiz": [
+  {
+   "q": "¿Cómo se llamaba el parlamento ruso?",
+   "o": [
+    "La Duma",
+    "El Sóviet Supremo",
+    "El Senado",
+    "El Politburó"
+   ],
+   "a": 0,
+   "x": "La Duma.",
+   "n": 1
+  },
+  {
+   "q": "¿Qué matanza abrió la crisis de 1905?",
+   "o": [
+    "La Noche de San Bartolomé",
+    "La matanza de Atocha",
+    "El Domingo Sangriento",
+    "El Viernes Negro"
+   ],
+   "a": 2,
+   "x": "El Domingo Sangriento.",
+   "n": 1
+  },
+  {
+   "q": "¿Quiénes tomaron el poder en octubre de 1917?",
+   "o": [
+    "Los bolcheviques",
+    "Los zaristas",
+    "Los liberales",
+    "Los alemanes"
+   ],
+   "a": 0,
+   "x": "Los bolcheviques.",
+   "n": 1
+  },
+  {
+   "q": "¿Qué tratado cerró la guerra con Alemania?",
+   "o": [
+    "Versalles",
+    "Yalta",
+    "Brest-Litovsk",
+    "Trianón"
+   ],
+   "a": 2,
+   "x": "Brest-Litovsk.",
+   "n": 1
+  },
+  {
+   "q": "¿A quién asesinaron unos nobles en 1916?",
+   "o": [
+    "A Lenin",
+    "Al zar",
+    "A Trotski",
+    "A Rasputín"
+   ],
+   "a": 3,
+   "x": "A Rasputín.",
+   "n": 1
+  },
+  {
+   "q": "¿Cómo se llamó la policía secreta creada en 1918?",
+   "o": [
+    "KGB",
+    "Ojrana",
+    "Checa",
+    "Stasi"
+   ],
+   "a": 2,
+   "x": "Checa.",
+   "n": 1
+  }
+ ],
+ "sources": [
+  {
+   "t": "Wikipedia: Russian Revolution",
+   "u": "https://en.wikipedia.org/wiki/Russian_Revolution"
+  }
+ ],
+ "checked": "2026-12-24",
+ "article": {
+  "kicker": "Revoluciones",
+  "headline": "El año en que cayó el zar",
+  "standfirst": "Hambre, guerra y huelgas acabaron en 1917 con siglos de monarquía.",
+  "facts": [
+   [
+    "Domingo Sangriento",
+    "1905"
+   ],
+   [
+    "Abdicación del zar",
+    "15 de marzo de 1917"
+   ],
+   [
+    "Revolución de Octubre",
+    "7 de noviembre de 1917"
+   ],
+   [
+    "Fin de la guerra civil",
+    "1922"
+   ]
+  ],
+  "sections": [
+   {
+    "h": "Un país tenso",
+    "p": [
+     "Los siervos habían sido liberados en 1861, pero seguían pagando por la tierra. San Petersburgo casi duplicó su población entre 1890 y 1910, y en 1904 vivían de media 16 personas en cada piso."
+    ]
+   },
+   {
+    "h": "1905",
+    "p": [
+     "En enero de 1905 una matanza de manifestantes, el Domingo Sangriento, desató una huelga general y surgió el sóviet (consejo) de San Petersburgo. El zar prometió un parlamento elegido, la Duma, pero disolvió las dos primeras."
+    ]
+   },
+   {
+    "h": "La guerra",
+    "p": [
+     "La Primera Guerra Mundial fue un desastre: en 1916 Rusia había perdido cerca de cinco millones de hombres. Nicolás II tomó el mando del ejército en 1915 y dejó el gobierno en manos de la zarina. En diciembre de 1916 unos nobles asesinaron a Rasputín."
+    ],
+    "card": 0
+   },
+   {
+    "h": "Febrero",
+    "p": [
+     "El 8 de marzo de 1917 (23 de febrero en el calendario ruso) las protestas por el pan del Día de la Mujer se convirtieron en huelga. Las tropas enviadas a reprimirlas acabaron rebelándose. El 15 de marzo el zar abdicó; su hermano rechazó la corona."
+    ]
+   },
+   {
+    "h": "Octubre y después",
+    "p": [
+     "El 7 de noviembre los bolcheviques derribaron al gobierno provisional. En 1918 firmaron la paz con Alemania en Brest-Litovsk y crearon una policía secreta, la Checa. El zar y su familia fueron ejecutados ese año, y la guerra civil terminó en 1922."
+    ],
+    "card": 1
+   }
+  ]
+ }
+}

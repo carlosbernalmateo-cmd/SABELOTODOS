@@ -1,0 +1,163 @@
+{
+ "id": "s20-entreguerras",
+ "title": "El mundo entre dos guerras",
+ "minutes": 9,
+ "cards": [
+  {
+   "type": "truth",
+   "title": "¿Verdadero o falso?",
+   "text": "La Gran Depresión empezó tras el crac de 1929.",
+   "answer": true,
+   "why": "Verdadero."
+  },
+  {
+   "type": "order",
+   "title": "En orden",
+   "text": "Ordénalos del más antiguo al más reciente.",
+   "items": [
+    "Voto femenino en Estados Unidos",
+    "Mussolini en el poder",
+    "Crac de Wall Street",
+    "Guerra Civil Española"
+   ]
+  }
+ ],
+ "quiz": [
+  {
+   "q": "¿Cómo se llamó el 29 de octubre de 1929?",
+   "o": [
+    "Lunes de sangre",
+    "Viernes santo",
+    "Jueves rojo",
+    "Martes negro"
+   ],
+   "a": 3,
+   "x": "Martes negro.",
+   "n": 1
+  },
+  {
+   "q": "¿Quién tomó el poder en Italia en 1922?",
+   "o": [
+    "Hitler",
+    "Franco",
+    "Stalin",
+    "Mussolini"
+   ],
+   "a": 3,
+   "x": "Mussolini.",
+   "n": 1
+  },
+  {
+   "q": "¿Qué región china ocupó Japón en 1931?",
+   "o": [
+    "Tíbet",
+    "Cantón",
+    "Hong Kong",
+    "Manchuria"
+   ],
+   "a": 3,
+   "x": "Manchuria.",
+   "n": 1
+  },
+  {
+   "q": "¿Cómo se llamaba a las jóvenes modernas de los veinte?",
+   "o": [
+    "Flappers",
+    "Sufragistas",
+    "Hippies",
+    "Punks"
+   ],
+   "a": 0,
+   "x": "Flappers.",
+   "n": 1
+  },
+  {
+   "q": "¿A qué organización abandonó Japón?",
+   "o": [
+    "La ONU",
+    "La Sociedad de Naciones",
+    "La OTAN",
+    "La Unión Europea"
+   ],
+   "a": 1,
+   "x": "La Sociedad de Naciones.",
+   "n": 1
+  },
+  {
+   "q": "¿A quién armaron Italia y Alemania en España?",
+   "o": [
+    "A la República",
+    "A Portugal",
+    "A Franco",
+    "A nadie"
+   ],
+   "a": 2,
+   "x": "A Franco.",
+   "n": 1
+  }
+ ],
+ "sources": [
+  {
+   "t": "Wikipedia: Interwar period",
+   "u": "https://en.wikipedia.org/wiki/Interwar_period"
+  }
+ ],
+ "checked": "2026-12-24",
+ "article": {
+  "kicker": "Siglo XX",
+  "headline": "Veinte años de fiesta, crisis y dictaduras",
+  "standfirst": "De los «felices veinte» a la Gran Depresión y el ascenso del fascismo.",
+  "facts": [
+   [
+    "Voto femenino en Estados Unidos",
+    "1920"
+   ],
+   [
+    "Mussolini en el poder",
+    "1922"
+   ],
+   [
+    "Crac de Wall Street",
+    "29 de octubre de 1929"
+   ],
+   [
+    "Guerra Civil Española",
+    "1936"
+   ]
+  ],
+  "sections": [
+   {
+    "h": "Derechos y modas",
+    "p": [
+     "Tras la guerra, las mujeres consiguieron votar en Canadá (1917), Reino Unido (1918) y Estados Unidos (1920). En los «felices veinte», las jóvenes llamadas «flappers» llevaban falda hasta la rodilla y el pelo corto."
+    ]
+   },
+   {
+    "h": "Armas y fascismo",
+    "p": [
+     "En 1921 una conferencia en Washington limitó los grandes barcos de guerra. En 1922 los fascistas de Mussolini tomaron el poder en Italia, y en 1923 Alemania sufrió una inflación desbocada mientras Hitler intentaba un golpe fallido en Múnich."
+    ]
+   },
+   {
+    "h": "El crac",
+    "p": [
+     "El 29 de octubre de 1929, el «martes negro», se hundió la Bolsa de Nueva York. Entre 1929 y 1932 la producción mundial cayó en torno a un 15 %, el comercio internacional más de la mitad y el paro en Estados Unidos llegó al 25 %."
+    ],
+    "card": 0
+   },
+   {
+    "h": "Japón",
+    "p": [
+     "En 1931 el ejército japonés ocupó Manchuria y creó el Estado títere de Manchukuo. Criticado por la Sociedad de Naciones, Japón la abandonó."
+    ]
+   },
+   {
+    "h": "Hacia otra guerra",
+    "p": [
+     "En 1936 empezó la Guerra Civil Española, en la que Italia y Alemania armaron a Franco. En 1937 estalló la guerra entre Japón y China, con la matanza de Nankín."
+    ],
+    "card": 1
+   }
+  ]
+ }
+}
