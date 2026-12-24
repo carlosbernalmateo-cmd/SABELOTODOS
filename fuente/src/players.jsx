@@ -24,7 +24,8 @@ export function AddPlayer({ set, onAdded, compact }) {
 }
 
 /* Cada jugador puede ponerse un dino (y vestirlo) en vez de sus iniciales */
-function Dinos({ set, players, soloId }) {
+function Dinos({ st, set, players }) {
+  const soloId = st.soloId;
   const [who, setWho] = useState(null);
   const p = players.find(x => x.id === who);
   // el dino del jugador de «solo» es el del perfil
@@ -36,7 +37,7 @@ function Dinos({ set, players, soloId }) {
     {createPortal(<Modal open={!!p} onClose={() => setWho(null)} title={p ? (p.id === soloId ? 'Tu dino' : `El dino de ${p.name}`) : ''}>
       {p && <div className="space-y-3">
         <div className="flex justify-center"><Avatar p={{ ...p, emo: isDino(p.emo) ? p.emo : undefined }} size={96} /></div>
-        <Vestuario value={isDino(p.emo) ? p.emo : DEFAULT_DINO} onChange={pick} />
+        <Vestuario st={st} value={isDino(p.emo) ? p.emo : DEFAULT_DINO} onChange={pick} />
         <div className="grid grid-cols-2 gap-2">
           <button type="button" onClick={() => { pick(undefined); setWho(null); }} className="min-h-11 rounded-2xl bg-stone-100 dark:bg-white/5 font-semibold text-sm">Usar iniciales</button>
           <button type="button" onClick={() => setWho(null)} className="min-h-11 rounded-2xl bg-emerald-700 text-white font-bold">Listo</button></div>
@@ -60,7 +61,7 @@ export function WhoPlays({ st, set, mode, setMode, team, setTeam, single, groupO
           <span className="min-w-0"><span className="block font-bold text-stone-900 dark:text-white">{t}</span><span className="block text-xs text-stone-600 dark:text-slate-400 leading-snug">{d}</span></span>
         </button>)}
     </div>}
-    {!groupOnly && mode === 'solo' && <Dinos set={set} soloId={st.soloId} players={others.filter(p => p.id === st.soloId)} />}
+    {!groupOnly && mode === 'solo' && <Dinos st={st} set={set} players={others.filter(p => p.id === st.soloId)} />}
     {mode === 'grupo' && <div className="space-y-3 p-3.5 rounded-2xl bg-stone-100/80 dark:bg-white/5 animate-rise">
       <div className="flex flex-wrap gap-2">
         {others.map(p => { const on = team.includes(p.id); const pos = team.indexOf(p.id);
@@ -72,7 +73,7 @@ export function WhoPlays({ st, set, mode, setMode, team, setTeam, single, groupO
         {others.length > 1 && <button type="button" onClick={() => setEditing(e => !e)} className="h-11 px-3 rounded-full text-xs font-bold text-stone-600 dark:text-slate-400 hover:text-stone-900 dark:hover:text-white flex items-center gap-1"><Pencil className="w-3.5 h-3.5" />{editing ? 'Listo' : 'Quitar nombres'}</button>}
       </div>
       <AddPlayer set={set} compact onAdded={(id) => setTeam(t => single ? [id] : [...t, id])} />
-      <Dinos set={set} soloId={st.soloId} players={team.map(id => others.find(p => p.id === id)).filter(Boolean)} />
+      <Dinos st={st} set={set} players={team.map(id => others.find(p => p.id === id)).filter(Boolean)} />
       <p className="text-xs text-stone-600 dark:text-slate-400">{single ? 'Elige un perfil: el sudoku y su tiempo se guardan a su nombre.' : team.length < 2 ? 'Elige al menos dos jugadores. El orden de los turnos es el orden en que los marques.' : `Jugaréis ${team.length} por turnos: ${team.map(id => st.players.find(p => p.id === id)?.name).filter(Boolean).join(' → ')}.`}</p>
     </div>}
   </div>;

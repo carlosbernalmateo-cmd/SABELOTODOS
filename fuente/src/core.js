@@ -88,7 +88,12 @@ export const buzz = p => { if (!buzzOn) return; try { navigator.vibrate?.(p); } 
 /* ---------- sonido (WebAudio, sin archivos) ---------- */
 let ac = null;
 // n: escalón de la racha; la nota sube un semitono o dos por escalón
+// el dino reacciona a cada acierto o fallo, haya sonido o no (ver Reaccion.jsx)
+let quien = null;
+export const dinoDe = emo => { quien = emo; };
+export const dinoReacciona = ok => { if (typeof window !== 'undefined') window.dispatchEvent(new CustomEvent('sbl:dino', { detail: { ok, emo: quien } })); };
 export function sfx(kind, on, n = 0) {
+  if (kind === 'ok' || kind === 'great') dinoReacciona(true); else if (kind === 'bad' || kind === 'boom') dinoReacciona(false);
   if (!on) return;
   try {
     ac = ac || new (window.AudioContext || window.webkitAudioContext)();

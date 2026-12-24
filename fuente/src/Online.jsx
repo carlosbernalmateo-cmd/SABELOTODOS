@@ -267,7 +267,7 @@ function Entry({ st, set, onExit, onCreate, onJoin, onTurns }) {
         <input value={nm} onChange={e => setNm(e.target.value.slice(0, 16))} placeholder="Tu nombre" maxLength={16} className="flex-1 min-w-0 h-14 px-4 rounded-2xl bg-stone-100 dark:bg-white/10 outline-none focus:ring-2 ring-emerald-400 text-lg font-bold" />
       </div>
       <button type="button" aria-expanded={dressing} onClick={() => setDressing(o => !o)} className="mt-3 w-full min-h-11 rounded-2xl bg-stone-100 dark:bg-white/10 font-bold">{dressing ? 'Cerrar el vestuario' : 'Vestuario: vestir a mi dino'}</button>
-      {dressing && <div className="mt-3"><Vestuario value={emo} onChange={setEmo} /></div>}
+      {dressing && <div className="mt-3"><Vestuario st={st} value={emo} onChange={setEmo} /></div>}
       <div className="mt-3 text-xs font-bold opacity-60">Color del marco</div>
       <div className="mt-3 flex flex-wrap gap-2">{COLORS.map(c => <button type="button" key={c} onClick={() => setCol(c)} aria-label={`Color ${c}`} className={`h-11 w-11 rounded-full transition ${col === c ? 'ring-4 ring-offset-2 ring-offset-white dark:ring-offset-slate-900 scale-105' : ''}`} style={{ background: c, '--tw-ring-color': c }} />)}</div>
     </div>

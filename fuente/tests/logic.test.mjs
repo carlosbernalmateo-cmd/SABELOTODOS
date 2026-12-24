@@ -401,6 +401,28 @@ test('Sincronizar: vincular dos dispositivos suma lo de ambos y repetirlo no lo 
   await assert.rejects(syncOnce({ ...pc, sync: { code, base: {} } }, { get: async () => null, put: async () => true }, { mustExist: true }), { code: 'missing' });
 });
 
+import { PREMIOS, libre, tienePrenda, guardarRopaPuesta } from '../src/ropa.js';
+import { SLOTS as ROPA_SLOTS, outfitOf as ropaDe, emoOf as ropaEmo } from '../src/DinoIcon.jsx';
+import { ACHIEVEMENTS as LOGROS } from '../src/profile.js';
+import { merge3 as unir } from '../src/sync.js';
+
+test('ropa: cada logro premia una prenda distinta que existe', () => {
+  assert.deepEqual(Object.keys(PREMIOS).sort(), LOGROS.map(a => a.id).sort());
+  assert.equal(new Set(Object.values(PREMIOS)).size, LOGROS.length);
+  for (const k of Object.values(PREMIOS)) { const [s, n] = k.split(':').map(Number); assert.ok(n > 0 && ROPA_SLOTS[s][1][n], k); }
+});
+test('ropa: lo que ya se llevaba puesto sigue siendo tuyo; lo demás se gana', () => {
+  const st = guardarRopaPuesta({ players: [{ emo: ropaEmo([2, 5, 1, 0]) }, {}], me: { emo: 'd:pirata' } }, ropaDe);
+  assert.ok(tienePrenda(st, 1, 5) && tienePrenda(st, 1, 3) && tienePrenda(st, 2, 2) && tienePrenda(st, 0, 7));
+  assert.ok(!tienePrenda(st, 1, 1) && libre(1, 10));
+  assert.ok(tienePrenda({ ...st, ach: { prueba21: '2026-12-24' } }, 1, 1));
+  assert.equal(guardarRopaPuesta(st, () => [0, 1, 0, 0]), st);
+});
+test('ropa: al sincronizar dos dispositivos se juntan las prendas', () => {
+  assert.deepEqual(unir({}, { ropa: ['1:5'] }, { ropa: ['1:3'] }).ropa, ['1:3', '1:5']);
+  assert.ok(!('ropa' in unir({}, {}, {})));
+});
+
 /* ---------- reto de la semana ---------- */
 import { preguntasDe, puntos, casilla, tabla, juntarSemana } from '../src/semana.js';
 import { RETOS } from '../src/data_retos.js';
