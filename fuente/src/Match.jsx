@@ -1,8 +1,9 @@
 import React, { useEffect, useRef } from 'react';
-import { Medal, RotateCcw, Users, Home, Smartphone, Crown, Share2 } from 'lucide-react';
+import { ShareButton } from './share.jsx';
+import { Medal, RotateCcw, Users, Home, Smartphone, Crown } from 'lucide-react';
 import { fmt, sfx, buzz } from './core.js';
 import { addMatch, seriesOf, seriesText, podiumText } from './profile.js';
-import { Avatar, Burst, shareOut } from './ui.jsx';
+import { Avatar, Burst } from './ui.jsx';
 import { POSTER } from './art.jsx';
 import { GAMES } from './shared.jsx';
 
@@ -66,7 +67,8 @@ export function Results({ gid, players, scores, extra, onAgain, onChange, onExit
     {banner && <div className="relative mt-5 mx-auto max-w-md">{banner}</div>}
     <div className="relative mt-7 flex flex-col sm:flex-row sm:flex-wrap sm:[&>button]:whitespace-nowrap sm:[&>button]:px-4 gap-2">
       <button type="button" onClick={onAgain} className="sm:flex-1 shrink-0 h-12 rounded-2xl bg-white text-slate-900 font-bold flex items-center justify-center gap-2 active:scale-[.98] transition"><RotateCcw className="w-4 h-4" />{solo ? 'Otra partida' : 'Revancha'}</button>
-      {share && <button type="button" onClick={() => shareOut(share)} className="sm:flex-1 shrink-0 h-12 rounded-2xl bg-emerald-500 text-white font-bold flex items-center justify-center gap-2"><Share2 className="w-4 h-4" />Compartir</button>}
+      {share && <ShareButton text={share} emo={solo ? rows[0].p.emo : tie ? undefined : rows[0].p.emo} className="sm:flex-1 shrink-0 h-12 rounded-2xl bg-emerald-500 text-white font-bold flex items-center justify-center gap-2"
+        card={{ game: GAMES.find(g => g.id === gid)?.title, title: solo ? '¡Partida terminada!' : tie ? '¡Empate!' : `¡Gana ${rows[0].p.name}!`, big: solo ? `${fmt(rows[0].pts)} ${unit}` : '', lines: solo ? [rows[0].x] : [], rows: solo ? [] : rows.map(r => ({ n: r.p.name, s: fmt(r.pts) })) }} />}
       {onChange && <button type="button" onClick={onChange} className="sm:flex-1 shrink-0 h-12 rounded-2xl bg-white/15 font-bold flex items-center justify-center gap-2"><Users className="w-4 h-4" />Cambiar jugadores</button>}
       <button type="button" onClick={onExit} className="sm:flex-1 shrink-0 h-12 rounded-2xl bg-white/15 font-bold flex items-center justify-center gap-2"><Home className="w-4 h-4" />Inicio</button>
     </div>

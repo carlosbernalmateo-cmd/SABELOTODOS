@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { ShareButton } from './share.jsx';
 import { HelpCircle, X, Heart, Timer, Lightbulb, Users, Copy, Wifi, WifiOff, Play, Home, RotateCcw, Fingerprint, Check, Ban, Crown, Loader2 } from 'lucide-react';
 import { generate, clueText, LEVELS, OBJECTS, inRoomText, lowerArt } from './murdoku.js';
 import { sfx, fmt, buzz } from './core.js';
@@ -285,6 +286,7 @@ function Board({ game, setGame, sound, onExit, online, R, onAgain, onMenu }) {
         {online && <Ranking R={R} N={N} />}
         <div className="mt-6 grid gap-2">
           <button type="button" onClick={onAgain} className="h-12 rounded-2xl bg-white text-stone-900 font-bold flex items-center justify-center gap-2"><RotateCcw className="w-4 h-4" />{online ? 'Revancha (volver a la sala)' : 'Otro caso'}</button>
+          {game.status === 'won' && <ShareButton card={{ title: 'Caso resuelto', big: `${fmt(pts)} puntos`, lines: [`Nivel ${G.level} en ${mmss(game.secs)}`] }} className="h-12 rounded-2xl bg-emerald-600 text-white font-bold flex items-center justify-center gap-2" />}
           <button type="button" onClick={() => { setGame(g => ({ ...g, status: g.status === 'won' ? 'seen' : 'seenlost' })); }} className="h-12 rounded-2xl bg-white/10 hover:bg-white/15 font-bold">Ver el plano</button>
           <button type="button" onClick={onMenu} className="h-12 rounded-2xl bg-white/10 hover:bg-white/15 font-bold">Menú de Murdoku</button>
         </div>
