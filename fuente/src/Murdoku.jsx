@@ -2,6 +2,8 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { HelpCircle, X, Heart, Timer, Lightbulb, Users, Copy, Wifi, WifiOff, Play, Home, RotateCcw, Fingerprint, Check, Ban, Crown, Loader2 } from 'lucide-react';
 import { generate, clueText, LEVELS, OBJECTS, inRoomText, lowerArt } from './murdoku.js';
 import { sfx, fmt, buzz } from './core.js';
+import { Seguir } from './arcade.jsx';
+import { usePartida } from './partida.js';
 import { Burst, useUI, Modal } from './ui.jsx';
 import { POSTER, PosterArt } from './art.jsx';
 
@@ -71,8 +73,12 @@ export default function MurdokuGame({ st, set, onExit }) {
     setPhase('play');
     if (code) R.say({ ph: 'play', pl: 0, er: 0, t: 0, done: null });
   };
+  // partida a medias, solo en solitario (el caso se vuelve a generar con su semilla)
+  const solo = game && !game.code ? game : null;
+  usePartida('g9', !solo ? null : solo.status !== 'play' ? false : { level: solo.G.level, seed: solo.seed, placed: solo.placed, marks: solo.marks, sel: solo.sel, errors: solo.errors, hints: solo.hints, secs: solo.secs });
+  const resume = p => { const G = generate(p.level, p.seed); if (!G) return; setOnline(null); setGame({ G, seed: p.seed, code: null, placed: p.placed, marks: p.marks, sel: p.sel, errors: p.errors, hints: p.hints, secs: p.secs, status: 'play', key: p.seed + Date.now() }); setPhase('play'); };
   const exit = async () => {
-    if (phase === 'play' && game?.status === 'play' && !(await confirm({ title: '¿Abandonar el caso?', body: 'Se perderá este caso.', ok: 'Salir' }))) return;
+    if (phase === 'play' && game?.status === 'play' && !(await confirm({ title: '¿Abandonar el caso?', msg: game.code ? 'Se perderá este caso.' : 'Podrás continuarlo más tarde.', ok: 'Salir' }))) return;
     setOnline(null); onExit();
   };
 
@@ -83,7 +89,7 @@ export default function MurdokuGame({ st, set, onExit }) {
     if (goes.length) { const go = Math.max(...goes); if (go !== online.startedGo) { setOnline(o => ({ ...o, startedGo: go })); start(codeLevel(online.code), online.code + ':' + go, online.code); } }
   }, [R.peers, phase, online]);
 
-  if (phase === 'menu') return <Menu st={st} set={set} onExit={exit} onSolo={lv => { setOnline(null); start(lv, Math.random().toString(36).slice(2), null); }}
+  if (phase === 'menu') return <Menu st={st} set={set} onExit={exit} onResume={resume} onSolo={lv => { setOnline(null); start(lv, Math.random().toString(36).slice(2), null); }}
     onOnline={(code, nm) => { set(s => ({ ...s, onlineName: nm })); me.current = { nm, ph: 'lobby', go: null }; setOnline({ code }); setPhase('lobby'); }} />;
   if (phase === 'lobby') return <Lobby code={online.code} R={R} me={me} onBack={() => { setOnline(null); setPhase('menu'); }}
     onGo={() => R.say({ go: Date.now() })} onSoloStart={() => start(codeLevel(online.code), online.code, online.code)} />;
@@ -92,7 +98,7 @@ export default function MurdokuGame({ st, set, onExit }) {
     onMenu={() => { setOnline(null); setPhase('menu'); }} />;
 }
 
-function Menu({ st, onExit, onSolo, onOnline }) {
+function Menu({ st, onExit, onSolo, onOnline, onResume }) {
   const P = POSTER.g9;
   const [nm, setNm] = useState(st.onlineName || '');
   const [code, setCode] = useState('');
@@ -107,6 +113,7 @@ function Menu({ st, onExit, onSolo, onOnline }) {
         <p className="mt-3 text-white/80 leading-relaxed">Hay un muerto en la casa. Coloca a cada persona en el plano siguiendo las pistas: <b>una por fila y una por columna</b>, como en un sudoku. El asesino es <b>el único que estaba a solas con la víctima</b> en la misma habitación.</p>
       </div>
     </div>
+    <div className="mt-5 empty:hidden"><Seguir gid="g9" onResume={onResume} /></div>
     <div className="mt-5 grid sm:grid-cols-3 gap-3">{LEVELS.map(L => <button type="button" key={L.id} onClick={() => onSolo(L.id)}
       className={`group text-left p-5 rounded-3xl text-white shadow-lg hover:-translate-y-1 transition bg-gradient-to-br ${L.id === 1 ? 'from-emerald-500 to-teal-700' : L.id === 2 ? 'from-indigo-500 to-violet-700' : 'from-slate-800 via-rose-900 to-black'}`}>
       <div className="text-xs font-bold uppercase tracking-[0.2em] opacity-70">Nivel {L.id}</div>

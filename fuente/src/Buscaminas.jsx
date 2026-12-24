@@ -1,7 +1,8 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Flag as FlagIcon, Bomb, Timer, Trophy, Pickaxe } from 'lucide-react';
 import { sfx, buzz } from './core.js';
-import { Frame, Stat, Chips, EndCard, BTN_MAIN, BTN_SOFT, CARD, useRecord, useClock, fmtTime, shuffle } from './arcade.jsx';
+import { Frame, Stat, Chips, EndCard, BTN_MAIN, BTN_SOFT, CARD, Seguir, useRecord, useClock, fmtTime, shuffle } from './arcade.jsx';
+import { usePartida } from './partida.js';
 
 const LEVELS = { 1: { n: 'Fácil', c: 8, r: 8, m: 10 }, 2: { n: 'Medio', c: 9, r: 12, m: 20 }, 3: { n: 'Difícil', c: 10, r: 16, m: 38 } };
 const NUM = ['', 'text-sky-600 dark:text-sky-400', 'text-emerald-700 dark:text-emerald-400', 'text-rose-600 dark:text-rose-400', 'text-indigo-700 dark:text-indigo-300', 'text-amber-700 dark:text-amber-400', 'text-teal-700 dark:text-teal-300', 'text-stone-800 dark:text-slate-100', 'text-stone-600 dark:text-slate-300'];
@@ -47,6 +48,8 @@ export default function BuscaminasGame({ st, set, onExit }) {
     if (!settled) return; const t = setTimeout(() => endRef.current?.scrollIntoView({ block: 'center', behavior: calm() ? 'auto' : 'smooth' }), 250); return () => clearTimeout(t);
   }, [settled]);
 
+  usePartida('g18', phase === 'won' || phase === 'lost' ? false : phase === 'play' && num ? { lv, num, shown, flags, secs } : null);
+  const resume = p => { stopTimers(); setLv(p.lv); setNum(p.num); setShown(p.shown); setFlags(p.flags); setPhase('play'); setBoom(-1); setIsRec(false); setDelays(null); setRipple(-1); setSettled(false); resetClock(p.secs); };
   const begin = () => { setNum(null); setShown(new Array(L.c * L.r).fill(false)); setFlags(new Array(L.c * L.r).fill(false)); setPhase('play'); setBoom(-1); setIsRec(false); setDelays(null); setRipple(-1); setSettled(false); stopTimers(); resetClock(); };
 
   const reveal = (i, nums = num, sh = shown) => {
@@ -96,6 +99,7 @@ export default function BuscaminasGame({ st, set, onExit }) {
   const left = flags ? L.m - flags.filter(Boolean).length : L.m;
   if (phase === 'menu') return <Frame gid="g18" onExit={onExit}>
     <p className="text-stone-600 dark:text-slate-400">Abre todas las casillas que no tengan mina. Cada número indica cuántas minas hay alrededor. La primera casilla nunca es una mina.</p>
+    <Seguir gid="g18" onResume={resume} />
     <div className={`${CARD} space-y-4`}>
       <Chips label="Nivel" value={lv} options={Object.entries(LEVELS).map(([k, v]) => [Number(k), `${v.n} · ${v.c}×${v.r}`])} onChange={setLv} />
       <div className="flex items-center gap-3 flex-wrap"><button type="button" onClick={begin} className={`${BTN_MAIN} h-14 px-8 text-lg`}>Jugar</button>

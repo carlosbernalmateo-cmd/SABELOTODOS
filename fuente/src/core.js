@@ -63,6 +63,9 @@ export function freshCandidates(pool, seenList, min = 8) {
   const old = pool.slice().sort((a, b) => pos.get(a.id) - pos.get(b.id));
   return { cand: old.slice(0, Math.max(min, Math.ceil(old.length / 10))), exhausted: true };
 }
+/* Online: las reglas de Firebase limitan la unidad a 12 letras; si se pasa, rechazan la ronda entera */
+const UNIDADES = { 'millones de °C': 'mill. de °C', 'miles de millones': 'mil millones', 'respiraciones': 'respiros', 'departamentos': 'depart.', 'constelaciones': 'constelac.', 'miles de millones de años': 'mil M años', 'grados bajo cero': '°C bajo 0' };
+export const unidadCorta = (u) => String(UNIDADES[u] || u || '').slice(0, 12);
 export function save(s) { try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) { } }
 export const emptyStat = () => ({ points: 0, games: 0, answered: 0, correct: 0, bestStreak: 0 });
 export function statOf(stats, pid, gid) {

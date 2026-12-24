@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { ChevronLeft, RotateCcw, Trophy, Timer } from 'lucide-react';
 import { GAMES } from './shared.jsx';
 import { Burst } from './ui.jsx';
+import { leerPartida, borrarPartida } from './partida.js';
 
 /* Piezas comunes de los juegos de tablero y arcade */
 export const CARD = 'rounded-[24px] border border-stone-200/80 dark:border-white/10 bg-white/80 dark:bg-white/[0.04] backdrop-blur p-4 sm:p-6';
@@ -31,7 +32,7 @@ export function useClock(running) {
     const id = setInterval(() => { const v = b + (performance.now() - t0.current) / 1000; setS(Math.floor(v)); }, 250);
     return () => { clearInterval(id); base.current = b + (performance.now() - t0.current) / 1000; };
   }, [running]);
-  const reset = () => { base.current = 0; setS(0); };
+  const reset = (v = 0) => { base.current = v; setS(Math.floor(v)); };
   return [s, reset, () => base.current + (running ? (performance.now() - t0.current) / 1000 : 0)];
 }
 
@@ -62,6 +63,18 @@ export function Chips({ label, value, options, onChange }) {
     {label && <span className="text-xs font-bold uppercase tracking-[0.16em] text-stone-600 dark:text-slate-400 mr-1">{label}</span>}
     {options.map(([v, t]) => <button key={String(v)} type="button" aria-pressed={value === v} onClick={() => onChange(v)}
       className={`min-h-11 px-3.5 rounded-xl text-sm font-bold border transition ${value === v ? 'bg-stone-900 text-white border-stone-900 dark:bg-white dark:text-stone-900 dark:border-white' : 'border-stone-300 dark:border-white/15 hover:bg-black/5 dark:hover:bg-white/10'}`}>{t}</button>)}
+  </div>;
+}
+
+/* Partida a medias de un juego: botón para seguir donde se dejó */
+export function Seguir({ gid, onResume }) {
+  const [, again] = useState(0);
+  const p = leerPartida(gid);
+  if (!p) return null;
+  return <div className="p-4 rounded-2xl border-2 border-violet-600 bg-violet-500/10 space-y-2">
+    <p className="font-bold">Tienes una partida a medias.</p>
+    <div className="flex gap-2"><button type="button" onClick={() => onResume(p)} className={`${BTN_MAIN} flex-1`}>Continuar</button>
+      <button type="button" onClick={() => { borrarPartida(gid); again(x => x + 1); }} className={BTN_SOFT}>Descartar</button></div>
   </div>;
 }
 

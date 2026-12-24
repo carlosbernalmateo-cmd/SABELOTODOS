@@ -3,7 +3,8 @@ import { Timer, Trophy, Lightbulb } from 'lucide-react';
 import { sfx, buzz } from './core.js';
 import { useFx, useShake } from './juice.jsx';
 import { COUNTRIES } from './world.js';
-import { Frame, Stat, Chips, EndCard, BTN_MAIN, BTN_SOFT, CARD, useRecord, useClock, fmtTime, shuffle, rnd } from './arcade.jsx';
+import { Frame, Stat, Chips, EndCard, BTN_MAIN, BTN_SOFT, CARD, Seguir, useRecord, useClock, fmtTime, shuffle, rnd } from './arcade.jsx';
+import { usePartida } from './partida.js';
 
 const norm = w => w.normalize('NFD').replace(/[̀-ͯ]/g, '').toUpperCase();
 const ok = w => /^[A-Z]{4,11}$/.test(w);
@@ -52,6 +53,8 @@ export default function SopaGame({ st, set, onExit }) {
   const [fx, say, clearFx] = useFx(); const [shake, doShake] = useShake();
   const combo = useRef({ n: 0, t: 0 });
 
+  usePartida('g19', win ? false : pz ? { pz, found, theme, lv, hints, secs } : null);
+  const resume = p => { setTheme(p.theme); setLv(p.lv); setPz(p.pz); setFound(p.found); setSel([]); setAnchor(null); setHintW(null); setWin(false); setIsRec(false); setHints(p.hints); resetClock(p.secs); };
   const start = () => { const p = build(theme, L, st.seen?.g19); set(x => ({ ...x, seen: { ...x.seen, g19: markSeen(x.seen?.g19, p.words.map(y => y.w)) } })); setPz(p); setFound([]); setSel([]); setAnchor(null); setWin(false); setHints(0); setIsRec(false); combo.current = { n: 0, t: 0 }; setBurst(0); clearFx(); resetClock(); };
   const line = (a, b) => {
     const dr = b[0] - a[0], dc = b[1] - a[1]; if (!dr && !dc) return [a];
@@ -91,6 +94,7 @@ export default function SopaGame({ st, set, onExit }) {
 
   if (!pz) return <Frame gid="g19" onExit={onExit}>
     <p className="text-stone-600 dark:text-slate-400">Encuentra todas las palabras de la lista. Arrastra el dedo sobre las letras, o toca la primera y la última.</p>
+    <Seguir gid="g19" onResume={resume} />
     <div className={`${CARD} space-y-4`}>
       <Chips label="Tema" value={theme} options={THEMES} onChange={setTheme} />
       <Chips label="Nivel" value={lv} options={Object.entries(LEVELS).map(([k, v]) => [Number(k), v.n])} onChange={setLv} />

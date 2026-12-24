@@ -9,6 +9,8 @@ import { WhoPlays, useTeam } from './players.jsx';
 import { POSTER, PosterArt } from './art.jsx';
 import { Scoreboard, Handoff, Results } from './Match.jsx';
 
+import { Seguir } from './arcade.jsx';
+import { usePartida } from './partida.js';
 const VALID_SET = (() => { const s = new Set(ANSWERS); for (let i = 0; i < VALID.length; i += 5) s.add(VALID.slice(i, i + 5)); return s; })();
 const norm = (s) => s.toLowerCase().normalize('NFD').replace(/(?!̃)[̀-ͯ]/g, '').normalize('NFC');
 const ROWS = ['qwertyuiop', 'asdfghjklñ', 'zxcvbnm'];
@@ -50,6 +52,10 @@ export default function WordleGame({ st, set, onExit, claude }) {
   const busy = useRef(false);
   const [fx, say, clearFx] = useFx(); const [streak, setStreak] = useState(0);
   const timers = useRef([]); useEffect(() => () => timers.current.forEach(clearTimeout), []);
+
+  // partida a medias (mientras se destapa una fila no se toca)
+  usePartida('g5', phase === 'done' ? false : phase === 'play' && reveal === -1 ? { team, turn, scores, solved, answer, rows, status, hint, streak } : null);
+  const resume = p => { setTeam(p.team); setTurn(p.turn); setScores(p.scores); setSolved(p.solved); setAnswer(p.answer); setRows(p.rows); setCur(''); setStatus(p.status); setHint(p.hint); setStreak(p.streak); setShowEnd(p.status !== 'play'); setHandoff(p.team.length > 1 && p.status === 'play'); setPhase('play'); };
 
   const letters = useMemo(() => { const m = {}; rows.forEach(({ w, res }, ri) => { if (ri === reveal) return; w.split('').forEach((ch, i) => { if (!m[ch] || RANK[res[i]] > RANK[m[ch]]) m[ch] = res[i]; }); }); return m; }, [rows, reveal]);
 
@@ -118,6 +124,7 @@ export default function WordleGame({ st, set, onExit, claude }) {
         <p className="mt-3 text-white/90 text-lg leading-snug">Seis intentos para adivinar la palabra. Verde: en su sitio. Amarillo: está, pero en otro sitio.</p></div>
     </div>
     <div className="mt-4 rounded-[24px] border border-stone-200/80 dark:border-white/10 bg-white/80 dark:bg-white/[0.04] backdrop-blur p-6 sm:p-8 space-y-5">
+      <Seguir gid="g5" onResume={resume} />
       <WhoPlays st={st} set={set} {...T} />
       <p className="text-sm text-stone-600 dark:text-slate-400">{T.mode === 'grupo' ? `Con amigos: ${WORDS_EACH} palabras cada uno, por turnos. Más puntos cuantos menos intentos (700 a la primera, 200 a la sexta).` : 'Solo: palabras infinitas. Más puntos cuantos menos intentos.'}</p>
       <button type="button" onClick={() => { if (!T.ok) { toast('Elige al menos dos jugadores, o juega solo.'); return; } T.remember(); restart(T.ids); }} className={`w-full h-16 rounded-2xl bg-gradient-to-r ${P.bg} text-white font-display font-extrabold text-xl flex items-center justify-center gap-2 shadow-xl ${P.glow} active:scale-[.98] transition`}><Play className="w-6 h-6 fill-current" />¡A jugar!</button>

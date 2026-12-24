@@ -2,7 +2,8 @@ import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Eraser, PaintBucket, X as XIcon, Timer, Trophy, SearchCheck } from 'lucide-react';
 import { sfx, buzz } from './core.js';
 import { useFx } from './juice.jsx';
-import { Frame, Stat, Chips, EndCard, BTN_MAIN, BTN_SOFT, CARD, useRecord, useClock, fmtTime, rnd } from './arcade.jsx';
+import { Frame, Stat, Chips, EndCard, BTN_MAIN, BTN_SOFT, CARD, Seguir, useRecord, useClock, fmtTime, rnd } from './arcade.jsx';
+import { usePartida } from './partida.js';
 
 const SIZES = [[5, '5 × 5'], [8, '8 × 8'], [10, '10 × 10'], [12, '12 × 12']];
 export const runs = line => { const r = []; let c = 0; for (const v of line) { if (v === 1) c++; else if (c) { r.push(c); c = 0; } } if (c) r.push(c); return r.length ? r : [0]; };
@@ -67,6 +68,8 @@ export default function NonogramaGame({ st, set, onExit }) {
   const drag = useRef(null);
   const [fx, say, clearFx] = useFx(); const seen = useRef(null);
 
+  usePartida('g17', win ? false : pz ? { pz, grid, size, secs, started } : null);
+  const resume = p => { setSize(p.size); setPz(p.pz); setGrid(p.grid); setStarted(p.started); setWin(false); setBad([]); setIsRec(false); resetClock(p.secs); };
   const start = () => { setBusy(true); setTimeout(() => { const p = generate(size); setPz(p); setGrid(Array.from({ length: size }, () => Array(size).fill(0))); setStarted(false); setWin(false); setBad([]); setBurst(0); clearFx(); seen.current = null; resetClock(); setBusy(false); }, 30); };
 
   const apply = (r, c, v) => {
@@ -110,6 +113,7 @@ export default function NonogramaGame({ st, set, onExit }) {
 
   if (!pz) return <Frame gid="g17" onExit={onExit}>
     <p className="text-stone-600 dark:text-slate-400">Los números de cada fila y columna indican los bloques seguidos de casillas que hay que pintar. Todos los puzzles se pueden resolver con lógica, sin adivinar.</p>
+    <Seguir gid="g17" onResume={resume} />
     <div className={`${CARD} space-y-4`}>
       <Chips label="Tamaño" value={size} options={SIZES} onChange={setSize} />
       <div className="flex items-center gap-3 flex-wrap"><button type="button" onClick={start} disabled={busy} className={`${BTN_MAIN} h-14 px-8 text-lg`}>{busy ? 'Preparando…' : 'Jugar'}</button>

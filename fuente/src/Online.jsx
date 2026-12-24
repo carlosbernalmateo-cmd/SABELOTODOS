@@ -10,7 +10,7 @@ import { Flag, Burst, useUI, shareOut } from './ui.jsx';
 import { recordQ, recordEnd, eloUpdate, eloOf, withPeriods, addMatch, seriesOf, seriesText, podiumText } from './profile.js';
 import { ReportButton, sendReportNow } from './Perfil.jsx';
 import { Silhouette, flagOptions } from './Choice.jsx';
-import { sfx, shuffle, buzz, estimateScore, timesOff, fmt, topicKey, markSeen } from './core.js';
+import { sfx, shuffle, buzz, estimateScore, timesOff, fmt, topicKey, markSeen, unidadCorta } from './core.js';
 import { pickFresh, packSeen, mergeSeen } from './antirep.js';
 import * as NET from './net.js';
 import { TOUR_MIN, TOUR_MAX, tourE, tourGames, legOf, legRounds, lastOfLeg } from './torneo.js';
@@ -72,7 +72,7 @@ function readPlayer(p) {
 /* ---------- rondas: el anfitrión las construye y las reparte ---------- */
 function buildRound(g, r, st) {
   let p = '', f = null, big = false, o = [], a = 0, x = r.x || '', cat = r.cat || '';
-  if (g === 'g3') return { id: r.id, g, p: r.q, f: null, big: false, o: [], a: 0, v: r.a, u: r.u || '', num: true, x, cat, ai: !!r.ai };
+  if (g === 'g3') return { id: r.id, g, p: r.q, f: null, big: false, o: [], a: 0, v: r.a, u: unidadCorta(r.u), num: true, x: String(x).slice(0, 520), cat: String(cat).slice(0, 30), ai: !!r.ai };
   if (g === 'g4') { p = r.q; o = r.o.map(t => ({ t })); a = r.a; }
   else if (g === 'g2') { p = r.q; o = r.o.map(([t, iso]) => ({ t, f: iso })); a = r.a; }
   else if (g === 'g1') { p = `¿Cuál es la mentira sobre ${r.country}?`; f = r.iso; o = r.s.map(t => ({ t })); a = r.lie; cat = r.continent;
@@ -90,7 +90,8 @@ function buildRound(g, r, st) {
     o = [{ t: r.es }, ...picks.map(c => ({ t: c.es }))]; a = 0; x = `${r.es} · capital: ${r.cap}.`; cat = r.reg[0];
   }
   const order = shuffle(o.map((_, i) => i));
-  return { id: r.id, g, p, f, big, sil: g === 'g22', o: order.map(i => o[i]), a: order.indexOf(a), x, cat, ai: !!r.ai };
+  // recortes por si una pregunta (p. ej. de IA) se pasa de los límites de las reglas
+  return { id: r.id, g, p: String(p).slice(0, 420), f, big, sil: g === 'g22', o: order.map(i => ({ ...o[i], t: String(o[i].t).slice(0, 220) })), a: order.indexOf(a), x: String(x).slice(0, 520), cat: String(cat).slice(0, 30), ai: !!r.ai };
 }
 function poolOf(g, n, st) {
   const all = BASE[g].concat(st.ai[g] || []);

@@ -4,6 +4,8 @@ import { renderToStaticMarkup } from 'react-dom/server.browser';
 import { Results } from '../src/Match.jsx';
 import { paisesSinSitio } from '../src/Mapa.jsx';
 import test from 'node:test';
+import { readFileSync } from 'node:fs';
+import { unidadCorta } from '../src/core.js';
 import assert from 'node:assert/strict';
 import { estimateScore, timesOff } from '../src/core.js';
 import { currentStreak, dailyStatus, countOpen, triedCount, dayKey } from '../src/progress.js';
@@ -311,4 +313,15 @@ test('vistas compartidas: lo que vio cualquiera cuenta, y lo más reciente va al
 
 test('Mapamundi: todos los países que puede preguntar tienen sitio en el mapa', () => {
   assert.deepEqual(paisesSinSitio(), []);
+});
+
+// F1: todo lo que se envía a la sala tiene que caber en los límites de database.rules.json
+test('online: ninguna pregunta supera los límites de las reglas de Firebase', async () => {
+  const { QBANK } = await import('../src/banks.js');
+  const rules = readFileSync('../database.rules.json', 'utf8');
+  const uMax = Number(rules.match(/"u": \{\s*"\.validate": "[^"]*length <= (\d+)/)[1]);
+  const largas = QBANK.g3.filter(r => unidadCorta(r.u).length > uMax).map(r => `${r.id}: ${r.u}`);
+  assert.deepEqual(largas, []);
+  assert.equal(unidadCorta('constelaciones'), 'constelac.');
+  assert.equal(unidadCorta('km'), 'km');
 });

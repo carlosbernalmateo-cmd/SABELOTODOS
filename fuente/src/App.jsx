@@ -9,6 +9,7 @@ import { Avatar, Modal, Burst, UIProvider, useUI, useClaude, Logo, shareOut, SIT
 import { BASE, GAMES, card, AIPanel, KeyHelp, Pick, Steps } from './shared.jsx';
 import { POSTER, PosterArt, HeroCollage } from './art.jsx';
 import { AddPlayer, WhoPlays, useTeam } from './players.jsx';
+import { usePartida, leerPartida, borrarPartida } from './partida.js';
 import { Scoreboard, Handoff, Results } from './Match.jsx';
 import { RoundG1, RoundG2, RoundG4, RoundG8, RoundG10, RoundG11, RoundG22 } from './Choice.jsx';
 import { RoundG7, MAP_REGIONS, inRegion, prepararMapa } from './Mapa.jsx';
@@ -199,7 +200,7 @@ function GameShell({ gid, st, set, onExit, claude, duel, onDuelEnd, tour, onTour
   const pool = poolFilter(gid, st);
   const QG = ['g1', 'g2', 'g3', 'g4', 'g8', 'g10', 'g11', 'g22'].includes(gid);
   const tlRaw = QG ? st.tl?.[gid] : undefined;
-  const timedPref = tlRaw !== undefined ? tlRaw > 0 : !!st.timed[gid];
+  const timedPref = tlRaw !== undefined ? tlRaw > 0 : !!(st.timed[gid] ?? (gid === 'g4'));   // Trivia trae tiempo de serie: «Auto»
   const [mode, setMode] = useState(null);            // null | 'crono' (60 s) | 'muerte' (hasta el primer fallo)
   const timed = mode ? false : timedPref;
   const [left, setLeft] = useState(60);
@@ -234,12 +235,12 @@ function GameShell({ gid, st, set, onExit, claude, duel, onDuelEnd, tour, onTour
 
   const today = () => new Date().toLocaleDateString('sv-SE');
   const hash = (t) => { let h = 2166136261; for (let i = 0; i < t.length; i++) { h ^= t.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; };
-  const dailyList = () => BASE[gid].filter(r => r.cat !== 'Fútbol').sort((x, y) => hash(today() + gid + x.id) - hash(today() + gid + y.id)).slice(0, 5);
+  const dailyList = (tot = 5) => BASE[gid].filter(r => r.cat !== 'Fútbol').sort((x, y) => hash(today() + gid + x.id) - hash(today() + gid + y.id)).slice(0, tot);
   const tier = r => gid === 'g4' ? ({ 'Fácil': 0, 'Media': 1, 'Difícil': 2 }[r.d] ?? 1) : (r.difficulty === 'Alta' ? 2 : 1);
   const draw = (prev, idx = 0, tot = 1, d = daily) => {
     if (dueling.current && duel) { const r = BASE[gid].find(r => r.id === duel.ids[idx]) || null; if (r) set(s => ({ ...s, seen: { ...s.seen, [gid]: markSeen(s.seen[gid], [r.id]) } })); return r; }
     if (!pool.length) return null;
-    if (d) { const r = dailyList()[idx % 5]; if (r) set(s => ({ ...s, seen: { ...s.seen, [gid]: markSeen(s.seen[gid], [r.id]) } })); return r; }
+    if (d) { const r = dailyList(Math.max(5, tot))[idx]; if (r) set(s => ({ ...s, seen: { ...s.seen, [gid]: markSeen(s.seen[gid], [r.id]) } })); return r; }
     const review = !!st.review?.[gid];
     let cand, newSeen = st.seen[gid] || [];
     if (review) {
@@ -300,11 +301,32 @@ function GameShell({ gid, st, set, onExit, claude, duel, onDuelEnd, tour, onTour
     const nx = draw(q, n + 1, total); if (!nx) { setPhase('done'); return; }
     roundIds.current.push(nx.id); setTurn(t => t + 1); setN(n + 1); setQ(nx); setAnswered(false); if (multi) setHandoff(true); window.scrollTo({ top: 0, behavior: 'smooth' });
   };
+  // partida a medias: se guarda para seguir después de recargar (no en torneo, contrarreloj ni retos por enlace)
+  usePartida(gid, phase === 'done' && !tour && !dueling.current && mode !== 'crono' ? false
+    : phase === 'play' && q && !tour && !dueling.current && mode !== 'crono' ? { team, turn, n, scores, hits, q, answered, mode, daily, dia: today(), lastOk: lastOk.current, ids: roundIds.current, cat: gid === 'g4' ? st.triviaCat : undefined, len: st.roundLen || 10 } : null);
+  const guardada = phase === 'intro' && !tour && !duel ? leerPartida(gid) : null;
+  const sigue = guardada && (!guardada.daily || guardada.dia === today()) && guardada.q && guardada.team?.every(id => st.players.some(p => p.id === id)) ? guardada : null;
+  const [, setDescartes] = useState(0);
+  const resume = (g) => {
+    const k = g.team.length, tot = g.mode ? Math.max(1, pool.length) : (g.daily ? 5 : g.len) * (k > 1 ? k : 1);
+    used.current = new Set(g.ids); roundIds.current = [...g.ids]; dueling.current = false; lastOk.current = g.lastOk;
+    set(s => ({ ...s, roundLen: g.daily ? s.roundLen : g.len, ...(g.cat ? { triviaCat: g.cat } : {}) }));
+    setDaily(g.daily); setMode(g.mode); setTeamIds(g.team); setScores(g.scores); setHits(g.hits); window.scrollTo({ top: 0 });
+    if (!g.answered) { setTurn(g.turn); setN(g.n); setQ(g.q); setAnswered(false); setHandoff(k > 1); setPhase('play'); return; }
+    // la pregunta guardada ya estaba contestada: se sigue por la siguiente
+    const nx = g.n + 1 >= tot || (g.mode === 'muerte' && !g.lastOk) ? null : draw(g.q, g.n + 1, tot, g.daily);
+    setTurn(g.turn + 1); setN(nx ? g.n + 1 : g.n); setQ(nx || g.q); setAnswered(!nx); setHandoff(!!nx && k > 1); setPhase(nx ? 'play' : 'done');
+    if (nx) roundIds.current.push(nx.id);
+  };
   const back = <button type="button" onClick={onExit} className="mb-4 h-11 pl-2 pr-4 inline-flex items-center gap-1 rounded-2xl glass font-semibold text-sm hover:scale-[1.02] active:scale-95 transition" aria-label="Volver al inicio"><ChevronLeft className="w-5 h-5" />Inicio</button>;
 
   if (phase === 'intro') return <div className="max-w-3xl mx-auto animate-rise">{back}
     <GameHero gid={gid} futbol={futbol} />
     <div className={`${card} mt-4 p-6 sm:p-8 space-y-6`}>
+      {sigue && <div className="p-4 rounded-2xl border-2 border-violet-600 bg-violet-500/10 space-y-2">
+        <p className="font-bold">Tienes una partida a medias (ibas por la pregunta {sigue.n + 1}).</p>
+        <div className="flex gap-2"><button type="button" onClick={() => resume(sigue)} className="flex-1 h-12 rounded-xl bg-violet-600 text-white font-bold">Continuar</button>
+          <button type="button" onClick={() => { borrarPartida(gid); setDescartes(x => x + 1); }} className="h-12 px-4 rounded-xl font-bold opacity-70">Descartar</button></div></div>}
       {twoSteps && <Steps step={step} go={goStep} />}
       {step === 1 || !twoSteps ? <>
       <p className="text-sm text-stone-600 dark:text-slate-300 flex gap-2"><Target className="w-4 h-4 mt-0.5 shrink-0" />{RULES[gid][1]}</p>
@@ -313,10 +335,10 @@ function GameShell({ gid, st, set, onExit, claude, duel, onDuelEnd, tour, onTour
         <div className="flex gap-2"><button type="button" onClick={() => begin([st.soloId], false, null, true)} className="flex-1 h-12 rounded-xl bg-emerald-600 text-white font-bold">Aceptar el reto</button>
           <button type="button" onClick={onDuelEnd} className="h-12 px-4 rounded-xl font-bold opacity-70">No, gracias</button></div></div>}
       {!solo && (tour ? <p className="p-3 rounded-2xl bg-amber-400/20 font-bold text-sm">🏆 Torneo · juegan {tour.ids.map(id => st.players.find(p => p.id === id)?.name).filter(Boolean).join(', ')}</p> : <WhoPlays st={st} set={set} {...T} />)}
-      {(DUEL_GAMES.includes(gid) || ['g1', 'g2', 'g3', 'g4', 'g8', 'g10', 'g22'].includes(gid)) && <div>
+      {!tour && (DUEL_GAMES.includes(gid) || ['g1', 'g2', 'g3', 'g4', 'g8', 'g10', 'g22'].includes(gid)) && <div>
         <div className="text-xs font-bold uppercase tracking-[0.16em] opacity-60 mb-2">Modo de juego</div>
         <div className="grid grid-cols-2 gap-2">{[['normal', 'Normal', 'Partida con tus ajustes'],
-          ...(['g1', 'g2', 'g3', 'g4', 'g8', 'g10', 'g22'].includes(gid) ? [['daily', 'Reto del día', st.dailyDone?.[gid] === today() ? '¡Hecho hoy! Puedes repetirlo' : '5 rondas, las mismas para todos']] : []),
+          ...(['g1', 'g2', 'g3', 'g4', 'g8', 'g10', 'g22'].includes(gid) ? [['daily', 'Reto del día', st.dailyDone?.[gid] === today() ? '¡Hecho hoy! Puedes repetirlo' : T.mode === 'grupo' ? '5 rondas, distintas para cada jugador' : '5 rondas, las mismas para todos']] : []),
           ...(DUEL_GAMES.includes(gid) ? [['crono', 'Contrarreloj', 'En solitario, 60 s'], ['muerte', 'Muerte súbita', 'En solitario, un fallo y fuera']] : [])].map(([m, t, d]) =>
           <button type="button" key={m} aria-pressed={sel === m} onClick={() => setSel(m)} className={`min-h-14 p-3 rounded-2xl border-2 text-left font-semibold leading-tight active:scale-[.98] transition ${sel === m ? 'border-violet-600 bg-violet-500/15' : 'border-stone-200 dark:border-white/10'}`}>{(([I, bg]) => <span className={`h-8 w-8 mb-1.5 grid place-items-center rounded-xl text-white ${bg}`}><I className="w-[18px] h-[18px]" /></span>)(MODE_ICON[m])}{t}<span className="block text-xs font-normal opacity-70">{d}{st.best?.[`${gid}:${m}`] ? ` · récord ${st.best[`${gid}:${m}`]}` : ''}</span></button>)}
         </div>
@@ -379,7 +401,7 @@ function GameShell({ gid, st, set, onExit, claude, duel, onDuelEnd, tour, onTour
   return <div data-playing className={`${gid === 'g7' ? 'max-w-5xl' : gid === 'g3' ? 'max-w-3xl lg:max-w-4xl' : 'max-w-2xl lg:max-w-4xl'} mx-auto`}>
     <div className={multi ? 'lg:flex lg:items-center lg:gap-3' : ''}>
     <div className="flex items-center gap-2 mb-3 lg:flex-1 min-w-0">
-      <button type="button" onClick={onExit} className="h-11 w-11 grid place-items-center rounded-2xl glass active:scale-95 transition" aria-label="Salir al inicio" title="Salir (la puntuación se borra)"><X className="w-5 h-5" /></button>
+      <button type="button" onClick={onExit} className="h-11 w-11 grid place-items-center rounded-2xl glass active:scale-95 transition" aria-label="Salir al inicio" title="Salir (puedes continuar luego)"><X className="w-5 h-5" /></button>
       <div className="flex-1 min-w-0 flex items-center gap-2.5 h-11 px-3 rounded-2xl glass">
         <span className="text-sm font-bold truncate">{q?.cat === 'Fútbol' ? 'Fútbol' : meta.title}</span>
         <span className="ml-auto text-xs font-bold tabular-nums text-stone-600 dark:text-slate-400">{mode === 'crono' ? `⏱️ ${left} s` : mode === 'muerte' ? `💀 ${hits[player.id] || 0} seguidas` : multi ? `Ronda ${round}/${roundLen}` : `${round}/${roundLen}`}</span>

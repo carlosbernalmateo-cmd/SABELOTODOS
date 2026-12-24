@@ -4,7 +4,8 @@ import { sfx, buzz } from './core.js';
 import { useFx } from './juice.jsx';
 import { COUNTRIES } from './world.js';
 import { Flag } from './ui.jsx';
-import { Frame, Stat, Chips, EndCard, BTN_MAIN, CARD, useRecord, useClock, shuffle, fmtTime } from './arcade.jsx';
+import { Frame, Stat, Chips, EndCard, BTN_MAIN, CARD, Seguir, useRecord, useClock, shuffle, fmtTime } from './arcade.jsx';
+import { usePartida } from './partida.js';
 
 // países que casi todo el mundo reconoce
 const KNOWN = 'ES FR DE IT PT GB IE NL BE CH AT SE NO DK FI PL CZ HU GR TR RU UA RO BG HR RS IS US CA MX BR AR CL CO PE VE CU UY EC BO CN JP KR IN TH VN ID PH MY SG AU NZ EG MA ZA NG KE ET DZ TN SA AE IL IR IQ PK BD'.split(' ');
@@ -36,6 +37,8 @@ export default function MemoriaGame({ st, set, onExit }) {
   const [fx, say, clearFx] = useFx(); const combo = useRef(0); const [last, setLast] = useState([]);
   useEffect(() => () => clearTimeout(timer.current), []);
 
+  usePartida('g14', fin ? false : cards && moves > 0 ? { cards, done: [...done], moves, mode, n, secs } : null);
+  const resume = p => { clearTimeout(timer.current); setMode(p.mode); setN(p.n); setCards(p.cards); setDone(new Set(p.done)); setOpen([]); setMoves(p.moves); setLock(false); setFin(false); setIsRec(false); setLast([]); resetClock(p.secs); };
   const start = () => { clearTimeout(timer.current); setCards(deal(mode, n)); setOpen([]); setDone(new Set()); setMoves(0); setLock(false); setFin(false); setIsRec(false); combo.current = 0; setLast([]); setBurst(0); clearFx(); resetClock(); };
   const flip = i => {
     if (lock || fin || open.includes(i) || done.has(i)) return;
@@ -63,6 +66,7 @@ export default function MemoriaGame({ st, set, onExit }) {
 
   if (!cards) return <Frame gid="g14" onExit={onExit}>
     <p className="text-stone-600 dark:text-slate-400">Da la vuelta a las cartas de dos en dos y encuentra todas las parejas con los menos movimientos posibles.</p>
+    <Seguir gid="g14" onResume={resume} />
     <div className={`${CARD} space-y-4`}>
       <Chips label="Modo" value={mode} options={MODES} onChange={setMode} />
       <Chips label="Tamaño" value={n} options={SIZES} onChange={setN} />
