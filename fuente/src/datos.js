@@ -1,4 +1,4 @@
-/* Preguntas y banderas. En la web publicada van en archivos aparte (window.__DATOS, lo pone publicar.mjs)
+/* Preguntas, banderas y mapa. En la web publicada van en archivos aparte (window.__DATOS, lo pone publicar.mjs)
    para que la portada abra antes. En la compilación de un solo archivo van dentro de la página. */
 import { useEffect, useState } from 'react';
 
@@ -9,10 +9,10 @@ const bajar = url => fetch(url).then(r => { if (!r.ok) throw new Error(url + ' '
 
 export function cargarDatos() {
   if (listo) return Promise.resolve();
-  if (!promesa) promesa = Promise.all([bajar(URLS.p).then(r => r.json()), bajar(URLS.b).then(r => r.text())])
-    .then(([preguntas, banderas]) => {
-      if (!preguntas?.g4 || banderas.startsWith('<')) throw new Error('archivo de datos equivocado');
-      window.__BANKS = preguntas; window.__FLAGSZ = banderas; listo = true;
+  if (!promesa) promesa = Promise.all([bajar(URLS.p).then(r => r.json()), bajar(URLS.b).then(r => r.text()), bajar(URLS.m).then(r => r.text())])
+    .then(([preguntas, banderas, mapa]) => {
+      if (!preguntas?.g4 || banderas.startsWith('<') || mapa.startsWith('<')) throw new Error('archivo de datos equivocado');
+      window.__BANKS = preguntas; window.__FLAGSZ = banderas; window.__TOPOZ = mapa; listo = true;
     })
     .catch(e => { promesa = null; throw e; });
   return promesa;
