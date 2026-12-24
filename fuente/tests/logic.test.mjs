@@ -516,3 +516,15 @@ test('Sin opciones: fuera las preguntas que necesitan verlas', () => {
   assert.ok(!needsOptions('¿Cuál es la capital de Bulgaria?'));
   assert.ok(!needsOptions('¿Quién pintó «Esto no es una pipa»?'));
 });
+
+import { onlineFlags, onlineE, onlinePair } from '../src/parejas.js';
+test('Online: la modalidad viaja en e y todos calculan la misma pareja', () => {
+  for (const f of [{ pairs: true, open: false }, { pairs: false, open: true }, { pairs: true, open: true }]) {
+    const e = onlineE(f, Date.UTC(2026, 11, 24));
+    assert.ok(e <= 1e14); assert.deepEqual(onlineFlags(e), f); assert.deepEqual(onlineFlags(e + 1), f);
+  }
+  assert.deepEqual(onlineFlags(Date.now()), { pairs: false, open: false });
+  assert.deepEqual(onlineFlags(9e13 + 5), { pairs: false, open: false });   // torneo
+  const gs = { e: onlineE({ pairs: true }), n: 10, r: 3, sc: { b: 0, a: 0, c: 0, d: 0, e: 0 } };
+  assert.deepEqual(onlinePair(gs), onlinePair({ ...gs, e: gs.e + 1, sc: { a: 1, b: 2, c: 3, d: 4, e: 5 } }));
+});

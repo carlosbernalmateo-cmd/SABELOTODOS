@@ -19,6 +19,7 @@ import { QUIEN_CATS } from './data_quien.js';
 import { sfx, shuffle, buzz, estimateScore, timesOff, fmt, topicKey, markSeen, unidadCorta } from './core.js';
 import { pickFresh, packSeen, mergeSeen } from './antirep.js';
 import * as NET from './net.js';
+import { needsOptions, onlineFlags, onlineE, flagsE, onlinePair } from './parejas.js';
 import { TOUR_MIN, TOUR_MAX, tourE, tourGames, legOf, legRounds, lastOfLeg } from './torneo.js';
 
 /* ======================================================================
@@ -113,6 +114,7 @@ function poolOf(g, n, st) {
   // «Mis fallos»: solo las que fallaste (si hay alguna)
   if (g === 'g23' && st.quienCat && st.quienCat !== 'Mixto') pool = pool.filter(r => r.cat === st.quienCat);
   if (st.review?.[g]) { const mm = st.missed?.[g] || []; const only = all.filter(r => mm.includes(r.id)); if (only.length) pool = only; }
+  if (g === 'g4' && st.sinOpciones) pool = pool.filter(r => !needsOptions(r.q));
   return pool;
 }
 function makeDeck(g, n, st, set, others) {
@@ -334,8 +336,9 @@ function Room({ st, set, claude, code, pid, R, players, me, hostP, amHost, gs: r
         if (nr >= base.n) publish({ ...base, ph: 'end', res: {} });
         else {
           const games = tourGames(base.e);
-          deck.current = games ? makeTourDeck(games, base.n, st, set, othersVis(), nr) : Array(nr).fill(null).concat(makeDeck(base.g, base.n - nr, st, set, othersVis()));
-          publish({ ...base, ...(games ? { g: games[legOf(nr, base.n, games.length)], e: tourE(games) } : { e: Date.now() }), ph: 'q', r: nr, rs: NET.now(), res: {} });
+          const f = onlineFlags(base.e);
+          deck.current = games ? makeTourDeck(games, base.n, st, set, othersVis(), nr) : Array(nr).fill(null).concat(makeDeck(base.g, base.n - nr, { ...st, sinOpciones: f.open }, set, othersVis()));
+          publish({ ...base, ...(games ? { g: games[legOf(nr, base.n, games.length)], e: tourE(games) } : { e: f.pairs || f.open ? base.e + 1 : Date.now() }), ph: 'q', r: nr, rs: NET.now(), res: {} });
         }
       } else publish(base ? { ...base, res: {} } : hgs);
     }
@@ -359,19 +362,31 @@ function Room({ st, set, claude, code, pid, R, players, me, hostP, amHost, gs: r
   const start = (g = hgsRef.current.g, n = hgsRef.current.n, tl = hgsRef.current.tl) => {
     const games = tourGames(hgsRef.current.e);
     if (games) { if (games.length < TOUR_MIN) return; g = games[0]; deck.current = makeTourDeck(games, n, st, set, othersVis()); }
-    else deck.current = makeDeck(g, n, st, set, othersVis());
+    const f = onlineFlags(hgsRef.current.e);
+    if (!games && f.pairs && players.length < 3) { toast('Por parejas hacen falta 3 jugadores o más.'); return; }
+    if (!games) deck.current = makeDeck(g, n, { ...st, sinOpciones: f.open }, set, othersVis());
     const sc = {}, nm = {}; players.forEach(p => { sc[p.pid] = 0; nm[p.pid] = p.nm; });
-    publish({ e: games ? tourE(games) : Date.now(), rs: NET.now(), g, n, tl, ph: 'q', r: 0, sc, nm, res: {} });
+    publish({ e: games ? tourE(games) : f.pairs || f.open ? onlineE(f) : Date.now(), rs: NET.now(), g, n, tl, ph: 'q', r: 0, sc, nm, res: {} });
   };
   const reveal = () => {
     { const cur = hgsRef.current;
       if (cur.ph !== 'q') return; const q = deck.current[cur.r]; if (!q) return; const res = {}; const sc = { ...cur.sc }; const nm = { ...cur.nm };
-      playersRef.current.forEach(p => { nm[p.pid] = p.nm; if (sc[p.pid] === undefined) sc[p.pid] = 0;
-        const a = p.ans && p.ans.e === cur.e && p.ans.r === cur.r ? p.ans : null;
+      const pareja = onlinePair(cur), abierta = onlineFlags(cur.e).open && q.g === 'g4';
+      // en parejas vale la primera respuesta de la pareja, y puntúan los dos
+      const primera = pareja && playersRef.current.filter(p => pareja.includes(p.pid) && p.ans && p.ans.e === cur.e && p.ans.r === cur.r).map(p => p.ans).sort((a, b) => (a.ts || a.t) - (b.ts || b.t))[0];
+      (pareja ? pareja.map(id => playersRef.current.find(p => p.pid === id) || { pid: id, nm: nm[id] }) : playersRef.current).forEach(p => { nm[p.pid] = p.nm; if (sc[p.pid] === undefined) sc[p.pid] = 0;
+        if (abierta) { res[p.pid] = { c: -1, ok: false, p: 0 }; return; }   // sin opciones: lo marca el anfitrión
+        const a = pareja ? primera : p.ans && p.ans.e === cur.e && p.ans.r === cur.r ? p.ans : null;
         if (q.num) { // Ojímetro: gana quien más se acerca (en veces), hasta 200 puntos
           const gv = a && a.v > 0 ? a.v : 0; const pts = gv ? Math.round(estimateScore(gv, q.v) / 5) : 0; sc[p.pid] += pts; res[p.pid] = { c: a ? 0 : -1, ok: pts >= 100, p: pts, v: gv }; return; }
         const ok = !!a && a.c === q.a; const tt = a && a.ts && cur.rs ? N(a.ts - cur.rs, 0, 60000) : a?.t; /* con Firebase, la hora de la respuesta es la del servidor */ const pts = ok ? speedPts(tt, cur.tl) : 0; sc[p.pid] += pts; res[p.pid] = { c: a ? a.c : -1, ok, p: pts }; });
       publish({ ...cur, ph: 'rev', sc, nm, res }); }
+  };
+  // sin opciones: el anfitrión marca quién ha acertado
+  const mark = (ids, ok) => {
+    const cur = hgsRef.current; if (cur.ph !== 'rev') return; const sc = { ...cur.sc }, res = { ...cur.res };
+    ids.forEach(id => { const pts = ok ? 100 : 0; sc[id] = Math.max(0, (sc[id] || 0) - (res[id]?.p || 0) + pts); res[id] = { c: ok ? 0 : -1, ok, p: pts }; });
+    publish({ ...cur, sc, res });
   };
   const advance = () => {
     const cur = hgsRef.current; if (cur.ph !== 'rev') return;
@@ -385,10 +400,12 @@ function Room({ st, set, claude, code, pid, R, players, me, hostP, amHost, gs: r
   }, [amHost, hgs.ph, hgs.r, hgs.e]);
   useEffect(() => {
     if (!amHost || hgs.ph !== 'q') return;
-    const active = players.filter(p => hgs.sc[p.pid] !== undefined);
-    if (active.length && active.every(p => p.ans && p.ans.e === hgs.e && p.ans.r === hgs.r)) { const t = setTimeout(reveal, 600); return () => clearTimeout(t); }
+    const pareja = onlinePair(hgs);
+    if (onlineFlags(hgs.e).open && hgs.g === 'g4') return;
+    const active = players.filter(p => pareja ? pareja.includes(p.pid) : hgs.sc[p.pid] !== undefined);
+    if (active.length && active[pareja ? 'some' : 'every'](p => p.ans && p.ans.e === hgs.e && p.ans.r === hgs.r)) { const t = setTimeout(reveal, 600); return () => clearTimeout(t); }
   }, [amHost, hgs.ph, hgs.r, players]);
-  useEffect(() => { if (!amHost || hgs.ph !== 'rev') return; const games = tourGames(hgs.e); const t = setTimeout(advance, games && hgs.r + 1 < hgs.n && lastOfLeg(hgs.r, hgs.n, games.length) ? LEG_REVEAL_MS : hgs.g === 'g3' ? RULER_REVEAL_MS : REVEAL_MS); return () => clearTimeout(t); }, [amHost, hgs.ph, hgs.r]);
+  useEffect(() => { if (!amHost || hgs.ph !== 'rev' || (onlineFlags(hgs.e).open && hgs.g === 'g4')) return; const games = tourGames(hgs.e); const t = setTimeout(advance, games && hgs.r + 1 < hgs.n && lastOfLeg(hgs.r, hgs.n, games.length) ? LEG_REVEAL_MS : hgs.g === 'g3' ? RULER_REVEAL_MS : REVEAL_MS); return () => clearTimeout(t); }, [amHost, hgs.ph, hgs.r]);
 
   /* --- reloj local de la pregunta --- */
   // con hora de servidor (Firebase) todos cuentan desde el mismo instante (gs.rs); si no, desde que ven la pregunta
@@ -396,7 +413,7 @@ function Room({ st, set, claude, code, pid, R, players, me, hostP, amHost, gs: r
   const fallos = useRef({ e: 0, ids: new Set() });
   useEffect(() => {
     if (gs?.ph === 'q') { cerrarLeccion(); if (fallos.current.e !== gs.e) fallos.current = { e: gs.e, ids: new Set() }; }
-    const r = gs?.ph === 'rev' && gs.res?.[pid];
+    const r = gs?.ph === 'rev' && !(onlineFlags(gs.e).open && gs.g === 'g4') && gs.res?.[pid];
     if (r && !r.ok && gs.q) fallos.current.ids.add(gs.q.id);
   }, [gs?.e, gs?.r, gs?.ph, gs?.res?.[pid]?.ok]);
   const [t0, setT0] = useState(0); const [now, setNow] = useState(Date.now());
@@ -411,7 +428,7 @@ function Room({ st, set, claude, code, pid, R, players, me, hostP, amHost, gs: r
 
   // sonido y vibración al revelar
   const [burst, setBurst] = useState(0);
-  useEffect(() => { if (gs?.ph !== 'rev') return; const r = gs.res?.[pid]; if (!r || (gs.q?.num && r.v > 0)) return;
+  useEffect(() => { if (gs?.ph !== 'rev' || (onlineFlags(gs.e).open && gs.g === 'g4')) return; const r = gs.res?.[pid]; if (!r || (gs.q?.num && r.v > 0)) return;
     if (r.ok) { sfx('great', st.sound); setBurst(b => b + 1); buzz(30) } else { sfx('bad', st.sound); buzz([40, 60, 40]) } }, [qKey]);
   useEffect(() => { if (gs?.ph === 'end') sfx('end', st.sound); }, [gs?.ph === 'end' ? gs.e : 0]);
   useWakeLock(gs?.ph === 'q' || gs?.ph === 'rev');
@@ -419,7 +436,7 @@ function Room({ st, set, claude, code, pid, R, players, me, hostP, amHost, gs: r
   // estadísticas: cada pregunta revelada cuenta una vez para mi perfil
   const stRef = useRef(st); stRef.current = st;
   const lastQ = useRef('');
-  useEffect(() => { if (gs?.ph !== 'rev' || !gs.q) return; const r = gs.res?.[pid]; const k = `${code}:${gs.e}:${gs.r}`; if (!r || lastQ.current === k) return; lastQ.current = k; set(s => { const id = gs.q.id, m = new Set(s.missed?.[gs.g] || []); if (r.ok) m.delete(id); else m.add(id); return { ...recordQ(s, gs.g, !!r.ok, gs.q.cat), missed: { ...(s.missed || {}), [gs.g]: [...m] } }; }); }, [qKey]);
+  useEffect(() => { if (gs?.ph !== 'rev' || !gs.q || (onlineFlags(gs.e).open && gs.g === 'g4')) return; const r = gs.res?.[pid]; const k = `${code}:${gs.e}:${gs.r}`; if (!r || lastQ.current === k) return; lastQ.current = k; set(s => { const id = gs.q.id, m = new Set(s.missed?.[gs.g] || []); if (r.ok) m.delete(id); else m.add(id); return { ...recordQ(s, gs.g, !!r.ok, gs.q.cat), missed: { ...(s.missed || {}), [gs.g]: [...m] } }; }); }, [qKey]);
   // fin de partida: cuenta como partida online y mueve mi Elo (solo si éramos al menos dos jugando)
   const [eloRes, setEloRes] = useState(null);
   const endKey = gs?.ph === 'end' ? `${code}:${gs.e}` : '';
@@ -429,7 +446,7 @@ function Room({ st, set, claude, code, pid, R, players, me, hostP, amHost, gs: r
     const won = others.length > 0 && mine > 0 && others.every(k => mine >= sc[k]) && others.some(k => mine > sc[k]);
     const hist = { t: Date.now(), g, m: 'online', p: Object.keys(sc).map(k => ({ n: roster.find(r => r.pid === k)?.nm || gs.nm?.[k] || 'Jugador', s: sc[k], ...(k === pid ? { me: true } : {}) })) };
     set(s => ({ ...(others.length ? addMatch(recordEnd(s, g, { online: true, won }), hist) : recordEnd(s, g, { online: true, won })), endKey }));
-    if (!others.length || g === 'torneo') return;
+    if (!others.length || g === 'torneo' || onlineFlags(gs.e).pairs || onlineFlags(gs.e).open) return;   // esas modalidades no mueven el ranking
     (async () => {
       let el = {}; try { el = await NET.getElos([pid, ...others], g); } catch (e) { }
       const base = el[pid] || eloOf(stRef.current, g);
@@ -472,7 +489,7 @@ function Room({ st, set, claude, code, pid, R, players, me, hostP, amHost, gs: r
     {!gs ? <div className="py-20 text-center opacity-70"><Loader2 className="w-8 h-8 mx-auto animate-spin" /><div className="mt-3 font-semibold">Esperando al anfitrión…</div></div>
       : gs.ph === 'lobby' ? <Lobby st={st} set={set} claude={claude} code={code} link={link} gs={gs} amHost={amHost} hostP={hostP} roster={roster} full={R.full} quien={R.quien} onSet={(p) => publish({ ...hgsRef.current, ...p })} onStart={() => start()} onShare={share} onCopy={copy} />
       : gs.ph === 'end' ? <Podium series={(() => { const pl = Object.keys(gs.sc || {}).map(k => ({ n: roster.find(r => r.pid === k)?.nm || gs.nm?.[k] || 'Jugador', s: gs.sc[k] })); return seriesText(seriesOf(st.history, tourGames(gs.e) ? 'torneo' : gs.g, pl.map(p => p.n)), pl.sort((a, b) => b.s - a.s).map(p => p.n)); })()} gs={gs} roster={roster} pid={pid} amHost={amHost} elo={eloRes} onAgain={() => start(hgsRef.current.g, hgsRef.current.n, hgsRef.current.tl)} onLobby={() => publish({ ...hgsRef.current, ph: 'lobby', r: 0, res: {} })} fallos={[...fallos.current.ids]} />
-      : <Question gs={gs} roster={roster} me={me} myAns={myAns} left={left} answer={answer} amHost={amHost} pid={pid} onNext={advance} onReveal={reveal} st={st} onReport={(why, d) => sendReportNow(set, toast, { g: gs.q.g, id: gs.q.id, q: d.q, a: d.a, why })} />}
+      : <Question gs={gs} roster={roster} me={me} myAns={myAns} left={left} answer={answer} amHost={amHost} pid={pid} onNext={advance} onReveal={reveal} onMark={mark} st={st} onReport={(why, d) => sendReportNow(set, toast, { g: gs.q.g, id: gs.q.id, q: d.q, a: d.a, why })} />}
     {gs && gs.ph !== 'lobby' && <div className="mt-4 flex justify-center gap-1.5">{REACTS.map(e => <button type="button" key={e} onClick={() => react(e)} aria-label={`Reaccionar ${e}`} className="h-11 w-11 grid place-items-center rounded-full glass text-xl active:scale-90 transition">{e}</button>)}</div>}
   </div>;
 }
@@ -489,6 +506,7 @@ function Lobby({ st, set, claude, code, link, gs, amHost, hostP, roster, onSet, 
   const [showQR, setShowQR] = useState(false);
   const [step, setStep] = useState(1);
   const tour = tourGames(gs.e);
+  const f = onlineFlags(gs.e);
   const picked = tour || [gs.g];   // juegos de la partida
   const has = id => picked.includes(id);
   const [aiGame, setAiGame] = useState(null);
@@ -532,6 +550,12 @@ function Lobby({ st, set, claude, code, link, gs, amHost, hostP, roster, onSet, 
           {off && <span className="block text-[11px] font-semibold">Aún sin activar</span>}
           {k >= 0 && <span className="absolute right-2 top-2 h-7 w-7 grid place-items-center rounded-full bg-white text-slate-900 font-black text-sm">{k + 1}</span>}</button>; })}</div>
       <Pick label={tour ? 'Preguntas en total (se reparten entre los juegos)' : 'Número de rondas'} opts={(full ? ALL_ROUNDS : ROUNDS).filter(n => !tour || n >= 10)} val={gs.n} on={amHost ? n => onSet({ n }) : null} />
+      {!tour && (amHost ? <>
+        <Pick cols label="Quién responde" opts={[[false, 'Todos'], [true, 'Por parejas']]} val={f.pairs} on={v => onSet({ e: flagsE({ ...f, pairs: v }) })} />
+        {f.pairs && <p className="text-xs opacity-70">En cada pregunta se sortea una pareja (hacen falta 3 o más). Vale la primera respuesta de los dos y puntúan ambos.</p>}
+        {gs.g === 'g4' && <Pick cols label="Cómo se responde" opts={[[false, 'Con opciones'], [true, 'Sin opciones']]} val={f.open} on={v => onSet({ e: flagsE({ ...f, open: v }) })} />}
+        {gs.g === 'g4' && f.open && <p className="text-xs opacity-70">Se contesta en voz alta (juntos o en llamada). El anfitrión destapa la respuesta y marca quién ha acertado.</p>}
+      </> : (f.pairs || (f.open && gs.g === 'g4')) && <p className="text-sm font-semibold">{[f.pairs && 'Por parejas', f.open && gs.g === 'g4' && 'sin opciones'].filter(Boolean).join(' · ')}</p>)}
       {amHost && !full && <p className="text-xs opacity-60">Las partidas de 20 y 30 preguntas aún no están activadas.</p>}
       <Pick cols label="Tiempo por pregunta" opts={TIMES.map(t => [t, t === 0 ? 'Sin tiempo' : `${t} s`])} val={gs.tl} on={amHost ? tl => onSet({ tl }) : null} />
       <p className="text-xs opacity-70 flex items-start gap-1.5"><Timer className="w-4 h-4 shrink-0 mt-px" />{gs.tl ? (has('g3') ? 'En el Ojímetro, al acabar el tiempo se bloquea tu marca.' : 'Agotar el tiempo no suma puntos.') : 'Sin presión: piensa lo que quieras.'}</p>
@@ -551,19 +575,23 @@ function Lobby({ st, set, claude, code, link, gs, amHost, hostP, roster, onSet, 
       {!amHost && aiGames.length > 0 && <p className="text-xs opacity-60">El modo IA (preguntas nuevas con Gemini) lo activa solo el anfitrión con su clave; tú no necesitas ninguna.</p>}
       {two && step === 2 && <button type="button" onClick={() => go(1)} className="w-full h-12 rounded-2xl border-2 border-stone-300 dark:border-white/15 font-bold flex items-center justify-center gap-1"><ChevronLeft className="w-5 h-5" />Atrás</button>}
       {two && step === 1 ? <button type="button" onClick={() => go(2)} className="w-full h-14 rounded-2xl bg-stone-900 dark:bg-white dark:text-stone-900 text-white font-display text-xl font-extrabold flex items-center justify-center gap-2">Siguiente<ChevronRight className="w-5 h-5" /></button>
-        : amHost ? <button type="button" onClick={onStart} disabled={!!tour && tour.length < TOUR_MIN} className="disabled:opacity-40 w-full h-14 rounded-2xl bg-stone-900 dark:bg-white dark:text-stone-900 text-white font-display text-xl font-extrabold flex items-center justify-center gap-2 hover:scale-[1.01] active:scale-[.99] transition"><Play className="w-5 h-5 fill-current" />Empezar</button>
+        : amHost ? <button type="button" onClick={onStart} disabled={(!!tour && tour.length < TOUR_MIN) || (f.pairs && roster.length < 3)} className="disabled:opacity-40 w-full h-14 rounded-2xl bg-stone-900 dark:bg-white dark:text-stone-900 text-white font-display text-xl font-extrabold flex items-center justify-center gap-2 hover:scale-[1.01] active:scale-[.99] transition"><Play className="w-5 h-5 fill-current" />Empezar</button>
         : <div className="h-14 rounded-2xl bg-stone-100 dark:bg-white/5 grid place-items-center font-semibold opacity-70">Esperando a que {hostP?.nm || 'el anfitrión'} empiece…</div>}
     </div>
   </div>;
 }
 
-function Question({ gs, roster, me, myAns, left, answer, amHost, pid, onNext, onReveal, st, onReport }) {
+function Question({ gs, roster, me, myAns, left, answer, amHost, pid, onNext, onReveal, onMark, st, onReport }) {
   const q = gs.q; if (!q) return <div className="py-16 text-center"><Loader2 className="w-8 h-8 mx-auto animate-spin" /></div>;
   const rev = gs.ph === 'rev'; const meta = GAMES.find(g => g.id === q.g);
   const answered = roster.filter(p => p.ans && p.ans.e === gs.e && p.ans.r === gs.r);
   const frac = rev ? 0 : gs.tl ? left / gs.tl : 1;
   const myRes = gs.res?.[pid];
   const ranking = [...roster].sort((a, b) => b.score - a.score);
+  const pareja = onlinePair(gs), abierta = onlineFlags(gs.e).open && q.g === 'g4';
+  const nombre = id => roster.find(p => p.pid === id)?.nm || gs.nm?.[id] || 'Jugador';
+  const meToca = !pareja || pareja.includes(pid);
+  const marcas = pareja ? [pareja] : Object.keys(gs.res || {}).map(id => [id]);   // sin opciones: a quién marcar
   const tour = tourGames(gs.e);
   const legEnd = tour && gs.r + 1 < gs.n && lastOfLeg(gs.r, gs.n, tour.length);
   const leg = tour ? legOf(gs.r, gs.n, tour.length) : 0;
@@ -575,8 +603,9 @@ function Question({ gs, roster, me, myAns, left, answer, amHost, pid, onNext, on
   const ruler = q.num && (!rev || mine > 0);
   const showRes = rev && (!ruler || shownKey === rk);   // en el Ojímetro, primero la animación de la regla
   return <div className="animate-rise" key={rk}>
+    {pareja && !rev && <div className={`mb-3 p-3 rounded-2xl text-center font-bold ${meToca ? 'bg-amber-400 text-black' : 'glass'}`}>{meToca ? '¡Os toca! ' : 'Responden '}{pareja.map(nombre).join(' y ')}{gs.sc?.[pid] === undefined ? ' · entras en la próxima partida' : ''}</div>}
     {ruler && <RoundG3 key={rk} r={{ id: q.id, q: q.p, u: q.u, ai: q.ai, x: '' }} idx={gs.r} total={gs.n} sound={st.sound}
-      ext={{ locked: mine, left, tl: gs.tl, real: rev ? q.v : 0, onLock: v => answer(0, v), onShown: () => setShownKey(rk) }} />}
+      ext={{ locked: mine, left: meToca ? left : 0, tl: gs.tl, real: rev ? q.v : 0, onLock: v => answer(0, v), onShown: () => setShownKey(rk) }} />}
     {!ruler && <div data-futbol={q.cat === 'Fútbol' || undefined} className={`relative overflow-clip rounded-[28px] bg-gradient-to-br ${POSTER[q.cat === 'Fútbol' ? 'fb' : q.g].bg} text-white p-5 sm:p-7 shadow-xl`}>
       <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.18em] text-white/80"><span>{q.cat === 'Fútbol' ? 'Fútbol' : meta.title}</span>{q.ai && <span className="ml-1 px-1.5 py-0.5 rounded bg-white/20 normal-case tracking-normal"><Sparkles className="inline w-3 h-3" /> IA</span>}
         {!rev && <span className={`ml-auto h-10 w-10 grid place-items-center rounded-full font-display text-lg tabular-nums ${gs.tl && left < 4 ? 'bg-white text-rose-600 animate-pulse' : 'bg-black/20'}`}>{gs.tl ? Math.ceil(left) : '∞'}</span>}</div>
@@ -587,31 +616,42 @@ function Question({ gs, roster, me, myAns, left, answer, amHost, pid, onNext, on
       <div className="mt-4 h-2 rounded-full bg-black/20 overflow-clip"><div className="h-full bg-white transition-[width] duration-200 ease-linear" style={{ width: `${frac * 100}%` }} /></div>
     </div>}
     {q.num && showRes && <NumReveal q={q} gs={gs} roster={roster} />}
-    <div className={`mt-4 grid gap-4 ${q.o.length === 3 ? 'grid-cols-1' : 'grid-cols-1 sm:grid-cols-2'}`}>{q.o.map((o, i) => {
+    {abierta && !rev && <div className="mt-4 p-4 rounded-2xl glass text-center space-y-3">
+      <p className="font-bold">{meToca ? 'Decid la respuesta en voz alta.' : 'Contestan en voz alta.'}</p>
+      {amHost ? <button type="button" onClick={onReveal} className="w-full h-14 rounded-2xl bg-white text-violet-800 font-display font-extrabold text-xl shadow">Ver respuesta</button> : <p className="text-sm opacity-70">La destapa el anfitrión.</p>}</div>}
+    {abierta && rev && <div className="mt-4 p-4 rounded-2xl glass text-center">
+      <p className="text-xs font-bold uppercase tracking-[0.2em] opacity-60">La respuesta es</p>
+      <p className="mt-1 text-2xl font-extrabold break-words">{q.o[q.a]?.t}</p>
+      {amHost && <div className="mt-3 space-y-2">{marcas.map(ids => { const ok = !!gs.res?.[ids[0]]?.ok;
+        return <button type="button" key={ids.join()} aria-pressed={ok} onClick={() => onMark(ids, !ok)} className={`w-full min-h-14 px-4 rounded-2xl font-bold border-2 ${ok ? 'bg-emerald-600 border-emerald-600 text-white' : 'border-stone-300 dark:border-white/20'}`}>{ids.map(nombre).join(' y ')}: {ok ? '✔ Acertada' : 'toca si han acertado'}</button>; })}</div>}
+    </div>}
+    {!abierta && <div className={`mt-4 grid gap-4 ${q.o.length === 3 ? 'grid-cols-1' : 'grid-cols-1 sm:grid-cols-2'}`}>{q.o.map((o, i) => {
       const picked = myAns?.c === i || (rev && myRes?.c === i); const correct = rev && q.a === i;
       const who = rev ? roster.filter(p => gs.res?.[p.pid]?.c === i) : [];
-      return <button type="button" key={i} disabled={!!myAns || rev || left <= 0} onClick={() => answer(i)}
+      return <button type="button" key={i} disabled={!!myAns || rev || left <= 0 || !meToca} onClick={() => answer(i)}
         className="quiz-opt relative !block" data-st={rev ? (correct ? 'ok' : picked ? 'bad' : 'dim') : myAns ? (picked ? 'pick' : 'dim') : 'idle'}>
         <span className="flex items-center gap-3">{o.f && <Flag iso={o.f} className="h-7" />}<span className="flex-1 leading-snug pr-6">{o.t}</span></span>
         {who.length > 0 && <span className="mt-2 flex -space-x-1.5">{who.map(p => <Avatar key={p.pid} p={p} size={26} />)}</span>}
-      </button>; })}</div>
+      </button>; })}</div>}
     {!rev && <div className="mt-3 flex items-center gap-2 text-sm min-h-[40px]">
-      <span className="opacity-70 font-semibold">{myAns ? '¡Respuesta enviada! ' : ''}Han respondido {answered.length}/{roster.length}</span>
+      <span className="opacity-70 font-semibold">{myAns ? '¡Respuesta enviada! ' : ''}{abierta ? '' : pareja ? 'Vale la primera respuesta de la pareja' : `Han respondido ${answered.length}/${roster.length}`}</span>
       <span className="flex -space-x-1.5">{answered.map(p => <Avatar key={p.pid} p={p} size={28} />)}</span>
-      {amHost && !gs.tl && <button type="button" onClick={onReveal} className="ml-auto h-11 px-4 rounded-xl bg-white text-stone-900 font-bold shadow">Revelar ya</button>}</div>}
+      {amHost && !gs.tl && !abierta && <button type="button" onClick={onReveal} className="ml-auto h-11 px-4 rounded-xl bg-white text-stone-900 font-bold shadow">Revelar ya</button>}</div>}
     {showRes && <div className="mt-4 space-y-3 animate-rise">
-      <div className={`p-4 rounded-2xl flex items-center gap-3 ${myRes?.ok ? 'bg-emerald-500/15' : 'bg-rose-500/10'}`}>
+      {pareja && !meToca && !abierta && <p className="text-center font-bold">{pareja.map(nombre).join(' y ')}: {gs.res?.[pareja[0]]?.ok ? '¡han acertado!' : 'no han acertado'}</p>}
+      {abierta && q.x && <div className="p-4 rounded-2xl glass text-sm">{q.x}</div>}
+      {!abierta && meToca && <div className={`p-4 rounded-2xl flex items-center gap-3 ${myRes?.ok ? 'bg-emerald-500/15' : 'bg-rose-500/10'}`}>
         <span className="text-3xl">{myRes?.ok ? '🎉' : myRes && myRes.c >= 0 ? '😬' : '⏰'}</span>
         <div className="flex-1 text-sm"><b className="text-base">{myRes?.ok ? '¡Correcto!' : myRes && myRes.c >= 0 ? 'Fallaste' : 'Sin respuesta'}</b>{q.x && <div className="opacity-80 mt-0.5">{q.x}</div>}</div>
         <div className="font-display text-2xl font-black tabular-nums">+{myRes?.p || 0}</div>
-      </div>
+      </div>}
       {(['g1', 'g2', 'g3', 'g4', 'g23'].includes(q.g) || q.ai) && (() => { const d = q.num ? { q: q.p, a: `${q.v} ${q.u}` } : { q: q.g === 'g23' ? '¿Quién soy? ' + q.p.split('¦')[0] : q.p, a: q.o?.[q.a]?.t || '' }; return <ReportButton st={st} gid={q.g} id={q.id} q={d.q} a={d.a} onReport={why => onReport(why, d)} />; })()}
       {legEnd && <div className="p-4 rounded-2xl bg-amber-400/20 border-2 border-amber-400 text-center animate-rise"><div className="text-xs font-bold uppercase tracking-widest opacity-70">Terminado el juego {leg + 1} de {tour.length}</div><div className="font-display text-2xl font-extrabold">Clasificación del torneo</div><div className="text-sm font-semibold">Ahora toca: {nextGame}</div></div>}
       <div className="p-3 rounded-2xl bg-white/80 dark:bg-white/5 border border-black/5 dark:border-white/10 space-y-1.5">{ranking.slice(0, legEnd ? MAX_PLAYERS : 8).map((p, k) => <div key={p.pid} className={`flex items-center gap-2 px-2 h-11 rounded-xl ${p.me ? 'bg-emerald-500/10' : ''}`}>
         <span className="w-5 text-sm font-black opacity-60">{k + 1}</span><Avatar p={p} size={30} /><span className="flex-1 font-bold truncate">{p.nm}</span>
         {gs.res?.[p.pid]?.p > 0 && <span className="text-xs font-bold text-emerald-700 dark:text-emerald-400">+{gs.res[p.pid].p}</span>}<span className="font-display font-extrabold tabular-nums w-14 text-right">{p.score}</span></div>)}</div>
       {amHost ? <button type="button" onClick={onNext} className="w-full h-14 rounded-2xl bg-stone-900 dark:bg-white dark:text-stone-900 text-white font-bold text-lg flex items-center justify-center gap-2">{gs.r + 1 >= gs.n ? 'Ver el podio' : legEnd ? `Siguiente juego: ${nextGame}` : 'Siguiente'}<ChevronRight className="w-5 h-5" /></button>
-        : <div className="text-center text-sm opacity-60">La siguiente empieza en unos segundos…</div>}
+        : <div className="text-center text-sm opacity-60">{abierta ? 'El anfitrión marca y pasa a la siguiente.' : 'La siguiente empieza en unos segundos…'}</div>}
     </div>}
   </div>;
 }
