@@ -24,7 +24,7 @@ const GR = [
     ['Monte Fuji', 3776], ['Elbrús', 5642], ['Denali', 6190], ['Matterhorn', 4478], ['Ben Nevis', 1345], ['Vesubio', 1281], ['Etna', 3357], ['Aneto', 3404], ['Pico de Orizaba', 5636]]],
   ['rios', 'Geografía', '¿Qué río es MÁS LARGO?', 'km', [
     ['Nilo', 6650], ['Amazonas', 6400], ['Yangtsé', 6300], ['Danubio', 2850], ['Volga', 3530], ['Congo', 4700], ['Ganges', 2525], ['Orinoco', 2140], ['Rin', 1230],
-    ['Ebro', 910], ['Guadalquivir', 657], ['Sena', 777], ['Támesis', 346], ['Tajo', 1007], ['Duero', 897], ['Misisipi', 3770]]],
+    ['Ebro', 930], ['Guadalquivir', 657], ['Sena', 777], ['Támesis', 346], ['Tajo', 1007], ['Duero', 897], ['Misisipi', 3770]]],
   ['paises-sup', 'Geografía', '¿Qué país tiene MÁS superficie?', 'km²', [
     ['Rusia', 17100000], ['Canadá', 9980000], ['China', 9600000], ['Brasil', 8510000], ['Australia', 7690000], ['India', 3290000], ['Argentina', 2780000], ['Kazajistán', 2720000],
     ['Argelia', 2380000], ['México', 1960000], ['Egipto', 1000000], ['Perú', 1285000], ['Chile', 756000], ['España', 506000], ['Alemania', 357000], ['Japón', 378000], ['Italia', 301000],
