@@ -103,6 +103,20 @@ export async function sendReport(gid, qid, why, text) {
   await withTimeout(f.D.set(f.D.ref(f.db, `reports/${kid(gid)}/${kid(qid)}/${pid}`), { w: why, t: f.D.serverTimestamp(), q: String(text || '').slice(0, 200) }), 10000, 'offline');
   return true;
 }
+/* ---------- perfil compartido entre dispositivos (perfiles/{código}; solo quien sabe el código llega a él) ---------- */
+export const profileIO = {
+  async get(code) {
+    const { f } = await signIn();
+    try { const s = await withTimeout(f.D.get(f.D.ref(f.db, `perfiles/${kid(code)}`)), 10000, 'offline'); return s.val(); }
+    catch (e) { throw denegado(e) ? err('rules') : e; }
+  },
+  async put(code, d, n) {
+    const { f } = await signIn();
+    if (d.length > 600000) throw err('big');
+    try { await withTimeout(f.D.set(f.D.ref(f.db, `perfiles/${kid(code)}`), { d, n, t: f.D.serverTimestamp() }), 15000, 'offline'); return true; }
+    catch (e) { if (denegado(e)) return false; throw e; }
+  },
+};
 /** Elo guardado de varios jugadores en un juego: {pid: {r, n}} (los que no tienen, no aparecen). */
 export async function getElos(pids, gid) {
   if (backend() !== 'firebase') return {};

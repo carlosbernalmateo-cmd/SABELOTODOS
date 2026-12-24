@@ -6,6 +6,7 @@ import { isDino, DEFAULT_DINO } from './DinoIcon.jsx';
 import { Vestuario } from './Vestuario.jsx';
 import { BASE } from './shared.jsx';
 import { useDatos } from './datos.js';
+import { SyncPanel } from './Sync.jsx';
 import { fmt } from './core.js';
 import * as NET from './net.js';
 import { REPORT_WHY, addReport, hasReport, qKey, reportsText, ACHIEVEMENTS, totals, accuracy, emptyS, eloOf, rankRows, RANK_GAMES, matchWinner, headToHead, historial, weakCats, applyProfile, bankProgress } from './profile.js';
@@ -97,6 +98,7 @@ function Identity({ st, set }) {
   const solo = st.players.find(p => p.id === st.soloId);
   const [nm, setNm] = useState(st.me?.nm || (solo && !['Tú', 'Jugador 1'].includes(solo.name) ? solo.name : ''));
   const [open, setOpen] = useState(false);
+  useEffect(() => { if (st.me && st.me.nm !== nm.trim()) setNm(st.me.nm); }, [st.me?.nm]);   // puede llegar de otro dispositivo
   const emo = isDino(solo?.emo) ? solo.emo : isDino(st.me?.emo) ? st.me.emo : DEFAULT_DINO;
   return <section className="space-y-2">
     <div className="flex items-center gap-3">
@@ -106,7 +108,7 @@ function Identity({ st, set }) {
           className="w-full h-12 px-4 rounded-2xl bg-stone-100 dark:bg-white/10 outline-none focus:ring-2 ring-emerald-400 text-base font-bold" /></label>
     </div>
     <button type="button" aria-expanded={open} onClick={() => setOpen(o => !o)} className="w-full min-h-12 rounded-2xl bg-emerald-700 text-white font-bold">{open ? 'Cerrar el vestuario' : 'Vestuario: vestir a mi dino'}</button>
-    {open && <Vestuario value={emo} onChange={e => set(s => applyProfile(s, { nm: nm.trim(), emo: e }))} />}
+    {open && <Vestuario value={emo} onChange={e => set(s => applyProfile(s, { nm: s.me ? s.me.nm : nm.trim(), emo: e }))} />}
   </section>;
 }
 
@@ -134,6 +136,7 @@ function ProfileBody({ st, set }) {
   const copy = async () => { try { await navigator.clipboard.writeText(reportsText(st)); toast('Lista de reportes copiada.', 'ok'); } catch (e) { toast('No se pudo copiar.'); } };
   return <div className="space-y-6 text-sm">
     <Identity st={st} set={set} />
+    <SyncPanel st={st} set={set} />
     <section className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center">
       {[[fmt(T.q), 'preguntas'], [acc === null ? '–' : acc + '%', 'de aciertos'], [fmt(T.best), 'mejor racha'], [`${T.ow}/${T.og}`, 'victorias online']].map(([v, l]) =>
         <div key={l} className="p-3 rounded-2xl bg-stone-100 dark:bg-white/5"><div className="font-display text-2xl font-extrabold tabular-nums">{v}</div><div className="text-xs text-stone-600 dark:text-slate-400">{l}</div></div>)}

@@ -27,6 +27,7 @@ import CalculoGame from './Calculo.jsx';
 import Portal from './Portal.jsx';
 import { countOpen } from './progress.js';
 import { isDino, DEFAULT_DINO } from './DinoIcon.jsx';
+import { useSync } from './Sync.jsx';
 import { recordQ, recordEnd, newAchievements, describeQ, addMatch, addSolo, DUEL_GAMES, encodeDuel, parseDuel, syncProfile } from './profile.js';
 import { ProfilePanel, ReportButton, sendReportNow } from './Perfil.jsx';
 import Game2048 from './Game2048.jsx';
@@ -462,6 +463,9 @@ function Shell() {
   const [view, setView] = useState(() => { try { return /sala=[A-Za-z]{4}/.test(location.hash + location.search) ? 'online' : 'home'; } catch (e) { return 'home'; } });
   const [modal, setModal] = useState(null);
   const [profTab, setProfTab] = useState('perfil');
+  useSync(st, set);
+  // enlace o QR del otro dispositivo (…#perfil=CÓDIGO): se abre el perfil con el código puesto
+  useEffect(() => { if (/perfil=[A-Za-z0-9-]{16}/.test(location.hash)) { setProfTab('perfil'); setModal('profile'); } }, []);
   const solo = st.players.find(p => p.id === st.soloId);
   const yo = { name: solo?.name || 'Tú', color: solo?.color || '#10b981', emo: isDino(solo?.emo) ? solo.emo : DEFAULT_DINO };   // mi personaje, en la cabecera
   const [query, setQuery] = useState('');

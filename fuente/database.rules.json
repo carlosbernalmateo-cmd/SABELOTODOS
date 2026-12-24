@@ -243,6 +243,25 @@
         }
       }
     },
+    "perfiles": {
+      "$code": {
+        ".read": "auth != null",
+        ".write": "auth != null && newData.exists()",
+        ".validate": "$code.matches(/^[A-HJKMNP-Z2-9]{16}$/) && newData.hasChildren(['d', 'n', 't']) && newData.child('n').val() === (data.exists() ? data.child('n').val() + 1 : 1)",
+        "d": {
+          ".validate": "newData.isString() && newData.val().length <= 600000"
+        },
+        "n": {
+          ".validate": "newData.isNumber()"
+        },
+        "t": {
+          ".validate": "newData.val() === now"
+        },
+        "$o": {
+          ".validate": false
+        }
+      }
+    },
     "reports": {
       "$gid": {
         ".validate": "$gid.matches(/^g[0-9]{1,2}$/)",

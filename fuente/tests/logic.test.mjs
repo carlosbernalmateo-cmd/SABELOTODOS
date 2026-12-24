@@ -373,3 +373,29 @@ test('Perfil: el nombre y el dino se guardan en el perfil y en el jugador de sol
   assert.equal(syncProfile(old), old);
   assert.deepEqual(bankProgress([{ id: 1 }, { id: 2 }], [2, 9]), { n: 1, total: 2 });
 });
+
+test('Sincronizar: vincular dos dispositivos suma lo de ambos y repetirlo no lo duplica', async () => {
+  const { snapshot, restore, syncOnce, newKey, showKey, cleanKey } = await import('../src/sync.js');
+  let cloud = null;
+  const io = { get: async () => cloud, put: async (_, d, n) => { if (n !== (cloud?.n || 0) + 1) return false; cloud = { d, n }; return true; } };
+  const device = (nm, q, seen, extra = {}) => ({ soloId: nm, players: [{ id: nm, name: nm, color: '#111111' }], me: { nm, emo: 'd~0000', col: '#111111', v: 2 }, stats: { g4: { q, c: 1, g: 1, p: 0, run: 0, best: q, ow: 0, og: 0 } }, seen: { g4: seen }, history: [], apiKey: 'secreta', ...extra });
+  const code = newKey(); assert.equal(cleanKey(showKey(code)), code);
+  const sync = async (s, o) => (await syncOnce(s, io, o))(s);
+  let pc = await sync({ ...device('Carlos', 10, ['a', 'b'], { arc: { 'g18-facil': { best: 50 } } }), sync: { code, base: {} } });
+  let movil = await sync({ ...device('Movil', 4, ['c'], { arc: { 'g18-facil': { best: 30 } } }), sync: { code, base: {} } }, { mustExist: true });
+  assert.equal(movil.stats.g4.q, 14); assert.equal(movil.stats.g4.best, 10); assert.equal(movil.me.nm, 'Carlos'); assert.equal(movil.players[0].name, 'Carlos');
+  assert.deepEqual(movil.seen.g4, ['a', 'b', 'c']); assert.equal(movil.arc['g18-facil'].best, 30); assert.equal(movil.apiKey, 'secreta');
+  assert.ok(!cloud.d.includes('secreta'));
+  movil = await sync(movil); movil = await sync(movil); assert.equal(movil.stats.g4.q, 14);
+  pc = await sync(pc); assert.equal(pc.stats.g4.q, 14);
+  // cada uno juega por su lado: se suman las dos cosas
+  pc = { ...pc, stats: { g4: { ...pc.stats.g4, q: 17 } } };
+  movil = { ...movil, stats: { g4: { ...movil.stats.g4, q: 16 } }, me: { ...movil.me, emo: 'd~1100' } };
+  pc = await sync(pc); movil = await sync(movil); pc = await sync(pc);
+  assert.equal(pc.stats.g4.q, 19); assert.equal(movil.stats.g4.q, 19); assert.equal(pc.me.emo, 'd~1100');
+  // lo jugado mientras se sincroniza no se pierde, y borrar el historial no lo resucita
+  const f = await syncOnce(pc, io); const after = f({ ...pc, stats: { g4: { ...pc.stats.g4, q: 20 } } }); assert.equal(after.stats.g4.q, 20);
+  pc = await sync({ ...after, history: [{ t: 1, g: 'g4', m: 'local', p: [] }] }); pc = await sync({ ...pc, history: [] }); movil = await sync(movil);
+  assert.equal(movil.history.length, 0); assert.equal(movil.stats.g4.q, 20);
+  await assert.rejects(syncOnce({ ...pc, sync: { code, base: {} } }, { get: async () => null, put: async () => true }, { mustExist: true }), { code: 'missing' });
+});
