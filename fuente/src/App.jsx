@@ -5,7 +5,7 @@ import { CATS } from './data4.js';
 import { uid, fmt, PLAYER_COLORS, DEFAULT, load, save, sfx, setBuzz, AI_PROMPTS, normalizeAI, claudeGenerate, topicKey, markSeen, freshCandidates } from './core.js';
 import { spaced, recentRows } from './antirep.js';
 import { Avatar, Modal, Burst, UIProvider, useUI, useClaude, Logo, shareOut, SITE } from './ui.jsx';
-import { BASE, QCOUNT, GAMES, card, AIPanel, KeyHelp, Pick, Steps } from './shared.jsx';
+import { BASE, GAMES, card, AIPanel, KeyHelp, Pick, Steps } from './shared.jsx';
 import { POSTER, PosterArt, HeroCollage } from './art.jsx';
 import { AddPlayer, WhoPlays, useTeam } from './players.jsx';
 import { Scoreboard, Handoff, Results } from './Match.jsx';
@@ -195,7 +195,6 @@ function GameShell({ gid, st, set, onExit, claude, duel, onDuelEnd, tour, onTour
   const meta = GAMES.find(g => g.id === gid); const P = POSTER[futbol ? 'fb' : gid];
   const { toast } = useUI();
   const pool = poolFilter(gid, st);
-  const unseen = pool.filter(r => !(st.seen[gid] || []).includes(r.id)).length;
   const QG = ['g1', 'g2', 'g3', 'g4', 'g8', 'g10', 'g11', 'g22'].includes(gid);
   const tlRaw = QG ? st.tl?.[gid] : undefined;
   const timedPref = tlRaw !== undefined ? tlRaw > 0 : !!st.timed[gid];
@@ -332,9 +331,6 @@ function GameShell({ gid, st, set, onExit, claude, duel, onDuelEnd, tour, onTour
         </div>}
       </div>}
       </> : <>
-      <div className="grid grid-cols-2 gap-2 text-center">
-        {[[pool.length, 'preguntas disponibles'], [unseen, 'sin jugar']].map(([v, l]) => <div key={l} className="p-3 rounded-2xl bg-stone-100 dark:bg-white/5"><div className="font-display text-3xl font-extrabold tabular-nums">{v}</div><div className="text-xs text-stone-600 dark:text-slate-400">{l}</div></div>)}
-      </div>
       {gid === 'g4' && <div className="space-y-3">
         <Pick wrap tone="violet" label="Tema" opts={['Mixto', ...CATS].map(c => [c, c === 'Mixto' ? '🎲 Mixto' : c])} val={st.triviaCat || 'Mixto'} on={c => set(s => ({ ...s, triviaCat: c }))} />
         <Pick wrap label="Dificultad" opts={['Todas', 'Fácil', 'Media', 'Difícil']} val={st.triviaDiff || 'Todas'} on={c => set(s => ({ ...s, triviaDiff: c }))} />
