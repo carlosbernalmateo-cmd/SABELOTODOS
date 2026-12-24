@@ -76,6 +76,9 @@ export function RoundG7({ r, timed, sound, onResult, onNext, nextLabel, claude, 
     const svg = select(svgRef.current);
     const z = d3zoom().scaleExtent([1, 40]).translateExtent([[-W * 0.1, -H * 0.1], [W * 1.1, H * 1.1]]).clickDistance(6)
       .on('zoom', (e) => { select(gRef.current).attr('transform', e.transform); lastTransform = e.transform; setK(e.transform.k); });
+    // con `slice` en móvil solo se ve el centro del lienzo: el zoom tiene que saberlo para dejar llegar a los bordes
+    z.extent(() => { const el = svgRef.current, r = el.getBoundingClientRect(), s = Math.max(r.width / W, r.height / H) || 1, w = r.width / s || W, h = r.height / s || H;
+      return [[(W - w) / 2, (H - h) / 2], [(W + w) / 2, (H + h) / 2]]; });
     zoomRef.current = z; svg.call(z).on('dblclick.zoom', null);
     const box = MAP_REGIONS[region];
     const t0 = lastTransform && lastTransform.region === region ? lastTransform : box ? boxTransform(box) : zoomIdentity;

@@ -5,7 +5,9 @@ import { Results } from '../src/Match.jsx';
 import { paisesSinSitio } from '../src/Mapa.jsx';
 import test from 'node:test';
 import { readFileSync } from 'node:fs';
-import { unidadCorta } from '../src/core.js';
+import { unidadCorta, leerNumero } from '../src/core.js';
+import { flagOptions, GEMELAS, FLAG_POOL } from '../src/Choice.jsx';
+import { ajustarFila } from '../src/net.js';
 import assert from 'node:assert/strict';
 import { estimateScore, timesOff } from '../src/core.js';
 import { currentStreak, dailyStatus, countOpen, triedCount, dayKey } from '../src/progress.js';
@@ -324,4 +326,18 @@ test('online: ninguna pregunta supera los límites de las reglas de Firebase', a
   assert.deepEqual(largas, []);
   assert.equal(unidadCorta('constelaciones'), 'constelac.');
   assert.equal(unidadCorta('km'), 'km');
+});
+
+test('números escritos a mano: coma o punto decimal, punto de millares', () => {
+  for (const [t, v] of [['3.5', 3.5], ['3,5', 3.5], ['1.000', 1000], ['12.500', 12500], ['1.000.000', 1000000], ['1.000,5', 1000.5], ['0.25', 0.25], ['42', 42]]) assert.equal(leerNumero(t), v, t);
+});
+test('banderas: nunca se ofrecen juntas dos que se dibujan igual', () => {
+  for (const c of Object.keys(GEMELAS)) for (const hard of [true, false]) for (let i = 0; i < 40; i++) {
+    const o = flagOptions(FLAG_POOL.find(f => f.c === c), hard).map(x => x.c);
+    assert.equal(o.length, 4); assert.equal(o[0], c); assert.ok(!o.includes(GEMELAS[c]), o.join());
+  }
+});
+test('ranking: una fila atrasada se pone al día sin saltarse las reglas', () => {
+  assert.deepEqual(ajustarFila({ n: 3, r: 1000 }, { n: 9, r: 1200, nm: 'a' }), { n: 4, r: 1064, nm: 'a' });
+  assert.deepEqual(ajustarFila(null, { n: 1, r: 1010 }), { n: 1, r: 1010 });
 });

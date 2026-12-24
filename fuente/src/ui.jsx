@@ -26,10 +26,14 @@ export function Flag({ iso, className = 'h-6' }) {
   return <img src={s} alt="" className={`aspect-[4/3] rounded-[4px] object-cover shadow-sm ring-1 ring-black/10 shrink-0 ${className}`} />;
 }
 export function Modal({ open, onClose, title, children, wide, icon }) {
+  const caja = useRef(null);
   useEffect(() => { if (!open) return; const k = e => e.key === 'Escape' && onClose(); window.addEventListener('keydown', k); return () => window.removeEventListener('keydown', k); }, [open, onClose]);
+  useEffect(() => { if (!open) return; const antes = document.activeElement; caja.current?.focus({ preventScroll: true }); return () => antes?.focus?.({ preventScroll: true }); }, [open]);
   if (!open) return null;
+  const tab = e => { if (e.key !== 'Tab') return; const f = [...caja.current.querySelectorAll('button:not(:disabled),input,select,textarea,a[href],summary')].filter(x => x.offsetParent); if (!f.length) return;
+    const i = f.indexOf(document.activeElement); if (e.shiftKey ? i <= 0 : i === f.length - 1) { e.preventDefault(); f[e.shiftKey ? f.length - 1 : 0].focus(); } };
   return <div className="fixed inset-0 z-[60] flex items-end sm:items-center justify-center bg-slate-950/50 backdrop-blur-sm sm:p-4 animate-fade" onMouseDown={e => { if (e.target === e.currentTarget) onClose(); }}>
-    <div className={`w-full ${wide ? 'sm:max-w-2xl' : 'sm:max-w-md'} max-h-[92dvh] overflow-auto overscroll-contain rounded-t-[28px] sm:rounded-[28px] bg-white dark:bg-[#11112a] border border-stone-200/80 dark:border-white/10 shadow-2xl animate-sheet`} role="dialog" aria-modal="true" aria-label={title}>
+    <div ref={caja} tabIndex={-1} onKeyDown={tab} className={`outline-none w-full ${wide ? 'sm:max-w-2xl' : 'sm:max-w-md'} max-h-[92dvh] overflow-auto overscroll-contain rounded-t-[28px] sm:rounded-[28px] bg-white dark:bg-[#11112a] border border-stone-200/80 dark:border-white/10 shadow-2xl animate-sheet`} role="dialog" aria-modal="true" aria-label={title}>
       <div className="sm:hidden mx-auto mt-2.5 h-1.5 w-10 rounded-full bg-stone-300 dark:bg-slate-700" />
       <div className="flex items-center gap-3 px-5 sm:px-6 pt-4 sm:pt-6 pb-3">
         {icon}<h2 className="font-display text-xl font-extrabold tracking-tight flex-1">{title}</h2>

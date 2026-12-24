@@ -66,6 +66,12 @@ export function freshCandidates(pool, seenList, min = 8) {
 /* Online: las reglas de Firebase limitan la unidad a 12 letras; si se pasa, rechazan la ronda entera */
 const UNIDADES = { 'millones de °C': 'mill. de °C', 'miles de millones': 'mil millones', 'respiraciones': 'respiros', 'departamentos': 'depart.', 'constelaciones': 'constelac.', 'miles de millones de años': 'mil M años', 'grados bajo cero': '°C bajo 0' };
 export const unidadCorta = (u) => String(UNIDADES[u] || u || '').slice(0, 12);
+/* número escrito a mano: la coma es decimal; un punto suelto que no separa miles, también */
+export function leerNumero(txt) {
+  let t = String(txt).trim().replace(/\s/g, '');
+  t = !t.includes(',') && /^\d*\.(\d{0,2}|\d{4,})$/.test(t) ? t : t.replace(/\./g, '').replace(',', '.');
+  return parseFloat(t);
+}
 export function save(s) { try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) { } }
 export const emptyStat = () => ({ points: 0, games: 0, answered: 0, correct: 0, bestStreak: 0 });
 export function statOf(stats, pid, gid) {
@@ -215,9 +221,9 @@ export async function geminiGenerate(apiKey, prompt) {
   const body = { contents: [{ role: 'user', parts: [{ text: prompt }] }], generationConfig: { responseMimeType: 'application/json', temperature: 0.9 } };
   let last = '';
   for (const model of GEMINI_MODELS) {
-    const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(apiKey)}`;
+    const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`;
     let res;
-    try { res = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) }); }
+    try { res = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json', 'x-goog-api-key': apiKey }, body: JSON.stringify(body) }); }
     catch (e) { throw new Error('No se pudo conectar con Gemini: la página publicada en Claude no puede llamar a servicios externos. Usa Claude, o abre el archivo HTML descargado.'); }
     if (res.status === 404) { try { last = (await res.json()).error?.message || ''; } catch (e) { } continue; } // modelo retirado: prueba el siguiente
     if (!res.ok) { let m = ''; try { m = (await res.json()).error?.message || ''; } catch (e) { } throw new Error(`Gemini respondió ${res.status}. ${m}`); }

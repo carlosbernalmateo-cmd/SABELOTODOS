@@ -78,6 +78,14 @@ export function Seguir({ gid, onResume }) {
   </div>;
 }
 
+/* Rejillas con teclado: las flechas mueven el foco entre casillas [data-rc] */
+export function flechas(e, r, c) {
+  const d = { ArrowUp: [-1, 0], ArrowDown: [1, 0], ArrowLeft: [0, -1], ArrowRight: [0, 1] }[e.key];
+  if (!d) return false;
+  e.preventDefault(); e.currentTarget.parentElement.querySelector(`[data-rc="${r + d[0]},${c + d[1]}"]`)?.focus();
+  return true;
+}
+
 /* Tarjeta de final de partida */
 export function EndCard({ win = true, title, big, lines = [], record, onAgain, onExit, burst, againLabel = 'Otra partida' }) {
   return <div className={`${CARD} text-center relative overflow-clip`} role="status">

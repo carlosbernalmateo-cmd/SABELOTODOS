@@ -2,7 +2,7 @@ import React, { useEffect, useMemo, useRef, useState, useCallback } from 'react'
 import { UpdateNotice, VersionLine } from './Update.jsx';
 import { Trophy, Sun, Moon, Settings2, Users, User, Plus, Pencil, Trash2, Check, X, Zap, Sparkles, ChevronLeft, ChevronRight, Medal, Crown, RotateCcw, ArrowRight, GraduationCap, Skull, Volume2, VolumeX, Play, Timer, Shuffle, Gauge, Target, Loader2, PlugZap, CircleCheck, CircleAlert, Search, Gamepad2, Home } from 'lucide-react';
 import { CATS } from './data4.js';
-import { uid, fmt, PLAYER_COLORS, DEFAULT, load, save, sfx, setBuzz, AI_PROMPTS, normalizeAI, claudeGenerate, topicKey, markSeen, freshCandidates } from './core.js';
+import { uid, fmt, PLAYER_COLORS, DEFAULT, load, save, sfx, setBuzz, AI_PROMPTS, normalizeAI, claudeGenerate, topicKey, markSeen, freshCandidates, KEY } from './core.js';
 import { spaced, recentRows } from './antirep.js';
 import { useDatos } from './datos.js';
 import { Avatar, Modal, Burst, UIProvider, useUI, useClaude, Logo, shareOut, SITE } from './ui.jsx';
@@ -84,6 +84,8 @@ function OfflineCopy() {
       toast('Copia descargada. Ábrela en tu móvil u ordenador para jugar sin conexión.', 'ok');
     } catch (e) { if (e && e.code === 'declined') return; toast('No se pudo descargar desde aquí. Prueba desde un ordenador o con el navegador.'); }
   };
+  if (!window.claude?.use) return <section className="space-y-2"><h3 className="font-display text-base font-bold">Jugar sin conexión</h3>
+    <p className="text-sm text-stone-600 dark:text-slate-400">Añade la web a la pantalla de inicio: en iPhone, botón Compartir de Safari y «Añadir a pantalla de inicio»; en Android, menú de Chrome y «Añadir a pantalla de inicio». Lo que ya has abierto funciona sin internet.</p></section>;
   return <section className="space-y-2"><h3 className="font-display text-base font-bold">Jugar sin conexión</h3>
     <button type="button" onClick={go} className="w-full min-h-11 px-4 py-2 rounded-2xl bg-stone-100 dark:bg-white/5 text-left font-semibold hover:bg-stone-200 dark:hover:bg-white/10">Descargar una copia de la página<span className="block text-xs font-normal text-stone-600 dark:text-slate-400">Todos los juegos funcionan sin internet. Las salas con amigos y la IA necesitan conexión; tus puntos se guardan en cada dispositivo.</span></button></section>;
 }
@@ -192,7 +194,7 @@ function useAutoFill(gid, st, set, claude, ready) {
     })();
   }, [ready, claude, gid, seen.length, aiLeft, st.autoFill, topic]);
 }
-function GameShell({ gid, st, set, onExit, claude, duel, onDuelEnd, tour, onTourEnd }) {
+function GameShell({ gid, st, set, onExit, claude, duel, onDuelEnd, tour, onTourEnd, abrirReto }) {
   const futbol = gid === 'g4' && st.triviaCat === 'Fútbol';
   const meta = GAMES.find(g => g.id === gid); const P = POSTER[futbol ? 'fb' : gid];
   const { toast } = useUI();
@@ -204,7 +206,7 @@ function GameShell({ gid, st, set, onExit, claude, duel, onDuelEnd, tour, onTour
   const [mode, setMode] = useState(null);            // null | 'crono' (60 s) | 'muerte' (hasta el primer fallo)
   const timed = mode ? false : timedPref;
   const [left, setLeft] = useState(60);
-  const [step, setStep] = useState(1); const [sel, setSel] = useState('normal');   // pantalla de ajustes y modo elegido
+  const [step, setStep] = useState(1); const [sel, setSel] = useState(abrirReto ? 'daily' : 'normal');   // pantalla de ajustes y modo elegido
   const roundIds = useRef([]); const dueling = useRef(false); const lastOk = useRef(true);
   const [daily, setDaily] = useState(false);
   const roundLen = daily ? 5 : duel ? duel.ids.length : (st.roundLen || 10);
@@ -287,8 +289,9 @@ function GameShell({ gid, st, set, onExit, claude, duel, onDuelEnd, tour, onTour
   const launch = () => { if (solo) begin([st.soloId], false, sel); else if (sel === 'daily') startDaily(); else start(); };
   const onResult = (ok, pts) => {
     setAnswered(true); lastOk.current = ok;
-    set(s => recordQ(s, gid, ok, q?.cat));
-    if (q && gid !== 'g11') set(s => { const m = new Set(s.missed?.[gid] || []); if (ok) m.delete(q.id); else m.add(q.id); return { ...s, missed: { ...(s.missed || {}), [gid]: [...m] } }; });
+    const mia = !multi || player.id === st.soloId;
+    if (mia) set(s => recordQ(s, gid, ok, q?.cat));
+    if (mia && q && gid !== 'g11') set(s => { const m = new Set(s.missed?.[gid] || []); if (ok) m.delete(q.id); else m.add(q.id); return { ...s, missed: { ...(s.missed || {}), [gid]: [...m] } }; });
     setScores(s => ({ ...s, [player.id]: Math.max(0, (s[player.id] || 0) + pts) }));
     if (ok) setHits(h => ({ ...h, [player.id]: (h[player.id] || 0) + 1 }));
   };
@@ -465,14 +468,19 @@ function Shell() {
   useEffect(() => { const h = e => { setProfTab(e?.detail?.tab || 'perfil'); setModal('profile'); }; window.addEventListener('sbl:profile', h); return () => window.removeEventListener('sbl:profile', h); }, []);
   // logros: se comprueban cada vez que cambia el progreso y se avisa de los nuevos
   useEffect(() => { const n = newAchievements(st); if (!n.length) return; const d = new Date().toLocaleDateString('sv-SE'); set(s => ({ ...s, ach: { ...(s.ach || {}), ...Object.fromEntries(n.map(x => [x.id, d])) } })); n.forEach((x, i) => setTimeout(() => shellToast(`${x.ico} Logro: ${x.t}`, 'ok'), i * 1800)); }, [st.stats, st.elo, st.reports, st.opens, st.streak, st.dailyDone]);
-  useEffect(() => save(st), [st]);
+  const ajeno = useRef(null);
+  useEffect(() => { if (st !== ajeno.current) save(st); }, [st]);
+  useEffect(() => { const h = e => { if (e.key !== KEY || !e.newValue) return; const n = withSolo(load()); ajeno.current = n; setSt(n); }; window.addEventListener('storage', h); return () => window.removeEventListener('storage', h); }, []);
   const [sysDark, setSysDark] = useState(() => window.matchMedia?.('(prefers-color-scheme: dark)').matches);
   useEffect(() => { const m = window.matchMedia?.('(prefers-color-scheme: dark)'); if (!m) return; const h = e => setSysDark(e.matches); m.addEventListener?.('change', h); return () => m.removeEventListener?.('change', h); }, []);
   const dark = st.theme === 'dark';
   useEffect(() => { document.documentElement.classList.toggle('dark', !!dark); document.documentElement.style.colorScheme = dark ? 'dark' : 'light'; }, [dark]);
-  const go = (v) => { if (v === 'g4' || v === 'online' || v === 'torneo') set(s => s.triviaCat === 'Fútbol' ? { ...s, triviaCat: 'Mixto' } : s);   // el fútbol solo entra por su banner
+  const [reto, setReto] = useState(null);
+  const go = (v, diario) => { setReto(diario ? v : null); if (v === 'g4' || v === 'online' || v === 'torneo') set(s => s.triviaCat === 'Fútbol' ? { ...s, triviaCat: 'Mixto' } : s);   // el fútbol solo entra por su banner
     if (/^g\d+$/.test(v)) set(s => ({ ...s, recent: [v, ...(s.recent || []).filter(x => x !== v)].slice(0, 4), opens: countOpen(s.opens, v) })); setView(v); window.scrollTo({ top: 0, behavior: 'smooth' }); };
   useEffect(() => { const h = () => { go('g4'); set(s => ({ ...s, triviaCat: 'Fútbol' })); }; window.addEventListener('sbl:futbol', h); return () => window.removeEventListener('sbl:futbol', h); });
+  useEffect(() => { try { if (view !== 'home') { if (!history.state?.sbl) history.pushState({ sbl: 1 }, ''); } else if (history.state?.sbl) history.back(); } catch (e) { } }, [view]);
+  useEffect(() => { const h = () => { if (history.state?.sbl) return; setModal(null); setDuel(null); setView('home'); }; window.addEventListener('popstate', h); return () => window.removeEventListener('popstate', h); }, []);
   const inGame = GAMES.some(g => g.id === view);
   // torneo con amigos: `touring` es true mientras se juega una de sus partidas
   const [touring, setTouring] = useState(false);
@@ -483,7 +491,7 @@ function Shell() {
   useEffect(() => { const h = () => { setModal(null); go('torneo'); }; window.addEventListener('sbl:torneo', h); return () => window.removeEventListener('sbl:torneo', h); });
   const framed = inGame || view === 'online';
   const [duel, setDuel] = useState(null);
-  useEffect(() => { const h = () => { const d = parseDuel(location.hash); if (!d) return; try { history.replaceState(null, '', location.pathname + location.search); } catch (e) { } setDuel(d); go(d.g); }; h(); window.addEventListener('hashchange', h); return () => window.removeEventListener('hashchange', h); }, []);
+  useEffect(() => { const h = () => { if (/sala=[A-Za-z]{4}/.test(location.hash)) { setView('online'); return; } const d = parseDuel(location.hash); if (!d) return; try { history.replaceState(history.state, '', location.pathname + location.search); } catch (e) { } setDuel(d); go(d.g); }; h(); window.addEventListener('hashchange', h); return () => window.removeEventListener('hashchange', h); }, []);
   useEffect(() => { const h = e => { const g = e.detail; set(s => ({ ...s, review: { ...(s.review || {}), [g]: true } })); setModal(null); go(g); }; window.addEventListener('sbl:repasar', h); return () => window.removeEventListener('sbl:repasar', h); });
   const jump = id => { setQuery(''); window.dispatchEvent(new Event('sbl:reset')); if (view !== 'home') setView('home'); setTimeout(() => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 80); };
 
@@ -522,7 +530,7 @@ function Shell() {
       {view === 'home' && <Dashboard st={st} open={go} q={query} />}
       {view === 'aprender' && <Aprender st={st} set={set} />}
       {datos !== 'ok' && CON_DATOS.includes(view) && !((datos === 'preguntas' || datos === 'sin-resto') && SOLO_PREGUNTAS.includes(view)) ? <Espera estado={datos} reintentar={reintentar} onExit={() => go('home')} /> : <>
-      {['g1', 'g2', 'g3', 'g4', 'g7', 'g8', 'g10', 'g11', 'g22'].includes(view) && <GameShell key={view + (duel && duel.g === view ? '-duelo' : '') + (tour ? '-torneo' : '')} gid={view} st={st} set={set} tour={tour} onTourEnd={s => tourEnd(view, s)} onExit={() => { setDuel(null); go(tour ? 'torneo' : 'home'); }} claude={claude} duel={duel && duel.g === view ? duel : null} onDuelEnd={() => setDuel(null)} />}
+      {['g1', 'g2', 'g3', 'g4', 'g7', 'g8', 'g10', 'g11', 'g22'].includes(view) && <GameShell abrirReto={reto === view} key={view + (duel && duel.g === view ? '-duelo' : '') + (tour ? '-torneo' : '')} gid={view} st={st} set={set} tour={tour} onTourEnd={s => tourEnd(view, s)} onExit={() => { setDuel(null); go(tour ? 'torneo' : 'home'); }} claude={claude} duel={duel && duel.g === view ? duel : null} onDuelEnd={() => setDuel(null)} />}
       {view === 'g5' && <WordleGame st={st} set={set} onExit={() => go('home')} claude={claude} />}
       {view === 'g12' && <CalculoGame st={st} set={set} onExit={() => go('home')} />}
       {view === 'g13' && <Game2048 st={st} set={set} onExit={() => go('home')} />}
@@ -544,7 +552,7 @@ function Shell() {
     <UpdateNotice hidden={framed} />
     {!inGame && (view === 'home' || view === 'aprender') && <NavBar active={modal === 'profile' ? (profTab === 'rank' ? 'rank' : 'perfil') : view === 'aprender' ? 'aprender' : 'inicio'} go={k => { if (k === 'aprender') { setModal(null); go('aprender'); } else if (k === 'inicio') { if (view !== 'home') go('home'); setModal(null); setQuery(''); window.dispatchEvent(new Event('sbl:reset')); window.scrollTo({ top: 0, behavior: 'smooth' }); } else { setProfTab(k); setModal('profile'); } }} />}
     {!framed && <footer className="relative max-w-6xl mx-auto px-4 pb-28 text-xs text-stone-600 dark:text-slate-400 flex flex-wrap gap-x-4 gap-y-1 justify-between">
-      <span>Sabelotodos · las puntuaciones solo duran lo que dura la partida.</span><span>Contenido revisado a mano; si ves un error, avisa.</span></footer>}
+      <span>Sabelotodos · tus récords se guardan en este dispositivo.</span><span>Puede haber errores: si ves uno, repórtalo.</span></footer>}
     <Modal open={modal === 'profile'} wide onClose={() => setModal(null)} title="Perfil y ranking" icon={<span className="h-9 w-9 grid place-items-center rounded-xl bg-amber-500/10 text-amber-600"><Trophy className="w-5 h-5" /></span>}><ProfilePanel st={st} set={set} tab={profTab} /></Modal>
     <Modal open={modal === 'settings'} onClose={() => setModal(null)} title="Ajustes" icon={<span className="h-9 w-9 grid place-items-center rounded-xl bg-violet-500/10 text-violet-600"><Settings2 className="w-5 h-5" /></span>}><SettingsPanel st={st} set={set} claude={claude} /></Modal>
   </div>;

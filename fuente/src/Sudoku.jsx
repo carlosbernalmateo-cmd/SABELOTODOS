@@ -61,7 +61,10 @@ export default function SudokuGame({ st, set, onExit }) {
   }, [game?.status, pick, upd]);
 
   const [loading, setLoading] = useState(0);
-  const start = (level, pid) => { const who = pid || (T.ok ? T.ids[0] : st.soloId); T.remember(); setLoading(level);
+  const start = async (level, pid) => {
+    const empezado = game?.status === 'play' && (game.values.some((v, i) => v !== game.puzzle[i]) || game.notes.some(Boolean));
+    if (empezado && !(await confirm({ title: '¿Empezar otro sudoku?', msg: `Se perderá el de nivel ${game.level} que tienes a medias.`, ok: 'Empezar otro' }))) return;
+    const who = pid || (T.ok ? T.ids[0] : st.soloId); T.remember(); setLoading(level);
     setTimeout(() => { const g = newGame(level, who); combo.current = 0; setWave(null); setBurst(0); clearFx(); set(s => ({ ...s, sudoku: g, sudokuLevel: level })); setPick(false); setNotesMode(false); setLoading(0); }, 60); };
   const autoNotes = () => { if (!game || game.status !== 'play') return; const notes = game.values.map((v, i) => { if (v) return 0; let m = 0x3fe; PEERS[i].forEach(j => { const w = game.values[j]; if (w && w === game.solution[j]) m &= ~(1 << w); }); return m; });
     upd(g => ({ ...g, notes, history: [...g.history.slice(-200), { batch: g.notes.slice() }] })); toast('Candidatos anotados en todas las casillas vacías.'); };

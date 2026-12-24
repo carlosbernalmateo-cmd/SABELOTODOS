@@ -99,6 +99,7 @@ export default function MurdokuGame({ st, set, onExit }) {
 }
 
 function Menu({ st, onExit, onSolo, onOnline, onResume }) {
+  const directo = !!window.claude?.use;
   const P = POSTER.g9;
   const [nm, setNm] = useState(st.onlineName || '');
   const [code, setCode] = useState('');
@@ -127,14 +128,14 @@ function Menu({ st, onExit, onSolo, onOnline, onResume }) {
     </details>
     <div className="mt-5 p-5 sm:p-6 rounded-3xl bg-white/80 dark:bg-white/5 border border-black/5 dark:border-white/10 shadow-sm">
       <div className="flex items-center gap-3"><span className="h-11 w-11 grid place-items-center rounded-2xl bg-rose-500/10 text-rose-600"><Users className="w-5 h-5" /></span>
-        <div><div className="font-display text-xl font-extrabold">Con amigos, cada uno en su móvil</div><div className="text-sm opacity-70">Todos resolvéis el mismo caso a la vez. Gana quien lo resuelva antes.</div></div></div>
+        <div><div className="font-display text-xl font-extrabold">{directo ? 'Con amigos, cada uno en su móvil' : 'Con amigos: el mismo caso con un código'}</div><div className="text-sm opacity-70">{directo ? 'Todos resolvéis el mismo caso a la vez. Gana quien lo resuelva antes.' : 'Cada uno en su móvil. Comparad vuestros tiempos al acabar.'}</div></div></div>
       <label className="block mt-4 text-xs font-bold uppercase tracking-[0.16em] opacity-60">Tu nombre</label>
       <input value={nm} onChange={e => setNm(e.target.value.slice(0, 18))} placeholder="Ej.: Carlos" className="mt-1.5 w-full h-12 px-4 rounded-2xl bg-stone-100 dark:bg-white/10 outline-none focus:ring-2 ring-rose-400 font-semibold" />
       <div className="mt-4 grid sm:grid-cols-2 gap-3">
         <div className="p-4 rounded-2xl bg-stone-100 dark:bg-white/5">
-          <div className="font-bold">Crear sala</div>
+          <div className="font-bold">{directo ? 'Crear sala' : 'Crear código'}</div>
           <div className="flex gap-1.5 mt-2">{LEVELS.map(L => <button type="button" key={L.id} onClick={() => setLv(L.id)} className={`flex-1 h-11 rounded-xl text-sm font-bold border ${lv === L.id ? 'bg-rose-600 border-rose-600 text-white' : 'border-stone-300 dark:border-white/15'}`}>{L.name}</button>)}</div>
-          <button type="button" disabled={!nm.trim()} onClick={() => onOnline(newCode(lv), nm.trim())} className="mt-3 w-full h-11 rounded-xl bg-rose-600 hover:bg-rose-500 disabled:opacity-40 text-white font-bold">Crear sala</button>
+          <button type="button" disabled={!nm.trim()} onClick={() => onOnline(newCode(lv), nm.trim())} className="mt-3 w-full h-11 rounded-xl bg-rose-600 hover:bg-rose-500 disabled:opacity-40 text-white font-bold">{directo ? 'Crear sala' : 'Crear código'}</button>
         </div>
         <div className="p-4 rounded-2xl bg-stone-100 dark:bg-white/5">
           <div className="font-bold">Unirme con un código</div>
@@ -156,7 +157,7 @@ function Lobby({ code, R, me, onBack, onGo, onSoloStart }) {
       <div className="text-xs font-bold uppercase tracking-[0.25em] text-rose-200/70">Código de la sala</div>
       <button type="button" onClick={() => { try { navigator.clipboard.writeText(code); toast('Código copiado'); } catch (e) { } }} className="mt-2 font-mono text-5xl sm:text-6xl font-black tracking-[0.25em] inline-flex items-center gap-3">{code}<Copy className="w-6 h-6 opacity-60" /></button>
       <div className="mt-2 text-sm text-white/70">Nivel {LEVELS[codeLevel(code) - 1].name} · pásales este código a tus amigos</div>
-      <div className="mt-5 flex items-center justify-center gap-2 text-sm">
+      <div className={`mt-5 flex items-center justify-center gap-2 text-sm ${window.claude?.use ? '' : 'hidden'}`}>
         {R.status === 'on' ? <><Wifi className="w-4 h-4 text-emerald-400" />Conectado</> : R.status === 'connecting' ? <><Loader2 className="w-4 h-4 animate-spin" />Conectando…</> : <><WifiOff className="w-4 h-4 text-amber-400" />Sin conexión en directo</>}
       </div>
       {R.status === 'on' && <div className="mt-4 flex flex-wrap justify-center gap-2">{people.map(p => <span key={p.peer} className={`px-3 h-9 grid place-items-center rounded-full text-sm font-bold ${p.isMe && p.sameTab ? 'bg-rose-500' : 'bg-white/10'}`}>{txt(p.presence?.nm) || 'Detective'}{p.isMe && p.sameTab ? ' (tú)' : ''}</span>)}</div>}
@@ -164,7 +165,7 @@ function Lobby({ code, R, me, onBack, onGo, onSoloStart }) {
         <button type="button" onClick={onGo} className="mt-6 w-full h-14 rounded-2xl bg-white text-stone-900 font-display text-xl font-extrabold hover:scale-[1.01] active:scale-[.99] transition">¡Empezar para todos!</button>
         <div className="mt-2 text-xs text-white/50">{people.length < 2 ? 'Esperando a que entre alguien más…' : `${people.length} detectives en la sala`}</div>
       </> : R.status === 'off' ? <>
-        <p className="mt-4 text-sm text-white/75 leading-relaxed">No se ha podido conectar en directo (por ejemplo, si has descargado la página o tus amigos no tienen acceso a ella). Podéis jugar igualmente: con el mismo código todos tendréis <b>el mismo caso</b>. Empezad a la vez y comparad tiempos.</p>
+        <p className="mt-4 text-sm text-white/75 leading-relaxed">{window.claude?.use ? 'No se ha podido conectar en directo. ' : ''}Podéis jugar así: con el mismo código todos tendréis <b>el mismo caso</b>. Empezad a la vez y comparad tiempos.</p>
         <button type="button" onClick={onSoloStart} className="mt-5 w-full h-14 rounded-2xl bg-white text-stone-900 font-display text-xl font-extrabold">Empezar el caso {code}</button>
       </> : null}
     </div>
@@ -237,7 +238,7 @@ function Board({ game, setGame, sound, onExit, online, R, onAgain, onMenu }) {
             return <button type="button" key={i} onClick={() => tap(i)} aria-label={`Casilla fila ${Math.floor(i / N) + 1}, columna ${i % N + 1}${P ? ', ' + P.n : ''}`}
               className={`relative aspect-square grid place-items-center select-none ${bad === i ? 'animate-shake !bg-rose-300' : ''} ${blocked ? 'cursor-default' : 'active:brightness-95'}`}
               style={{ background: G.roomNames[G.rooms[i]].c, ...border(i) }}>
-              {labels[i] && <span className="absolute left-1 top-0.5 text-[8px] sm:text-[10px] font-bold uppercase tracking-wide text-slate-900/55 leading-none max-w-full truncate pr-1">{labels[i]}</span>}
+              {labels[i] && <span className="absolute left-1 top-0.5 text-[10px] font-bold uppercase tracking-wide text-slate-900/80 leading-none max-w-full truncate pr-1">{labels[i]}</span>}
               {o && <span className={`${P ? 'absolute right-0.5 bottom-0.5 text-[11px] sm:text-sm opacity-80' : blocked ? 'text-xl sm:text-3xl opacity-90' : 'text-xl sm:text-3xl opacity-60'}`}>{OBJECTS[o].e}</span>}
               {P && <span className={`text-2xl sm:text-4xl animate-pop ${wrongShow ? 'opacity-50' : ''} ${P.victim ? 'grayscale' : ''}`}>{P.e}</span>}
               {!P && game.marks[i] && !blocked && <span className="text-rose-600 font-black text-lg sm:text-2xl">✕</span>}

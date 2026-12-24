@@ -434,7 +434,7 @@ function Room({ st, set, claude, code, pid, R, players, me, hostP, amHost, gs: r
   };
   const copy = () => { try { navigator.clipboard.writeText(code); toast('Código copiado', 'ok'); } catch (e) { toast('Código: ' + code); } };
   const link = NET.shareLink(code, ART_URL);
-  const exit = async () => { if (gs && (gs.ph === 'q' || gs.ph === 'rev') && !(await confirm({ title: '¿Salir de la sala?', body: amHost ? 'Eres el anfitrión: otro jugador tomará el control.' : 'Si vuelves con el mismo código recuperas tus puntos.', ok: 'Salir' }))) return; R.say({ host: false, gs: null }); onLeave(); };
+  const exit = async () => { if (gs && (gs.ph === 'q' || gs.ph === 'rev') && !(await confirm({ title: '¿Salir de la sala?', msg: amHost ? 'Eres el anfitrión: otro jugador tomará el control.' : 'Si vuelves con el mismo código recuperas tus puntos.', ok: 'Salir' }))) return; R.say({ host: false, gs: null }); onLeave(); };
 
   const meta = GAMES.find(g => g.id === (gs?.g || 'g4'));
   const tour = gs ? tourGames(gs.e) : null;

@@ -2,7 +2,7 @@ import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Eraser, PaintBucket, X as XIcon, Timer, Trophy, SearchCheck } from 'lucide-react';
 import { sfx, buzz } from './core.js';
 import { useFx } from './juice.jsx';
-import { Frame, Stat, Chips, EndCard, BTN_MAIN, BTN_SOFT, CARD, Seguir, useRecord, useClock, fmtTime, rnd } from './arcade.jsx';
+import { Frame, Stat, Chips, EndCard, BTN_MAIN, BTN_SOFT, CARD, Seguir, flechas, useRecord, useClock, fmtTime, rnd } from './arcade.jsx';
 import { usePartida } from './partida.js';
 
 const SIZES = [[5, '5 × 5'], [8, '8 × 8'], [10, '10 × 10'], [12, '12 × 12']];
@@ -92,6 +92,11 @@ export default function NonogramaGame({ st, set, onExit }) {
     const cur = grid[rc[0]][rc[1]]; if (d.t === 'fill' && cur === 2) return; if (d.t === 'mark' && cur === 1) return; apply(rc[0], rc[1], d.v);
   };
   const up = () => { drag.current = null; };
+  const tecla = (e, r, c) => {
+    if (flechas(e, r, c) || win) return;
+    const t = e.key === 'x' || e.key === 'X' ? 'mark' : e.key === 'Enter' || e.key === ' ' ? tool : null; if (!t) return;
+    e.preventDefault(); const cur = grid[r][c]; setStarted(true); setBad([]); apply(r, c, t === 'fill' ? (cur === 1 ? 0 : 1) : (cur === 2 ? 0 : 2)); sfx('tick', st.sound);
+  };
   useEffect(() => { window.addEventListener('pointerup', up); return () => window.removeEventListener('pointerup', up); }, []);
 
   const ok = useMemo(() => {
@@ -133,7 +138,7 @@ export default function NonogramaGame({ st, set, onExit }) {
           <div className={`flex items-center justify-end gap-1 pr-1.5 font-bold tabular-nums ${ok?.r[i] ? 'text-stone-400 dark:text-slate-600' : 'text-stone-800 dark:text-slate-100'}`}>{cl.map((x, k) => <span key={k}>{x}</span>)}</div>
           {grid[i].map((v, j) => {
             const thickR = (j + 1) % 5 === 0 && j < n - 1, thickB = (i + 1) % 5 === 0 && i < n - 1;
-            return <div key={j} style={{ touchAction: 'none', animationDelay: win ? `${(i + j) * 45}ms` : undefined }} onPointerDown={down} onPointerMove={move} onContextMenu={e => e.preventDefault()} data-rc={`${i},${j}`} role="button" aria-label={`Fila ${i + 1}, columna ${j + 1}: ${v === 1 ? 'pintada' : v === 2 ? 'marcada' : 'vacía'}`}
+            return <div key={j} tabIndex={i === 0 && j === 0 ? 0 : -1} onKeyDown={e => tecla(e, i, j)} style={{ touchAction: 'none', animationDelay: win ? `${(i + j) * 45}ms` : undefined }} onPointerDown={down} onPointerMove={move} onContextMenu={e => e.preventDefault()} data-rc={`${i},${j}`} role="button" aria-label={`Fila ${i + 1}, columna ${j + 1}: ${v === 1 ? 'pintada' : v === 2 ? 'marcada' : 'vacía'}`}
               className={`${win && v === 1 && fin >= 0 ? 'fx-wave' : ''} aspect-square grid place-items-center cursor-pointer ${thickR ? 'border-r-2 border-r-stone-500' : ''} ${thickB ? 'border-b-2 border-b-stone-500' : ''} ${v === 1 ? (bad.includes(`${i},${j}`) ? 'bg-rose-500' : 'bg-stone-900 dark:bg-slate-100') : 'bg-white dark:bg-slate-800/80'} border border-stone-300 dark:border-white/15`}>
               {v === 2 && <XIcon className="w-3/5 h-3/5 text-stone-500 dark:text-slate-400" strokeWidth={3} />}</div>;
           })}
