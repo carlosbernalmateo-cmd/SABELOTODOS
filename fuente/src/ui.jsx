@@ -1,6 +1,7 @@
 import React, { createContext, useCallback, useContext, useEffect, useId, useMemo, useRef, useState } from 'react';
 import { X, Globe2, AlertTriangle, CheckCircle2, Info } from 'lucide-react';
 import { initials, PLAYER_COLORS } from './core.js';
+import { DinoIcon, DINO_IDS } from './DinoIcon.jsx';
 
 import { unzlibSync, strFromU8 } from 'fflate';
 // Las banderas viajan comprimidas (deflate+base64) y se descomprimen una sola vez, la primera vez que hace falta una.
@@ -16,6 +17,8 @@ const flagCache = {};
 export const flagSrc = (iso) => { if (!loadFlags()[iso]) return null; return flagCache[iso] || (flagCache[iso] = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(FLAGS[iso])); };
 
 export function Avatar({ p, size = 36, className = '' }) {
+  if (DINO_IDS.includes(p.emo)) return <div className={`grid place-items-center rounded-full shrink-0 shadow-sm ${className}`}
+    style={{ width: size, height: size, background: p.color + '30', boxShadow: `inset 0 0 0 2px ${p.color}` }}><DinoIcon id={p.emo} className="w-[92%] h-[92%]" /></div>;
   return <div className={`grid place-items-center rounded-full font-semibold text-white shrink-0 shadow-sm ${className}`}
     style={{ width: size, height: size, background: `linear-gradient(135deg, ${p.color}, ${p.color}cc)`, fontSize: Math.max(10, size * 0.38) }}>
     {initials(p.name)}</div>;
