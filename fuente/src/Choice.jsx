@@ -3,6 +3,7 @@ import { Check, X, Timer, Star, Zap, Stamp, MapPin, Newspaper, Triangle, Diamond
 import { shuffle, sfx, fmt, buzz } from './core.js';
 import { Flag, Burst, Kbd } from './ui.jsx';
 import { useClock, NextButton, DeepDive, AiTag } from './shared.jsx';
+import { LeccionBoton } from './Leccion.jsx';
 import { COUNTRIES as ALL_C } from './world.js';
 import { silhouette } from './siluetas.js';
 
@@ -156,6 +157,7 @@ function Result({ r, gain, onNext, nextLabel, claude, btn, head, deep, dark, ser
       <div className="text-2xl font-black tabular-nums">{gain.pts > 0 ? '+' : ''}{fmt(gain.pts)}</div>
     </div>
     <div className={`p-4 rounded-2xl text-[15px] leading-relaxed ${dark ? 'bg-white/10 text-white/90' : 'bg-stone-100 dark:bg-slate-800/60 text-stone-700 dark:text-slate-300'} ${serif ? 'font-serif text-[16px]' : ''}`}>{head}{r.x}</div>
+    {!gain.ok && <LeccionBoton id={r.id} />}
     <DeepDive key={r.id} claude={claude} prompt={deep} dark={dark} />
     <NextButton onClick={onNext} label={nextLabel} className={btn} />
   </div>;

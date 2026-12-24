@@ -19,6 +19,7 @@ import { QUIEN_CATS } from './data_quien.js';
 import { RoundG7, MAP_REGIONS, inRegion, prepararMapa } from './Mapa.jsx';
 import MurdokuGame from './Murdoku.jsx';
 import Aprender from './Aprender.jsx';
+import { LeccionHost, LeccionBoton, LeccionFallos, SinLeccion } from './Leccion.jsx';
 import DinoStage from './DinoFrame.jsx';
 import { DinoFutbol } from './Futbol.jsx';
 import OnlineHub from './Online.jsx';
@@ -221,6 +222,7 @@ function GameShell({ gid, st, set, onExit, claude, duel, onDuelEnd, tour, onTour
   const [left, setLeft] = useState(60);
   const [step, setStep] = useState(1); const [sel, setSel] = useState(abrirReto ? 'daily' : 'normal');   // pantalla de ajustes y modo elegido
   const roundIds = useRef([]); const dueling = useRef(false); const lastOk = useRef(true);
+  const fallos = useRef([]);        // ids falladas en esta partida (para ofrecer sus lecciones al final)
   const [daily, setDaily] = useState(false);
   const roundLen = daily ? 5 : duel ? duel.ids.length : (st.roundLen || 10);
   const used = useRef(new Set()); const warnedAll = useRef(false);
@@ -292,6 +294,7 @@ function GameShell({ gid, st, set, onExit, claude, duel, onDuelEnd, tour, onTour
     return r;
   };
   const begin = (ids, d = false, md = null, du = false) => {
+    fallos.current = [];
     used.current = new Set(); setDaily(d); setMode(md); setLeft(60); dueling.current = du; lastOk.current = true;
     const r = draw(q, 0, (d ? 5 : roundLen) * (ids.length > 1 ? ids.length : 1), d); if (!r) { toast(du ? 'Ese reto usa preguntas que esta versión no tiene. Recarga la página.' : 'No hay preguntas con esos filtros.'); return; }
     roundIds.current = [r.id];
@@ -305,6 +308,7 @@ function GameShell({ gid, st, set, onExit, claude, duel, onDuelEnd, tour, onTour
   const launch = () => { if (solo) begin([st.soloId], false, sel); else if (sel === 'daily') startDaily(); else start(); };
   const onResult = (ok, pts) => {
     setAnswered(true); lastOk.current = ok;
+    if (!ok && q) fallos.current.push(q.id);
     const mia = !multi || player.id === st.soloId;
     if (mia) set(s => recordQ(s, gid, ok, q?.cat));
     if (mia && q && gid !== 'g11') set(s => { const m = new Set(s.missed?.[gid] || []); if (ok) m.delete(q.id); else m.add(q.id); return { ...s, missed: { ...(s.missed || {}), [gid]: [...m] } }; });
@@ -407,9 +411,9 @@ function GameShell({ gid, st, set, onExit, claude, duel, onDuelEnd, tour, onTour
     const banner = du ? <div className="p-4 rounded-2xl bg-white/15 font-bold">⚔️ {mine > duel.s ? `¡Has ganado a ${duel.n}!` : mine < duel.s ? `Gana ${duel.n}` : `Empate con ${duel.n}`}<div className="text-sm font-semibold opacity-85">Tú {fmt(mine)} · {duel.n} {fmt(duel.s)}</div></div>
       : challenge ? <button type="button" onClick={sendDuel} className="w-full h-12 rounded-2xl bg-slate-900 text-white font-bold">⚔️ Retar a un amigo con estas preguntas</button> : null;
     if (mode) return <div className="max-w-2xl mx-auto">{back}
-      <Results gid={gid} st={st} set={set} players={players} scores={{ [player.id]: mine }} solo unit={mine === 1 ? 'acierto' : 'aciertos'} extra={{ [player.id]: mode === 'crono' ? 'Contrarreloj · 60 segundos' : 'Muerte súbita' }} shareText={`🧠 Sabelotodos · ${GAMES.find(g => g.id === gid)?.short} (${mode === 'crono' ? 'contrarreloj' : 'muerte súbita'}): ${mine} aciertos\n¿Me superas?`} onAgain={() => begin([st.soloId], false, mode)} onChange={() => { setMode(null); setStep(1); setPhase('intro'); }} onExit={onExit} /></div>;
+      <Results gid={gid} st={st} set={set} players={players} scores={{ [player.id]: mine }} solo unit={mine === 1 ? 'acierto' : 'aciertos'} extra={{ [player.id]: mode === 'crono' ? 'Contrarreloj · 60 segundos' : 'Muerte súbita' }} shareText={`🧠 Sabelotodos · ${GAMES.find(g => g.id === gid)?.short} (${mode === 'crono' ? 'contrarreloj' : 'muerte súbita'}): ${mine} aciertos\n¿Me superas?`} onAgain={() => begin([st.soloId], false, mode)} onChange={() => { setMode(null); setStep(1); setPhase('intro'); }} onExit={onExit} /><LeccionFallos ids={fallos.current} /></div>;
     return <div className="max-w-2xl mx-auto">{back}
-      <Results banner={banner} shareText={daily ? `🧠 Sabelotodos · Reto del día ${today()}\n${GAMES.find(g => g.id === gid)?.short}: ${players.map(p => `${multi ? p.name + ' ' : ''}${gid === 'g3' ? fmt(scores[p.id] || 0) + ' pts' : (hits[p.id] || 0) + '/' + roundLen}`).join(' · ')}\n¿Me superas?` : (multi ? undefined : `🧠 Sabelotodos · ${GAMES.find(g => g.id === gid)?.short}: ${gid === 'g3' ? fmt(scores[player?.id] || 0) + ' pts' : (hits[player?.id] || 0) + '/' + roundLen}\n¿Me superas?`)} gid={gid} st={st} set={set} players={players} scores={scores} extra={extra} solo={!multi} onAgain={() => { if (du) onDuelEnd(); begin(team); }} onChange={() => { if (du) onDuelEnd(); setStep(1); setPhase('intro'); }} onExit={onExit} /></div>;
+      <Results banner={banner} shareText={daily ? `🧠 Sabelotodos · Reto del día ${today()}\n${GAMES.find(g => g.id === gid)?.short}: ${players.map(p => `${multi ? p.name + ' ' : ''}${gid === 'g3' ? fmt(scores[p.id] || 0) + ' pts' : (hits[p.id] || 0) + '/' + roundLen}`).join(' · ')}\n¿Me superas?` : (multi ? undefined : `🧠 Sabelotodos · ${GAMES.find(g => g.id === gid)?.short}: ${gid === 'g3' ? fmt(scores[player?.id] || 0) + ' pts' : (hits[player?.id] || 0) + '/' + roundLen}\n¿Me superas?`)} gid={gid} st={st} set={set} players={players} scores={scores} extra={extra} solo={!multi} onAgain={() => { if (du) onDuelEnd(); begin(team); }} onChange={() => { if (du) onDuelEnd(); setStep(1); setPhase('intro'); }} onExit={onExit} /><LeccionFallos ids={fallos.current} /></div>;
   }
   if (!q) return null;
   const last = n + 1 >= total || (mode === 'muerte' && answered && !lastOk.current);
@@ -431,6 +435,7 @@ function GameShell({ gid, st, set, onExit, claude, duel, onDuelEnd, tour, onTour
     </div>
     {gid !== 'g3' && !handoff && !mode && <div className="flex gap-1 mb-4">{Array.from({ length: roundLen }, (_, i) => { const r0 = round - 1; return <span key={i} className={`h-1.5 flex-1 rounded-full transition ${i < r0 || (i === r0 && answered) ? `bg-gradient-to-r ${P.bg}` : i === r0 ? 'bg-stone-400/50' : 'bg-stone-300/50 dark:bg-white/10'}`} />; })}</div>}
     {handoff ? <Handoff player={player} gid={gid} onReady={() => setHandoff(false)} label={`Ronda ${round} de ${roundLen}`} /> : <>
+      <SinLeccion.Provider value={mode === 'crono'}>
       {gid === 'g1' && <RoundG1 {...props} hard={!!st.dosHard} />}
       {gid === 'g2' && <RoundG2 {...props} />}
       {gid === 'g3' && <RoundG3 {...props} />}
@@ -441,6 +446,8 @@ function GameShell({ gid, st, set, onExit, claude, duel, onDuelEnd, tour, onTour
       {gid === 'g10' && <RoundG10 {...props} />}
       {gid === 'g22' && <RoundG22 {...props} />}
       {gid === 'g11' && <RoundG11 {...props} pool={BASE.g11} />}
+      {gid === 'g3' && answered && !lastOk.current && <LeccionBoton id={q.id} className="mt-3" />}
+      </SinLeccion.Provider>
     </>}
     {answered && !handoff && q && ['g1', 'g2', 'g3', 'g4', 'g23'].includes(gid) && <button type="button" onClick={() => { set(x => ({ ...x, hidden: { ...(x.hidden || {}), [gid]: [...(x.hidden?.[gid] || []), q.id] } })); toast('Pregunta ocultada. Puedes recuperarlas en Ajustes.'); }} className="mt-3 mx-auto flex min-h-11 px-4 items-center rounded-xl text-sm font-semibold text-stone-700 dark:text-slate-300 underline decoration-dotted underline-offset-4 hover:text-rose-700">No mostrar más esta pregunta</button>}
     {answered && !handoff && q && (['g1', 'g2', 'g3', 'g4', 'g11', 'g23'].includes(gid) || q.ai) && (() => { const d = describeQ(gid, q); return <ReportButton st={st} gid={gid} id={q.id} q={d.q} a={d.a} onReport={why => sendReportNow(set, toast, { g: gid, id: q.id, q: d.q, a: d.a, why })} />; })()}
@@ -576,6 +583,7 @@ function Shell() {
     </main>
     <Reaccion emo={yo.emo} />
     <UpdateNotice hidden={framed} />
+    <LeccionHost st={st} set={set} />
     {!inGame && (view === 'home' || view === 'aprender') && <NavBar active={modal === 'profile' ? (profTab === 'rank' ? 'rank' : 'perfil') : view === 'aprender' ? 'aprender' : 'inicio'} go={k => { if (k === 'aprender') { setModal(null); go('aprender'); } else if (k === 'inicio') { if (view !== 'home') go('home'); setModal(null); setQuery(''); window.dispatchEvent(new Event('sbl:reset')); window.scrollTo({ top: 0, behavior: 'smooth' }); } else { setProfTab(k); setModal('profile'); } }} />}
     {!framed && <footer className="relative max-w-6xl mx-auto px-4 pb-28 text-xs text-stone-600 dark:text-slate-400 flex flex-wrap gap-x-4 gap-y-1 justify-between">
       <span>Sabelotodos · tus récords se guardan en este dispositivo.</span><span>Puede haber errores: si ves uno, repórtalo.</span></footer>}

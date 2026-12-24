@@ -155,7 +155,7 @@ function Article({ l, back, test }) {
     <Sources lesson={l} />
   </article>;
 }
-function Lesson({ id, st, set, back }) {
+export function Lesson({ id, st, set, back, top = () => window.scrollTo({ top: 0 }) }) {
   const [l, setL] = useState(null); const [err, setErr] = useState(false); const [i, setI] = useState(0); const [ok, setOk] = useState(false); const [result, setResult] = useState(null);
   useEffect(() => { loadLesson(id).then(setL, () => setErr(true)); }, [id]);
   if (err) return <div className="space-y-3 max-w-md mx-auto"><Back onClick={back}>Volver</Back><p>No se pudo abrir la lección. Comprueba la conexión (la copia descargada de la web no incluye las lecciones).</p></div>;
@@ -163,14 +163,14 @@ function Lesson({ id, st, set, back }) {
   const art = l.article, n = art ? 1 : l.cards.length, testing = i >= n;
   const finish = res => { const hits = res.filter(r => r.ok).length; setResult(hits);
     set(s => ({ ...s, learn: finishLesson(applyAnswers(s.learn, res), l.id, hits, res.length), streak: bumpStreak(s.streak) })); };
-  if (art && !testing && result === null) return <Article l={l} back={back} test={() => { setI(1); window.scrollTo({ top: 0 }); }} />;
+  if (art && !testing && result === null) return <Article l={l} back={back} test={() => { setI(1); top(); }} />;
   return <div className="space-y-4 max-w-md mx-auto"><Back onClick={back}>Salir</Back>
     <p className="text-sm font-bold">{l.title} · {result !== null ? 'Resultado' : testing ? 'Mini test' : `${i + 1} de ${n}`}</p>
     {result !== null ? <div className={`${CARD} p-5 text-center space-y-3`}><p className="font-display text-3xl font-extrabold">{result} de {l.quiz.length}</p><Stars n={starsFor(result, l.quiz.length)} />
         <p>{result === l.quiz.length ? '¡Todo bien!' : 'Lo que has fallado volverá mañana en Repaso.'}</p><button type="button" onClick={back} className={`${BTN} bg-[#FFD23F]`}>Terminar</button></div>
       : testing ? <Quiz items={l.quiz.map((q, k) => ({ ...q, key: l.id + ':' + k }))} st={st} set={set} done={finish} />
       : <><LessonCard key={i} c={l.cards[i]} lesson={l} ready={() => setOk(true)} />
-        <button type="button" disabled={!ok} onClick={() => { setOk(false); setI(i + 1); window.scrollTo({ top: 0 }); }} className={`${BTN} !bg-[#111] !text-white disabled:opacity-40`}>{i + 1 < n ? 'Siguiente' : 'Ir al test'}</button></>}
+        <button type="button" disabled={!ok} onClick={() => { setOk(false); setI(i + 1); top(); }} className={`${BTN} !bg-[#111] !text-white disabled:opacity-40`}>{i + 1 < n ? 'Siguiente' : 'Ir al test'}</button></>}
     <Sources lesson={l} />
   </div>;
 }
