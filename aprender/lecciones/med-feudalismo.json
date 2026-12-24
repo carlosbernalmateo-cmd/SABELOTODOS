@@ -1,0 +1,163 @@
+{
+ "id": "med-feudalismo",
+ "title": "El feudalismo",
+ "minutes": 9,
+ "cards": [
+  {
+   "type": "truth",
+   "title": "¿Verdadero o falso?",
+   "text": "En Francia el régimen feudal se abolió en 1789.",
+   "answer": true,
+   "why": "Verdadero."
+  },
+  {
+   "type": "order",
+   "title": "En orden",
+   "text": "Ordénalos del más antiguo al más reciente.",
+   "items": [
+    "Imperio de Carlomagno",
+    "Juramentos en Inglaterra",
+    "Abolición en Francia",
+    "Rusia acaba con la servidumbre"
+   ]
+  }
+ ],
+ "quiz": [
+  {
+   "q": "En el feudalismo, ¿qué recibía un vasallo de su señor a cambio de lealtad?",
+   "o": [
+    "Un salario mensual",
+    "Un voto",
+    "Un pasaporte",
+    "Un feudo"
+   ],
+   "a": 3,
+   "x": "Un feudo.",
+   "n": 1
+  },
+  {
+   "q": "¿Qué rey exigió juramentos de lealtad en Inglaterra en 1086?",
+   "o": [
+    "Guillermo el Conquistador",
+    "Enrique VIII",
+    "Arturo",
+    "Ricardo I"
+   ],
+   "a": 0,
+   "x": "Guillermo el Conquistador.",
+   "n": 1
+  },
+  {
+   "q": "¿En qué año abolió Francia el régimen feudal?",
+   "o": [
+    "1066",
+    "1492",
+    "1914",
+    "1789"
+   ],
+   "a": 3,
+   "x": "1789.",
+   "n": 1
+  },
+  {
+   "q": "¿Qué país puso fin a la servidumbre en 1861?",
+   "o": [
+    "Francia",
+    "Rusia",
+    "Inglaterra",
+    "España"
+   ],
+   "a": 1,
+   "x": "Rusia.",
+   "n": 1
+  },
+  {
+   "q": "¿Qué historiador incluyó a clero y campesinos en su idea de sociedad feudal?",
+   "o": [
+    "Marc Bloch",
+    "Adam Smith",
+    "Montesquieu",
+    "Heródoto"
+   ],
+   "a": 0,
+   "x": "Marc Bloch.",
+   "n": 1
+  },
+  {
+   "q": "¿Qué pueblo llevó a Inglaterra un feudalismo más estricto en 1066?",
+   "o": [
+    "Los normandos",
+    "Los vikingos daneses",
+    "Los romanos",
+    "Los celtas"
+   ],
+   "a": 0,
+   "x": "Los normandos.",
+   "n": 1
+  }
+ ],
+ "sources": [
+  {
+   "t": "Wikipedia: Feudalism",
+   "u": "https://en.wikipedia.org/wiki/Feudalism"
+  }
+ ],
+ "checked": "2026-12-24",
+ "article": {
+  "kicker": "Edad Media",
+  "headline": "Tierras a cambio de lealtad",
+  "standfirst": "Cómo se organizaba el poder en buena parte de la Europa medieval, y cómo desapareció.",
+  "facts": [
+   [
+    "Se desarrolla",
+    "siglos IX-XV"
+   ],
+   [
+    "Juramentos en Inglaterra",
+    "1086"
+   ],
+   [
+    "Abolición en Francia",
+    "1789"
+   ],
+   [
+    "Rusia acaba con la servidumbre",
+    "1861"
+   ]
+  ],
+  "sections": [
+   {
+    "h": "Señores y vasallos",
+    "p": [
+     "El feudalismo se desarrolló en Europa entre los siglos IX y XV. La definición clásica habla de obligaciones mutuas entre señores y vasallos en torno a unas tierras, el feudo. El historiador Marc Bloch incluyó además al clero y a los campesinos."
+    ]
+   },
+   {
+    "h": "Cuando el poder se rompe",
+    "p": [
+     "Suele aparecer cuando un gran imperio pierde fuerza, como el de Carlomagno. En buena parte de la Francia del siglo XI el poder se fragmentó en muchos señoríos pequeños."
+    ]
+   },
+   {
+    "h": "Lealtades cruzadas",
+    "p": [
+     "Un vasallo podía deber fidelidad a varios señores a la vez. Para resolverlo, en el siglo XII se desarrolló la idea de un «señor ligio», a quien se debía lealtad por encima de los demás."
+    ],
+    "card": 0
+   },
+   {
+    "h": "El caso inglés",
+    "p": [
+     "En 1066 los normandos llevaron a Inglaterra una forma estricta de feudalismo. En 1086 Guillermo el Conquistador exigió que todos los que tenían tierras en feudo le juraran lealtad."
+    ]
+   },
+   {
+    "h": "El final",
+    "p": [
+     "Francia abolió el régimen feudal en agosto de 1789. Nápoles lo hizo en 1806 y Rusia acabó con la servidumbre en 1861. La pequeña isla de Sark no celebró sus primeras elecciones democráticas hasta 2008."
+    ],
+    "card": 1
+   }
+  ]
+ }
+}

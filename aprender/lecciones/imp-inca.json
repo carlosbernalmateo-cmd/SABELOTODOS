@@ -1,0 +1,163 @@
+{
+ "id": "imp-inca",
+ "title": "El Imperio inca",
+ "minutes": 9,
+ "cards": [
+  {
+   "type": "truth",
+   "title": "¿Verdadero o falso?",
+   "text": "Los españoles ejecutaron a Atahualpa.",
+   "answer": true,
+   "why": "Verdadero: en 1533."
+  },
+  {
+   "type": "order",
+   "title": "En orden",
+   "text": "Ordénalos del más antiguo al más reciente.",
+   "items": [
+    "Fundación del reino del Cuzco",
+    "Expansión de Pachacútec",
+    "Captura de Atahualpa",
+    "Muerte de Túpac Amaru"
+   ]
+  }
+ ],
+ "quiz": [
+  {
+   "q": "¿Cuál era la capital inca?",
+   "o": [
+    "Cuzco",
+    "Lima",
+    "Quito",
+    "La Paz"
+   ],
+   "a": 0,
+   "x": "Cuzco.",
+   "n": 1
+  },
+  {
+   "q": "¿Qué significa Tahuantinsuyo?",
+   "o": [
+    "La tierra del sol",
+    "La casa del rey",
+    "El país de oro",
+    "Las cuatro partes"
+   ],
+   "a": 3,
+   "x": "Las cuatro partes.",
+   "n": 1
+  },
+  {
+   "q": "¿Quién inició la gran expansión?",
+   "o": [
+    "Atahualpa",
+    "Huáscar",
+    "Pachacútec",
+    "Manco Inca"
+   ],
+   "a": 2,
+   "x": "Pachacútec.",
+   "n": 1
+  },
+  {
+   "q": "¿Contra quién luchó Atahualpa en la guerra civil?",
+   "o": [
+    "Pizarro",
+    "Huáscar",
+    "Pachacútec",
+    "Túpac Amaru"
+   ],
+   "a": 1,
+   "x": "Huáscar.",
+   "n": 1
+  },
+  {
+   "q": "¿Dónde capturaron a Atahualpa?",
+   "o": [
+    "En Cuzco",
+    "En Piura",
+    "En Cajamarca",
+    "En Vilcabamba"
+   ],
+   "a": 2,
+   "x": "En Cajamarca.",
+   "n": 1
+  },
+  {
+   "q": "¿Quién fue el último gobernante inca?",
+   "o": [
+    "Manco Cápac",
+    "Túpac Amaru",
+    "Huayna Cápac",
+    "Atahualpa"
+   ],
+   "a": 1,
+   "x": "Túpac Amaru.",
+   "n": 1
+  }
+ ],
+ "sources": [
+  {
+   "t": "Wikipedia: Inca Empire",
+   "u": "https://en.wikipedia.org/wiki/Inca_Empire"
+  }
+ ],
+ "checked": "2026-12-24",
+ "article": {
+  "kicker": "Imperios",
+  "headline": "El imperio de las cuatro partes",
+  "standfirst": "Desde Cuzco, los incas levantaron en menos de un siglo un imperio andino enorme.",
+  "facts": [
+   [
+    "Gran expansión de Pachacútec",
+    "desde 1438"
+   ],
+   [
+    "Captura de Atahualpa",
+    "1532"
+   ],
+   [
+    "Ejecución de Atahualpa",
+    "1533"
+   ],
+   [
+    "Último gobernante inca",
+    "1572"
+   ]
+  ],
+  "sections": [
+   {
+    "h": "Cuzco",
+    "p": [
+     "Antes de los incas, los Andes habían visto imperios como Tiahuanaco y Wari. A comienzos del siglo XIII Manco Cápac fundó el pequeño reino del Cuzco."
+    ]
+   },
+   {
+    "h": "Las cuatro partes",
+    "p": [
+     "En 1438 Pachacútec inició la gran expansión. El imperio se llamó Tahuantinsuyo, «las cuatro partes». Su hijo Túpac Inca conquistó el reino de Chimú."
+    ]
+   },
+   {
+    "h": "Guerra entre hermanos",
+    "p": [
+     "Entre 1529 y 1532 Huáscar y Atahualpa lucharon por el poder. Justo entonces llegaban las expediciones de Pizarro."
+    ],
+    "card": 0
+   },
+   {
+    "h": "Cajamarca",
+    "p": [
+     "En 1532 los españoles capturaron a Atahualpa en Cajamarca. Atahualpa ofreció como rescate llenar de oro la habitación donde estaba preso, y el doble en plata; aun así, en 1533 lo ejecutaron."
+    ]
+   },
+   {
+    "h": "La resistencia",
+    "p": [
+     "En 1536 Manco Inca recuperó Cuzco, lo perdió y se refugió en Vilcabamba. En 1572 fue capturado y ejecutado Túpac Amaru, el último gobernante inca."
+    ],
+    "card": 1
+   }
+  ]
+ }
+}
