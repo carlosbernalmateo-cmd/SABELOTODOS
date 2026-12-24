@@ -234,6 +234,7 @@ export default function OnlineHub({ st, set, claude, onExit, onTurns }) {
 function Entry({ st, set, onExit, onCreate, onJoin, onTurns }) {
   const [nm, setNm] = useState(st.me?.nm || '');
   const [busy, setBusy] = useState(false);
+  const [dressing, setDressing] = useState(false);
   const [emo, setEmo] = useState(() => { const e = st.me?.emo || st.players.find(p => p.id === st.soloId)?.emo; return okIcon(e) ? e : DEFAULT_DINO; });
   const [col, setCol] = useState(st.me?.col || COLORS[0]);
   const hashCode = useMemo(() => { try { const m = (location.hash + location.search).match(/sala=([A-Za-z]{4})/); return m ? m[1].toUpperCase() : ''; } catch (e) { return ''; } }, []);
@@ -259,7 +260,9 @@ function Entry({ st, set, onExit, onCreate, onJoin, onTurns }) {
         <span className="h-14 w-14 shrink-0 grid place-items-center rounded-2xl text-3xl shadow-inner" style={{ background: col + '33', boxShadow: `inset 0 0 0 3px ${col}` }}>{icon(emo)}</span>
         <input value={nm} onChange={e => setNm(e.target.value.slice(0, 16))} placeholder="Tu nombre" maxLength={16} className="flex-1 min-w-0 h-14 px-4 rounded-2xl bg-stone-100 dark:bg-white/10 outline-none focus:ring-2 ring-emerald-400 text-lg font-bold" />
       </div>
-      <div className="mt-3"><Vestuario value={emo} onChange={setEmo} /></div>
+      <button type="button" aria-expanded={dressing} onClick={() => setDressing(o => !o)} className="mt-3 w-full min-h-11 rounded-2xl bg-stone-100 dark:bg-white/10 font-bold">{dressing ? 'Cerrar el vestuario' : 'Vestuario: vestir a mi dino'}</button>
+      {dressing && <div className="mt-3"><Vestuario value={emo} onChange={setEmo} /></div>}
+      <div className="mt-3 text-xs font-bold opacity-60">Color del marco</div>
       <div className="mt-3 flex flex-wrap gap-2">{COLORS.map(c => <button type="button" key={c} onClick={() => setCol(c)} aria-label={`Color ${c}`} className={`h-11 w-11 rounded-full transition ${col === c ? 'ring-4 ring-offset-2 ring-offset-white dark:ring-offset-slate-900 scale-105' : ''}`} style={{ background: c, '--tw-ring-color': c }} />)}</div>
     </div>
     {saved && <button type="button" disabled={!ok} onClick={() => { save(); onJoin(saved); }} className="w-full p-4 rounded-2xl bg-amber-400/20 border-2 border-amber-400 font-bold flex items-center gap-3 disabled:opacity-40"><RotateCcw className="w-5 h-5" />Volver a la sala {saved}<ChevronRight className="ml-auto w-5 h-5" /></button>}
