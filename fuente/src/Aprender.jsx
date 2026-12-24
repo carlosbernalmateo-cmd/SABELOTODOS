@@ -21,6 +21,23 @@ const PAPER = `rounded-2xl bg-[#FFFDF5] ${INK}`;
 const SERIF = { fontFamily: 'Georgia, "Times New Roman", serif' };
 const lessonsOf = n => FAMILIAS.flatMap(f => f.temas).find(t => t.n === n).l.map(l => [l, LISTAS[n + '/' + l]]).filter(x => x[1]);
 const Kicker = ({ children }) => <p className="text-[11px] font-extrabold uppercase tracking-widest">{children}</p>;
+/* Una cosa al día: sale de las lecciones ya publicadas (con sus fuentes); cambia a medianoche y recorre todas antes de repetir */
+const ALL = PUBLICADOS.flatMap(([n]) => lessonsOf(n).map(([, id]) => [id, n]));
+const gcd = (a, b) => b ? gcd(b, a % b) : a;
+let STEP = 29; while (gcd(STEP, ALL.length) > 1) STEP++;
+function Daily({ openLesson }) {
+  const d = new Date(), day = Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5);
+  const [id, tema] = ALL[(day * STEP) % ALL.length];
+  const [item, setItem] = useState(null);
+  useEffect(() => { if (location.protocol === 'file:') return; let on = true; loadLesson(id).then(l => { const ss = l.article?.sections || []; const s = ss[Math.floor(day / ALL.length) % ss.length]; if (on && s) setItem({ id, kicker: l.title, h: s.h, p: s.p[0] }); }).catch(() => {}); return () => { on = false; }; }, [id]);
+  if (!item || item.id !== id) return null;
+  return <section aria-label="Una cosa al día" className={`${CARD} !bg-[#FFD23F] p-4 sm:p-5`}>
+    <Kicker>Una cosa al día · {item.kicker}</Kicker>
+    <h2 className="text-2xl font-black leading-tight my-1" style={SERIF}>{item.h}</h2>
+    <p className="text-base sm:text-lg" style={SERIF}>{item.p}</p>
+    <button type="button" onClick={() => openLesson(id, tema)} className="min-h-11 font-extrabold underline">Leer la lección →</button>
+  </section>;
+}
 function Catalog({ st, q, setQ, openTopic, openLesson, review, due }) {
   const f = fold(q.trim());
   const fams = FAMILIAS.map(x => ({ ...x, temas: x.temas.filter(t => !f || fold(t.n + ' ' + t.l.join(' ')).includes(f)) })).filter(x => x.temas.length);
@@ -35,6 +52,7 @@ function Catalog({ st, q, setQ, openTopic, openLesson, review, due }) {
         <input type="search" value={q} onChange={e => setQ(e.target.value)} placeholder="Buscar tema..." className="w-full h-11 pl-10 pr-3 rounded-xl bg-white text-[#111] border-2 border-[#111] text-base" /></label>
       {due > 0 && <button type="button" onClick={review} className={`${BTN} sm:!w-auto bg-[#FF9ECB]`}>Repaso: {due} {due === 1 ? 'pregunta te espera' : 'preguntas te esperan'}</button>}</div>
     {!f && <>
+      <Daily openLesson={openLesson} />
       <button type="button" onClick={() => openLesson(PORTADA.id, PORTADA.tema)} className="grid md:grid-cols-[3fr_2fr] gap-4 md:gap-6 text-left w-full border-b-2 border-[#111] pb-5">
         <span className="block"><Kicker>{PORTADA.kicker}</Kicker>
           <span className="block text-3xl sm:text-4xl font-black leading-tight my-1" style={SERIF}>{PORTADA.headline}</span>
