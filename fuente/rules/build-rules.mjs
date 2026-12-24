@@ -91,6 +91,14 @@ const rules = { rules: {
     },
     $other: NO,
   } },
+  // 9) perfil compartido entre dispositivos: el código (16 caracteres al azar) hace de llave; no se pueden listar
+  perfiles: { $code: {
+    '.read': 'auth != null',
+    '.write': 'auth != null && newData.exists()',
+    '.validate': "$code.matches(/^[A-HJKMNP-Z2-9]{16}$/) && newData.hasChildren(['d', 'n', 't']) && newData.child('n').val() === (data.exists() ? data.child('n').val() + 1 : 1)",
+    d: { '.validate': 'newData.isString() && newData.val().length <= 600000' },
+    n: NUM, t: { '.validate': 'newData.val() === now' }, $o: NO,
+  } },
   // 6) reportes de preguntas erróneas: cualquiera con sesión escribe el suyo (uno por pregunta); solo se leen desde la consola de Firebase
   reports: { $gid: {
     '.validate': "$gid.matches(/^g[0-9]{1,2}$/)",

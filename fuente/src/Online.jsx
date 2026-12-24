@@ -466,7 +466,7 @@ function Room({ st, set, claude, code, pid, R, players, me, hostP, amHost, gs: r
 function Avatar({ p, size = 40, dim }) {
   return <span className={`grid place-items-center rounded-full shrink-0 ${dim ? 'opacity-40' : ''}`} style={{ width: size, height: size, fontSize: size * 0.55, background: p.col + '30', boxShadow: `inset 0 0 0 2px ${p.col}` }}>{icon(p.emo)}</span>;
 }
-function QR({ text }) {
+export function QR({ text }) {
   const svg = useMemo(() => { try { const q = qrcode(0, 'M'); q.addData(text); q.make(); return q.createSvgTag({ cellSize: 4, margin: 2, scalable: true }); } catch (e) { return ''; } }, [text]);
   return <div className="w-40 h-40 bg-white rounded-2xl p-2 shadow-inner [&>svg]:w-full [&>svg]:h-full" dangerouslySetInnerHTML={{ __html: svg }} />;
 }
