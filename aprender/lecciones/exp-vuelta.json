@@ -1,0 +1,163 @@
+{
+ "id": "exp-vuelta",
+ "title": "La primera vuelta al mundo",
+ "minutes": 9,
+ "cards": [
+  {
+   "type": "truth",
+   "title": "¿Verdadero o falso?",
+   "text": "Magallanes completó él mismo la vuelta al mundo.",
+   "answer": false,
+   "why": "Falso: murió en Filipinas; la terminó Elcano."
+  },
+  {
+   "type": "order",
+   "title": "En orden",
+   "text": "Ordénalos del más antiguo al más reciente.",
+   "items": [
+    "Salida de Sanlúcar",
+    "Motín en San Julián",
+    "Muerte de Magallanes",
+    "Regreso de la Victoria"
+   ]
+  }
+ ],
+ "quiz": [
+  {
+   "q": "¿Quién mandaba la nave que completó la primera vuelta al mundo?",
+   "o": [
+    "Magallanes",
+    "Colón",
+    "Elcano",
+    "Vasco da Gama"
+   ],
+   "a": 2,
+   "x": "Elcano.",
+   "n": 1
+  },
+  {
+   "q": "¿Cuántas naves salieron en la expedición de Magallanes?",
+   "o": [
+    "Una",
+    "Cinco",
+    "Tres",
+    "Doce"
+   ],
+   "a": 1,
+   "x": "Cinco.",
+   "n": 1
+  },
+  {
+   "q": "¿Dónde murió Magallanes?",
+   "o": [
+    "En Brasil",
+    "En Filipinas",
+    "En las Molucas",
+    "En Sevilla"
+   ],
+   "a": 1,
+   "x": "En Filipinas.",
+   "n": 1
+  },
+  {
+   "q": "¿Qué rey apoyó la expedición?",
+   "o": [
+    "Felipe II",
+    "Fernando el Católico",
+    "Carlos I",
+    "Manuel I"
+   ],
+   "a": 2,
+   "x": "Carlos I.",
+   "n": 1
+  },
+  {
+   "q": "¿Cómo se llamaba la nave que volvió?",
+   "o": [
+    "Victoria",
+    "Santiago",
+    "Pinta",
+    "Niña"
+   ],
+   "a": 0,
+   "x": "Victoria.",
+   "n": 1
+  },
+  {
+   "q": "¿En qué año terminó la primera vuelta al mundo?",
+   "o": [
+    "1492",
+    "1522",
+    "1519",
+    "1550"
+   ],
+   "a": 1,
+   "x": "1522.",
+   "n": 1
+  }
+ ],
+ "sources": [
+  {
+   "t": "Wikipedia: Magellan expedition",
+   "u": "https://en.wikipedia.org/wiki/Magellan_expedition"
+  }
+ ],
+ "checked": "2026-12-24",
+ "article": {
+  "kicker": "Exploraciones",
+  "headline": "Salieron cinco naves",
+  "standfirst": "La expedición de Magallanes, que terminó Elcano tres años después.",
+  "facts": [
+   [
+    "Salida de España",
+    "20 de septiembre de 1519"
+   ],
+   [
+    "Cruce del estrecho",
+    "1520"
+   ],
+   [
+    "Muerte de Magallanes",
+    "abril de 1521"
+   ],
+   [
+    "Regreso",
+    "6 de septiembre de 1522"
+   ]
+  ],
+  "sections": [
+   {
+    "h": "Un portugués en Sevilla",
+    "p": [
+     "Portugal controlaba el camino a Oriente rodeando África. Magallanes, portugués, se instaló en Sevilla en 1517, y en 1518 el rey Carlos I lo puso al mando de una expedición para buscar otra vía."
+    ]
+   },
+   {
+    "h": "La salida",
+    "p": [
+     "El 10 de agosto de 1519 cinco naves bajaron por el Guadalquivir hasta Sanlúcar, y el 20 de septiembre zarparon con unos 270 hombres. Pasaron por Tenerife y después llegaron a la bahía de Río de Janeiro."
+    ]
+   },
+   {
+    "h": "Un invierno terrible",
+    "p": [
+     "En marzo de 1520 se refugiaron en el puerto de San Julián para pasar el invierno. Hubo un motín, que Magallanes aplastó, y en mayo naufragó la nave Santiago."
+    ],
+    "card": 0
+   },
+   {
+    "h": "El Pacífico",
+    "p": [
+     "A finales de 1520 cruzaron el estrecho que hoy lleva el nombre de Magallanes y tardaron 98 días en atravesar el Pacífico. En abril de 1521 Magallanes murió en un combate en Filipinas."
+    ]
+   },
+   {
+    "h": "La vuelta",
+    "p": [
+     "La expedición llegó a las Molucas en noviembre de 1521. El 6 de septiembre de 1522 la nave Victoria, mandada por Elcano, volvió a Sanlúcar con muy pocos supervivientes."
+    ],
+    "card": 1
+   }
+  ]
+ }
+}
