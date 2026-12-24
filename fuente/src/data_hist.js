@@ -1,6 +1,7 @@
 import { QUITAR_CRONO } from './data_revision.js';
 import { HIST3 } from './data_lote9_crono.js';
 import { HIST2 } from './data_lote_crono.js';
+import { HIST4 } from './data_t2_crono.js';
 // Orden cronológico: [suceso, año] (años a. C. en negativo). Solo hechos con fecha comúnmente aceptada.
 export const HIST = [
   ['Primeros Juegos Olímpicos de la Antigüedad', -776], ['Fundación legendaria de Roma', -753], ['Batalla de Maratón', -490], ['Batalla de Salamina', -480],
@@ -44,5 +45,6 @@ export const HIST = [
 
 HIST.push(...HIST2.filter(([e]) => !HIST.some(h => h[0] === e)));
 HIST.push(...HIST3.filter(([e]) => !HIST.some(h => h[0] === e)));
+HIST.push(...HIST4.filter(([e]) => !HIST.some(h => h[0] === e)));
 // sucesos retirados en la revisión
 HIST.splice(0, HIST.length, ...HIST.filter(([e]) => !QUITAR_CRONO.has(e)));
