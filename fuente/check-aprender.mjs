@@ -22,5 +22,6 @@ for (const id of ids) {
 }
 const temas = new Set(FAMILIAS.flatMap(f => f.temas.flatMap(t => t.l.map(n => t.n + '/' + n))));
 for (const [k, id] of Object.entries(LISTAS)) { if (!temas.has(k)) errs.push('LISTAS: no existe ' + k); if (!ids.includes(id)) errs.push('LISTAS: no hay archivo para ' + id); }
+for (const id of new Set([...fs.readFileSync(new URL('./src/lecciones_map.js', import.meta.url), 'utf8').matchAll(/^  '([^']+)': \[/gm)].map(m => m[1]))) if (!ids.includes(id)) errs.push('lecciones_map: no hay lección ' + id);
 if (errs.length) { console.error(errs.join('\n')); process.exit(1); }
 console.log(`Aprender OK: ${ids.length} lección(es), ${FAMILIAS.reduce((a, f) => a + f.temas.length, 0)} temas`);

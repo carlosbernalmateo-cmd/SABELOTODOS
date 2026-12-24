@@ -4,6 +4,7 @@ import { DinoTemas } from './DinoTemas.jsx';
 import qrcode from 'qrcode-generator';
 import { Users, Wifi, WifiOff, Loader2, Copy, Share2, QrCode, Crown, Check, X, Play, RotateCcw, Home, Timer, LogOut, ChevronLeft, ChevronRight, Sparkles, Target } from 'lucide-react';
 import { BASE, GAMES, Pick, Steps, AIPanel } from './shared.jsx';
+import { LeccionFallos, cerrarLeccion } from './Leccion.jsx';
 import { RoundG3 } from './Ojimetro.jsx';
 import { CATS } from './data4.js';
 import { POSTER } from './art.jsx';
@@ -391,6 +392,13 @@ function Room({ st, set, claude, code, pid, R, players, me, hostP, amHost, gs: r
 
   /* --- reloj local de la pregunta --- */
   // con hora de servidor (Firebase) todos cuentan desde el mismo instante (gs.rs); si no, desde que ven la pregunta
+  // lo que has fallado en esta partida: sus lecciones se ofrecen en el podio (durante las preguntas corre el reloj)
+  const fallos = useRef({ e: 0, ids: new Set() });
+  useEffect(() => {
+    if (gs?.ph === 'q') { cerrarLeccion(); if (fallos.current.e !== gs.e) fallos.current = { e: gs.e, ids: new Set() }; }
+    const r = gs?.ph === 'rev' && gs.res?.[pid];
+    if (r && !r.ok && gs.q) fallos.current.ids.add(gs.q.id);
+  }, [gs?.e, gs?.r, gs?.ph, gs?.res?.[pid]?.ok]);
   const [t0, setT0] = useState(0); const [now, setNow] = useState(Date.now());
   const qKey = gs ? `${gs.e}:${gs.r}:${gs.ph}` : '';
   const synced = NET.hasServerTime() && !!gs?.rs;
@@ -463,7 +471,7 @@ function Room({ st, set, claude, code, pid, R, players, me, hostP, amHost, gs: r
     </div>
     {!gs ? <div className="py-20 text-center opacity-70"><Loader2 className="w-8 h-8 mx-auto animate-spin" /><div className="mt-3 font-semibold">Esperando al anfitrión…</div></div>
       : gs.ph === 'lobby' ? <Lobby st={st} set={set} claude={claude} code={code} link={link} gs={gs} amHost={amHost} hostP={hostP} roster={roster} full={R.full} quien={R.quien} onSet={(p) => publish({ ...hgsRef.current, ...p })} onStart={() => start()} onShare={share} onCopy={copy} />
-      : gs.ph === 'end' ? <Podium series={(() => { const pl = Object.keys(gs.sc || {}).map(k => ({ n: roster.find(r => r.pid === k)?.nm || gs.nm?.[k] || 'Jugador', s: gs.sc[k] })); return seriesText(seriesOf(st.history, tourGames(gs.e) ? 'torneo' : gs.g, pl.map(p => p.n)), pl.sort((a, b) => b.s - a.s).map(p => p.n)); })()} gs={gs} roster={roster} pid={pid} amHost={amHost} elo={eloRes} onAgain={() => start(hgsRef.current.g, hgsRef.current.n, hgsRef.current.tl)} onLobby={() => publish({ ...hgsRef.current, ph: 'lobby', r: 0, res: {} })} />
+      : gs.ph === 'end' ? <Podium series={(() => { const pl = Object.keys(gs.sc || {}).map(k => ({ n: roster.find(r => r.pid === k)?.nm || gs.nm?.[k] || 'Jugador', s: gs.sc[k] })); return seriesText(seriesOf(st.history, tourGames(gs.e) ? 'torneo' : gs.g, pl.map(p => p.n)), pl.sort((a, b) => b.s - a.s).map(p => p.n)); })()} gs={gs} roster={roster} pid={pid} amHost={amHost} elo={eloRes} onAgain={() => start(hgsRef.current.g, hgsRef.current.n, hgsRef.current.tl)} onLobby={() => publish({ ...hgsRef.current, ph: 'lobby', r: 0, res: {} })} fallos={[...fallos.current.ids]} />
       : <Question gs={gs} roster={roster} me={me} myAns={myAns} left={left} answer={answer} amHost={amHost} pid={pid} onNext={advance} onReveal={reveal} st={st} onReport={(why, d) => sendReportNow(set, toast, { g: gs.q.g, id: gs.q.id, q: d.q, a: d.a, why })} />}
     {gs && gs.ph !== 'lobby' && <div className="mt-4 flex justify-center gap-1.5">{REACTS.map(e => <button type="button" key={e} onClick={() => react(e)} aria-label={`Reaccionar ${e}`} className="h-11 w-11 grid place-items-center rounded-full glass text-xl active:scale-90 transition">{e}</button>)}</div>}
   </div>;
@@ -625,7 +633,7 @@ function NumReveal({ q, gs, roster }) {
       <span className="tabular-nums opacity-80">{fmt(gs.res[p.pid].v, gs.res[p.pid].v >= 100 ? 0 : 2)} {q.u}</span><span className="text-xs opacity-60">×{fmt(timesOff(gs.res[p.pid].v, q.v), 2)}</span></div>)}</div></div>;
 }
 
-function Podium({ series, gs, roster, pid, amHost, onAgain, onLobby, elo }) {
+function Podium({ series, gs, roster, pid, amHost, onAgain, onLobby, elo, fallos = [] }) {
   const rows = Object.keys(gs.sc).map(k => { const p = roster.find(r => r.pid === k); return { pid: k, nm: p?.nm || gs.nm[k] || 'Jugador', emo: p?.emo || '👋', col: p?.col || COLORS[7], score: gs.sc[k], here: !!p }; }).sort((a, b) => b.score - a.score);
   const top = [rows[1], rows[0], rows[2]];
   const tour = tourGames(gs.e);
@@ -643,6 +651,7 @@ function Podium({ series, gs, roster, pid, amHost, onAgain, onLobby, elo }) {
     {series && <div className="mt-3 p-3 rounded-2xl bg-amber-500/10 border border-amber-400/40 text-center font-bold">{series}</div>}
     {elo && <div className="mt-3 p-3 rounded-2xl bg-indigo-500/10 border border-indigo-400/30 text-center font-semibold">Tu Elo en {GAMES.find(g => g.id === gs.g)?.short}: <b className="font-display text-xl tabular-nums">{elo.r}</b> <span className={elo.d >= 0 ? 'text-emerald-700 dark:text-emerald-400' : 'text-rose-600'}>({elo.d >= 0 ? '+' : ''}{elo.d})</span></div>}
     {rows.length > 3 && <div className="mt-3 p-3 rounded-2xl bg-white/80 dark:bg-white/5 border border-black/5 dark:border-white/10 space-y-1">{rows.slice(3).map((p, k) => <div key={p.pid} className="flex items-center gap-2 px-2 h-10"><span className="w-5 text-sm font-black opacity-60">{k + 4}</span><Avatar p={p} size={28} dim={!p.here} /><span className="flex-1 font-bold truncate">{p.nm}</span><span className="font-display font-extrabold tabular-nums">{p.score}</span></div>)}</div>}
+    <LeccionFallos ids={fallos} />
     {amHost ? <div className="mt-4 grid sm:grid-cols-2 gap-2">
       <button type="button" onClick={onAgain} className="h-14 rounded-2xl bg-stone-900 dark:bg-white dark:text-stone-900 text-white font-bold text-lg flex items-center justify-center gap-2"><RotateCcw className="w-5 h-5" />Jugar otra vez</button>
       <button type="button" onClick={onLobby} className="h-14 rounded-2xl glass font-bold text-lg">{tour ? 'Cambiar juegos' : 'Cambiar de juego'}</button></div>

@@ -1,5 +1,6 @@
 /* Perfil del jugador: estadísticas por juego, logros, reportes y puntuación Elo.
    Todo es lógica pura (sin React) para poder probarla en Node. */
+import { RUTAS } from './rutas.js';
 import { DAILY_GAMES, dayKey } from './progress.js';
 
 /* ---------- perfil: nombre de usuario y dino ---------- */
@@ -108,6 +109,7 @@ export const ACHIEVEMENTS = [
   { id: 'elo1200', ico: '📈', t: 'Elo 1200', d: 'Llega a 1200 de Elo en algún juego.', ok: st => maxElo(st) >= 1200 },
   { id: 'elo1400', ico: '🚀', t: 'Elo 1400', d: 'Llega a 1400 de Elo en algún juego.', ok: st => maxElo(st) >= 1400 },
   { id: 'reporte', ico: '🔎', t: 'Ojo de lince', d: 'Reporta una pregunta errónea.', ok: st => (st.reports || []).length >= 1 },
+  ...RUTAS.map(r => ({ id: 'ruta_' + r.id, ico: '🎓', t: `Diploma: ${r.t}`, d: `Aprueba el examen de la ruta «${r.t}» en Aprender.`, ok: st => !!st.learn?.rutas?.[r.id] })),
 ];
 /* logros cumplidos que aún no están guardados */
 export const newAchievements = (st, now = new Date()) => ACHIEVEMENTS.filter(a => !(st.ach || {})[a.id] && a.ok(st, now));

@@ -6,7 +6,7 @@ import React from 'react';
 const K = '#1B1F4B';
 export const SLOTS = [
   ['Color', [['Amarillo', '#FFC928'], ['Verde', '#7BD96F'], ['Azul', '#6FCBF5'], ['Rosa', '#FF9CC8'], ['Morado', '#B9A0FF'], ['Naranja', '#FF9F45'], ['Rojo', '#FF7272'], ['Turquesa', '#45D9C1'], ['Gris', '#C9CFDD']]],
-  ['Cabeza', [['Nada'], ['Astronauta'], ['Detective'], ['Pirata'], ['Cocinero'], ['Corona'], ['Mago'], ['Deportista'], ['De fiesta'], ['Ninja'], ['Navideño'], ['Vaquero'], ['Auriculares'], ['Flor']]],
+  ['Cabeza', [['Nada'], ['Astronauta'], ['Detective'], ['Pirata'], ['Cocinero'], ['Corona'], ['Mago'], ['Deportista'], ['De fiesta'], ['Ninja'], ['Navideño'], ['Vaquero'], ['Auriculares'], ['Flor'], ['Casco romano'], ['Morrión'], ['Laurel'], ['Casco vikingo'], ['Antenas'], ['Boina de pintor']]],
   ['Ojos', [['Nada'], ['Gafas de sol'], ['Parche'], ['Gafas redondas'], ['Gafas de corazón'], ['Monóculo']]],
   ['Complemento', [['Nada'], ['Lupa'], ['Pajarita'], ['Bufanda'], ['Medalla'], ['Globo'], ['Corbata'], ['Capa']]],
 ];
@@ -39,6 +39,12 @@ const HEAD = [
   <g {...line}><path d="M110 96Q108 -20 150 -6Q195 14 240 -6Q282 -20 280 96Z" fill="#B7793E" /><path d="M22 82Q60 140 195 112Q330 140 368 82Q372 128 300 134Q195 122 90 134Q18 128 22 82Z" fill="#8A5A2C" /><path d="M112 72Q195 94 278 72" fill="none" stroke="#FFE66D" /></g>,
   <g {...line}><path d="M34 210Q20 14 195 14Q370 14 356 210" fill="none" strokeWidth="22" /><g fill="#F43F5E"><rect x="2" y="172" width="54" height="96" rx="24" /><rect x="334" y="172" width="54" height="96" rx="24" /></g></g>,
   <g {...line} strokeWidth="7"><g fill="#FF5CA8"><circle cx="278" cy="34" r="27" /><circle cx="319" cy="64" r="27" /><circle cx="303" cy="112" r="27" /><circle cx="253" cy="112" r="27" /><circle cx="237" cy="64" r="27" /></g><circle cx="278" cy="78" r="23" fill="#FFE66D" /></g>,
+  <g {...line}><path d="M108 46Q120 -52 195 -52Q270 -52 282 46Q195 14 108 46Z" fill="#E11D48" /><path d="M66 120Q70 14 195 14Q320 14 324 120Q195 92 66 120Z" fill="#E0A93B" /><path d="M66 116L14 190L46 208L84 124ZM324 116L376 190L344 208L306 124Z" fill="#E0A93B" /><path d="M134 -26L140 16M195 -46V14M256 -26L250 16" fill="none" strokeWidth="6" /></g>,
+  <g {...line} fill="#C9CFDD"><path d="M88 96Q96 0 195 -8Q294 0 302 96Z" /><path d="M150 4Q195 -68 240 4Z" /><path d="M18 74Q70 140 195 108Q320 140 372 74Q382 138 300 132Q195 112 90 132Q8 138 18 74Z" /><path d="M195 -8V104" fill="none" strokeWidth="6" /></g>,
+  <g {...line} fill="#3FA34D" strokeWidth="7">{[[70, 120, -70], [84, 84, -48], [112, 56, -30], [146, 38, -14], [320, 120, 70], [306, 84, 48], [278, 56, 30], [244, 38, 14]].map(([x, y, g]) => <ellipse key={x} cx={x} cy={y} rx="17" ry="32" transform={`rotate(${g} ${x} ${y})`} />)}</g>,
+  <g {...line}><path d="M82 76Q14 66 24 -26Q62 24 110 34ZM308 76Q376 66 366 -26Q328 24 280 34Z" fill="#FFF1C9" /><path d="M76 112Q80 8 195 8Q310 8 314 112Z" fill="#9AA3B8" /><rect x="68" y="86" width="254" height="36" rx="16" fill="#8A5A2C" /><path d="M195 10V86" fill="none" strokeWidth="6" /></g>,
+  <g {...line}><path d="M140 82Q96 40 84 -20M250 82Q294 40 306 -20" fill="none" strokeWidth="12" /><circle cx="84" cy="-26" r="24" fill="#FF5CA8" /><circle cx="306" cy="-26" r="24" fill="#22C1C3" /><path d="M96 100Q195 56 294 100" fill="none" stroke="#6D4BEA" strokeWidth="24" /></g>,
+  <g {...line} fill="#1E3A8A"><path d="M50 104Q30 12 182 8Q362 4 352 74Q346 112 296 100Q180 70 82 116Q56 126 50 104Z" /><path d="M188 8Q190 -28 218 -30" fill="none" strokeWidth="14" /></g>,
 ];
 const EYES = [
   null,
