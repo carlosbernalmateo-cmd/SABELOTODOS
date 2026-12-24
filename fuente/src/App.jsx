@@ -1,4 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState, useCallback } from 'react';
+import { yoShare } from './share.jsx';
+import { InstallButton } from './Install.jsx';
 import { DinoTemas } from './DinoTemas.jsx';
 import { UpdateNotice, VersionLine } from './Update.jsx';
 import { Trophy, Sun, Moon, Settings, Settings2, Users, User, Plus, Pencil, Trash2, Check, X, Zap, Sparkles, ChevronLeft, ChevronRight, Medal, Crown, RotateCcw, ArrowRight, GraduationCap, Skull, Volume2, VolumeX, Play, Timer, Shuffle, Gauge, Target, Loader2, PlugZap, CircleCheck, CircleAlert, Search, Gamepad2, Home } from 'lucide-react';
@@ -92,7 +94,8 @@ function OfflineCopy() {
     } catch (e) { if (e && e.code === 'declined') return; toast('No se pudo descargar desde aquí. Prueba desde un ordenador o con el navegador.'); }
   };
   if (!window.claude?.use) return <section className="space-y-2"><h3 className="font-display text-base font-bold">Jugar sin conexión</h3>
-    <p className="text-sm text-stone-600 dark:text-slate-400">Añade la web a la pantalla de inicio: en iPhone, botón Compartir de Safari y «Añadir a pantalla de inicio»; en Android, menú de Chrome y «Añadir a pantalla de inicio». Lo que ya has abierto funciona sin internet.</p></section>;
+    <InstallButton />
+    <p className="text-sm text-stone-600 dark:text-slate-400">Instálala como app y tendrás su icono en la pantalla de inicio. Lo que ya has abierto funciona sin internet.</p></section>;
   return <section className="space-y-2"><h3 className="font-display text-base font-bold">Jugar sin conexión</h3>
     <button type="button" onClick={go} className="w-full min-h-11 px-4 py-2 rounded-2xl bg-stone-100 dark:bg-white/5 text-left font-semibold hover:bg-stone-200 dark:hover:bg-white/10">Descargar una copia de la página<span className="block text-xs font-normal text-stone-600 dark:text-slate-400">Todos los juegos funcionan sin internet. Las salas con amigos y la IA necesitan conexión; tus puntos se guardan en cada dispositivo.</span></button></section>;
 }
@@ -445,6 +448,7 @@ function Dashboard({ st, open, q }) {
   const friends = useRef(null);
   return <div className="space-y-8">
     <Portal st={st} open={open} q={q} />
+    <InstallButton home />
 
     <section id="modo-fiesta" ref={friends} className="relative overflow-clip rounded-[32px] p-7 sm:p-10 bg-white/80 dark:bg-white/[0.04] border border-stone-200/80 dark:border-white/10 scroll-mt-28">
       <div className="absolute -right-20 -top-20 w-72 h-72 rounded-full bg-gradient-to-br from-emerald-400/30 to-fuchsia-500/20 blur-3xl pointer-events-none" />
@@ -474,6 +478,7 @@ function Shell() {
   useEffect(() => { if (/perfil=[A-Za-z0-9-]{16}/.test(location.hash)) { setProfTab('perfil'); setModal('profile'); } }, []);
   const solo = st.players.find(p => p.id === st.soloId);
   const yo = { name: solo?.name || 'Tú', color: solo?.color || '#10b981', emo: isDino(solo?.emo) ? solo.emo : DEFAULT_DINO };   // mi personaje, en la cabecera
+  yoShare.emo = yo.emo; yoShare.game = GAMES.find(g => g.id === view)?.title || '';
   const [query, setQuery] = useState('');
   const claude = useClaude();
   const [datos, reintentar] = useDatos();
