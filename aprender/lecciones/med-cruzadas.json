@@ -1,0 +1,163 @@
+{
+ "id": "med-cruzadas",
+ "title": "Las Cruzadas",
+ "minutes": 9,
+ "cards": [
+  {
+   "type": "truth",
+   "title": "¿Verdadero o falso?",
+   "text": "Los cruzados conquistaron Jerusalén en 1099.",
+   "answer": true,
+   "why": "Verdadero."
+  },
+  {
+   "type": "order",
+   "title": "En orden",
+   "text": "Ordénalos del más antiguo al más reciente.",
+   "items": [
+    "Concilio de Clermont",
+    "Toma de Nicea",
+    "Victoria en Antioquía",
+    "Toma de Jerusalén"
+   ]
+  }
+ ],
+ "quiz": [
+  {
+   "q": "¿Qué papa anunció la Primera Cruzada?",
+   "o": [
+    "Gregorio VII",
+    "Urbano II",
+    "Inocencio III",
+    "Pascual II"
+   ],
+   "a": 1,
+   "x": "Urbano II.",
+   "n": 1
+  },
+  {
+   "q": "¿En qué concilio se anunció la Primera Cruzada?",
+   "o": [
+    "Clermont",
+    "Trento",
+    "Nicea",
+    "Letrán"
+   ],
+   "a": 0,
+   "x": "Clermont.",
+   "n": 1
+  },
+  {
+   "q": "¿Quién encabezó la cruzada popular de 1096?",
+   "o": [
+    "Ricardo Corazón de León",
+    "Saladino",
+    "Federico Barbarroja",
+    "Pedro el Ermitaño"
+   ],
+   "a": 3,
+   "x": "Pedro el Ermitaño.",
+   "n": 1
+  },
+  {
+   "q": "¿Cuál fue el primer Estado cruzado?",
+   "o": [
+    "El reino de Chipre",
+    "El principado de Gales",
+    "El condado de Edesa",
+    "El ducado de Atenas"
+   ],
+   "a": 2,
+   "x": "El condado de Edesa.",
+   "n": 1
+  },
+  {
+   "q": "¿Qué emperador bizantino pidió ayuda al papa en 1095?",
+   "o": [
+    "Alejo I",
+    "Constantino XI",
+    "Justiniano",
+    "Heraclio"
+   ],
+   "a": 0,
+   "x": "Alejo I.",
+   "n": 1
+  },
+  {
+   "q": "¿En qué año conquistaron los cruzados Jerusalén?",
+   "o": [
+    "1066",
+    "1204",
+    "1453",
+    "1099"
+   ],
+   "a": 3,
+   "x": "1099.",
+   "n": 1
+  }
+ ],
+ "sources": [
+  {
+   "t": "Wikipedia: Crusades",
+   "u": "https://en.wikipedia.org/wiki/Crusades"
+  }
+ ],
+ "checked": "2026-12-24",
+ "article": {
+  "kicker": "Edad Media",
+  "headline": "Hacia Jerusalén",
+  "standfirst": "En 1095 un papa pidió una campaña militar que acabó con la toma de Jerusalén cuatro años después.",
+  "facts": [
+   [
+    "Concilio de Clermont",
+    "1095"
+   ],
+   [
+    "Toma de Nicea",
+    "1097"
+   ],
+   [
+    "Toma de Jerusalén",
+    "15 de julio de 1099"
+   ],
+   [
+    "Balduino, rey de Jerusalén",
+    "1100"
+   ]
+  ],
+  "sections": [
+   {
+    "h": "La petición",
+    "p": [
+     "En 1095 el emperador bizantino Alejo I pidió ayuda militar al papa Urbano II. En noviembre, en el Concilio de Clermont, el papa anunció la campaña. Se cuenta que la multitud gritó «¡Dios lo quiere!»."
+    ]
+   },
+   {
+    "h": "La cruzada popular",
+    "p": [
+     "Antes que los nobles partieron grupos de campesinos y gente de las ciudades con Pedro el Ermitaño. En 1096 los turcos los destrozaron. Ese mismo año hubo terribles matanzas de judíos en el valle del Rin."
+    ]
+   },
+   {
+    "h": "Los nobles",
+    "p": [
+     "Godofredo de Bouillon, Bohemundo de Tarento y Raimundo de Saint-Gilles encabezaron el segundo gran contingente. En 1097 tomaron Nicea y en 1098 fundaron el primer Estado cruzado, el condado de Edesa."
+    ],
+    "card": 0
+   },
+   {
+    "h": "Antioquía y Jerusalén",
+    "p": [
+     "Tras un largo asedio vencieron en Antioquía en 1098. Llegaron a Jerusalén en junio de 1099 y la conquistaron el 15 de julio, con una matanza de la población."
+    ]
+   },
+   {
+    "h": "Un nuevo reino",
+    "p": [
+     "Godofredo fue el primer gobernante occidental de Jerusalén. Al morir en 1100, su hermano Balduino fue coronado rey."
+    ],
+    "card": 1
+   }
+  ]
+ }
+}

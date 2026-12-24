@@ -1,0 +1,163 @@
+{
+ "id": "med-castillos",
+ "title": "Los castillos",
+ "minutes": 9,
+ "cards": [
+  {
+   "type": "truth",
+   "title": "¿Verdadero o falso?",
+   "text": "La artillería de pólvora acabó con la ventaja de los castillos.",
+   "answer": true,
+   "why": "Verdadero."
+  },
+  {
+   "type": "order",
+   "title": "En orden",
+   "text": "Ordénalos del más antiguo al más reciente.",
+   "items": [
+    "Carlos el Calvo los prohíbe",
+    "Castillos de montículo",
+    "Llega la pólvora",
+    "Fuertes en estrella"
+   ]
+  }
+ ],
+ "quiz": [
+  {
+   "q": "¿Qué rey prohibió en 864 construir castillos sin permiso?",
+   "o": [
+    "Carlomagno",
+    "Luis XIV",
+    "Alfonso X",
+    "Carlos el Calvo"
+   ],
+   "a": 3,
+   "x": "Carlos el Calvo.",
+   "n": 1
+  },
+  {
+   "q": "¿Qué invento permitió romper los muros de los castillos?",
+   "o": [
+    "La brújula",
+    "La imprenta",
+    "La pólvora",
+    "La rueda"
+   ],
+   "a": 2,
+   "x": "La pólvora.",
+   "n": 1
+  },
+  {
+   "q": "¿En qué país está el castillo más antiguo de Europa que sigue en pie?",
+   "o": [
+    "Francia",
+    "Italia",
+    "Suecia",
+    "Grecia"
+   ],
+   "a": 0,
+   "x": "Francia.",
+   "n": 1
+  },
+  {
+   "q": "¿Cuántos metros de grosor tenía un muro de castillo típico?",
+   "o": [
+    "Unos 30",
+    "Medio metro",
+    "Unos 3",
+    "Unos 15"
+   ],
+   "a": 2,
+   "x": "Unos 3.",
+   "n": 1
+  },
+  {
+   "q": "¿Qué material se impuso en los castillos cristianos de España desde el siglo XI?",
+   "o": [
+    "El ladrillo de adobe",
+    "La piedra",
+    "La madera",
+    "El hierro"
+   ],
+   "a": 1,
+   "x": "La piedra.",
+   "n": 1
+  },
+  {
+   "q": "¿Qué sustituyó a los castillos como defensa militar?",
+   "o": [
+    "Las catedrales",
+    "Los acueductos",
+    "Los anfiteatros",
+    "Los fuertes en estrella"
+   ],
+   "a": 3,
+   "x": "Los fuertes en estrella.",
+   "n": 1
+  }
+ ],
+ "sources": [
+  {
+   "t": "Wikipedia: Castle",
+   "u": "https://en.wikipedia.org/wiki/Castle"
+  }
+ ],
+ "checked": "2026-12-24",
+ "article": {
+  "kicker": "Edad Media",
+  "headline": "Muros, torres y señores",
+  "standfirst": "Nacieron para defender un territorio y acabaron superados por los cañones.",
+  "facts": [
+   [
+    "Primera referencia",
+    "864"
+   ],
+   [
+    "Más antiguo en pie en Europa",
+    "hacia 950"
+   ],
+   [
+    "La pólvora llega a Europa",
+    "siglo XIV"
+   ],
+   [
+    "Pierden valor militar",
+    "siglos XV-XVI"
+   ]
+  ],
+  "sections": [
+   {
+    "h": "Los primeros",
+    "p": [
+     "En 864 el rey Carlos el Calvo prohibió levantar castillos sin su permiso. Cuando se hundió el imperio de Carlomagno, los señores locales tuvieron que defenderse solos y los castillos se multiplicaron: en Provenza había 12 hacia 950 y más de 100 en 1030."
+    ]
+   },
+   {
+    "h": "Tierra y madera",
+    "p": [
+     "En el siglo XI el modelo más común era un montículo de tierra con una torre encima. El castillo más antiguo de Europa que sigue en pie es el de Doué-la-Fontaine, en Francia."
+    ]
+   },
+   {
+    "h": "Piedra",
+    "p": [
+     "Guillermo el Conquistador levantó 36 castillos en Inglaterra. En los reinos cristianos de España la piedra se impuso a partir del siglo XI. Un muro típico medía unos 3 metros de grosor y 12 de altura."
+    ],
+    "card": 0
+   },
+   {
+    "h": "Trucos de defensa",
+    "p": [
+     "Las torres en las esquinas permitían disparar a quien se acercaba a los muros. Las aspilleras tardaron en generalizarse, por miedo a debilitar la pared."
+    ]
+   },
+   {
+    "h": "El final",
+    "p": [
+     "La pólvora llegó en el siglo XIV, y en el XV la artillería ya podía romper la piedra. Los castillos dieron paso a fuertes en forma de estrella y a casas de campo. En los siglos XVIII y XIX volvieron, ya solo como capricho."
+    ],
+    "card": 1
+   }
+  ]
+ }
+}

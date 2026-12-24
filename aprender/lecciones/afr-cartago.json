@@ -1,0 +1,163 @@
+{
+ "id": "afr-cartago",
+ "title": "Cartago",
+ "minutes": 9,
+ "cards": [
+  {
+   "type": "truth",
+   "title": "¿Verdadero o falso?",
+   "text": "Casi todo lo que sabemos de Cartago lo escribieron otros pueblos.",
+   "answer": true,
+   "why": "Verdadero: sus textos se perdieron."
+  },
+  {
+   "type": "order",
+   "title": "En orden",
+   "text": "Ordénalos del más antiguo al más reciente.",
+   "items": [
+    "Fundación de Cartago",
+    "Primer tratado con Roma",
+    "Empiezan las Guerras Púnicas",
+    "Destrucción de Cartago"
+   ]
+  }
+ ],
+ "quiz": [
+  {
+   "q": "¿Comerciantes de qué ciudad fenicia fundaron Cartago?",
+   "o": [
+    "Tiro",
+    "Atenas",
+    "Menfis",
+    "Babilonia"
+   ],
+   "a": 0,
+   "x": "Tiro.",
+   "n": 1
+  },
+  {
+   "q": "¿Qué significa el nombre fenicio de Cartago?",
+   "o": [
+    "Puerto del rey",
+    "Casa del mar",
+    "Muro alto",
+    "Ciudad nueva"
+   ],
+   "a": 3,
+   "x": "Ciudad nueva.",
+   "n": 1
+  },
+  {
+   "q": "¿Cómo se llaman las guerras entre Cartago y Roma?",
+   "o": [
+    "Guerras Médicas",
+    "Guerras Galas",
+    "Guerras Púnicas",
+    "Guerras Carlistas"
+   ],
+   "a": 2,
+   "x": "Guerras Púnicas.",
+   "n": 1
+  },
+  {
+   "q": "¿En qué año destruyó Roma la ciudad de Cartago?",
+   "o": [
+    "509 a. C.",
+    "476 d. C.",
+    "44 a. C.",
+    "146 a. C."
+   ],
+   "a": 3,
+   "x": "146 a. C..",
+   "n": 1
+  },
+  {
+   "q": "¿Con qué ciudad griega chocó Cartago en Sicilia?",
+   "o": [
+    "Esparta",
+    "Corinto",
+    "Siracusa",
+    "Tebas"
+   ],
+   "a": 2,
+   "x": "Siracusa.",
+   "n": 1
+  },
+  {
+   "q": "¿Quiénes formaban sobre todo el ejército de Cartago?",
+   "o": [
+    "Mercenarios y aliados extranjeros",
+    "Solo ciudadanos cartagineses",
+    "Legiones romanas",
+    "Monjes guerreros"
+   ],
+   "a": 0,
+   "x": "Mercenarios y aliados extranjeros.",
+   "n": 1
+  }
+ ],
+ "sources": [
+  {
+   "t": "Wikipedia: Ancient Carthage",
+   "u": "https://en.wikipedia.org/wiki/Ancient_Carthage"
+  }
+ ],
+ "checked": "2026-12-24",
+ "article": {
+  "kicker": "Historia de África",
+  "headline": "La «ciudad nueva» que retó a Roma",
+  "standfirst": "Fundada por comerciantes fenicios, dominó el Mediterráneo occidental hasta su destrucción.",
+  "facts": [
+   [
+    "Fundación",
+    "hacia 814 a. C."
+   ],
+   [
+    "Primer tratado con Roma",
+    "509 a. C."
+   ],
+   [
+    "Guerras Púnicas",
+    "264-146 a. C."
+   ],
+   [
+    "Destrucción",
+    "146 a. C."
+   ]
+  ],
+  "sections": [
+   {
+    "h": "Una ciudad nueva",
+    "p": [
+     "Hacia 814 a. C. mercaderes de Tiro fundaron Qart-Hadašt, «ciudad nueva». Hacia mediados del siglo VI a. C. ya era independiente de su ciudad madre."
+    ]
+   },
+   {
+    "h": "Mercaderes y soldados",
+    "p": [
+     "Su marina fue una de las mayores de la Antigüedad. El ejército estaba formado sobre todo por mercenarios y aliados extranjeros, como iberos, honderos baleares, galos o libios."
+    ]
+   },
+   {
+    "h": "Cómo se gobernaba",
+    "p": [
+     "Mezclaba rasgos de democracia, oligarquía y república, con una forma temprana de separación de poderes."
+    ],
+    "card": 0
+   },
+   {
+    "h": "Contra griegos y romanos",
+    "p": [
+     "En Sicilia chocó con los griegos de Siracusa. Con Roma firmó en 509 a. C. el primer tratado sobre zonas de influencia, pero más tarde llegaron las tres Guerras Púnicas."
+    ]
+   },
+   {
+    "h": "La destrucción",
+    "p": [
+     "En el siglo III a. C. tenía unos 250 000 habitantes. En 146 a. C. Roma la arrasó. Casi todos sus textos se perdieron, así que lo que sabemos procede sobre todo de griegos y romanos."
+    ],
+    "card": 1
+   }
+  ]
+ }
+}
