@@ -1,0 +1,163 @@
+{
+ "id": "ame-mayas",
+ "title": "Los mayas",
+ "minutes": 9,
+ "cards": [
+  {
+   "type": "truth",
+   "title": "¿Verdadero o falso?",
+   "text": "Los mayas desarrollaron su propia escritura.",
+   "answer": true,
+   "why": "Verdadero."
+  },
+  {
+   "type": "order",
+   "title": "En orden",
+   "text": "Ordénalos del más antiguo al más reciente.",
+   "items": [
+    "Estelas de los primeros gobernantes",
+    "Teotihuacán interviene en Tikal",
+    "Última fecha en cuenta larga",
+    "Abandono de Mayapán"
+   ]
+  }
+ ],
+ "quiz": [
+  {
+   "q": "¿Qué gran ciudad extranjera intervino en Tikal en el año 378?",
+   "o": [
+    "Tenochtitlan",
+    "Cuzco",
+    "Cartago",
+    "Teotihuacán"
+   ],
+   "a": 3,
+   "x": "Teotihuacán.",
+   "n": 1
+  },
+  {
+   "q": "¿Qué alimento cultivaban ya los primeros mayas?",
+   "o": [
+    "Trigo",
+    "Arroz",
+    "Maíz",
+    "Centeno"
+   ],
+   "a": 2,
+   "x": "Maíz.",
+   "n": 1
+  },
+  {
+   "q": "¿Qué ciudad maya rivalizó con Tikal?",
+   "o": [
+    "Machu Picchu",
+    "Tiahuanaco",
+    "Calakmul",
+    "Cholula"
+   ],
+   "a": 2,
+   "x": "Calakmul.",
+   "n": 1
+  },
+  {
+   "q": "¿En qué siglo se hundieron las ciudades mayas del centro de las tierras bajas?",
+   "o": [
+    "En el siglo II",
+    "En el siglo IX",
+    "En el siglo XVI",
+    "En el siglo XIX"
+   ],
+   "a": 1,
+   "x": "En el siglo IX.",
+   "n": 1
+  },
+  {
+   "q": "¿Cómo se llaman los monumentos de piedra que erigían los gobernantes mayas?",
+   "o": [
+    "Obeliscos",
+    "Dólmenes",
+    "Zigurats",
+    "Estelas"
+   ],
+   "a": 3,
+   "x": "Estelas.",
+   "n": 1
+  },
+  {
+   "q": "¿Qué ciudad maya fue abandonada hacia 1448?",
+   "o": [
+    "Nakbé",
+    "El Mirador",
+    "Mayapán",
+    "Cuello"
+   ],
+   "a": 2,
+   "x": "Mayapán.",
+   "n": 1
+  }
+ ],
+ "sources": [
+  {
+   "t": "Wikipedia: Maya civilization",
+   "u": "https://en.wikipedia.org/wiki/Maya_civilization"
+  }
+ ],
+ "checked": "2026-12-24",
+ "article": {
+  "kicker": "Culturas de América",
+  "headline": "Ciudades en la selva",
+  "standfirst": "Escritura, estelas y grandes ciudades que subieron y cayeron durante siglos.",
+  "facts": [
+   [
+    "Primeras sociedades complejas",
+    "hacia 2000 a. C."
+   ],
+   [
+    "Periodo Clásico",
+    "desde hacia 250"
+   ],
+   [
+    "Última fecha en cuenta larga",
+    "909"
+   ],
+   [
+    "Abandono de Mayapán",
+    "hacia 1448"
+   ]
+  ],
+  "sections": [
+   {
+    "h": "Los comienzos",
+    "p": [
+     "Hacia 2000 a. C. ya había sociedades complejas que cultivaban maíz, frijol, calabaza y chile. Hacia 750 a. C. Nakbé era una ciudad con grandes construcciones, y hacia 400 a. C. los gobernantes empezaron a erigir estelas."
+    ]
+   },
+   {
+    "h": "Escritura y ciudades",
+    "p": [
+     "En el siglo III a. C. ya usaban una escritura desarrollada. El Mirador creció hasta unos 16 km², y ese florecimiento se derrumbó en el siglo I por causas que no se conocen."
+    ]
+   },
+   {
+    "h": "El Clásico",
+    "p": [
+     "Desde hacia el año 250, las ciudades más grandes tenían entre 50 000 y 120 000 habitantes. En 378 la lejana Teotihuacán intervino en Tikal y puso una dinastía nueva."
+    ],
+    "card": 0
+   },
+   {
+    "h": "Reyes y guerras",
+    "p": [
+     "Tikal y Calakmul rivalizaron, y ciudades como Copán vivieron su apogeo. Un rey de Copán, muy poderoso, acabó capturado por un vasallo en 738."
+    ]
+   },
+   {
+    "h": "El declive",
+    "p": [
+     "En el siglo IX se hundieron las ciudades del centro de las tierras bajas. Luego brillaron Chichén Itzá y Mayapán, abandonada hacia 1448 tras guerras, enfermedades y crisis del clima."
+    ],
+    "card": 1
+   }
+  ]
+ }
+}
