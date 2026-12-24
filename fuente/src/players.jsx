@@ -1,7 +1,9 @@
 import React, { useState } from 'react';
+import { createPortal } from 'react-dom';
 import { Users, User, Plus, Check, X, Pencil } from 'lucide-react';
 import { uid, PLAYER_COLORS } from './core.js';
-import { Avatar, useUI } from './ui.jsx';
+import { Avatar, Modal, useUI } from './ui.jsx';
+import { DinoIcon, DINOS } from './DinoIcon.jsx';
 
 /* =================== JUGADORES =================== */
 export function AddPlayer({ set, onAdded, compact }) {
@@ -20,6 +22,25 @@ export function AddPlayer({ set, onAdded, compact }) {
   </div>;
 }
 
+/* Cada jugador puede ponerse un dino en vez de sus iniciales */
+function Dinos({ set, players }) {
+  const [who, setWho] = useState(null);
+  const p = players.find(x => x.id === who);
+  const pick = emo => { set(s => ({ ...s, players: s.players.map(x => x.id === who ? { ...x, emo } : x) })); setWho(null); };
+  const cell = on => `aspect-square w-full grid place-items-center rounded-xl transition active:scale-95 ${on ? 'bg-emerald-500/20 ring-2 ring-emerald-500' : 'bg-stone-100 dark:bg-white/5'}`;
+  return <>
+    <div className="flex flex-wrap gap-2">{players.map(x => <button type="button" key={x.id} onClick={() => setWho(x.id)} aria-label={`Cambiar el dino de ${x.name}`} className="flex items-center gap-2 pl-1 pr-3 min-h-11 rounded-full border-2 border-dashed border-stone-300 dark:border-white/20 active:scale-95 transition">
+      <Avatar p={x} size={34} /><span className="text-xs font-bold text-stone-700 dark:text-slate-300 max-w-[10rem] truncate">{players.length > 1 ? (x.name === 'Tú' ? 'Tu dino' : `Dino de ${x.name}`) : 'Elegir mi dino'}</span></button>)}</div>
+    {/* al body: dentro del menú (animado) la ventana fija saldría fuera de la pantalla */}
+    {createPortal(<Modal open={!!p} onClose={() => setWho(null)} title={p ? (p.name === 'Tú' ? 'Tu dino' : `El dino de ${p.name}`) : ''}>
+      {p && <div className="grid grid-cols-4 gap-2">
+        {DINOS.map(([v, label]) => <button type="button" key={v} onClick={() => pick(v)} aria-label={`Avatar ${label}`} aria-pressed={p.emo === v} title={label} className={cell(p.emo === v)}><DinoIcon id={v} className="w-[92%] h-[92%]" /></button>)}
+        <button type="button" onClick={() => pick(undefined)} aria-label="Usar iniciales" aria-pressed={!p.emo} title="Iniciales" className={cell(!p.emo)}><Avatar p={{ ...p, emo: undefined }} size={44} /></button>
+      </div>}
+    </Modal>, document.body)}
+  </>;
+}
+
 /* Elegir quién juega: aparece al empezar cada partida */
 export function WhoPlays({ st, set, mode, setMode, team, setTeam, single, groupOnly }) {
   const others = st.players;
@@ -35,6 +56,7 @@ export function WhoPlays({ st, set, mode, setMode, team, setTeam, single, groupO
           <span className="min-w-0"><span className="block font-bold text-stone-900 dark:text-white">{t}</span><span className="block text-xs text-stone-600 dark:text-slate-400 leading-snug">{d}</span></span>
         </button>)}
     </div>}
+    {!groupOnly && mode === 'solo' && <Dinos set={set} players={others.filter(p => p.id === st.soloId)} />}
     {mode === 'grupo' && <div className="space-y-3 p-3.5 rounded-2xl bg-stone-100/80 dark:bg-white/5 animate-rise">
       <div className="flex flex-wrap gap-2">
         {others.map(p => { const on = team.includes(p.id); const pos = team.indexOf(p.id);
@@ -46,6 +68,7 @@ export function WhoPlays({ st, set, mode, setMode, team, setTeam, single, groupO
         {others.length > 1 && <button type="button" onClick={() => setEditing(e => !e)} className="h-11 px-3 rounded-full text-xs font-bold text-stone-600 dark:text-slate-400 hover:text-stone-900 dark:hover:text-white flex items-center gap-1"><Pencil className="w-3.5 h-3.5" />{editing ? 'Listo' : 'Quitar nombres'}</button>}
       </div>
       <AddPlayer set={set} compact onAdded={(id) => setTeam(t => single ? [id] : [...t, id])} />
+      <Dinos set={set} players={team.map(id => others.find(p => p.id === id)).filter(Boolean)} />
       <p className="text-xs text-stone-600 dark:text-slate-400">{single ? 'Elige un perfil: el sudoku y su tiempo se guardan a su nombre.' : team.length < 2 ? 'Elige al menos dos jugadores. El orden de los turnos es el orden en que los marques.' : `Jugaréis ${team.length} por turnos: ${team.map(id => st.players.find(p => p.id === id)?.name).filter(Boolean).join(' → ')}.`}</p>
     </div>}
   </div>;
