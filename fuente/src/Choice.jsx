@@ -145,6 +145,39 @@ export function RoundG4({ tlim, r, timed, sound, onResult, onNext, nextLabel, cl
   </div>;
 }
 
+/* Trivia sin opciones: se contesta en voz alta, se destapa la respuesta y se marca si se ha acertado.
+   Si se acaba el tiempo, la respuesta se destapa sola. */
+export function RoundG4Oral({ tlim, r, timed, sound, onResult, onNext, nextLabel, claude }) {
+  const limit = tlim !== undefined ? tlim : TRIVIA_TIME[r.d] || 20;
+  const [seen, setSeen] = useState(false); const [gain, setGain] = useState(null); const [burst, setBurst] = useState(0);
+  const clock = useClock(!seen, timed ? limit : 0, () => { setSeen(true); sfx('tick', sound); });
+  const left = Math.max(0, limit - clock.elapsed);
+  const mark = ok => { if (gain) return; const base = isHard(r) ? 150 : 100, pts = ok ? base : 0;
+    if (ok) setBurst(b => b + 1); sfx(ok ? 'ok' : 'bad', sound); buzz(ok ? 25 : 60); setGain({ ok, pts, base, speed: 0 }); onResult(ok, pts); };
+  return <div className="relative">
+    <Burst k={burst} />
+    <div data-futbol={r.cat === 'Fútbol' || undefined} className={`relative overflow-clip rounded-[28px] bg-gradient-to-br ${r.cat === 'Fútbol' ? 'fb-pitch from-emerald-600 to-emerald-900' : 'from-violet-700 via-indigo-800 to-slate-900'} text-white shadow-2xl p-5 sm:p-8`}>
+      <div className="relative flex items-start gap-4">
+        <p className="flex-1 min-w-0 text-2xl sm:text-3xl font-extrabold leading-tight tracking-tight">{r.q}</p>
+        {timed && limit > 0 && <span className={`w-16 h-16 shrink-0 grid place-items-center rounded-full border-4 border-yellow-300/60 text-xl font-black tabular-nums ${!seen && left <= 5 ? 'animate-pulse text-rose-300' : ''}`}>{seen ? '—' : Math.ceil(left)}</span>}
+      </div>
+      {!seen ? <div className="relative mt-6 space-y-3 text-center">
+        <p className="text-white/80 text-sm font-semibold">Decid la respuesta en voz alta y después destapadla.</p>
+        <button type="button" onClick={() => setSeen(true)} className="w-full min-h-14 rounded-2xl bg-white text-violet-800 font-display font-extrabold text-xl active:scale-[.98] transition">Ver respuesta</button>
+      </div> : !gain ? <div className="relative mt-6 space-y-3 text-center animate-rise">
+        <p className="text-sm font-bold uppercase tracking-[0.2em] text-white/70">La respuesta es</p>
+        <p className="text-3xl font-extrabold break-words">{r.o[r.a]}</p>
+        <div className="grid grid-cols-2 gap-3 pt-2">
+          <button type="button" onClick={() => mark(false)} className="min-h-16 rounded-2xl bg-rose-600 font-display font-extrabold text-xl active:scale-[.98] transition">Fallada</button>
+          <button type="button" onClick={() => mark(true)} className="min-h-16 rounded-2xl bg-emerald-600 font-display font-extrabold text-xl active:scale-[.98] transition">Acertada</button>
+        </div>
+      </div> : <div className="relative"><Result r={r} gain={gain} onNext={onNext} nextLabel={nextLabel} claude={claude} dark btn="bg-white text-violet-800 hover:bg-violet-50"
+        head={<div className="font-bold text-white mb-1">{r.o[r.a]}</div>}
+        deep={deepPromptFor(`Pregunta: ${r.q}. Respuesta correcta: ${r.o[r.a]}.`, r.x)} /></div>}
+    </div>
+  </div>;
+}
+
 /* Bloque de resultado común (cada juego lo adapta con colores) */
 function Result({ r, gain, onNext, nextLabel, claude, btn, head, deep, dark, serif }) {
   const ref = useRef(null);

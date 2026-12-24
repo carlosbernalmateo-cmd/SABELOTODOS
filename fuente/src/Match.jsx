@@ -11,7 +11,7 @@ import { GAMES } from './shared.jsx';
 export function Scoreboard({ players, scores, current, gid }) {
   const max = Math.max(0, ...players.map(p => scores[p.id] || 0));
   return <div className="flex gap-2 overflow-x-auto no-scrollbar pb-1 mb-3">
-    {players.map(p => { const on = p.id === current; const pts = scores[p.id] || 0; const lead = pts > 0 && pts === max;
+    {players.map(p => { const on = Array.isArray(current) ? current.includes(p.id) : p.id === current; const pts = scores[p.id] || 0; const lead = pts > 0 && pts === max;
       return <div key={p.id} className={`flex items-center gap-2 pl-1 pr-3 h-12 rounded-2xl shrink-0 transition-all duration-300 ${on ? `bg-gradient-to-r ${POSTER[gid].bg} text-white shadow-lg scale-[1.03]` : 'glass opacity-80'}`}>
         <div className="relative"><Avatar p={p} size={36} className={on ? 'ring-2 ring-white/70' : ''} />{lead && <Crown className="absolute -top-2.5 -right-1.5 w-4 h-4 text-amber-400 fill-amber-300 drop-shadow" />}</div>
         <div className="leading-tight"><div className="text-xs font-bold max-w-[6.5rem] truncate">{p.name}</div><div className="font-display text-base font-extrabold tabular-nums">{fmt(pts)}</div></div>
@@ -20,15 +20,15 @@ export function Scoreboard({ players, scores, current, gid }) {
 }
 
 /* Pantalla entre turnos: pásale el dispositivo al siguiente */
-export function Handoff({ player, gid, onReady, label }) {
+export function Handoff({ player, pair, gid, onReady, label }) {
   useEffect(() => { const k = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onReady(); } }; window.addEventListener('keydown', k); return () => window.removeEventListener('keydown', k); }, [onReady]);
   const P = POSTER[gid];
   return <div className={`relative overflow-clip rounded-[32px] bg-gradient-to-br ${P.bg} text-white p-8 sm:p-12 text-center shadow-2xl ${P.glow} grain animate-rise`}>
     <div className="absolute inset-0 opacity-40 stars" />
     <Smartphone className="relative w-8 h-8 mx-auto opacity-80 animate-float" />
-    <p className="relative mt-3 text-sm font-bold uppercase tracking-[0.2em] text-white/80">Pásale el dispositivo a</p>
-    <div className="relative mt-5 flex justify-center"><Avatar p={player} size={96} className="ring-4 ring-white/60 shadow-2xl animate-pop" /></div>
-    <h2 className="relative font-display mt-4 text-5xl sm:text-6xl font-extrabold tracking-tight">{player.name}</h2>
+    <p className="relative mt-3 text-sm font-bold uppercase tracking-[0.2em] text-white/80">{pair ? 'Os toca, pareja' : 'Pásale el dispositivo a'}</p>
+    <div className="relative mt-5 flex justify-center gap-4">{(pair || [player]).map(p => <Avatar key={p.id} p={p} size={96} className="ring-4 ring-white/60 shadow-2xl animate-pop" />)}</div>
+    <h2 className="relative font-display mt-4 text-5xl sm:text-6xl font-extrabold tracking-tight break-words">{pair ? pair.map(p => p.name).join(' y ') : player.name}</h2>
     {label && <p className="relative mt-2 text-white/80">{label}</p>}
     <button type="button" onClick={onReady} className="relative mt-8 h-16 px-10 rounded-2xl bg-white text-slate-900 font-display font-extrabold text-xl shadow-xl hover:scale-[1.03] active:scale-95 transition">¡Estoy listo!</button>
   </div>;
