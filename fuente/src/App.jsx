@@ -26,7 +26,7 @@ import SudokuGame from './Sudoku.jsx';
 import CalculoGame from './Calculo.jsx';
 import Portal from './Portal.jsx';
 import { countOpen } from './progress.js';
-import { recordQ, recordEnd, newAchievements, describeQ, addMatch, addSolo, DUEL_GAMES, encodeDuel, parseDuel } from './profile.js';
+import { recordQ, recordEnd, newAchievements, describeQ, addMatch, addSolo, DUEL_GAMES, encodeDuel, parseDuel, syncProfile } from './profile.js';
 import { ProfilePanel, ReportButton, sendReportNow } from './Perfil.jsx';
 import Game2048 from './Game2048.jsx';
 import MemoriaGame from './Memoria.jsx';
@@ -456,7 +456,7 @@ function Dashboard({ st, open, q }) {
 
 /* =================== APP =================== */
 function Shell() {
-  const [st, setSt] = useState(() => withSolo(load()));
+  const [st, setSt] = useState(() => syncProfile(withSolo(load())));
   const set = useCallback((f) => setSt(s => withSolo(f(s))), []);
   const [view, setView] = useState(() => { try { return /sala=[A-Za-z]{4}/.test(location.hash + location.search) ? 'online' : 'home'; } catch (e) { return 'home'; } });
   const [modal, setModal] = useState(null);

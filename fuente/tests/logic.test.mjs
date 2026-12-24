@@ -359,3 +359,17 @@ test('Ranking: la semana y el mes parten de la fila del servidor, no de la del m
   assert.deepEqual(ajustarFila({ ...srv, wk: '2026-W51', mo: '2026-11' }, local), { r: 1074, n: 4, wk: '2026-W52', wp: 64, mo: '2026-12', mp: 64 });
   assert.deepEqual(ajustarFila(null, local), { r: 1064, n: 9, wk: '2026-W52', wp: 64, mo: '2026-12', mp: 64 });   // primera fila
 });
+
+test('Perfil: el nombre y el dino se guardan en el perfil y en el jugador de solo', async () => {
+  const { applyProfile, syncProfile, bankProgress } = await import('../src/profile.js');
+  const base = { soloId: 'a', players: [{ id: 'a', name: 'Tú', color: '#111111' }, { id: 'b', name: 'Eva', color: '#222222' }], stats: { g4: { q: 3, c: 2 } } };
+  const s = applyProfile(base, { nm: 'Carlos', emo: 'd~1234' });
+  assert.deepEqual([s.players[0].name, s.players[0].emo, s.players[0].color, s.me.nm], ['Carlos', 'd~1234', '#111111', 'Carlos']);
+  assert.equal(s.players[1].name, 'Eva');
+  assert.deepEqual(s.stats, base.stats);
+  assert.equal(applyProfile(s, { nm: '' }).players[0].name, 'Tú');
+  const old = syncProfile({ ...base, me: { nm: 'Ana', emo: 'd:rey', col: '#0ea5e9' } });
+  assert.deepEqual([old.players[0].name, old.players[0].emo, old.players[0].color], ['Ana', 'd:rey', '#0ea5e9']);
+  assert.equal(syncProfile(old), old);
+  assert.deepEqual(bankProgress([{ id: 1 }, { id: 2 }], [2, 9]), { n: 1, total: 2 });
+});
