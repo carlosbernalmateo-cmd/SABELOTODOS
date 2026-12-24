@@ -1,0 +1,163 @@
+{
+ "id": "etica-dilemas",
+ "title": "Los dilemas morales",
+ "minutes": 9,
+ "cards": [
+  {
+   "type": "truth",
+   "title": "¿Verdadero o falso?",
+   "text": "En un dilema moral se pueden cumplir las dos obligaciones a la vez.",
+   "answer": false,
+   "why": "Falso: justo eso es imposible."
+  },
+  {
+   "type": "order",
+   "title": "En orden",
+   "text": "Ordénalos del más antiguo al más reciente.",
+   "items": [
+    "Tragedia «Antígona» de Sófocles",
+    "«República» de Platón",
+    "Ejemplo del alumno de Sartre",
+    "Novela «La decisión de Sophie»"
+   ]
+  }
+ ],
+ "quiz": [
+  {
+   "q": "¿En qué tragedia una joven debe elegir entre enterrar a su hermano y obedecer al rey?",
+   "o": [
+    "Edipo rey",
+    "Medea",
+    "Antígona",
+    "Hamlet"
+   ],
+   "a": 2,
+   "x": "Antígona.",
+   "n": 1
+  },
+  {
+   "q": "¿Qué objeto prestado usa Platón como ejemplo de que a veces no hay que devolver algo?",
+   "o": [
+    "Un libro",
+    "Un arma",
+    "Una moneda",
+    "Un caballo"
+   ],
+   "a": 1,
+   "x": "Un arma.",
+   "n": 1
+  },
+  {
+   "q": "¿Qué filósofo francés contó el caso del joven entre la guerra y su madre?",
+   "o": [
+    "Sartre",
+    "Descartes",
+    "Rousseau",
+    "Voltaire"
+   ],
+   "a": 0,
+   "x": "Sartre.",
+   "n": 1
+  },
+  {
+   "q": "¿Qué principio dice que solo se puede estar obligado a lo que es posible hacer?",
+   "o": [
+    "La ley de la superposición",
+    "El justo medio",
+    "El doble efecto",
+    "«Deber» implica «poder»"
+   ],
+   "a": 3,
+   "x": "«Deber» implica «poder».",
+   "n": 1
+  },
+  {
+   "q": "¿Quién escribió la tragedia «Antígona»?",
+   "o": [
+    "Esquilo",
+    "Eurípides",
+    "Sófocles",
+    "Aristófanes"
+   ],
+   "a": 2,
+   "x": "Sófocles.",
+   "n": 1
+  },
+  {
+   "q": "¿Cuántas de las dos obligaciones puede cumplir a la vez una persona ante un dilema?",
+   "o": [
+    "Las dos",
+    "Solo una",
+    "Ninguna",
+    "Tres"
+   ],
+   "a": 1,
+   "x": "Solo una.",
+   "n": 1
+  }
+ ],
+ "sources": [
+  {
+   "t": "Stanford Encyclopedia of Philosophy: Moral Dilemmas",
+   "u": "https://plato.stanford.edu/entries/moral-dilemmas/"
+  }
+ ],
+ "checked": "2026-12-24",
+ "article": {
+  "kicker": "Ética",
+  "headline": "Cuando no hay salida limpia",
+  "standfirst": "Un dilema aparece cuando dos obligaciones chocan y no se pueden cumplir las dos.",
+  "facts": [
+   [
+    "Ejemplo de Platón",
+    "devolver un arma"
+   ],
+   [
+    "Antígona",
+    "obra de Sófocles"
+   ],
+   [
+    "Ejemplo de Sartre",
+    "guerra de 1940"
+   ],
+   [
+    "La decisión de Sophie",
+    "novela, 1980"
+   ]
+  ],
+  "sections": [
+   {
+    "h": "Qué es",
+    "p": [
+     "En un dilema, alguien está obligado a hacer dos cosas, puede hacer cada una, pero no las dos a la vez."
+    ]
+   },
+   {
+    "h": "El arma prestada",
+    "p": [
+     "En la «República», Platón muestra que puede estar mal devolver un arma a un amigo que ha perdido el juicio: proteger a otros pesa más. Si una obligación gana claramente, no hay un verdadero dilema."
+    ]
+   },
+   {
+    "h": "Antígona",
+    "p": [
+     "En la tragedia de Sófocles, Antígona debe enterrar a su hermano y también obedecer a Creonte."
+    ],
+    "card": 0
+   },
+   {
+    "h": "El alumno de Sartre",
+    "p": [
+     "Un joven quiere vengar a su hermano, muerto en 1940, pero es el único consuelo de su madre."
+    ]
+   },
+   {
+    "h": "¿Existen de verdad?",
+    "p": [
+     "Hay quien sostiene que no puede haber dilemas auténticos, porque «deber» implica «poder». Otros responden que el remordimiento que queda indica que algo se perdió."
+    ],
+    "card": 1
+   }
+  ]
+ }
+}
