@@ -131,7 +131,7 @@ export default function NonogramaGame({ st, set, onExit }) {
   const cs = n >= 12 ? 'text-[10px]' : 'text-[11px] sm:text-sm';
   return <Frame gid="g17" onExit={onExit} wide right={<button type="button" onClick={() => setPz(null)} className="h-11 px-3 rounded-xl hover:bg-black/5 dark:hover:bg-white/10 font-semibold text-sm">Cambiar tamaño</button>}>
     <div className="flex gap-2 max-w-xl"><Stat icon={Timer} label="Tiempo" value={fmtTime(secs)} /><Stat icon={Trophy} label="Récord" value={rec.best ? fmtTime(rec.best) : '—'} /></div>
-    <div className="arcade-board max-w-xl no-select relative">{fx}
+    <div className="movil-ancho arcade-board max-w-xl no-select relative">{fx}
       <div className="grid gap-px" style={{ gridTemplateColumns: `${maxR * 1.1 + 0.4}em repeat(${n}, minmax(0,1fr))`, fontSize: n >= 10 ? 11 : 13 }}>
         <div />
         {pz.cols.map((cl, j) => <div key={j} className={`flex flex-col justify-end items-center pb-1 font-bold tabular-nums leading-[1.15] ${ok?.c[j] ? 'text-stone-400 dark:text-slate-600' : 'text-stone-800 dark:text-slate-100'}`}>{cl.map((x, i) => <span key={i}>{x}</span>)}</div>)}
@@ -154,7 +154,7 @@ export default function NonogramaGame({ st, set, onExit }) {
       <button type="button" onClick={() => { setGrid(Array.from({ length: n }, () => Array(n).fill(0))); setBad([]); }} className={BTN_SOFT}><Eraser className="w-4 h-4" />Borrar</button>
       <button type="button" onClick={reveal} className="text-sm font-semibold underline px-2 min-h-11 text-stone-600 dark:text-slate-400">Rendirme</button>
     </div>}
-    {!win && <p className="text-xs text-stone-600 dark:text-slate-400 max-w-xl">Arrastra para pintar varias casillas. En ordenador, el botón derecho marca una X.</p>}
+    {!win && <p className="nono-nota text-xs text-stone-600 dark:text-slate-400 max-w-xl">Arrastra para pintar varias casillas. En ordenador, el botón derecho marca una X.</p>}
     {win && <div className="max-w-xl"><EndCard title={fin < 0 ? 'Solución' : '¡Resuelto!'} big={fin < 0 ? '' : fmtTime(fin)} lines={[fin < 0 ? 'Aquí tienes el dibujo completo.' : `Puzzle de ${n} × ${n}`]} record={isRec ? '¡Nuevo récord!' : ''} onAgain={start} onExit={() => setPz(null)} burst={burst} /></div>}
   </Frame>;
 }

@@ -161,15 +161,15 @@ export default function WordleGame({ st, set, onExit, claude }) {
     {multi && <Scoreboard players={players} scores={scores} current={player.id} gid="g5" />}
     {handoff ? <Handoff player={player} gid="g5" onReady={() => setHandoff(false)} label={`Palabra ${wordNo} de ${total}`} /> : <>
       {!multi && <div className="flex justify-end -mt-1 mb-2"><button type="button" onClick={giveHint} disabled={!!hint || status !== 'play'} className="h-11 px-4 rounded-full glass text-xs font-bold flex items-center gap-1 disabled:opacity-40"><Lightbulb className="w-3.5 h-3.5" />Pista (−100)</button></div>}
-      <div className="relative w-full mx-auto space-y-1.5 sm:space-y-2" style={{ maxWidth: `min(350px, calc((100dvh - ${multi ? 520 : 470}px) * 0.84))` }}>{fx}<Burst k={burst} big />{grid}</div>
-      <div className="mt-5 space-y-2 select-none">
+      <div className={`wordle-tablero ${multi ? 'multi' : ''} relative w-full mx-auto space-y-1.5 sm:space-y-2`} style={{ maxWidth: `min(350px, calc((100dvh - ${multi ? 520 : 470}px) * 0.84))` }}>{fx}<Burst k={burst} big />{grid}</div>
+      <div className="teclado wordle-teclado movil-ancho mt-5 space-y-2 select-none">
         {ROWS.map((r, ri) => <div key={ri} className="flex justify-center gap-1 sm:gap-1.5">
           {ri === 2 && <button type="button" onClick={() => press('enter')} className="h-[min(3.5rem,7.2dvh)] px-2 sm:px-3 rounded-lg bg-stone-300 dark:bg-white/15 font-bold text-xs sm:text-sm active:scale-95 flex items-center" aria-label="Enviar"><CornerDownLeft className="w-5 h-5 sm:hidden" /><span className="hidden sm:inline">ENVIAR</span></button>}
           {r.split('').map(k => <button type="button" key={k} onClick={() => press(k)} className={`h-[min(3.5rem,7.2dvh)] flex-1 max-w-[44px] rounded-lg font-bold uppercase text-[17px] shadow-[0_2px_0_rgba(0,0,0,.12)] active:translate-y-0.5 active:shadow-none transition-colors duration-300 ${letters[k] ? KEY[letters[k]] : 'bg-white dark:bg-white/10'}`}>{k}</button>)}
           {ri === 2 && <button type="button" onClick={() => press('back')} className="h-[min(3.5rem,7.2dvh)] px-3 rounded-lg bg-stone-300 dark:bg-white/15 active:scale-95" aria-label="Borrar letra"><Delete className="w-5 h-5" /></button>}
         </div>)}
       </div>
-      <p className="text-center text-xs text-stone-600 dark:text-slate-400 mt-4">Las tildes no cuentan; la ñ sí.</p>
+      <p className="wordle-nota text-center text-xs text-stone-600 dark:text-slate-400 mt-4">Las tildes no cuentan; la ñ sí.</p>
     </>}
 
     {showEnd && <div className="fixed inset-0 z-[55] grid place-items-end sm:place-items-center bg-slate-950/50 backdrop-blur-sm animate-fade">
