@@ -1,4 +1,5 @@
 import { GR9 } from './data_lote9_mm.js';
+import { GR10 } from './data_t2_mm.js';
 // «Mayor o menor»: cada grupo es un tema; solo se comparan elementos del mismo grupo.
 // Etiquetas cortas, sin cifras ni paréntesis. Valores aproximados (redondeados) de fuentes habituales.
 const GR = [
@@ -85,7 +86,7 @@ const GR = [
 ];
 export const G11M = GR.flatMap(([g, cat, ask, u, items]) => items.map(([q, a], i) => ({ id: `g11-${g}-${String(i + 1).padStart(2, '0')}`, g, cat, ask, u, q, a, x: '' })));
 // tandas posteriores: amplían un grupo (ids -n) o crean uno nuevo, sin repetir etiquetas
-export const G11N = GR9.flatMap(([g, cat, ask, u, items]) => {
+export const G11N = GR9.concat(GR10).flatMap(([g, cat, ask, u, items]) => {
   const ya = new Set((GR.find(x => x[0] === g)?.[4] || []).map(x => x[0]));
   return items.filter(([q]) => !ya.has(q)).map(([q, a], i) => ({ id: `g11-${g}-n${String(i + 1).padStart(2, '0')}`, g, cat, ask, u, q, a, x: '', pv: true }));
 });
