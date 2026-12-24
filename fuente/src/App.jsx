@@ -20,6 +20,7 @@ import { RoundG7, MAP_REGIONS, inRegion, prepararMapa } from './Mapa.jsx';
 import MurdokuGame from './Murdoku.jsx';
 import Aprender from './Aprender.jsx';
 import { LeccionHost, LeccionBoton, LeccionFallos, SinLeccion } from './Leccion.jsx';
+import { parseLD } from './duelo.js';
 import DinoStage from './DinoFrame.jsx';
 import { DinoFutbol } from './Futbol.jsx';
 import OnlineHub from './Online.jsx';
@@ -522,7 +523,8 @@ function Shell() {
   useEffect(() => { const h = () => { setModal(null); go('torneo'); }; window.addEventListener('sbl:torneo', h); return () => window.removeEventListener('sbl:torneo', h); });
   const framed = inGame || view === 'online';
   const [duel, setDuel] = useState(null);
-  useEffect(() => { const h = () => { if (/sala=[A-Za-z]{4}/.test(location.hash)) { setView('online'); return; } if (/^#semana/.test(location.hash)) { try { history.replaceState(history.state, '', location.pathname + location.search); } catch (e) { } setView('semana'); return; } const d = parseDuel(location.hash); if (!d) return; try { history.replaceState(history.state, '', location.pathname + location.search); } catch (e) { } setDuel(d); go(d.g); }; h(); window.addEventListener('hashchange', h); return () => window.removeEventListener('hashchange', h); }, []);
+  const [retoLeccion, setRetoLeccion] = useState(null);
+  useEffect(() => { const h = () => { const ld = parseLD(location.hash); if (ld) { try { history.replaceState(history.state, '', location.pathname + location.search); } catch (e) { } setModal(null); setRetoLeccion(ld); go('aprender'); return; } if (/sala=[A-Za-z]{4}/.test(location.hash)) { setView('online'); return; } if (/^#semana/.test(location.hash)) { try { history.replaceState(history.state, '', location.pathname + location.search); } catch (e) { } setView('semana'); return; } const d = parseDuel(location.hash); if (!d) return; try { history.replaceState(history.state, '', location.pathname + location.search); } catch (e) { } setDuel(d); go(d.g); }; h(); window.addEventListener('hashchange', h); return () => window.removeEventListener('hashchange', h); }, []);
   useEffect(() => { const h = e => { const g = e.detail; set(s => ({ ...s, review: { ...(s.review || {}), [g]: true } })); setModal(null); go(g); }; window.addEventListener('sbl:repasar', h); return () => window.removeEventListener('sbl:repasar', h); });
   const jump = id => { setQuery(''); window.dispatchEvent(new Event('sbl:reset')); if (view !== 'home') setView('home'); setTimeout(() => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 80); };
 
@@ -559,7 +561,7 @@ function Shell() {
     <main className={`relative mx-auto px-4 ${framed ? 'pt-0 pb-0' : 'pt-6 sm:pt-8 pb-28'} ${view === 'home' ? 'max-w-7xl' : framed ? 'max-w-none' : 'max-w-6xl'}`}>
       <Stage framed={framed} id={view}>
       {view === 'home' && <Dashboard st={st} open={go} q={query} />}
-      {view === 'aprender' && <Aprender st={st} set={set} />}
+      {view === 'aprender' && <Aprender st={st} set={set} reto={retoLeccion} onReto={() => setRetoLeccion(null)} />}
       {datos !== 'ok' && CON_DATOS.includes(view) && !((datos === 'preguntas' || datos === 'sin-resto') && SOLO_PREGUNTAS.includes(view)) ? <Espera estado={datos} reintentar={reintentar} onExit={() => go('home')} /> : <>
       {view === 'semana' && <Semana st={st} set={set} onExit={() => go('home')} claude={claude} />}
       {['g1', 'g2', 'g3', 'g4', 'g7', 'g8', 'g10', 'g11', 'g22', 'g23'].includes(view) && <GameShell abrirReto={reto === view} key={view + (duel && duel.g === view ? '-duelo' : '') + (tour ? '-torneo' : '')} gid={view} st={st} set={set} tour={tour} onTourEnd={s => tourEnd(view, s)} onExit={() => { setDuel(null); go(tour ? 'torneo' : 'home'); }} claude={claude} duel={duel && duel.g === view ? duel : null} onDuelEnd={() => setDuel(null)} />}
