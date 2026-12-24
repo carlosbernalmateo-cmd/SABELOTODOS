@@ -5,7 +5,7 @@ import { Results } from '../src/Match.jsx';
 import { paisesSinSitio } from '../src/Mapa.jsx';
 import test from 'node:test';
 import { readFileSync } from 'node:fs';
-import { unidadCorta, leerNumero } from '../src/core.js';
+import { unidadCorta, leerNumero, load, save, DEFAULT } from '../src/core.js';
 import { flagOptions, GEMELAS, FLAG_POOL } from '../src/Choice.jsx';
 import { ajustarFila } from '../src/net.js';
 import assert from 'node:assert/strict';
@@ -340,4 +340,22 @@ test('banderas: nunca se ofrecen juntas dos que se dibujan igual', () => {
 test('ranking: una fila atrasada se pone al día sin saltarse las reglas', () => {
   assert.deepEqual(ajustarFila({ n: 3, r: 1000 }, { n: 9, r: 1200, nm: 'a' }), { n: 4, r: 1064, nm: 'a' });
   assert.deepEqual(ajustarFila(null, { n: 1, r: 1010 }), { n: 1, r: 1010 });
+});
+
+/* ---- guardado del progreso ---- */
+test('Las estadísticas del perfil sobreviven a recargar la página', () => {
+  const mem = new Map(); const antes = globalThis.localStorage;
+  globalThis.localStorage = { getItem: k => mem.get(k) ?? null, setItem: (k, v) => mem.set(k, String(v)) };
+  try {
+    const stats = { g4: { q: 10, c: 7, g: 1, p: 0, run: 2, best: 5, ow: 0, og: 0 }, torneo: { q: 0, c: 0, g: 0, p: 0, run: 0, best: 0, ow: 1, og: 1 } };
+    save({ ...DEFAULT(), stats: { ...stats, abc12345: { g1: { points: 300 } } } });
+    assert.deepEqual(load().stats, stats);   // las del formato antiguo (por jugador) se quitan
+  } finally { globalThis.localStorage = antes; }
+});
+test('Ranking: la semana y el mes parten de la fila del servidor, no de la del móvil', () => {
+  const srv = { r: 1010, n: 3, wk: '2026-W52', wp: 10, mo: '2026-12', mp: 10 };
+  const local = { r: 1150, n: 9, wk: '2026-W52', wp: 150, mo: '2026-12', mp: 150 };
+  assert.deepEqual(ajustarFila(srv, local), { r: 1074, n: 4, wk: '2026-W52', wp: 74, mo: '2026-12', mp: 74 });
+  assert.deepEqual(ajustarFila({ ...srv, wk: '2026-W51', mo: '2026-11' }, local), { r: 1074, n: 4, wk: '2026-W52', wp: 64, mo: '2026-12', mp: 64 });
+  assert.deepEqual(ajustarFila(null, local), { r: 1064, n: 9, wk: '2026-W52', wp: 64, mo: '2026-12', mp: 64 });   // primera fila
 });

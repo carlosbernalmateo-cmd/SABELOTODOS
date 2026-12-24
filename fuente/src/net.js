@@ -114,14 +114,20 @@ export async function getElos(pids, gid) {
 export async function putElo(gid, e) {
   if (backend() !== 'firebase') return false;
   const { f, pid } = await signIn();
-  await conHora(f, f.D.ref(f.db, `elo/${pid}/${kid(gid)}`), { r: e.r, n: e.n });
+  const ref = f.D.ref(f.db, `elo/${pid}/${kid(gid)}`); let v = { r: e.r, n: e.n };
+  try { const s = await withTimeout(f.D.get(ref), 8000, 'offline'); v = ajustarFila(s.val(), v); } catch (x) { }
+  await conHora(f, ref, v);
   return true;
 }
 
-/** Las reglas solo dejan subir una partida y 64 puntos por escritura. */
+/** Las reglas solo dejan subir una partida y 64 puntos por escritura (la primera fila, a 64 de 1000).
+    La semana y el mes se suman sobre lo que hay en el servidor: si una subida se perdió, la del móvil ya no cuadra. */
 export function ajustarFila(antes, e) {
-  if (!antes || typeof antes.n !== 'number' || typeof antes.r !== 'number') return e;
-  return { ...e, n: antes.n + 1, r: Math.max(antes.r - 64, Math.min(antes.r + 64, e.r)) };
+  const tope = (v, c) => Math.max(c - 64, Math.min(c + 64, v));
+  const hay = !!antes && typeof antes.n === 'number' && typeof antes.r === 'number';
+  const out = hay ? { ...e, n: antes.n + 1, r: tope(e.r, antes.r) } : { ...e, r: tope(e.r, 1000) };
+  for (const [k, p] of [['wk', 'wp'], ['mo', 'mp']]) if (e[k] !== undefined) out[p] = hay ? (antes[k] === e[k] ? antes[p] || 0 : 0) + out.r - antes.r : tope(e[p] || 0, 0);
+  return out;
 }
 /** Publica mi fila del ranking de un juego: {nm, r, n, wk, wp, mo, mp}. */
 export async function putRank(gid, e) {

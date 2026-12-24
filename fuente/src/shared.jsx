@@ -91,7 +91,7 @@ export function KeyHelp() {
     <>Abre <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer" className="underline font-semibold">aistudio.google.com/apikey</a> e inicia sesión con tu cuenta de Google.</>,
     <>Pulsa <b>«Crear clave de API»</b> (<i>Create API key</i>). Si te pide un proyecto, elige uno o deja que cree uno nuevo.</>,
     <>Copia la clave que aparece (empieza por <code>AIza…</code>).</>,
-    <>Vuelve aquí y pulsa tu <b>icono de perfil</b> (arriba a la derecha) → <b>Ajustes</b>.</>,
+    <>Vuelve aquí y pulsa el <b>icono de ajustes</b> (arriba a la derecha).</>,
     <>En «Modo IA con Gemini» pega la clave y pulsa <b>Guardar</b>.</>,
     <>Vuelve a esta pantalla y pulsa de nuevo el botón de generar.</>,
   ];
