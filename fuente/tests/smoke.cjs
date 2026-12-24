@@ -12,7 +12,7 @@ const file = path.resolve(args.find(a => !a.startsWith('--')) || path.join(__dir
 const fs = require('fs'), http = require('http');
 const APARTE = /window\.__DATOS=\{/.test(fs.readFileSync(file, 'utf8'));
 let URL = pathToFileURL(file).href;
-const TIPOS = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.json': 'application/json', '.txt': 'text/plain', '.webmanifest': 'application/manifest+json', '.png': 'image/png', '.jpg': 'image/jpeg' };
+const TIPOS = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.json': 'application/json', '.txt': 'text/plain', '.webmanifest': 'application/manifest+json', '.png': 'image/png', '.woff2': 'font/woff2', '.jpg': 'image/jpeg' };
 async function servir() {
   const dir = path.dirname(file);
   const srv = http.createServer((req, res) => {
@@ -45,6 +45,18 @@ async function comprobarDatos(browser) {
   await b.locator('[aria-label="Jugar a Trivia"]').first().click();
   await b.getByRole('button', { name: /^(Siguiente|¡A jugar!)$/ }).first().waitFor({ timeout: 10000 });
   await con.close();
+  // el SDK de Firebase aparte: al crear una sala tiene que bajarse y llegar a pedir la sesión
+  const fb = await browser.newContext({ serviceWorkers: 'block' }), c = await fb.newPage(), errC = [];
+  c.on('pageerror', e => errC.push(e.message));
+  let pide = false;
+  await fb.route(/^https?:\/\/(?!127\.0\.0\.1)/, r => { if (/identitytoolkit/.test(r.request().url())) pide = true; return r.abort(); });
+  await fb.addInitScript(s => { localStorage.setItem('geo-logic-hub:v1', s); window.__GLH_FIREBASE__ = { apiKey: 'x', databaseURL: 'https://prueba-que-no-existe.firebaseio.com', projectId: 'x' }; }, JSON.stringify({ ...STATE, me: { nm: 'Ana', emo: '🐼', col: '#0ea5e9' } }));
+  await c.goto(URL); await c.getByRole('button', { name: /online/i }).first().click();
+  await c.getByRole('button', { name: 'Crear sala' }).first().click();
+  for (let i = 0; i < 50 && !pide; i++) await c.waitForTimeout(200);
+  await fb.close();
+  if (errC.length) throw new Error('modo online: ' + errC[0]);
+  if (!pide) throw new Error('el modo online no llega a conectar (SDK de Firebase aparte)');
   if (errB.length) throw new Error('sin conexión: ' + errB[0]);
 }
 const PLAYERS = [{ id: 'p1', name: 'Ana', color: '#10b981', streak: 0 }, { id: 'p2', name: 'Beto', color: '#f43f5e', streak: 0 }];

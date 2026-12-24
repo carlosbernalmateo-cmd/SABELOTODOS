@@ -37,10 +37,18 @@ const clean = (o) => o === undefined ? null : JSON.parse(JSON.stringify(o));
 
 /* ---------- carga perezosa del SDK (no pesa hasta que se abre el modo online) ---------- */
 let fbP = null, myPid = null;
+const bajarSdk = url => window.__FB ? Promise.resolve(window.__FB) : new Promise((ok, mal) => {
+  const s = document.createElement('script'); s.src = url;
+  s.onload = () => window.__FB ? ok(window.__FB) : mal(err('offline'));
+  s.onerror = () => { s.remove(); mal(err('offline', 'No se ha podido descargar el modo online. Comprueba la conexión.')); };
+  document.head.appendChild(s);
+});
 function load() {
   if (fbP) return fbP;
   fbP = (async () => {
-    const [{ initializeApp }, A, D] = await Promise.all([import('firebase/app'), import('firebase/auth'), import('firebase/database')]);
+    // en la web publicada el SDK va en un archivo aparte; en la compilación de un solo archivo, dentro
+    const aparte = typeof window !== 'undefined' && window.__DATOS?.f;
+    const [{ initializeApp }, A, D] = aparte ? await bajarSdk(aparte) : await Promise.all([import('firebase/app'), import('firebase/auth'), import('firebase/database')]);
     const app = initializeApp(cfg());
     const f = { A, D, auth: A.getAuth(app), db: D.getDatabase(app) };
     D.onValue(D.ref(f.db, '.info/serverTimeOffset'), s => { offset = Number(s.val()) || 0; synced = true; });
