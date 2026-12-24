@@ -1,0 +1,167 @@
+{
+ "id": "gp-artistas",
+ "title": "Artistas",
+ "minutes": 9,
+ "cards": [
+  {
+   "type": "truth",
+   "title": "¿Verdadero o falso?",
+   "text": "Frida Kahlo pintó sobre todo autorretratos.",
+   "answer": true,
+   "why": "Verdadero."
+  },
+  {
+   "type": "order",
+   "title": "En orden",
+   "text": "Ordénalos del más antiguo al más reciente.",
+   "items": [
+    "Leonardo pinta La Última Cena",
+    "Frida Kahlo sufre el accidente",
+    "Frida se casa con Diego Rivera",
+    "El Louvre compra un cuadro de Frida"
+   ]
+  }
+ ],
+ "quiz": [
+  {
+   "q": "¿En qué taller de Florencia se formó Leonardo da Vinci?",
+   "o": [
+    "El de Rafael",
+    "El de Verrocchio",
+    "El de Miguel Ángel",
+    "El de Botticelli"
+   ],
+   "a": 1,
+   "x": "El de Verrocchio.",
+   "n": 1
+  },
+  {
+   "q": "¿En qué ciudad está pintada «La Última Cena» de Leonardo?",
+   "o": [
+    "Milán",
+    "Roma",
+    "Florencia",
+    "Venecia"
+   ],
+   "a": 0,
+   "x": "Milán.",
+   "n": 1
+  },
+  {
+   "q": "¿En qué país murió Leonardo da Vinci?",
+   "o": [
+    "Italia",
+    "España",
+    "Austria",
+    "Francia"
+   ],
+   "a": 3,
+   "x": "Francia.",
+   "n": 1
+  },
+  {
+   "q": "¿Qué accidente sufrió Frida Kahlo en 1925?",
+   "o": [
+    "Una caída de caballo",
+    "Un accidente de autobús",
+    "Un naufragio",
+    "Un accidente de avión"
+   ],
+   "a": 1,
+   "x": "Un accidente de autobús.",
+   "n": 1
+  },
+  {
+   "q": "¿Con qué pintor se casó Frida Kahlo?",
+   "o": [
+    "Diego Rivera",
+    "Siqueiros",
+    "Dalí",
+    "Picasso"
+   ],
+   "a": 0,
+   "x": "Diego Rivera.",
+   "n": 1
+  },
+  {
+   "q": "¿Qué museo de París compró un cuadro de Frida Kahlo en 1939?",
+   "o": [
+    "El Prado",
+    "El Orsay",
+    "El Louvre",
+    "La Tate"
+   ],
+   "a": 2,
+   "x": "El Louvre.",
+   "n": 1
+  }
+ ],
+ "sources": [
+  {
+   "t": "Wikipedia: Leonardo da Vinci",
+   "u": "https://en.wikipedia.org/wiki/Leonardo_da_Vinci"
+  },
+  {
+   "t": "Wikipedia: Frida Kahlo",
+   "u": "https://en.wikipedia.org/wiki/Frida_Kahlo"
+  }
+ ],
+ "checked": "2026-12-24",
+ "article": {
+  "kicker": "Grandes personajes",
+  "headline": "Leonardo y Frida",
+  "standfirst": "Dos artistas separados por siglos: Leonardo da Vinci y Frida Kahlo.",
+  "facts": [
+   [
+    "Leonardo",
+    "1452-1519"
+   ],
+   [
+    "Mona Lisa",
+    "hacia 1503-1516"
+   ],
+   [
+    "Frida Kahlo",
+    "1907-1954"
+   ],
+   [
+    "Obras mayores de Leonardo",
+    "menos de 25"
+   ]
+  ],
+  "sections": [
+   {
+    "h": "El aprendiz",
+    "p": [
+     "Leonardo nació en 1452 cerca de Vinci, en la Toscana, y de joven entró en el taller de Verrocchio, en Florencia."
+    ]
+   },
+   {
+    "h": "Pintor y curioso",
+    "p": [
+     "Además de pintar, dibujó máquinas y estudió anatomía, botánica y geología. Pintó «La Última Cena» en Milán hacia 1495-1498 y después la «Mona Lisa». Murió en Francia en 1519."
+    ]
+   },
+   {
+    "h": "Frida",
+    "p": [
+     "Frida Kahlo nació en 1907 en Coyoacán, en México. Tuvo polio de niña y en 1925 sufrió un grave accidente de autobús que le dejó dolores de por vida."
+    ],
+    "card": 0
+   },
+   {
+    "h": "Pintar desde la cama",
+    "p": [
+     "Empezó a pintar en serio durante la recuperación, sobre todo autorretratos. En 1929 se casó con el pintor Diego Rivera."
+    ]
+   },
+   {
+    "h": "Reconocimiento",
+    "p": [
+     "En 1938 tuvo en Nueva York su primera exposición individual y en 1939 el Louvre compró uno de sus cuadros. En 1953 acudió en camilla a su exposición en México."
+    ],
+    "card": 1
+   }
+  ]
+ }
+}

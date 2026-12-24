@@ -1,0 +1,168 @@
+{
+ "id": "gp-exploradores",
+ "title": "Exploradores",
+ "minutes": 9,
+ "cards": [
+  {
+   "type": "truth",
+   "title": "¿Verdadero o falso?",
+   "text": "Magallanes completó en persona la primera vuelta al mundo.",
+   "answer": false,
+   "why": "Falso: murió en Filipinas y la completó Elcano."
+  },
+  {
+   "type": "order",
+   "title": "En orden",
+   "text": "Ordénalos del más antiguo al más reciente.",
+   "items": [
+    "Marco Polo viaja por Asia",
+    "Zheng He dirige su flota",
+    "Vasco da Gama llega a la India",
+    "Elcano completa la vuelta al mundo"
+   ]
+  }
+ ],
+ "quiz": [
+  {
+   "q": "¿Quién completó la primera vuelta al mundo?",
+   "o": [
+    "Magallanes",
+    "Elcano",
+    "Colón",
+    "Vasco da Gama"
+   ],
+   "a": 1,
+   "x": "Elcano.",
+   "n": 1
+  },
+  {
+   "q": "¿En qué año llegó Colón a América?",
+   "o": [
+    "1488",
+    "1498",
+    "1492",
+    "1519"
+   ],
+   "a": 2,
+   "x": "1492.",
+   "n": 1
+  },
+  {
+   "q": "¿Qué navegante portugués llegó a la India rodeando África en 1498?",
+   "o": [
+    "Vasco da Gama",
+    "Bartolomeu Dias",
+    "Balboa",
+    "Cabral"
+   ],
+   "a": 0,
+   "x": "Vasco da Gama.",
+   "n": 1
+  },
+  {
+   "q": "¿Quién dirigió las grandes flotas de la dinastía Ming?",
+   "o": [
+    "Marco Polo",
+    "Zheng He",
+    "Ibn Battuta",
+    "Confucio"
+   ],
+   "a": 1,
+   "x": "Zheng He.",
+   "n": 1
+  },
+  {
+   "q": "¿Qué viajero salido de Marruecos dictó la «Rihla»?",
+   "o": [
+    "Marco Polo",
+    "Zheng He",
+    "Ibn Battuta",
+    "Ptolomeo"
+   ],
+   "a": 2,
+   "x": "Ibn Battuta.",
+   "n": 1
+  },
+  {
+   "q": "¿Qué océano alcanzó Balboa al cruzar Panamá en 1513?",
+   "o": [
+    "El Índico",
+    "El Atlántico",
+    "El Ártico",
+    "El Pacífico"
+   ],
+   "a": 3,
+   "x": "El Pacífico.",
+   "n": 1
+  }
+ ],
+ "sources": [
+  {
+   "t": "Wikipedia: Age of Discovery",
+   "u": "https://en.wikipedia.org/wiki/Age_of_Discovery"
+  },
+  {
+   "t": "Wikipedia: Exploration",
+   "u": "https://en.wikipedia.org/wiki/Exploration"
+  }
+ ],
+ "checked": "2026-12-24",
+ "article": {
+  "kicker": "Grandes personajes",
+  "headline": "Más allá del mapa",
+  "standfirst": "Viajeros y navegantes que ensancharon el mundo conocido, para bien y para mal.",
+  "facts": [
+   [
+    "Marco Polo",
+    "viajes 1271-1295"
+   ],
+   [
+    "Ibn Battuta",
+    "viajes 1325-1354"
+   ],
+   [
+    "Colón",
+    "1492"
+   ],
+   [
+    "Primera vuelta al mundo",
+    "1519-1522"
+   ]
+  ],
+  "sections": [
+   {
+    "h": "Por tierra",
+    "p": [
+     "Marco Polo contó sus viajes por Asia en un libro muy leído en Europa. Ibn Battuta, desde Marruecos, llegó hasta China y dictó un relato conocido como la «Rihla»."
+    ]
+   },
+   {
+    "h": "La flota china",
+    "p": [
+     "Entre 1405 y 1433 Zheng He dirigió las grandes expediciones de la dinastía Ming hasta Arabia y el este de África."
+    ]
+   },
+   {
+    "h": "Portugal y África",
+    "p": [
+     "Con el apoyo de Enrique el Navegante, los portugueses exploraron la costa africana. En 1488 Bartolomeu Dias dobló el extremo sur de África y en 1498 Vasco da Gama llegó a la India."
+    ],
+    "card": 0
+   },
+   {
+    "h": "Hacia el oeste",
+    "p": [
+     "Cristóbal Colón, financiado por los Reyes Católicos, llegó a América en 1492. En 1513 Balboa cruzó Panamá y alcanzó el Pacífico."
+    ]
+   },
+   {
+    "h": "La vuelta al mundo",
+    "p": [
+     "La expedición de Magallanes salió en 1519. Magallanes murió en Filipinas y Elcano completó la primera circunnavegación en 1522.",
+     "Aquellas exploraciones abrieron también conquistas muy violentas, como la de Cortés en México en 1521."
+    ],
+    "card": 1
+   }
+  ]
+ }
+}
