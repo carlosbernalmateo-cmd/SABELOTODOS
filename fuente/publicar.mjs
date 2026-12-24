@@ -28,7 +28,20 @@ if (!junto) {
   html = html.replace(/<script>window\.__FLAGSZ="([A-Za-z0-9+/=]+)";<\/script>/, (_, z) => { banderas = z; return '<!--datos-->'; });
   if (!bancos.length || !banderas) throw new Error('no encuentro las preguntas o las banderas en la compilación');
   const p = guardar('preguntas', 'json', `{${bancos.join(',')}}`), b = guardar('banderas', 'txt', banderas);
-  html = html.replace('<!--datos-->', () => `<script>window.__DATOS={p:"${p}",b:"${b}"}</script>`);
+
+  // la app sin el SDK de Firebase (build.js la deja al lado) y sin el mapa, que va en su archivo
+  const esc = s => s.replace(/<\/script/gi, '<\\/script'), leer = f => fs.readFileSync(path.join(aqui, 'dist', f), 'utf8');
+  const entera = esc(leer('app.js'));
+  if (!html.includes(entera)) throw new Error('dist/app.js no es la de esta compilación: ejecuta "node build.js"');
+  let mapa = null;
+  const web = esc(leer('app-web.js')).replace(/atob\("(eNr[A-Za-z0-9+/=]{5000,})"\)/g, (_, z) => { if (mapa) throw new Error('hay dos mapas'); mapa = z; return 'atob(window.__TOPOZ)'; });
+  if (!mapa) throw new Error('no encuentro el mapa en la compilación');
+  html = html.replace(entera, () => web);
+  const m = guardar('mapa', 'txt', mapa), f = guardar('firebase', 'js', leer('firebase.js'));
+  // las letras también fuera: así no frenan el primer dibujo (mientras llegan se ve la letra del sistema)
+  let n = 0;
+  html = html.replace(/url\(data:font\/woff2;base64,([A-Za-z0-9+/=]+)\)/g, (_, z) => `url(${guardar('letra' + ++n, 'woff2', Buffer.from(z, 'base64'))})`);
+  html = html.replace('<!--datos-->', () => `<script>window.__DATOS={p:"${p}",b:"${b}",m:"${m}",f:"${f}"}</script>`);
 }
 
 const cabecera = '<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-180.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Sabelotodos">';
