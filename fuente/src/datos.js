@@ -3,29 +3,40 @@
 import { useEffect, useState } from 'react';
 
 const URLS = typeof window !== 'undefined' ? window.__DATOS : null;
-let listo = !URLS, promesa = null;
+let listo = !URLS, hayPreguntas = !URLS, promesa = null, preguntas = null;
+const avisar = new Set();
 
-const bajar = url => fetch(url).then(r => { if (!r.ok) throw new Error(url + ' ' + r.status); return r; });
+const bajar = (url, opciones) => fetch(url, opciones).then(r => { if (!r.ok) throw new Error(url + ' ' + r.status); return r; });
+const texto = url => bajar(url, { priority: 'low' }).then(r => r.text()).then(t => { if (t.startsWith('<')) throw new Error('archivo de datos equivocado'); return t; });
+
+// Las preguntas van primero: con ellas ya se puede jugar a Trivia y Ojímetro sin esperar a banderas y mapa.
+function cargarPreguntas() {
+  if (!preguntas) preguntas = bajar(URLS.p).then(r => r.json()).then(q => {
+    if (!q?.g4) throw new Error('archivo de datos equivocado');
+    window.__BANKS = q; hayPreguntas = true; avisar.forEach(f => f());
+  }).catch(e => { preguntas = null; throw e; });
+  return preguntas;
+}
 
 export function cargarDatos() {
   if (listo) return Promise.resolve();
-  if (!promesa) promesa = Promise.all([bajar(URLS.p).then(r => r.json()), bajar(URLS.b).then(r => r.text()), bajar(URLS.m).then(r => r.text())])
-    .then(([preguntas, banderas, mapa]) => {
-      if (!preguntas?.g4 || banderas.startsWith('<') || mapa.startsWith('<')) throw new Error('archivo de datos equivocado');
-      window.__BANKS = preguntas; window.__FLAGSZ = banderas; window.__TOPOZ = mapa; listo = true;
-    })
+  if (!promesa) promesa = Promise.all([cargarPreguntas(), texto(URLS.b), texto(URLS.m)])
+    .then(([, banderas, mapa]) => { window.__FLAGSZ = banderas; window.__TOPOZ = mapa; listo = true; })
     .catch(e => { promesa = null; throw e; });
   return promesa;
 }
 
-/** ['ok' | 'cargando' | 'error', reintentar] */
+const ahora = () => listo ? 'ok' : hayPreguntas ? 'preguntas' : 'cargando';
+
+/** ['ok' | 'preguntas' (faltan banderas y mapa) | 'sin-resto' (esas dos han fallado) | 'cargando' | 'error', reintentar] */
 export function useDatos() {
-  const [estado, setEstado] = useState(listo ? 'ok' : 'cargando');
-  const cargar = () => { setEstado(listo ? 'ok' : 'cargando'); cargarDatos().then(() => setEstado('ok'), () => setEstado('error')); };
+  const [estado, setEstado] = useState(ahora);
+  const cargar = () => { setEstado(ahora()); cargarDatos().then(() => setEstado('ok'), () => setEstado('error')); };
   useEffect(() => {
     if (listo) return;
-    cargar(); window.addEventListener('online', cargar);
-    return () => window.removeEventListener('online', cargar);
+    const llegan = () => setEstado(ahora());
+    avisar.add(llegan); cargar(); window.addEventListener('online', cargar);
+    return () => { avisar.delete(llegan); window.removeEventListener('online', cargar); };
   }, []);
   return [estado, cargar];
 }

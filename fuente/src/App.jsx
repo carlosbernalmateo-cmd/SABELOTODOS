@@ -11,7 +11,7 @@ import { POSTER, PosterArt, HeroCollage } from './art.jsx';
 import { AddPlayer, WhoPlays, useTeam } from './players.jsx';
 import { Scoreboard, Handoff, Results } from './Match.jsx';
 import { RoundG1, RoundG2, RoundG4, RoundG8, RoundG10, RoundG11, RoundG22 } from './Choice.jsx';
-import { RoundG7, MAP_REGIONS, inRegion } from './Mapa.jsx';
+import { RoundG7, MAP_REGIONS, inRegion, prepararMapa } from './Mapa.jsx';
 import MurdokuGame from './Murdoku.jsx';
 import Aprender from './Aprender.jsx';
 import DinoStage from './DinoFrame.jsx';
@@ -195,6 +195,7 @@ function GameShell({ gid, st, set, onExit, claude, duel, onDuelEnd, tour, onTour
   const futbol = gid === 'g4' && st.triviaCat === 'Fútbol';
   const meta = GAMES.find(g => g.id === gid); const P = POSTER[futbol ? 'fb' : gid];
   const { toast } = useUI();
+  useEffect(() => { if (gid !== 'g7') return; const t = setTimeout(prepararMapa, 350); return () => clearTimeout(t); }, [gid]);
   const pool = poolFilter(gid, st);
   const QG = ['g1', 'g2', 'g3', 'g4', 'g8', 'g10', 'g11', 'g22'].includes(gid);
   const tlRaw = QG ? st.tl?.[gid] : undefined;
@@ -498,7 +499,7 @@ function Shell() {
       <Stage framed={framed} id={view}>
       {view === 'home' && <Dashboard st={st} open={go} q={query} />}
       {view === 'aprender' && <Aprender st={st} set={set} />}
-      {datos !== 'ok' && CON_DATOS.includes(view) ? <Espera estado={datos} reintentar={reintentar} onExit={() => go('home')} /> : <>
+      {datos !== 'ok' && CON_DATOS.includes(view) && !((datos === 'preguntas' || datos === 'sin-resto') && SOLO_PREGUNTAS.includes(view)) ? <Espera estado={datos} reintentar={reintentar} onExit={() => go('home')} /> : <>
       {['g1', 'g2', 'g3', 'g4', 'g7', 'g8', 'g10', 'g11', 'g22'].includes(view) && <GameShell key={view + (duel && duel.g === view ? '-duelo' : '') + (tour ? '-torneo' : '')} gid={view} st={st} set={set} tour={tour} onTourEnd={s => tourEnd(view, s)} onExit={() => { setDuel(null); go(tour ? 'torneo' : 'home'); }} claude={claude} duel={duel && duel.g === view ? duel : null} onDuelEnd={() => setDuel(null)} />}
       {view === 'g5' && <WordleGame st={st} set={set} onExit={() => go('home')} claude={claude} />}
       {view === 'g12' && <CalculoGame st={st} set={set} onExit={() => go('home')} />}
@@ -535,9 +536,10 @@ function NavBar({ active, go }) {
 }
 // pantallas que necesitan las preguntas o las banderas (llegan en archivos aparte, ver datos.js)
 const CON_DATOS = ['g1', 'g2', 'g3', 'g4', 'g7', 'g8', 'g10', 'g11', 'g14', 'g18', 'g20', 'g22', 'torneo', 'online'];
+const SOLO_PREGUNTAS = ['g3', 'g4'];   // no enseñan banderas ni mapa: basta con las preguntas
 function Espera({ estado, reintentar, onExit }) {
-  return <div className="max-w-md mx-auto mt-16 p-6 text-center rounded-[24px] border-2 border-black bg-white text-black shadow-xl space-y-4" role={estado === 'error' ? 'alert' : 'status'}>
-    {estado === 'error' ? <>
+  return <div className="max-w-md mx-auto mt-16 p-6 text-center rounded-[24px] border-2 border-black bg-white text-black shadow-xl space-y-4" role={estado === 'error' || estado === 'sin-resto' ? 'alert' : 'status'}>
+    {estado === 'error' || estado === 'sin-resto' ? <>
       <p className="font-display text-xl font-extrabold">No se han podido cargar las preguntas</p>
       <p className="text-sm">Comprueba la conexión y pulsa «Reintentar». Si sigue igual, recarga la página.</p>
       <button type="button" onClick={reintentar} className="w-full min-h-11 rounded-xl bg-black text-white font-bold">Reintentar</button>
