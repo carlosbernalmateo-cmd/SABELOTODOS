@@ -129,7 +129,7 @@
    {
     "h": "Se olvidan",
     "p": [
-     "Los jeroglíficos nacieron hacia 3200 a. C. El último texto conocido se grabó en el templo de Filae en el año 394, y después nadie supo leerlos."
+     "Los jeroglíficos nacieron hacia 3200 a. C. El último texto conocido se grabó en el templo de Filae en el año 394, y desde los siglos IV y V dejaron de entenderse."
     ]
    },
    {
@@ -142,14 +142,14 @@
     "h": "Young y Champollion",
     "p": [
      "Thomas Young identificó signos con sonido en el nombre de Ptolomeo. Champollion entendió a principios de los años 1820 que el sistema mezclaba signos de sonido y de idea."
-    ],
-    "card": 0
+    ]
    },
    {
     "h": "Lineal B",
     "p": [
      "Son tablillas halladas sobre todo en Cnosos y Pilos. No había texto bilingüe, pero Michael Ventris lo descifró en 1952: era griego. Alice Kober había preparado el camino contando signos."
-    ]
+    ],
+    "card": 0
    },
    {
     "h": "Lo que falta",

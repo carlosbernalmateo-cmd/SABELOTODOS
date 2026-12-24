@@ -15,7 +15,7 @@
    "title": "En orden",
    "text": "Ordénalos del más antiguo al más reciente.",
    "items": [
-    "Libby desarrolla el método",
+    "Libby publica el método (1946-1947)",
     "Se publican fechas de dos tumbas egipcias, 1949",
     "Nobel de Libby, 1960",
     "Máximo de carbono 14 por ensayos nucleares, hacia 1964-1966"
@@ -60,7 +60,7 @@
    "n": 1
   },
   {
-   "q": "¿Cuál es aproximadamente la vida media del carbono 14?",
+   "q": "¿Cuál es aproximadamente la semivida (el tiempo en que se desintegra la mitad) del carbono 14?",
    "o": [
     "Unos 5700 años",
     "Unos 57 años",

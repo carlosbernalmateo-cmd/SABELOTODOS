@@ -106,7 +106,7 @@
  "article": {
   "kicker": "Arqueología",
   "headline": "Por casualidad",
-  "standfirst": "Algunos de los tesoros más famosos aparecieron cuando nadie los buscaba.",
+  "standfirst": "Algunos de los tesoros más famosos aparecieron por casualidad, mientras se hacía otra cosa.",
   "facts": [
    [
     "Piedra de Rosetta",
@@ -121,7 +121,7 @@
     "1940"
    ],
    [
-    "Guerreros de Xian",
+    "Guerreros de Xi'an",
     "1974"
    ]
   ],
@@ -136,14 +136,14 @@
     "h": "La cueva del perro",
     "p": [
      "En septiembre de 1940 cuatro adolescentes franceses descubrieron Lascaux después de que su perro husmeara un agujero. Tiene unas 2000 pinturas y grabados."
-    ]
+    ],
+    "card": 0
    },
    {
     "h": "Jarras y cabras",
     "p": [
      "En 1947 unos jóvenes beduinos que buscaban una cabra perdida dieron con los manuscritos del mar Muerto."
-    ],
-    "card": 0
+    ]
    },
    {
     "h": "Un pozo en China",
