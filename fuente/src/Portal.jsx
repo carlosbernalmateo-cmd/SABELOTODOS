@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Home, Clock, Sparkles, Users, User, Search, Globe2, Brain, Type, Puzzle, Calculator, Play, ChevronRight, ChevronLeft, Shuffle, X, Flame, Trophy, Check } from 'lucide-react';
+import { weekKey } from './profile.js';
 import { currentStreak, dailyStatus, triedCount } from './progress.js';
 import { GAMES } from './shared.jsx';
 import { POSTER, PosterArt } from './art.jsx';
@@ -87,6 +88,10 @@ function Progress({ st, open, streak }) {
       <button type="button" onClick={() => window.dispatchEvent(new Event('sbl:profile'))} className="inline-flex items-center gap-1.5 min-h-11 px-3 rounded-full bg-amber-400/20 text-amber-900 dark:text-amber-200 text-sm font-bold hover:bg-amber-400/30"><Trophy className="w-4 h-4" />Mi perfil y logros</button>
       <button type="button" onClick={() => window.dispatchEvent(new CustomEvent('sbl:profile', { detail: { tab: 'rank' } }))} className="inline-flex items-center gap-1.5 min-h-11 px-3 rounded-full bg-indigo-500/15 text-indigo-800 dark:text-indigo-200 text-sm font-bold hover:bg-indigo-500/25"><Users className="w-4 h-4" />Ranking</button>
     </div>
+    <button type="button" onClick={() => open('semana')} className="w-full min-h-16 p-4 rounded-2xl text-left flex items-center gap-3 text-white bg-gradient-to-br from-indigo-600 to-violet-800 active:scale-[.98] transition">
+      <span className="h-10 w-10 shrink-0 grid place-items-center rounded-xl bg-white/20"><Trophy className="w-5 h-5" /></span>
+      <span className="leading-tight"><span className="block font-extrabold">Reto de la semana</span><span className="block text-xs text-white/90">{st.semana?.wk === weekKey() && st.semana.n >= 10 ? `Hecho: ${st.semana.pts} puntos. Mira cómo va el podio` : 'Las mismas 10 preguntas para todos · podio el domingo'}</span></span>
+    </button>
     <div>
       <h3 className="text-sm font-extrabold uppercase tracking-[0.14em] text-stone-600 dark:text-slate-400 mb-2">Retos del día · {doneN}/{daily.length}</h3>
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">

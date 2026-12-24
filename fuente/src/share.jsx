@@ -44,7 +44,7 @@ async function drawCard(svg, { game, title, big, lines = [], rows = [] }) {
 
 /* Botón «Compartir»: imagen con el dino y el resultado. La imagen se prepara antes de tocar,
    porque el iPhone solo deja abrir la hoja de compartir justo al pulsar. */
-export function ShareButton({ card, text, emo, className, children = 'Compartir' }) {
+export function ShareButton({ card, text, emo, url = SITE, className, children = 'Compartir' }) {
   const toast = useUI()?.toast;
   const dino = useRef(null), file = useRef(null);
   const [busy, setBusy] = useState(false);
@@ -58,11 +58,11 @@ export function ShareButton({ card, text, emo, className, children = 'Compartir'
   const go = async () => {
     const t = text || [full.game, full.title, full.big].filter(Boolean).join(' · ');
     const f = file.current;
-    if (!f) return shareOut(t);
+    if (!f) return shareOut(t, url);
     if (navigator.canShare?.({ files: [f] })) {
       setBusy(true);
-      try { await navigator.share({ files: [f], text: t + '\n' + SITE }); }
-      catch (e) { if (e?.name !== 'AbortError') shareOut(t); }
+      try { await navigator.share({ files: [f], text: t + '\n' + url }); }
+      catch (e) { if (e?.name !== 'AbortError') shareOut(t, url); }
       return setBusy(false);
     }
     const a = document.createElement('a'); a.href = URL.createObjectURL(f); a.download = f.name; a.click();
