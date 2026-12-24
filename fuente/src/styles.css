@@ -304,3 +304,11 @@ main:has([data-futbol]) .dino-top{background:repeating-linear-gradient(90deg,#12
 button.tema-card.tema-card{border:3px solid #111}
 button.tema-card.tema-card.tema-on{box-shadow:0 0 0 3px #7C3AED;translate:0 -2px}
 html:not(.dark) button.tema-card.tema-card.tema-on{box-shadow:4px 4px 0 #111}
+
+/* el dino que celebra o se entristece al responder (Reaccion.jsx) */
+.dino-reaccion{position:fixed;right:6px;top:calc(6px + env(safe-area-inset-top));width:clamp(72px,11vw,128px);aspect-ratio:1;z-index:60;pointer-events:none;filter:drop-shadow(0 4px 6px rgba(0,0,0,.35))}
+.dino-contento{animation:dinoContento 1.3s ease-out both}
+.dino-triste{animation:dinoTriste 1.3s ease-out both}
+@keyframes dinoContento{0%{transform:translateY(-40px) scale(.4);opacity:0}18%{transform:translateY(10px) scale(1.1);opacity:1}34%{transform:translateY(0) rotate(-8deg)}50%{transform:translateY(-10px) rotate(8deg)}66%,85%{transform:translateY(0);opacity:1}100%{opacity:0}}
+@keyframes dinoTriste{0%{transform:translateY(-40px);opacity:0}20%{transform:translateY(0);opacity:1}35%{transform:rotate(-7deg)}50%{transform:rotate(7deg)}65%{transform:rotate(-3deg)}80%{transform:translateY(8px);opacity:1}100%{transform:translateY(14px);opacity:0}}
+@media (prefers-reduced-motion:reduce){.dino-reaccion{animation:none}}
