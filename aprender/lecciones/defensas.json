@@ -107,7 +107,7 @@
    "n": 1
   },
   {
-   "q": "¿Dónde se reúnen las células para organizarse?",
+   "q": "¿Dónde se reúnen las células inmunitarias para examinar lo que llega del cuerpo?",
    "o": [
     "En el estómago",
     "En los huesos de la mano",
@@ -189,7 +189,7 @@
    {
     "h": "Puntería",
     "p": [
-     "Las defensas innatas reconocen rasgos generales y no distinguen una cepa de otra. Las adaptativas son tan precisas que una célula puede reconocer una sola. Las que atacan al propio cuerpo se eliminan."
+     "Las defensas innatas reconocen rasgos generales y no distinguen una cepa de otra. Las adaptativas son tan precisas que una célula puede reconocer una sola cepa. Las que atacan al propio cuerpo se eliminan."
     ]
    },
    {
