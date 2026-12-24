@@ -1,0 +1,163 @@
+{
+ "id": "afr-aksum",
+ "title": "El reino de Aksum",
+ "minutes": 9,
+ "cards": [
+  {
+   "type": "truth",
+   "title": "¿Verdadero o falso?",
+   "text": "Aksum acuñó sus propias monedas.",
+   "answer": true,
+   "why": "Verdadero."
+  },
+  {
+   "type": "order",
+   "title": "En orden",
+   "text": "Ordénalos del más antiguo al más reciente.",
+   "items": [
+    "Primera mención de Axum",
+    "Conversión de Ezana",
+    "Kaleb invade Yemen",
+    "Acogida a los primeros musulmanes"
+   ]
+  }
+ ],
+ "quiz": [
+  {
+   "q": "¿Qué rey de Aksum se convirtió al cristianismo hacia 325?",
+   "o": [
+    "Piye",
+    "Mansa Musa",
+    "Kaleb",
+    "Ezana"
+   ],
+   "a": 3,
+   "x": "Ezana.",
+   "n": 1
+  },
+  {
+   "q": "¿Qué rey de Aksum invadió Yemen en el siglo VI?",
+   "o": [
+    "Ezana",
+    "Sundiata",
+    "Alara",
+    "Kaleb"
+   ],
+   "a": 3,
+   "x": "Kaleb.",
+   "n": 1
+  },
+  {
+   "q": "¿En qué región de África estaba el reino de Aksum?",
+   "o": [
+    "En el Magreb",
+    "En el Cuerno de África",
+    "En el golfo de Guinea",
+    "En el extremo sur"
+   ],
+   "a": 1,
+   "x": "En el Cuerno de África.",
+   "n": 1
+  },
+  {
+   "q": "¿Qué ciudad dio nombre y capital al reino aksumita?",
+   "o": [
+    "Meroë",
+    "Napata",
+    "Tombuctú",
+    "Axum"
+   ],
+   "a": 3,
+   "x": "Axum.",
+   "n": 1
+  },
+  {
+   "q": "¿A quiénes acogió Aksum entre 613 y 615?",
+   "o": [
+    "A los primeros musulmanes de La Meca",
+    "A cruzados europeos",
+    "A colonos fenicios",
+    "A monjes budistas"
+   ],
+   "a": 0,
+   "x": "A los primeros musulmanes de La Meca.",
+   "n": 1
+  },
+  {
+   "q": "¿Qué profeta citó a Aksum como una de las cuatro grandes potencias?",
+   "o": [
+    "Zoroastro",
+    "Mahoma",
+    "Isaías",
+    "Mani"
+   ],
+   "a": 3,
+   "x": "Mani.",
+   "n": 1
+  }
+ ],
+ "sources": [
+  {
+   "t": "Wikipedia: Kingdom of Aksum",
+   "u": "https://en.wikipedia.org/wiki/Kingdom_of_Aksum"
+  }
+ ],
+ "checked": "2026-12-24",
+ "article": {
+  "kicker": "Historia de África",
+  "headline": "Una potencia del mar Rojo",
+  "standfirst": "Desde el Cuerno de África comerció con medio mundo antiguo y se hizo cristiano en el siglo IV.",
+  "facts": [
+   [
+    "Primera mención",
+    "hacia mediados del siglo I"
+   ],
+   [
+    "Conversión del rey Ezana",
+    "hacia 325"
+   ],
+   [
+    "Intervención en Yemen",
+    "518-525"
+   ],
+   [
+    "Refugio a los primeros musulmanes",
+    "613-615"
+   ]
+  ],
+  "sections": [
+   {
+    "h": "El reino",
+    "p": [
+     "Aksum, con capital en la ciudad de Axum, se extendía entre el Cuerno de África y el sur de Arabia. Aparece por primera vez en una guía de navegación del siglo I."
+    ]
+   },
+   {
+    "h": "Una gran potencia",
+    "p": [
+     "En el siglo III el profeta Mani lo citó entre las cuatro grandes potencias, junto a Persia, Roma y China. Acuñó sus propias monedas, que se han hallado hasta en el sur de la India."
+    ]
+   },
+   {
+    "h": "Ezana",
+    "p": [
+     "Hacia 325 el rey Ezana se convirtió al cristianismo, y sus monedas lo reflejan. Hacia 330 conquistó durante un tiempo Meroë."
+    ],
+    "card": 0
+   },
+   {
+    "h": "Yemen",
+    "p": [
+     "El rey Kaleb invadió el reino de Himyar, en Yemen, entre 518 y 525, para proteger a los cristianos. Más tarde los persas tomaron la zona."
+    ]
+   },
+   {
+    "h": "Ocaso",
+    "p": [
+     "Entre 613 y 615 Aksum acogió a los primeros musulmanes que salían de La Meca. Entre los siglos VII y VIII, con el declive del comercio, Axum dejó de ser la capital."
+    ],
+    "card": 1
+   }
+  ]
+ }
+}

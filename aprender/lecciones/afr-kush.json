@@ -1,0 +1,163 @@
+{
+ "id": "afr-kush",
+ "title": "El reino de Kush",
+ "minutes": 9,
+ "cards": [
+  {
+   "type": "truth",
+   "title": "¿Verdadero o falso?",
+   "text": "Reyes de Kush llegaron a gobernar Egipto.",
+   "answer": true,
+   "why": "Verdadero: la dinastía XXV."
+  },
+  {
+   "type": "order",
+   "title": "En orden",
+   "text": "Ordénalos del más antiguo al más reciente.",
+   "items": [
+    "Kerma domina el Nilo",
+    "Tutmosis I ocupa Kush",
+    "Piye conquista el Bajo Egipto",
+    "La capital pasa a Meroë"
+   ]
+  }
+ ],
+ "quiz": [
+  {
+   "q": "¿A orillas de qué río se desarrolló el reino de Kush?",
+   "o": [
+    "Del Níger",
+    "Del Nilo",
+    "Del Congo",
+    "Del Zambeze"
+   ],
+   "a": 1,
+   "x": "Del Nilo.",
+   "n": 1
+  },
+  {
+   "q": "¿Qué rey kushita conquistó el Bajo Egipto hacia 727 a. C.?",
+   "o": [
+    "Ramsés II",
+    "Tutmosis I",
+    "Piye",
+    "Ezana"
+   ],
+   "a": 2,
+   "x": "Piye.",
+   "n": 1
+  },
+  {
+   "q": "¿A qué ciudad se trasladó la capital de Kush hacia 591 a. C.?",
+   "o": [
+    "Tombuctú",
+    "Meroë",
+    "Axum",
+    "Cartago"
+   ],
+   "a": 1,
+   "x": "Meroë.",
+   "n": 1
+  },
+  {
+   "q": "¿Qué número de dinastía egipcia fundaron los reyes de Kush?",
+   "o": [
+    "La XXV",
+    "La I",
+    "La XVIII",
+    "La XXXI"
+   ],
+   "a": 0,
+   "x": "La XXV.",
+   "n": 1
+  },
+  {
+   "q": "¿Cómo se llama la escritura propia que desarrollaron los kushitas?",
+   "o": [
+    "Cuneiforme",
+    "Meroítica",
+    "Fenicia",
+    "Rúnica"
+   ],
+   "a": 1,
+   "x": "Meroítica.",
+   "n": 1
+  },
+  {
+   "q": "¿En qué país actual está la mayor parte de la antigua Nubia kushita?",
+   "o": [
+    "Nigeria",
+    "Marruecos",
+    "Sudán",
+    "Kenia"
+   ],
+   "a": 2,
+   "x": "Sudán.",
+   "n": 1
+  }
+ ],
+ "sources": [
+  {
+   "t": "Wikipedia: Kingdom of Kush",
+   "u": "https://en.wikipedia.org/wiki/Kingdom_of_Kush"
+  }
+ ],
+ "checked": "2026-12-24",
+ "article": {
+  "kicker": "Historia de África",
+  "headline": "Faraones venidos del sur",
+  "standfirst": "Un reino de Nubia, junto al Nilo, que llegó a gobernar Egipto.",
+  "facts": [
+   [
+    "Kerma domina la zona",
+    "2450-1450 a. C."
+   ],
+   [
+    "Piye conquista el Bajo Egipto",
+    "hacia 727 a. C."
+   ],
+   [
+    "Capital en Meroë",
+    "hacia 591 a. C."
+   ],
+   [
+    "Caída de Meroë ante Aksum",
+    "hacia 330"
+   ]
+  ],
+  "sections": [
+   {
+    "h": "Dónde estaba",
+    "p": [
+     "Kush fue un reino de Nubia, a lo largo del Nilo, en el norte del actual Sudán. Antes, entre 2450 y 1450 a. C., la ciudad de Kerma dominó la región."
+    ]
+   },
+   {
+    "h": "Bajo Egipto",
+    "p": [
+     "Hacia 1504 a. C. el faraón Tutmosis I ocupó Kush y destruyó Kerma. Tras el hundimiento del Imperio Nuevo egipcio, hacia 1070 a. C., Kush recuperó su independencia, con centro en Napata."
+    ]
+   },
+   {
+    "h": "Faraones kushitas",
+    "p": [
+     "En el siglo VIII a. C. el rey Kashta ya gobernaba el Alto Egipto, y Piye conquistó el Bajo Egipto hacia 727 a. C.: así empezó la dinastía XXV. Los asirios acabaron expulsándolos y en 663 a. C. saquearon Tebas."
+    ],
+    "card": 0
+   },
+   {
+    "h": "Meroë",
+    "p": [
+     "Hacia 591 a. C. la capital se llevó a Meroë, más al sur. Los kushitas desarrollaron su propia escritura, la meroítica."
+    ]
+   },
+   {
+    "h": "El final",
+    "p": [
+     "En 22 a. C., después de una guerra, firmaron una paz duradera con Roma. Hacia 330 los aksumitas tomaron Meroë."
+    ],
+    "card": 1
+   }
+  ]
+ }
+}

@@ -1,0 +1,163 @@
+{
+ "id": "afr-zimbabue",
+ "title": "Gran Zimbabue",
+ "minutes": 9,
+ "cards": [
+  {
+   "type": "truth",
+   "title": "¿Verdadero o falso?",
+   "text": "Los muros de Gran Zimbabue se levantaron sin mortero.",
+   "answer": true,
+   "why": "Verdadero."
+  },
+  {
+   "type": "order",
+   "title": "En orden",
+   "text": "Ordénalos del más antiguo al más reciente.",
+   "items": [
+    "Empiezan las obras de piedra",
+    "Capital del reino",
+    "Abandono de la ciudad",
+    "Declaración como Patrimonio de la Humanidad"
+   ]
+  }
+ ],
+ "quiz": [
+  {
+   "q": "¿Con qué se unieron las piedras de los muros de Gran Zimbabue?",
+   "o": [
+    "Con cemento romano",
+    "Con barro cocido",
+    "Con nada: sin mortero",
+    "Con grapas de hierro"
+   ],
+   "a": 2,
+   "x": "Con nada: sin mortero.",
+   "n": 1
+  },
+  {
+   "q": "¿Qué dos mercancías destacaban en el comercio de Gran Zimbabue?",
+   "o": [
+    "Seda y papel",
+    "Plata y cacao",
+    "Vino y aceite",
+    "Oro y marfil"
+   ],
+   "a": 3,
+   "x": "Oro y marfil.",
+   "n": 1
+  },
+  {
+   "q": "¿Qué objetos hallados en Gran Zimbabue muestran su comercio lejano?",
+   "o": [
+    "Monedas vikingas",
+    "Relojes suizos",
+    "Porcelana china",
+    "Tabaco americano"
+   ],
+   "a": 2,
+   "x": "Porcelana china.",
+   "n": 1
+  },
+  {
+   "q": "¿Qué pueblo actual desciende de quienes construyeron Gran Zimbabue?",
+   "o": [
+    "Los zulúes",
+    "Los shona",
+    "Los masái",
+    "Los bereberes"
+   ],
+   "a": 1,
+   "x": "Los shona.",
+   "n": 1
+  },
+  {
+   "q": "¿En qué año declaró la Unesco a Gran Zimbabue Patrimonio de la Humanidad?",
+   "o": [
+    "1867",
+    "1929",
+    "2010",
+    "1986"
+   ],
+   "a": 3,
+   "x": "1986.",
+   "n": 1
+  },
+  {
+   "q": "¿Por qué costa salían hacia el Índico los bienes de Gran Zimbabue?",
+   "o": [
+    "Por la costa suajili",
+    "Por la costa de Guinea",
+    "Por el Magreb",
+    "Por la costa de Namibia"
+   ],
+   "a": 0,
+   "x": "Por la costa suajili.",
+   "n": 1
+  }
+ ],
+ "sources": [
+  {
+   "t": "Wikipedia: Great Zimbabwe",
+   "u": "https://en.wikipedia.org/wiki/Great_Zimbabwe"
+  }
+ ],
+ "checked": "2026-12-24",
+ "article": {
+  "kicker": "Historia de África",
+  "headline": "La ciudad de piedra",
+  "standfirst": "Muros levantados sin mortero en el sur de África, que comerciaban con el océano Índico.",
+  "facts": [
+   [
+    "Comienzo de las obras de piedra",
+    "siglo XI"
+   ],
+   [
+    "Capital del reino",
+    "desde el siglo XIII"
+   ],
+   [
+    "Abandono",
+    "siglos XVI-XVII"
+   ],
+   [
+    "Patrimonio de la Humanidad",
+    "1986"
+   ]
+  ],
+  "sections": [
+   {
+    "h": "El lugar",
+    "p": [
+     "Está en las colinas del sureste del actual Zimbabue. Se habitó desde hacia el año 1000 y fue capital de un reino desde el siglo XIII."
+    ]
+   },
+   {
+    "h": "Piedra sobre piedra",
+    "p": [
+     "La construcción duró más de 300 años. El Gran Recinto tiene muros de 11 metros levantados sin mortero."
+    ]
+   },
+   {
+    "h": "Comercio",
+    "p": [
+     "El oro y el marfil salían por la costa suajili hacia el océano Índico. En las ruinas se ha encontrado porcelana china."
+    ],
+    "card": 0
+   },
+   {
+    "h": "Abandono",
+    "p": [
+     "Quedó abandonada entre los siglos XVI y XVII. La tradición cuenta que parte de la población marchó al norte y fundó el reino de Mutapa."
+    ]
+   },
+   {
+    "h": "Quién la construyó",
+    "p": [
+     "Durante años algunos europeos la atribuyeron a pueblos de fuera. La investigación demostró que la levantaron africanos, antepasados de los shona."
+    ],
+    "card": 1
+   }
+  ]
+ }
+}
