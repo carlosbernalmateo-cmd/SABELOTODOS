@@ -1,0 +1,163 @@
+{
+ "id": "s20-2gm",
+ "title": "La Segunda Guerra Mundial",
+ "minutes": 9,
+ "cards": [
+  {
+   "type": "truth",
+   "title": "¿Verdadero o falso?",
+   "text": "La Segunda Guerra Mundial empezó con la invasión de Polonia.",
+   "answer": true,
+   "why": "Verdadero: el 1 de septiembre de 1939."
+  },
+  {
+   "type": "order",
+   "title": "En orden",
+   "text": "Ordénalos del más antiguo al más reciente.",
+   "items": [
+    "Invasión de Polonia",
+    "Caída de Francia",
+    "Ataque a Pearl Harbor",
+    "Rendición de Alemania"
+   ]
+  }
+ ],
+ "quiz": [
+  {
+   "q": "¿Qué país fue invadido por Alemania el 1 de septiembre de 1939?",
+   "o": [
+    "Polonia",
+    "Bélgica",
+    "Noruega",
+    "Grecia"
+   ],
+   "a": 0,
+   "x": "Polonia.",
+   "n": 1
+  },
+  {
+   "q": "¿Qué ataque japonés metió a Estados Unidos en la Segunda Guerra Mundial en 1941?",
+   "o": [
+    "Midway",
+    "Stalingrado",
+    "Normandía",
+    "Pearl Harbor"
+   ],
+   "a": 3,
+   "x": "Pearl Harbor.",
+   "n": 1
+  },
+  {
+   "q": "¿En qué región francesa desembarcaron los aliados en 1944?",
+   "o": [
+    "Normandía",
+    "Provenza",
+    "Alsacia",
+    "Borgoña"
+   ],
+   "a": 0,
+   "x": "Normandía.",
+   "n": 1
+  },
+  {
+   "q": "¿Qué batalla naval de 1942 frenó el avance de Japón en el Pacífico?",
+   "o": [
+    "Trafalgar",
+    "Lepanto",
+    "Jutlandia",
+    "Midway"
+   ],
+   "a": 3,
+   "x": "Midway.",
+   "n": 1
+  },
+  {
+   "q": "¿Sobre qué dos ciudades japonesas cayeron bombas atómicas en 1945?",
+   "o": [
+    "Hiroshima y Nagasaki",
+    "Tokio y Kioto",
+    "Osaka y Kobe",
+    "Yokohama y Sapporo"
+   ],
+   "a": 0,
+   "x": "Hiroshima y Nagasaki.",
+   "n": 1
+  },
+  {
+   "q": "¿En qué año terminó la Segunda Guerra Mundial?",
+   "o": [
+    "1945",
+    "1918",
+    "1939",
+    "1950"
+   ],
+   "a": 0,
+   "x": "1945.",
+   "n": 1
+  }
+ ],
+ "sources": [
+  {
+   "t": "Wikipedia: World War II",
+   "u": "https://en.wikipedia.org/wiki/World_War_II"
+  }
+ ],
+ "checked": "2026-12-24",
+ "article": {
+  "kicker": "Siglo XX",
+  "headline": "Seis años de guerra",
+  "standfirst": "Empezó con la invasión de Polonia en 1939 y terminó con la rendición de Japón en 1945.",
+  "facts": [
+   [
+    "Invasión de Polonia",
+    "1 de septiembre de 1939"
+   ],
+   [
+    "Caída de Francia",
+    "junio de 1940"
+   ],
+   [
+    "Rendición de Alemania",
+    "8 de mayo de 1945"
+   ],
+   [
+    "Firma de la rendición de Japón",
+    "2 de septiembre de 1945"
+   ]
+  ],
+  "sections": [
+   {
+    "h": "El camino",
+    "p": [
+     "Japón invadió Manchuria en 1931 e Italia atacó Etiopía en 1935. Alemania se anexionó Austria en 1938, obtuvo los Sudetes por el acuerdo de Múnich y ocupó el resto de Checoslovaquia en 1939."
+    ]
+   },
+   {
+    "h": "Estalla",
+    "p": [
+     "En agosto de 1939 Alemania y la Unión Soviética pactaron en secreto repartirse Polonia. Alemania la invadió el 1 de septiembre; Reino Unido y Francia declararon la guerra dos días después, y los soviéticos entraron por el este el día 17."
+    ]
+   },
+   {
+    "h": "La guerra se extiende",
+    "p": [
+     "Francia cayó en junio de 1940. En junio de 1941 Alemania atacó a la Unión Soviética, y en diciembre Japón atacó Pearl Harbor, lo que metió a Estados Unidos en la guerra."
+    ],
+    "card": 0
+   },
+   {
+    "h": "El giro",
+    "p": [
+     "En junio de 1942 la batalla de Midway frenó a Japón en el Pacífico. A comienzos de 1943 el Eje perdió en Stalingrado y en el norte de África. En 1944 los aliados occidentales desembarcaron en Normandía."
+    ]
+   },
+   {
+    "h": "El final",
+    "p": [
+     "Alemania se rindió sin condiciones el 8 de mayo de 1945. Estados Unidos lanzó bombas atómicas sobre Hiroshima y Nagasaki el 6 y el 9 de agosto, y Japón firmó su rendición el 2 de septiembre."
+    ],
+    "card": 1
+   }
+  ]
+ }
+}
