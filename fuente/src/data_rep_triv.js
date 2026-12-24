@@ -132,7 +132,7 @@ C|D|¿Quién descubrió Urano en 1781?|William Herschel|Johann Galle|Urbain Le V
 C|D|¿Qué cuerpo descubrió Piazzi el 1 de enero de 1801?|Ceres|Vesta|Palas|Plutón
 G|D|¿Qué río pasa por las capitales de Austria, Eslovaquia, Hungría y Serbia?|El Danubio|El Sava|El Tisza|El Morava
 G|D|¿Cuál es el único país que tiene costa en el mar Rojo y en el golfo Pérsico?|Arabia Saudí|Irán|Omán|Irak
-G|D|¿Qué país africano tiene su capital en la isla de Bioko?|Guinea Ecuatorial|Santo Tomé y Príncipe|Cabo Verde|Comoras
+G|D|¿A qué país africano pertenece la isla de Bioko?|Guinea Ecuatorial|Santo Tomé y Príncipe|Cabo Verde|Comoras
 G|D|¿Qué mar se ha ido secando entre Kazajistán y Uzbekistán?|Mar de Aral|Mar Caspio|Lago Baljash|Lago Issyk-Kul
 G|D|¿Qué dos países sudamericanos no tienen salida al mar?|Bolivia y Paraguay|Paraguay y Uruguay|Bolivia y Ecuador|Paraguay y Guyana
 G|D|¿Qué paso une por carretera Pakistán y China a gran altitud?|Khunjerab|Khyber|Nathu La|Zoji La

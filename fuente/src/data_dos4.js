@@ -91,7 +91,7 @@ export const G1F = [
 "continent": "África",
 "difficulty": "Alta",
 "s": [
-"Su capital, Malabo, está en el territorio continental.",
+"Malabo está en el territorio continental.",
 "Es el único país africano con el español como lengua oficial.",
 "Su parte continental se llama Río Muni."
 ],
