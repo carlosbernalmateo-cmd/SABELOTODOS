@@ -66,7 +66,7 @@
     "Del cerebelo",
     "De la médula ósea",
     "Del corazón",
-    "Del cerebro (corteza incluida)"
+    "Del cerebro"
    ],
    "a": 3,
    "x": "Del cerebro."
@@ -95,7 +95,7 @@
    "n": 1
   },
   {
-   "q": "¿Qué parte del cuerpo controla el hemisferio derecho?",
+   "q": "¿Qué lado del cuerpo controla el hemisferio derecho?",
    "o": [
     "El lado derecho",
     "Solo las piernas",
@@ -103,7 +103,7 @@
     "Solo la cara"
    ],
    "a": 2,
-   "x": "El lado contrario.",
+   "x": "El izquierdo: cada hemisferio controla el lado contrario.",
    "n": 1
   },
   {
@@ -187,7 +187,7 @@
    {
     "h": "Piezas pequeñas",
     "p": [
-     "El hipotálamo tiene el tamaño de una perla. La mielina es una grasa que aísla las fibras nerviosas; la corteza se ve gris porque allí los nervios no la tienen. Dañar los lóbulos occipitales, atrás, puede causar ceguera."
+     "El hipotálamo tiene el tamaño de una perla. La mielina es una grasa que aísla las fibras nerviosas; la corteza se ve gris porque allí los nervios carecen de mielina, el aislante que hace blancas las demás zonas. Dañar los lóbulos occipitales, atrás, puede causar ceguera."
     ]
    }
   ]

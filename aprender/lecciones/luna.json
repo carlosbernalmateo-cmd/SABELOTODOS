@@ -28,7 +28,7 @@
  ],
  "quiz": [
   {
-   "q": "¿Cada cuánto da la vuelta a la Tierra?",
+   "q": "¿Cada cuánto da la Luna una vuelta a la Tierra?",
    "o": [
     "24 horas",
     "365 días",
@@ -39,7 +39,7 @@
    "x": "27,3 días."
   },
   {
-   "q": "¿Cuántas personas caminaron sobre ella con Apolo?",
+   "q": "¿Cuántas personas caminaron sobre la Luna con Apolo?",
    "o": [
     "12",
     "2",
@@ -50,7 +50,7 @@
    "x": "Doce."
   },
   {
-   "q": "¿Cómo se cree que se formó?",
+   "q": "¿Cómo se cree que se formó la Luna?",
    "o": [
     "Era un cometa apagado",
     "Por un gran choque con la Tierra",
@@ -61,7 +61,7 @@
    "x": "Es la explicación probable."
   },
   {
-   "q": "¿Qué le pasa a su distancia?",
+   "q": "¿Qué le pasa a la distancia entre la Luna y la Tierra?",
    "o": [
     "Disminuye deprisa",
     "No cambia nunca",
@@ -72,7 +72,7 @@
    "x": "Se aleja poco a poco."
   },
   {
-   "q": "¿A qué distancia media está?",
+   "q": "¿A qué distancia media está la Luna de la Tierra?",
    "o": [
     "Unos 150 millones de km",
     "Unos 384 400 km",

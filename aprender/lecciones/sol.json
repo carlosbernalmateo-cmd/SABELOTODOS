@@ -6,7 +6,7 @@
   {
    "type": "text",
    "title": "Nuestra estrella",
-   "text": "El Sol es la única estrella del sistema solar. Tiene unos 4500 millones de años y es de tipo amarillo."
+   "text": "El Sol es la única estrella del sistema solar. Tiene unos 4600 millones de años y es de tipo amarillo."
   },
   {
    "type": "text",
@@ -75,12 +75,12 @@
    "q": "¿Qué edad tiene?",
    "o": [
     "Unos 4500 años",
-    "Unos 4500 millones de años",
+    "Unos 4600 millones de años",
     "Unos 45 millones de años",
     "Unos 450 000 años"
    ],
    "a": 1,
-   "x": "Unos 4500 millones."
+   "x": "Unos 4600 millones."
   },
   {
    "q": "¿De qué está hecho sobre todo?",
@@ -133,7 +133,7 @@
   "facts": [
    [
     "Edad",
-    "Unos 4500 millones de años"
+    "Unos 4600 millones de años"
    ],
    [
     "Distancia",
