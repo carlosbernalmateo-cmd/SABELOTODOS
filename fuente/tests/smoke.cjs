@@ -203,7 +203,7 @@ const scenarios = titles => {
   }]);
   list.push(['Pantallas: perfil, historial, ranking, ajustes, online, aprender', async p => {
     for (const tab of ['perfil', 'hist', 'rank']) { await p.evaluate(t => window.dispatchEvent(new CustomEvent('sbl:profile', { detail: { tab: t } })), tab); await p.waitForTimeout(400); await alive(p, 'en perfil'); }
-    await p.goto(URL); await p.locator('button[aria-label="Perfil y ajustes"]').click(); await p.waitForTimeout(400); await alive(p, 'en ajustes');
+    await p.goto(URL); await p.locator('button[aria-label="Ajustes"]').click(); await p.waitForTimeout(400); await alive(p, 'en ajustes');
     await p.goto(URL); await btn(p, /online/i).first().click(); await p.waitForTimeout(600); await alive(p, 'en online');
     await p.goto(URL); await btn(p, /Aprender/).first().click(); await p.waitForTimeout(600); await alive(p, 'en aprender');
   }]);

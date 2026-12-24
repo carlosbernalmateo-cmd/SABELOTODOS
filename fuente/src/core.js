@@ -43,7 +43,7 @@ export const DEFAULT = () => {
 export function load() {
   try {
     const s = JSON.parse(localStorage.getItem(KEY));
-    if (s && s.players?.length) { const d = DEFAULT(); const o = { ...d, ...s, ai: s.ai || {}, seen: s.seen || {}, timed: s.timed || {}, v: 3 }; if (!s.skin) { o.theme = null; o.skin = 1; } /* estilo nuevo: se estrena una vez, luego manda el botón de tema */ if (o.triviaCat === 'Fútbol') o.triviaCat = 'Mixto'; /* el fútbol no se queda guardado como tema de Trivia */ delete o.stats; delete o.wordleDist; delete o.sudokuBest; return o; }
+    if (s && s.players?.length) { const d = DEFAULT(); const o = { ...d, ...s, ai: s.ai || {}, seen: s.seen || {}, timed: s.timed || {}, v: 3 }; if (!s.skin) { o.theme = null; o.skin = 1; } /* estilo nuevo: se estrena una vez, luego manda el botón de tema */ if (o.triviaCat === 'Fútbol') o.triviaCat = 'Mixto'; /* el fútbol no se queda guardado como tema de Trivia */ if (o.stats) o.stats = Object.fromEntries(Object.entries(o.stats).filter(([k]) => /^(g\d+|torneo)$/.test(k))); /* fuera el formato antiguo, por jugador */ delete o.wordleDist; delete o.sudokuBest; return o; }
   } catch (e) { }
   return DEFAULT();
 }
