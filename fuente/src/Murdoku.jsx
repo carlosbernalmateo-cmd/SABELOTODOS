@@ -169,6 +169,7 @@ function Board({ game, setGame, sound, onExit, online, R, onAgain, onMenu }) {
   const [bad, setBad] = useState(-1);
   const [burst, setBurst] = useState(0);
   const [markMode, setMarkMode] = useState(false);
+  const [verTodo, setVerTodo] = useState(false);
   const [help, setHelp] = useState(false);
   const upd = (f) => setGame(g => ({ ...g, ...f(g) }));
   useEffect(() => { if (game.status !== 'play') return; const t = setInterval(() => upd(g => ({ secs: g.secs + 1 })), 1000); return () => clearInterval(t); }, [game.status]);
@@ -247,6 +248,9 @@ function Board({ game, setGame, sound, onExit, online, R, onAgain, onMenu }) {
         </div>
       </div>
       <div className="space-y-2">
+        {/* en el móvil la lista entera va plegada para no tener que deslizar: la de la persona elegida ya sale encima */}
+        <button type="button" onClick={() => setVerTodo(v => !v)} aria-expanded={verTodo} className="lg:hidden w-full min-h-11 px-4 rounded-2xl glass text-sm font-bold flex items-center justify-center gap-2">{verTodo ? 'Ocultar las declaraciones' : 'Ver todas las declaraciones'}</button>
+        <div className={`${verTodo ? '' : 'hidden'} lg:block space-y-2`}>
         <div className="text-xs font-bold uppercase tracking-[0.18em] opacity-60 px-1">Declaraciones · toca a alguien y luego su casilla</div>
         {G.cast.map((P, p) => { const done = game.placed[p] >= 0; const sel = game.sel === p && game.status === 'play';
           const isKiller = game.status !== 'play' && p === G.killer;
@@ -257,6 +261,7 @@ function Board({ game, setGame, sound, onExit, online, R, onAgain, onMenu }) {
               {G.clues.filter(c => c.p === p).map((c, k) => <span key={k} className="block text-sm leading-snug opacity-80">· {clueText(G, c)}</span>)}</span>
           </button>; })}
         <p className="text-xs opacity-60 px-1 leading-relaxed">Los muebles (📚 🎹 🪴 🕰️ 🛢️) no se pueden ocupar; sillas, sofás y camas sí. «Junto a» significa en la casilla de al lado (arriba, abajo, izquierda o derecha) dentro de la misma habitación.</p>
+        </div>
       </div>
     </div>
 
