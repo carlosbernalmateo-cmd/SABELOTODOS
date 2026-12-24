@@ -492,7 +492,7 @@ function Shell() {
   useEffect(() => setBuzz(st.vibrate), [st.vibrate]);
   useEffect(() => { const h = e => { setProfTab(e?.detail?.tab || 'perfil'); setModal('profile'); }; window.addEventListener('sbl:profile', h); return () => window.removeEventListener('sbl:profile', h); }, []);
   // logros: se comprueban cada vez que cambia el progreso y se avisa de los nuevos
-  useEffect(() => { const n = newAchievements(st); if (!n.length) return; const d = new Date().toLocaleDateString('sv-SE'); set(s => ({ ...s, ach: { ...(s.ach || {}), ...Object.fromEntries(n.map(x => [x.id, d])) } })); n.forEach((x, i) => setTimeout(() => shellToast(`${x.ico} Logro: ${x.t}${prendaDe(x.id) ? ` · Prenda nueva: ${prendaDe(x.id)} 🎁` : ''}`, 'ok'), i * 1800)); }, [st.stats, st.elo, st.reports, st.opens, st.streak, st.dailyDone]);
+  useEffect(() => { const n = newAchievements(st); if (!n.length) return; const d = new Date().toLocaleDateString('sv-SE'); set(s => ({ ...s, ach: { ...(s.ach || {}), ...Object.fromEntries(n.map(x => [x.id, d])) } })); n.forEach((x, i) => setTimeout(() => shellToast(`${x.ico} Logro: ${x.t}${prendaDe(x.id) ? ` · Prenda nueva: ${prendaDe(x.id)} 🎁` : ''}`, 'ok'), i * 1800)); }, [st.stats, st.elo, st.reports, st.opens, st.streak, st.dailyDone, st.learn]);
   const ajeno = useRef(null);
   useEffect(() => { if (st !== ajeno.current) save(st); }, [st]);
   useEffect(() => { const h = e => { if (e.key !== KEY || !e.newValue) return; const n = guardarRopaPuesta(withSolo(load()), outfitOf); ajeno.current = n; setSt(n); }; window.addEventListener('storage', h); return () => window.removeEventListener('storage', h); }, []);
