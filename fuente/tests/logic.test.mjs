@@ -479,3 +479,18 @@ test('línea del tiempo: cada fecha sale de su lección', () => {
   assert.deepEqual(HITOS.map(h => h.a), HITOS.map(h => h.a).sort((a, b) => a - b));
   assert.ok(['roma', 'china'].every(id => activas(100).some(e => e.id === id)));
 });
+
+/* ---------- duelo de lección ---------- */
+import { encodeLD, parseLD, compara, segundos } from '../src/duelo.js';
+import { parseDuel as dueloDeJuego } from '../src/profile.js';
+test('duelo de lección: el reto va y vuelve en el enlace y desempata el tiempo', () => {
+  const d = { id: 'roma', k: 'abc123', q: 6, a: { n: 'Carlos', h: 4, s: 52 } };
+  assert.deepEqual(parseLD(encodeLD(d)), d);
+  const r = { ...d, b: { n: 'Ana <b>', h: 4, s: 40 } };
+  assert.equal(parseLD(encodeLD(r)).b.n, 'Ana b');
+  assert.ok(compara(r.b, r.a) > 0 && compara(r.a, { h: 3, s: 1 }) > 0 && compara(r.a, r.a) === 0);
+  assert.equal(parseLD(encodeLD({ ...d, a: { n: '', h: 1, s: 2 } })).a.n, 'Tu amigo');
+  for (const malo of ['', '#reto-leccion=%7B', encodeLD({ ...d, id: '../x' }), encodeLD({ ...d, a: { n: 'x', h: 9, s: 1 } })]) assert.equal(parseLD(malo), null);
+  assert.equal(dueloDeJuego(encodeLD(d)), null);
+  assert.equal(segundos([{ ms: 1400 }, { ms: 2200 }, {}]), 4);
+});
