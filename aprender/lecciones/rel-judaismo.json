@@ -1,0 +1,163 @@
+{
+ "id": "rel-judaismo",
+ "title": "El judaísmo",
+ "minutes": 9,
+ "cards": [
+  {
+   "type": "truth",
+   "title": "¿Verdadero o falso?",
+   "text": "Los romanos destruyeron el Segundo Templo de Jerusalén.",
+   "answer": true,
+   "why": "Verdadero."
+  },
+  {
+   "type": "order",
+   "title": "En orden",
+   "text": "Ordénalos del más antiguo al más reciente.",
+   "items": [
+    "Destrucción del Primer Templo",
+    "Destrucción del Segundo Templo",
+    "Redacción de la Misná",
+    "Población de 2025"
+   ]
+  }
+ ],
+ "quiz": [
+  {
+   "q": "¿Qué dos figuras señala la tradición como fundadoras del judaísmo?",
+   "o": [
+    "Abraham y Moisés",
+    "David y Jesús",
+    "Pedro y Pablo",
+    "Noé y Mahoma"
+   ],
+   "a": 0,
+   "x": "Abraham y Moisés.",
+   "n": 1
+  },
+  {
+   "q": "¿En qué monte dice la tradición judía que Moisés recibió la Torá?",
+   "o": [
+    "Olimpo",
+    "Sinaí",
+    "Ararat",
+    "Carmelo"
+   ],
+   "a": 1,
+   "x": "Sinaí.",
+   "n": 1
+  },
+  {
+   "q": "¿Cómo se llama la Biblia hebrea?",
+   "o": [
+    "Corán",
+    "Avesta",
+    "Tripitaka",
+    "Tanaj"
+   ],
+   "a": 3,
+   "x": "Tanaj.",
+   "n": 1
+  },
+  {
+   "q": "¿Qué pueblo destruyó el Primer Templo de Jerusalén?",
+   "o": [
+    "Los romanos",
+    "Los egipcios",
+    "Los babilonios",
+    "Los persas"
+   ],
+   "a": 2,
+   "x": "Los babilonios.",
+   "n": 1
+  },
+  {
+   "q": "Según la tradición rabínica, ¿cuántos mandamientos hay en la Torá?",
+   "o": [
+    "10",
+    "100",
+    "613",
+    "70"
+   ],
+   "a": 2,
+   "x": "613.",
+   "n": 1
+  },
+  {
+   "q": "¿Cuál de estas es una corriente principal del judaísmo actual?",
+   "o": [
+    "La suní",
+    "La theravada",
+    "La reformista",
+    "La shivaísta"
+   ],
+   "a": 2,
+   "x": "La reformista.",
+   "n": 1
+  }
+ ],
+ "sources": [
+  {
+   "t": "Wikipedia: Judaism",
+   "u": "https://en.wikipedia.org/wiki/Judaism"
+  }
+ ],
+ "checked": "2026-12-24",
+ "article": {
+  "kicker": "Religiones del mundo",
+  "headline": "La religión del pueblo judío",
+  "standfirst": "Una de las religiones monoteístas más antiguas, centrada en la alianza con un único Dios.",
+  "facts": [
+   [
+    "Origen",
+    "primer milenio a. C."
+   ],
+   [
+    "Destrucción del Primer Templo",
+    "586 a. C."
+   ],
+   [
+    "Mandamientos en la Torá",
+    "613 según la tradición"
+   ],
+   [
+    "Población judía en 2025",
+    "unos 14,8 millones"
+   ]
+  ],
+  "sections": [
+   {
+    "h": "Qué es",
+    "p": [
+     "El judaísmo reúne las tradiciones religiosas, culturales y legales del pueblo judío. La tradición señala a Abraham y a Moisés como sus figuras fundadoras, y enseña que Dios entregó la Torá a Moisés en el monte Sinaí."
+    ]
+   },
+   {
+    "h": "Los textos",
+    "p": [
+     "La Biblia hebrea o Tanaj se divide en Torá, Profetas y Escritos. El Talmud reúne la Misná, redactada hacia el año 200, y sus comentarios."
+    ]
+   },
+   {
+    "h": "La fe",
+    "p": [
+     "Su centro es el monoteísmo, que se proclama en la oración «Escucha, Israel», recitada dos veces al día. La tradición cuenta 613 mandamientos."
+    ],
+    "card": 0
+   },
+   {
+    "h": "El Templo",
+    "p": [
+     "Los babilonios destruyeron el Primer Templo de Jerusalén en 586 a. C. y los romanos el Segundo durante la guerra de los años 66 a 73. Desde entonces la oración ocupó el lugar de los sacrificios."
+    ]
+   },
+   {
+    "h": "Hoy",
+    "p": [
+     "Sus principales corrientes son la ortodoxa, la conservadora y la reformista. En 2025 se calculaban unos 14,8 millones de judíos."
+    ],
+    "card": 1
+   }
+  ]
+ }
+}

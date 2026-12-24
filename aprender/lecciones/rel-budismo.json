@@ -1,0 +1,163 @@
+{
+ "id": "rel-budismo",
+ "title": "El budismo",
+ "minutes": 9,
+ "cards": [
+  {
+   "type": "truth",
+   "title": "¿Verdadero o falso?",
+   "text": "El budismo nació en la India antigua.",
+   "answer": true,
+   "why": "Verdadero."
+  },
+  {
+   "type": "order",
+   "title": "En orden",
+   "text": "Ordénalos del más antiguo al más reciente.",
+   "items": [
+    "Nacimiento en Lumbini",
+    "Despertar en Bodh Gaya",
+    "Muerte en Kushinagar",
+    "Llegada a Occidente en el siglo XIX"
+   ]
+  }
+ ],
+ "quiz": [
+  {
+   "q": "¿Cuántas son las nobles verdades del budismo?",
+   "o": [
+    "Tres",
+    "Ocho",
+    "Cuatro",
+    "Diez"
+   ],
+   "a": 2,
+   "x": "Cuatro.",
+   "n": 1
+  },
+  {
+   "q": "¿En qué país actual está Lumbini, donde nació el Buda?",
+   "o": [
+    "China",
+    "Japón",
+    "Nepal",
+    "Tailandia"
+   ],
+   "a": 2,
+   "x": "Nepal.",
+   "n": 1
+  },
+  {
+   "q": "¿Cómo llama el budismo al final del ciclo de renacimientos?",
+   "o": [
+    "Karma",
+    "Nirvana",
+    "Samsara",
+    "Dharma"
+   ],
+   "a": 1,
+   "x": "Nirvana.",
+   "n": 1
+  },
+  {
+   "q": "¿Qué significa Tripitaka, el nombre de las escrituras budistas?",
+   "o": [
+    "Las tres joyas",
+    "El libro eterno",
+    "Los ocho caminos",
+    "Las tres cestas"
+   ],
+   "a": 3,
+   "x": "Las tres cestas.",
+   "n": 1
+  },
+  {
+   "q": "¿Qué rama budista predomina en Sri Lanka y Tailandia?",
+   "o": [
+    "Mahayana",
+    "Vajrayana",
+    "Theravada",
+    "Zen"
+   ],
+   "a": 2,
+   "x": "Theravada.",
+   "n": 1
+  },
+  {
+   "q": "Según la tradición, ¿dónde alcanzó el Buda el despertar?",
+   "o": [
+    "En Bodh Gaya",
+    "En Lumbini",
+    "En Kushinagar",
+    "En Katmandú"
+   ],
+   "a": 0,
+   "x": "En Bodh Gaya.",
+   "n": 1
+  }
+ ],
+ "sources": [
+  {
+   "t": "Wikipedia: Buddhism",
+   "u": "https://en.wikipedia.org/wiki/Buddhism"
+  }
+ ],
+ "checked": "2026-12-24",
+ "article": {
+  "kicker": "Religiones del mundo",
+  "headline": "El camino del Buda",
+  "standfirst": "Surgió en el valle del Ganges hacia el siglo V a. C. y se extendió por toda Asia.",
+  "facts": [
+   [
+    "Origen",
+    "siglo V a. C."
+   ],
+   [
+    "Nacimiento del Buda",
+    "Lumbini"
+   ],
+   [
+    "Grandes ramas",
+    "theravada y mahayana (y la vajrayana)"
+   ],
+   [
+    "Seguidores",
+    "entre 320 y 540 millones"
+   ]
+  ],
+  "sections": [
+   {
+    "h": "El Buda",
+    "p": [
+     "Siddhartha Gautama, el Buda, vivió en el sur de Asia hacia el siglo VI o V a. C. Nació en Lumbini, en el actual Nepal. La tradición cuenta que despertó bajo un árbol en Bodh Gaya y que murió en Kushinagar con 80 años."
+    ]
+   },
+   {
+    "h": "Las cuatro nobles verdades",
+    "p": [
+     "Según la enseñanza budista, existe el sufrimiento o insatisfacción; nace del deseo; puede cesar; y hay un camino para lograrlo, el noble óctuple sendero."
+    ]
+   },
+   {
+    "h": "Ideas clave",
+    "p": [
+     "Para el budismo, todo es pasajero y no hay un alma fija. Las acciones, el karma, mantienen el ciclo de renacimientos, y el nirvana es su final."
+    ],
+    "card": 0
+   },
+   {
+    "h": "Textos y práctica",
+    "p": [
+     "Sus escrituras se agrupan en el Tripitaka, «las tres cestas». Se practica la meditación, la ética de no hacer daño y la vida monástica."
+    ]
+   },
+   {
+    "h": "Las ramas",
+    "p": [
+     "La mahayana, la mayor, está en China, Japón, Corea o Vietnam. La theravada, en Sri Lanka, Myanmar o Tailandia. La vajrayana incluye el budismo tibetano. Llegó lejos por la Ruta de la Seda."
+    ],
+    "card": 1
+   }
+  ]
+ }
+}

@@ -1,0 +1,163 @@
+{
+ "id": "rel-islam",
+ "title": "El islam",
+ "minutes": 9,
+ "cards": [
+  {
+   "type": "truth",
+   "title": "¿Verdadero o falso?",
+   "text": "El ayuno de Ramadán es uno de los cinco pilares del islam.",
+   "answer": true,
+   "why": "Verdadero."
+  },
+  {
+   "type": "order",
+   "title": "En orden",
+   "text": "Ordénalos del más antiguo al más reciente.",
+   "items": [
+    "Primera revelación",
+    "Hégira a Medina",
+    "Batalla de Badr en 624",
+    "Hoy, unos 2000 millones de fieles"
+   ]
+  }
+ ],
+ "quiz": [
+  {
+   "q": "¿Cómo se llama el libro sagrado del islam?",
+   "o": [
+    "La Biblia",
+    "El Corán",
+    "La Torá",
+    "Los Vedas"
+   ],
+   "a": 1,
+   "x": "El Corán.",
+   "n": 1
+  },
+  {
+   "q": "¿A qué ciudad emigró Mahoma en 622?",
+   "o": [
+    "Medina",
+    "Jerusalén",
+    "Damasco",
+    "Bagdad"
+   ],
+   "a": 0,
+   "x": "Medina.",
+   "n": 1
+  },
+  {
+   "q": "¿En qué mes ayunan los musulmanes como uno de los cinco pilares?",
+   "o": [
+    "Muharram",
+    "Ramadán",
+    "Shawwal",
+    "Safar"
+   ],
+   "a": 1,
+   "x": "Ramadán.",
+   "n": 1
+  },
+  {
+   "q": "¿A qué ciudad se dirige la gran peregrinación del islam?",
+   "o": [
+    "El Cairo",
+    "Estambul",
+    "La Meca",
+    "Teherán"
+   ],
+   "a": 2,
+   "x": "La Meca.",
+   "n": 1
+  },
+  {
+   "q": "¿Cuál es la rama mayoritaria del islam?",
+   "o": [
+    "La suní",
+    "La chií",
+    "La jariyí",
+    "La ibadí"
+   ],
+   "a": 0,
+   "x": "La suní.",
+   "n": 1
+  },
+  {
+   "q": "¿Cuántos capítulos tiene el Corán?",
+   "o": [
+    "66",
+    "114",
+    "150",
+    "39"
+   ],
+   "a": 1,
+   "x": "114.",
+   "n": 1
+  }
+ ],
+ "sources": [
+  {
+   "t": "Wikipedia: Islam",
+   "u": "https://en.wikipedia.org/wiki/Islam"
+  }
+ ],
+ "checked": "2026-12-24",
+ "article": {
+  "kicker": "Religiones del mundo",
+  "headline": "Desde La Meca",
+  "standfirst": "Comenzó hacia el año 610 en Arabia y es la segunda religión del mundo en seguidores.",
+  "facts": [
+   [
+    "Primera revelación (según la fe)",
+    "hacia 610"
+   ],
+   [
+    "Hégira a Medina",
+    "622"
+   ],
+   [
+    "Corán",
+    "114 capítulos"
+   ],
+   [
+    "Seguidores",
+    "unos 2000 millones"
+   ]
+  ],
+  "sections": [
+   {
+    "h": "El origen",
+    "p": [
+     "Los musulmanes creen que Mahoma recibió hacia el año 610 la primera revelación, en una cueva cercana a La Meca. Para ellos es el último de los profetas, entre los que también están Abraham, Moisés y Jesús."
+    ]
+   },
+   {
+    "h": "La hégira",
+    "p": [
+     "En 622 Mahoma y sus compañeros emigraron a Medina, donde fundó el primer Estado islámico."
+    ]
+   },
+   {
+    "h": "El Corán",
+    "p": [
+     "Es su libro sagrado, con 114 capítulos, y los fieles lo consideran la palabra literal de Dios. Junto a él están los hadices, relatos de lo que dijo e hizo Mahoma."
+    ],
+    "card": 0
+   },
+   {
+    "h": "Los cinco pilares",
+    "p": [
+     "La profesión de fe, la oración diaria, la limosna, el ayuno en Ramadán y la peregrinación a La Meca."
+    ]
+   },
+   {
+    "h": "Comunidad",
+    "p": [
+     "La mezquita es lugar de oración y centro social. Las dos grandes fiestas son Eid al-Fitr y Eid al-Adha. La gran mayoría de los musulmanes son suníes y entre un 10 y un 13 % son chiíes, una división que nació de la disputa por la sucesión de Mahoma."
+    ],
+    "card": 1
+   }
+  ]
+ }
+}
