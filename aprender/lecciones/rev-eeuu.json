@@ -1,0 +1,163 @@
+{
+ "id": "rev-eeuu",
+ "title": "La independencia de Estados Unidos",
+ "minutes": 9,
+ "cards": [
+  {
+   "type": "truth",
+   "title": "¿Verdadero o falso?",
+   "text": "La Ley del Timbre fue el primer impuesto directo a las colonias.",
+   "answer": true,
+   "why": "Verdadero: fue el primero."
+  },
+  {
+   "type": "order",
+   "title": "En orden",
+   "text": "Ordénalos del más antiguo al más reciente.",
+   "items": [
+    "Ley del Timbre",
+    "Motín del té",
+    "Declaración de Independencia",
+    "Tratado de París"
+   ]
+  }
+ ],
+ "quiz": [
+  {
+   "q": "¿Qué arrojaron al puerto de Boston en 1773?",
+   "o": [
+    "Café",
+    "Té",
+    "Azúcar",
+    "Tabaco"
+   ],
+   "a": 1,
+   "x": "Té.",
+   "n": 1
+  },
+  {
+   "q": "¿Quién mandó el ejército continental?",
+   "o": [
+    "John Adams",
+    "Benjamin Franklin",
+    "George Washington",
+    "Thomas Jefferson"
+   ],
+   "a": 2,
+   "x": "George Washington.",
+   "n": 1
+  },
+  {
+   "q": "¿Quién defendió a los soldados de la masacre de Boston?",
+   "o": [
+    "John Adams",
+    "Washington",
+    "Franklin",
+    "Hancock"
+   ],
+   "a": 0,
+   "x": "John Adams.",
+   "n": 1
+  },
+  {
+   "q": "¿Dónde se rindió Cornwallis?",
+   "o": [
+    "En Lexington",
+    "En Boston",
+    "En Saratoga",
+    "En Yorktown"
+   ],
+   "a": 3,
+   "x": "En Yorktown.",
+   "n": 1
+  },
+  {
+   "q": "¿Qué tratado reconoció la independencia?",
+   "o": [
+    "El de Verdún",
+    "El de Utrecht",
+    "El de París",
+    "El de Londres"
+   ],
+   "a": 2,
+   "x": "El de París.",
+   "n": 1
+  },
+  {
+   "q": "¿En qué año se aprobó la Declaración de Independencia?",
+   "o": [
+    "1765",
+    "1783",
+    "1776",
+    "1791"
+   ],
+   "a": 2,
+   "x": "1776.",
+   "n": 1
+  }
+ ],
+ "sources": [
+  {
+   "t": "Wikipedia: American Revolution",
+   "u": "https://en.wikipedia.org/wiki/American_Revolution"
+  }
+ ],
+ "checked": "2026-12-24",
+ "article": {
+  "kicker": "Revoluciones",
+  "headline": "De un impuesto a un país nuevo",
+  "standfirst": "Trece colonias, muchos impuestos y un cargamento de té tirado al mar.",
+  "facts": [
+   [
+    "Ley del Timbre",
+    "1765"
+   ],
+   [
+    "Motín del té",
+    "16 de diciembre de 1773"
+   ],
+   [
+    "Declaración de Independencia",
+    "4 de julio de 1776"
+   ],
+   [
+    "Tratado de París",
+    "1783"
+   ]
+  ],
+  "sections": [
+   {
+    "h": "Tras una guerra cara",
+    "p": [
+     "Entre 1754 y 1763 británicos y colonos lucharon juntos contra Francia. Después, Londres prohibió asentarse al oeste de los montes Apalaches y buscó dinero en las colonias."
+    ]
+   },
+   {
+    "h": "El timbre",
+    "p": [
+     "En 1765 la Ley del Timbre impuso el primer impuesto directo a las colonias. Nueve de ellas enviaron delegados a un congreso en Nueva York. La ley se derogó en 1766, pero el Parlamento afirmó que podía legislar sobre ellas en todo caso."
+    ]
+   },
+   {
+    "h": "Sangre y té",
+    "p": [
+     "En 1770, en la «masacre de Boston», murieron cinco personas; a los soldados los defendió John Adams y fueron absueltos. En diciembre de 1773, hombres disfrazados de indígenas arrojaron té al puerto de Boston."
+    ],
+    "card": 0
+   },
+   {
+    "h": "Guerra",
+    "p": [
+     "La guerra empezó en 1775 en Lexington y Concord. El Segundo Congreso Continental creó un ejército y puso al mando a George Washington. El 4 de julio de 1776 se aprobó la Declaración de Independencia."
+    ]
+   },
+   {
+    "h": "El final",
+    "p": [
+     "En 1781 el ejército británico de Cornwallis se rindió en Yorktown, y en 1783 el Tratado de París reconoció al nuevo país. La Constitución entró en vigor en 1789 y la Carta de Derechos se ratificó en 1791."
+    ],
+    "card": 1
+   }
+  ]
+ }
+}

@@ -86,6 +86,13 @@ export const FAMILIAS = [
 ];
 /* lecciones ya escritas: 'Tema/Lección' → id del archivo */
 export const LISTAS = {
+  'Siglo XX/La descolonización': 's20-descol',
+  'Siglo XX/Entreguerras': 's20-entreguerras',
+  'Siglo XX/Primera Guerra Mundial': 's20-1gm',
+  'Revoluciones/La Revolución rusa': 'rev-rusa',
+  'Revoluciones/La Revolución industrial': 'rev-industrial',
+  'Revoluciones/La independencia de Estados Unidos': 'rev-eeuu',
+  'Revoluciones/La Revolución francesa': 'rev-francesa',
   'Grandes civilizaciones/Mesopotamia': 'mesopotamia',
   'Grandes civilizaciones/Egipto': 'egipto',
   'Grandes civilizaciones/Grecia': 'grecia',
@@ -159,4 +166,4 @@ export const LISTAS = {
 export const PORTADA = { id: 'gran-ola', tema: 'Mirar un cuadro', img: 'aprender/img/gran-ola.jpg', kicker: 'Arte y cultura', headline: 'La ola que dio la vuelta al mundo',
   standfirst: 'Es poco más grande que un folio, la imprimieron artesanos anónimos y hoy es una de las imágenes más famosas del arte. Quién la hizo, cómo y el secreto de su azul.' };
 /* temas con lecciones, en el orden de la portada, con su miniatura */
-export const PUBLICADOS = [['Mirar un cuadro', 'color'], ['Grandes civilizaciones', 'egipto'], ['Filosofía: grandes preguntas', 'aristoteles'], ['Mitología', 'chalchiuhtlicue'], ['Sudamérica'], ['Sistema solar'], ['Cuerpo humano'], ['Europa'], ['La Tierra'], ['Movimientos artísticos', 'epifania'], ['Historia de España'], ['Inventos'], ['Exploración espacial'], ['África'], ['Asia']];
+export const PUBLICADOS = [['Mirar un cuadro', 'color'], ['Grandes civilizaciones', 'egipto'], ['Filosofía: grandes preguntas', 'aristoteles'], ['Mitología', 'chalchiuhtlicue'], ['Sudamérica'], ['Sistema solar'], ['Cuerpo humano'], ['Europa'], ['La Tierra'], ['Movimientos artísticos', 'epifania'], ['Historia de España'], ['Inventos'], ['Exploración espacial'], ['África'], ['Asia'], ['Revoluciones'], ['Siglo XX']];

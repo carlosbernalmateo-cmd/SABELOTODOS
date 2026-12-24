@@ -1,0 +1,163 @@
+{
+ "id": "rev-francesa",
+ "title": "La Revolución francesa",
+ "minutes": 9,
+ "cards": [
+  {
+   "type": "truth",
+   "title": "¿Verdadero o falso?",
+   "text": "Cuando asaltaron la Bastilla había cientos de presos dentro.",
+   "answer": false,
+   "why": "Falso: solo había siete."
+  },
+  {
+   "type": "order",
+   "title": "En orden",
+   "text": "Ordénalos del más antiguo al más reciente.",
+   "items": [
+    "Estados Generales",
+    "Toma de la Bastilla",
+    "Declaración de Derechos",
+    "Huida a Varennes"
+   ]
+  }
+ ],
+ "quiz": [
+  {
+   "q": "¿Qué juraron los diputados en la pista de pelota?",
+   "o": [
+    "Matar al rey",
+    "Abolir la Iglesia",
+    "Declarar la guerra",
+    "No separarse hasta tener Constitución"
+   ],
+   "a": 3,
+   "x": "No separarse hasta tener Constitución.",
+   "n": 1
+  },
+  {
+   "q": "¿En qué año fue la toma de la Bastilla?",
+   "o": [
+    "1776",
+    "1804",
+    "1789",
+    "1815"
+   ],
+   "a": 2,
+   "x": "1789.",
+   "n": 1
+  },
+  {
+   "q": "¿Cómo se llamaba el nuevo papel moneda?",
+   "o": [
+    "Francos oro",
+    "Libras",
+    "Asignados",
+    "Ducados"
+   ],
+   "a": 2,
+   "x": "Asignados.",
+   "n": 1
+  },
+  {
+   "q": "¿Quién mandaba la Guardia Nacional en la marcha a Versalles?",
+   "o": [
+    "Necker",
+    "Lafayette",
+    "Robespierre",
+    "Napoleón"
+   ],
+   "a": 1,
+   "x": "Lafayette.",
+   "n": 1
+  },
+  {
+   "q": "¿Dónde detuvieron al rey cuando huía?",
+   "o": [
+    "En Versalles",
+    "En Lyon",
+    "En Calais",
+    "En Varennes"
+   ],
+   "a": 3,
+   "x": "En Varennes.",
+   "n": 1
+  },
+  {
+   "q": "¿Cuántos presos había en la Bastilla?",
+   "o": [
+    "Siete",
+    "Setecientos",
+    "Ninguno",
+    "Cien"
+   ],
+   "a": 0,
+   "x": "Siete.",
+   "n": 1
+  }
+ ],
+ "sources": [
+  {
+   "t": "Wikipedia: French Revolution",
+   "u": "https://en.wikipedia.org/wiki/French_Revolution"
+  }
+ ],
+ "checked": "2026-12-24",
+ "article": {
+  "kicker": "Revoluciones",
+  "headline": "Dos años que cambiaron Francia",
+  "standfirst": "De una reunión en Versalles a un rey detenido en plena huida.",
+  "facts": [
+   [
+    "Estados Generales",
+    "5 de mayo de 1789"
+   ],
+   [
+    "Toma de la Bastilla",
+    "14 de julio de 1789"
+   ],
+   [
+    "Declaración de Derechos",
+    "26 de agosto de 1789"
+   ],
+   [
+    "Huida a Varennes",
+    "junio de 1791"
+   ]
+  ],
+  "sections": [
+   {
+    "h": "Una reunión que se desborda",
+    "p": [
+     "En mayo de 1789 se reunieron en Versalles los Estados Generales. En junio, los representantes del pueblo llano se declararon Asamblea Nacional. Cuando los dejaron fuera de su sala, juraron en una pista de juego de pelota no separarse hasta que Francia tuviera una Constitución."
+    ]
+   },
+   {
+    "h": "La Bastilla",
+    "p": [
+     "El 14 de julio una multitud asaltó la fortaleza de la Bastilla. Solo quedaban dentro siete presos, pero el golpe fue enorme: el gobernador fue asesinado y en las semanas siguientes la demolieron. Tres días después, el rey aceptó en París la escarapela tricolor."
+    ]
+   },
+   {
+    "h": "Derechos y marchas",
+    "p": [
+     "En agosto se publicó la Declaración de los Derechos del Hombre y del Ciudadano. En octubre miles de mujeres marcharon hasta Versalles, seguidas por la Guardia Nacional de Lafayette, y la familia real tuvo que mudarse a París."
+    ],
+    "card": 0
+   },
+   {
+    "h": "Iglesia y gremios",
+    "p": [
+     "Se confiscaron los bienes de la Iglesia para respaldar un nuevo papel moneda, los asignados. Se disolvieron las órdenes religiosas y el clero pasó a cobrar del Estado, lo que lo partió en dos. En 1791 se prohibieron los gremios y las asociaciones de trabajadores."
+    ]
+   },
+   {
+    "h": "La huida",
+    "p": [
+     "En junio de 1791 la familia real escapó disfrazada, pero el rey fue reconocido y detenido en Varennes. Un mes después la Guardia Nacional disparó contra una manifestación en el Campo de Marte. La revolución no había terminado: a finales de septiembre se disolvió la Asamblea Constituyente y en octubre tomó el relevo una nueva."
+    ],
+    "card": 1
+   }
+  ]
+ }
+}
