@@ -116,7 +116,7 @@ function Identity({ st, set }) {
 function BankPanel({ st }) {
   const [datos] = useDatos();
   if (datos === 'cargando' || datos === 'error') return null;
-  const rows = ['g4', 'g3', 'g2', 'g1', 'g11'].map(g => ({ g, ...bankProgress(BASE[g], st.seen?.[g]) })).filter(r => r.total > 0);
+  const rows = ['g4', 'g3', 'g2', 'g1', 'g11', 'g23'].map(g => ({ g, ...bankProgress(BASE[g], st.seen?.[g]) })).filter(r => r.total > 0);
   const seen = rows.reduce((a, r) => a + r.n, 0), total = rows.reduce((a, r) => a + r.total, 0);
   const pct = (n, t) => n > 0 && n * 100 < t ? '<1%' : Math.floor(100 * n / t) + '%';
   return <section className="space-y-2">

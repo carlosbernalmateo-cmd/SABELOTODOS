@@ -58,7 +58,7 @@
               ".validate": "newData.isNumber()"
             },
             "cap": {
-              ".validate": "newData.val() === 2"
+              ".validate": "newData.val() === 2 || newData.val() === 3"
             },
             "vis": {
               ".validate": "newData.isString() && newData.val().length <= 30000 && newData.val().matches(/^[0-9a-z]*$/)"
@@ -96,7 +96,7 @@
                 ".validate": "newData.isNumber() && newData.val() <= now + 10000"
               },
               "g": {
-                ".validate": "newData.val() === 'g4' || newData.val() === 'g3' || newData.val() === 'g8' || newData.val() === 'g1' || newData.val() === 'g2' || newData.val() === 'g22'"
+                ".validate": "newData.val() === 'g4' || newData.val() === 'g3' || newData.val() === 'g8' || newData.val() === 'g1' || newData.val() === 'g2' || newData.val() === 'g22' || newData.val() === 'g23'"
               },
               "n": {
                 ".validate": "newData.val() === 5 || newData.val() === 10 || newData.val() === 15 || newData.val() === 20 || newData.val() === 30"
@@ -116,7 +116,7 @@
                   ".validate": "newData.isString() && newData.val().length >= 0 && newData.val().length <= 40"
                 },
                 "g": {
-                  ".validate": "newData.val() === 'g4' || newData.val() === 'g3' || newData.val() === 'g8' || newData.val() === 'g1' || newData.val() === 'g2' || newData.val() === 'g22'"
+                  ".validate": "newData.val() === 'g4' || newData.val() === 'g3' || newData.val() === 'g8' || newData.val() === 'g1' || newData.val() === 'g2' || newData.val() === 'g22' || newData.val() === 'g23'"
                 },
                 "p": {
                   ".validate": "newData.isString() && newData.val().length >= 0 && newData.val().length <= 420"

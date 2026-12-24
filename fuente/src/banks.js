@@ -35,6 +35,7 @@ import { G1W, G2W, G3W, G4W } from './data_semanal.js';
 import { G4FB } from './data_futbol.js';
 import { G1M, g2Tanda, G4M, G4N, G4F10, g2Rep, G4R, G3R, G1S, G4S, g2T2, G3S } from './data_lotes2.js';
 import { G4L, G4LF, G1L, g2Lote, G3L } from './data_lotes.js';
+import { G23 } from './data_quien.js';
 import { revisar } from './revisar.js';
 const G3ALL = G3.concat(G3C, G3E, G3F, G3G, G3H, G3J, G3I, G3W, G3L, G3R, G3S);
 const G11 = G11M.concat(G11N);
@@ -165,6 +166,6 @@ const SHORT_TXT = {
 };
 const trimQ = q => SHORT_TXT[q] || q.replace(/,? (aproximadamente|más o menos|de media)(?=[,?])/g, '').replace(/ (aproximadamente|más o menos) /g, ' ').replace(/\s+\?/g, '?');
 const qc = rows => rows.filter(r => !QC_DROP.has(r.id)).map(r => { const q = G3_SHORT[r.id] || QC_FIX[r.id]; const o = q ? { ...r, q } : r; return /^g3-/.test(o.id) ? { ...o, q: trimQ(o.q) } : o; });
-const RAW = { g11: G11, g1: G1J.concat(G1W, G1L, G1M, G1S), g2: G2.concat(G2B, G2H, G2C, G2E, G2F, G2G, G2I, G2W, G2L, G2M, G2R, G2S).filter(r => !G2_DROP.has(r.id)).map(r => G2_FIX[r.id] ? { ...r, q: G2_FIX[r.id] } : r), g3: G3ALL, g4: G4.concat(G4B).filter(r => !DROP_G4.has(r.id)).concat(G4H, G4C, G4D, G4E, G4F, G4G, G4H2, G4I, G4K, G4W).filter(r => !DUP_G4.has(r.id)).concat(G4FB, G4L, G4LF, G4M, G4N, G4F10, G4R, G4S) };
+const RAW = { g23: G23, g11: G11, g1: G1J.concat(G1W, G1L, G1M, G1S), g2: G2.concat(G2B, G2H, G2C, G2E, G2F, G2G, G2I, G2W, G2L, G2M, G2R, G2S).filter(r => !G2_DROP.has(r.id)).map(r => G2_FIX[r.id] ? { ...r, q: G2_FIX[r.id] } : r), g3: G3ALL, g4: G4.concat(G4B).filter(r => !DROP_G4.has(r.id)).concat(G4H, G4C, G4D, G4E, G4F, G4G, G4H2, G4I, G4K, G4W).filter(r => !DUP_G4.has(r.id)).concat(G4FB, G4L, G4LF, G4M, G4N, G4F10, G4R, G4S) };
 export const QBANK = Object.fromEntries(Object.entries(RAW).map(([g, rows]) => [g, revisar(g, qc(rows))]));
 export const QCOUNT = Object.fromEntries(Object.entries(QBANK).map(([g, rows]) => [g, rows.length]));

@@ -1,5 +1,5 @@
 /* Torneo: varios juegos seguidos con un solo ganador. Lógica pura (probada en tests/logic.test.mjs). */
-export const TOUR_GAMES = ['g4', 'g3', 'g8', 'g22', 'g1', 'g2'];
+export const TOUR_GAMES = ['g4', 'g3', 'g8', 'g22', 'g1', 'g2', 'g23'];
 export const TOUR_MIN = 2, TOUR_MAX = 5;
 
 /* ---------- online ----------
@@ -12,7 +12,7 @@ export const tourE = (games, now = Date.now()) => TOUR_E + (Math.floor(now / 100
 export function tourGames(e) {
   if (!(e >= TOUR_E)) return null;
   const out = []; let c = e % 1e5;
-  while (c > 0 && out.length < TOUR_MAX) { const g = TOUR_GAMES[(c % 7) - 1]; if (!g) return null; out.push(g); c = Math.floor(c / 7); }
+  while (c > 0 && out.length < TOUR_MAX) { const d = (c - 1) % 7 + 1; const g = TOUR_GAMES[d - 1]; if (!g) return null; out.push(g); c = (c - d) / 7; }
   return out.length ? out : null;
 }
 /* Las n preguntas se reparten en tramos seguidos lo más iguales posible */

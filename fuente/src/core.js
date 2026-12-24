@@ -156,6 +156,10 @@ ${RULES}
 Ejemplo del formato y del nivel (no lo copies): ${EX.g8}
 ${COMMON}
 No repitas: ${avoid}`,
+  g23: (topic, avoid, _c, _d, n = 15) => `Genera ${n} personajes NUEVOS para el juego «¿Quién soy?»${topic ? `, centrados en: ${topic}` : ''}. De cada uno, 5 pistas en primera persona ordenadas de la más difícil a la más fácil, de 80 caracteres como máximo cada una y sin decir nunca su nombre ni apellido. Cuatro nombres: el correcto y tres señuelos parecidos.
+Formato: {"cat":"Historia"|"Ciencia"|"Arte y literatura"|"Cine y música"|"Deporte"|"Ficción","h":["pista 1","pista 2","pista 3","pista 4","pista 5"],"o":["nombre","nombre","nombre","nombre"],"a":0-3}
+${COMMON}
+No repitas estos personajes ni estas pistas: ${avoid}`,
   g4: (topic, avoid, cat, diff, n = 15) => `Genera ${n} preguntas NUEVAS de trivia${topic ? ` sobre: ${topic}` : ''}${cat && cat !== 'Mixto' ? ` de la categoría ${cat}` : ' repartidas entre Geografía, Historia, Ciencia, Arte y cultura y Curiosidades'}${cat === 'Fútbol' ? ' (nivel aficionado avanzado: detalles de partidos y finales, goleadores, entrenadores, dorsales, trayectorias de jugadores, ligas y competiciones europeas; nada que acierte quien no haya visto fútbol)' : ''}${diff && diff !== 'Todas' ? ` de dificultad ${diff}` : ' con dificultad variada (Fácil, Media, Difícil)'}. Cuatro opciones plausibles, una correcta.
 Formato: {"cat":"Geografía"|"Historia"|"Ciencia"|"Arte y cultura"|"Curiosidades","d":"Fácil"|"Media"|"Difícil","q":"pregunta","o":["opción","opción","opción","opción"],"a":0-3,"x":"explicación de 1-2 frases"}
 ${RULES}
@@ -171,6 +175,7 @@ export function validRound(gid, r) {
   if (gid === 'g2') return str(r.q) && Array.isArray(r.o) && r.o.length === 4 && r.o.every(o => Array.isArray(o) && str(o[0])) && [0, 1, 2, 3].includes(r.a) && str(r.x);
   if (gid === 'g3') return str(r.q) && num(r.a) && r.a > 0 && str(r.x);
   if (gid === 'g4' || gid === 'g8') return str(r.q) && Array.isArray(r.o) && r.o.length === 4 && r.o.every(str) && [0, 1, 2, 3].includes(r.a) && str(r.x);
+  if (gid === 'g23') return Array.isArray(r.h) && r.h.length === 5 && r.h.every(str) && Array.isArray(r.o) && r.o.length === 4 && r.o.every(str) && [0, 1, 2, 3].includes(r.a);
   return false;
 }
 export function normalizeAI(gid, arr) {
@@ -180,12 +185,14 @@ export function normalizeAI(gid, arr) {
   const hasParen = t => /[()]/.test(String(t));
   const quality = r => {
     if (gid === 'g1') { const f = r.s.map(fold); return !r.s.some(hasParen) && new Set(f).size === 3 && r.s.every(t => t.trim().split(/\s+/).length <= 30); }
+    if (gid === 'g23') { const name = fold(r.o[r.a]); return new Set(r.o.map(fold)).size === 4 && r.h.every(t => t.length <= 80 && !t.includes('¦')) && r.h.join('¦').length <= 420 && !name.split(/\s+/).some(w => w.length > 3 && fold(r.h.join(' ')).includes(w)); }
     if (hasParen(r.q) || r.q.trim().split(/\s+/).length > 26) return false;
     if (gid === 'g4' || gid === 'g8') { const o = r.o.map(fold); const c = o[r.a]; return new Set(o).size === 4 && !(c.length >= 4 && fold(r.q).includes(c)); }
     if (gid === 'g2') return new Set(r.o.map(x => fold(x[0]))).size === 4;
     return true;
   };
   const shuffleOpts = o => { const p = [0, 1, 2, 3]; for (let i = 3; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [p[i], p[j]] = [p[j], p[i]]; } const a = p.indexOf(o.a); o.o = p.map(i => o.o[i]); o.a = a; };
+  if (gid === 'g23') arr = arr.map(r => r && Array.isArray(r.h) ? { ...r, q: '¿Quién soy? ' + r.h[0], x: `Era ${r.o?.[r.a]}.` } : r);
   const valid = arr.filter(r => validRound(gid, r));
   const ok = valid.filter(r => !leaks(r) && quality(r)).map(r => {
     const o = { ...r, id: `ai-${gid}-${uid()}`, ai: true };
@@ -193,6 +200,7 @@ export function normalizeAI(gid, arr) {
     if (gid === 'g2') { o.o = r.o.map(x => [x[0], String(x[1] || '').toUpperCase()]); o.difficulty = r.difficulty === 'Alta' ? 'Alta' : 'Media'; o.cat = r.cat || 'Suceso'; }
     if (gid === 'g3') { o.cat = r.cat || 'Reto'; o.u = r.u || ''; }
     if (gid === 'g4') { o.d = ['Fácil', 'Media', 'Difícil'].includes(r.d) ? r.d : 'Media'; o.cat = ['Geografía', 'Historia', 'Ciencia', 'Arte y cultura', 'Curiosidades', 'Fútbol'].includes(r.cat) ? r.cat : 'Curiosidades'; }
+    if (gid === 'g23') o.cat = ['Historia', 'Ciencia', 'Arte y literatura', 'Cine y música', 'Deporte', 'Ficción'].includes(r.cat) ? r.cat : 'Historia';
     if (gid === 'g8') { o.d = ['Fácil', 'Media', 'Difícil'].includes(r.d) ? r.d : 'Media'; o.cat = 'Banderas'; }
     if (gid === 'g4' || gid === 'g8' || gid === 'g2') shuffleOpts(o);
     return o;

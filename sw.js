@@ -1,7 +1,7 @@
 // Caché sencilla: la web se guarda la primera vez y luego abre sin conexión.
-const V = 'glh-v131', FILES = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
+const V = 'glh-v132', FILES = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
 // preguntas y banderas (los pone publicar.mjs); el nombre cambia si cambia el contenido
-const DATOS = ["datos/preguntas.94a86939d8.json","datos/banderas.90c446a02d.txt","datos/mapa.fdf83ebdcd.txt","datos/firebase.3842e9e587.js","datos/letra1.f11d729bb0.woff2","datos/letra2.a389d97de5.woff2"];
+const DATOS = ["datos/preguntas.6b2758149f.json","datos/banderas.90c446a02d.txt","datos/mapa.fdf83ebdcd.txt","datos/firebase.3842e9e587.js","datos/letra1.f11d729bb0.woff2","datos/letra2.a389d97de5.woff2"];
 self.addEventListener('install', e => { e.waitUntil(caches.open(V).then(c => c.addAll(FILES.map(f => new Request(f, { cache: 'reload' })).concat(DATOS))).then(() => self.skipWaiting())); });
 // lo leído en Aprender tiene su propia caché: no se borra al publicar una versión nueva
 const APR = 'glh-aprender', ESPERA = 3000;

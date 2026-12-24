@@ -12,7 +12,8 @@ import { DinoIcon, isDino, DEFAULT_DINO } from './DinoIcon.jsx';
 import { Vestuario } from './Vestuario.jsx';
 import { recordQ, recordEnd, eloUpdate, eloOf, withPeriods, addMatch, seriesOf, seriesText, podiumText, applyProfile } from './profile.js';
 import { ReportButton, sendReportNow } from './Perfil.jsx';
-import { Silhouette, flagOptions } from './Choice.jsx';
+import { Silhouette, flagOptions, Pistas } from './Choice.jsx';
+import { QUIEN_CATS } from './data_quien.js';
 import { sfx, shuffle, buzz, estimateScore, timesOff, fmt, topicKey, markSeen, unidadCorta } from './core.js';
 import { pickFresh, packSeen, mergeSeen } from './antirep.js';
 import * as NET from './net.js';
@@ -26,7 +27,7 @@ import { TOUR_MIN, TOUR_MAX, tourE, tourGames, legOf, legRounds, lastOfLeg } fro
    qué (ver database.rules.json) y la hora de cada respuesta la pone el servidor.
    ====================================================================== */
 export const ART_URL = 'https://claude.ai/artifact/Ds1fSsD19g3B2129sSbu6f';
-export const ONLINE_GAMES = ['g4', 'g3', 'g8', 'g22', 'g1', 'g2'];
+export const ONLINE_GAMES = ['g4', 'g23', 'g3', 'g8', 'g22', 'g1', 'g2'];
 const EMOJIS = ['🦊', '🐼', '🐸', '🦁', '🐙', '🦄', '🐧', '🐯', '🐨', '🦉', '🐳', '🌵'];
 // los emojis ya no se ofrecen, pero quien tuviera uno guardado lo conserva
 const okIcon = e => isDino(e) || EMOJIS.includes(e);
@@ -80,6 +81,7 @@ function buildRound(g, r, st) {
   let p = '', f = null, big = false, o = [], a = 0, x = r.x || '', cat = r.cat || '';
   if (g === 'g3') return { id: r.id, g, p: r.q, f: null, big: false, o: [], a: 0, v: r.a, u: unidadCorta(r.u), num: true, x: String(x).slice(0, 520), cat: String(cat).slice(0, 30), ai: !!r.ai };
   if (g === 'g4') { p = r.q; o = r.o.map(t => ({ t })); a = r.a; }
+  else if (g === 'g23') { p = r.h.join('¦'); o = r.o.map(t => ({ t })); a = r.a; }   // las pistas viajan juntas y cada móvil las va destapando
   else if (g === 'g2') { p = r.q; o = r.o.map(([t, iso]) => ({ t, f: iso })); a = r.a; }
   else if (g === 'g1') { p = `¿Cuál es la mentira sobre ${r.country}?`; f = r.iso; o = r.s.map(t => ({ t })); a = r.lie; cat = r.continent;
     if (st?.dosHard) { p = 'País oculto: ¿cuál es la mentira?'; f = null; cat = ''; x = `Era ${r.country}. ${x}`.slice(0, 520); } }
@@ -107,6 +109,7 @@ function poolOf(g, n, st) {
   // Trivia: categoría y dificultad que haya elegido el anfitrión
   if (g === 'g4') { if (st.triviaCat && st.triviaCat !== 'Mixto') pool = pool.filter(r => r.cat === st.triviaCat); else pool = pool.filter(r => r.cat !== 'Fútbol'); if (st.triviaDiff && st.triviaDiff !== 'Todas') pool = pool.filter(r => r.d === st.triviaDiff); }
   // «Mis fallos»: solo las que fallaste (si hay alguna)
+  if (g === 'g23' && st.quienCat && st.quienCat !== 'Mixto') pool = pool.filter(r => r.cat === st.quienCat);
   if (st.review?.[g]) { const mm = st.missed?.[g] || []; const only = all.filter(r => mm.includes(r.id)); if (only.length) pool = only; }
   return pool;
 }
@@ -167,7 +170,8 @@ function useOnlineRoom(code, profile, pid) {
   const say = (patch) => { Object.assign(mine.current, patch); ref.current?.presence(patch).catch(() => { }); };
   // full: las reglas publicadas admiten 20/30 preguntas y compartir lo visto
   const full = status === 'on' && (NET.backend() === 'claude' || !!ref.current?.full);
-  return { status, peers, say, full, left, conn, errCode, reconnect: () => setRetry(r => r + 1) };
+  const quien = status === 'on' && (NET.backend() === 'claude' || !!ref.current?.quien);
+  return { status, peers, say, full, quien, left, conn, errCode, reconnect: () => setRetry(r => r + 1) };
 }
 function useWakeLock(on) {
   useEffect(() => {
@@ -457,7 +461,7 @@ function Room({ st, set, claude, code, pid, R, players, me, hostP, amHost, gs: r
       {gs && (gs.ph === 'q' || gs.ph === 'rev') && <div className="h-11 px-3 rounded-xl glass flex items-center font-bold text-sm tabular-nums">{gs.r + 1}/{gs.n}</div>}
     </div>
     {!gs ? <div className="py-20 text-center opacity-70"><Loader2 className="w-8 h-8 mx-auto animate-spin" /><div className="mt-3 font-semibold">Esperando al anfitrión…</div></div>
-      : gs.ph === 'lobby' ? <Lobby st={st} set={set} claude={claude} code={code} link={link} gs={gs} amHost={amHost} hostP={hostP} roster={roster} full={R.full} onSet={(p) => publish({ ...hgsRef.current, ...p })} onStart={() => start()} onShare={share} onCopy={copy} />
+      : gs.ph === 'lobby' ? <Lobby st={st} set={set} claude={claude} code={code} link={link} gs={gs} amHost={amHost} hostP={hostP} roster={roster} full={R.full} quien={R.quien} onSet={(p) => publish({ ...hgsRef.current, ...p })} onStart={() => start()} onShare={share} onCopy={copy} />
       : gs.ph === 'end' ? <Podium series={(() => { const pl = Object.keys(gs.sc || {}).map(k => ({ n: roster.find(r => r.pid === k)?.nm || gs.nm?.[k] || 'Jugador', s: gs.sc[k] })); return seriesText(seriesOf(st.history, tourGames(gs.e) ? 'torneo' : gs.g, pl.map(p => p.n)), pl.sort((a, b) => b.s - a.s).map(p => p.n)); })()} gs={gs} roster={roster} pid={pid} amHost={amHost} elo={eloRes} onAgain={() => start(hgsRef.current.g, hgsRef.current.n, hgsRef.current.tl)} onLobby={() => publish({ ...hgsRef.current, ph: 'lobby', r: 0, res: {} })} />
       : <Question gs={gs} roster={roster} me={me} myAns={myAns} left={left} answer={answer} amHost={amHost} pid={pid} onNext={advance} onReveal={reveal} st={st} onReport={(why, d) => sendReportNow(set, toast, { g: gs.q.g, id: gs.q.id, q: d.q, a: d.a, why })} />}
     {gs && gs.ph !== 'lobby' && <div className="mt-4 flex justify-center gap-1.5">{REACTS.map(e => <button type="button" key={e} onClick={() => react(e)} aria-label={`Reaccionar ${e}`} className="h-11 w-11 grid place-items-center rounded-full glass text-xl active:scale-90 transition">{e}</button>)}</div>}
@@ -472,16 +476,16 @@ export function QR({ text }) {
   return <div className="w-40 h-40 bg-white rounded-2xl p-2 shadow-inner [&>svg]:w-full [&>svg]:h-full" dangerouslySetInnerHTML={{ __html: svg }} />;
 }
 
-function Lobby({ st, set, claude, code, link, gs, amHost, hostP, roster, onSet, onStart, onShare, onCopy, full }) {
+function Lobby({ st, set, claude, code, link, gs, amHost, hostP, roster, onSet, onStart, onShare, onCopy, full, quien }) {
   const [showQR, setShowQR] = useState(false);
   const [step, setStep] = useState(1);
   const tour = tourGames(gs.e);
   const picked = tour || [gs.g];   // juegos de la partida
   const has = id => picked.includes(id);
   const [aiGame, setAiGame] = useState(null);
-  const aiGames = picked.filter(id => ['g1', 'g2', 'g3', 'g4', 'g8'].includes(id));
+  const aiGames = picked.filter(id => ['g1', 'g2', 'g3', 'g4', 'g8', 'g23'].includes(id));
   const aiId = aiGames.includes(aiGame) ? aiGame : aiGames[0];
-  const hasStep2 = !!tour || ['g1', 'g2', 'g3', 'g4', 'g8'].includes(gs.g);
+  const hasStep2 = !!tour || ['g1', 'g2', 'g3', 'g4', 'g8', 'g23'].includes(gs.g);
   const setTour = games => onSet({ e: tourE(games), g: games[0] });
   const toggle = id => { if (!tour) return onSet({ g: id }); const games = has(id) ? tour.filter(x => x !== id) : tour.concat(id).slice(0, TOUR_MAX); if (games.length) setTour(games); };
   const short = id => GAMES.find(x => x.id === id).short;
@@ -513,8 +517,10 @@ function Lobby({ st, set, claude, code, link, gs, amHost, hostP, roster, onSet, 
       {first && <><Pick label="Tipo de partida" opts={[[false, 'Un juego'], [true, '🏆 Torneo']]} val={!!tour} on={amHost ? v => { if (v && !tour) onSet({ e: tourE([gs.g]), n: gs.n < 10 ? 10 : gs.n }); else if (!v && tour) onSet({ e: 0 }); } : null} />
       <div className="text-xs font-bold uppercase tracking-[0.16em] opacity-60">{tour ? `Juegos del torneo, en orden (${TOUR_MIN} a ${TOUR_MAX})` : 'Modo de juego'}</div>
       <div className="grid grid-cols-2 gap-2">{ONLINE_GAMES.map(id => { const g = GAMES.find(x => x.id === id); const Icon = g.icon; const fb = id === 'g4' && amHost && st.triviaCat === 'Fútbol'; const on = has(id); const k = tour ? tour.indexOf(id) : -1;
-        return <button type="button" key={id} disabled={!amHost} onClick={() => toggle(id)} className={`relative overflow-clip min-h-[72px] p-3 rounded-2xl text-left text-white bg-gradient-to-br ${POSTER[fb ? 'fb' : id].bg} transition ${on ? 'ring-4 ring-offset-2 ring-emerald-400 ring-offset-white dark:ring-offset-slate-900' : 'opacity-60'} ${amHost ? 'hover:opacity-100' : ''}`}>
+        const off = id === 'g23' && !quien;
+        return <button type="button" key={id} disabled={!amHost || off} onClick={() => toggle(id)} className={`relative overflow-clip min-h-[72px] p-3 rounded-2xl text-left text-white bg-gradient-to-br ${POSTER[fb ? 'fb' : id].bg} transition ${on ? 'ring-4 ring-offset-2 ring-emerald-400 ring-offset-white dark:ring-offset-slate-900' : 'opacity-60'} ${amHost ? 'hover:opacity-100' : ''}`}>
           <Icon className="w-5 h-5" /><div className="font-display font-extrabold text-lg leading-tight mt-1">{fb ? 'Trivia de fútbol' : g.title}</div>
+          {off && <span className="block text-[11px] font-semibold">Aún sin activar</span>}
           {k >= 0 && <span className="absolute right-2 top-2 h-7 w-7 grid place-items-center rounded-full bg-white text-slate-900 font-black text-sm">{k + 1}</span>}</button>; })}</div>
       <Pick label={tour ? 'Preguntas en total (se reparten entre los juegos)' : 'Número de rondas'} opts={(full ? ALL_ROUNDS : ROUNDS).filter(n => !tour || n >= 10)} val={gs.n} on={amHost ? n => onSet({ n }) : null} />
       {amHost && !full && <p className="text-xs opacity-60">Las partidas de 20 y 30 preguntas aún no están activadas.</p>}
@@ -526,6 +532,7 @@ function Lobby({ st, set, claude, code, link, gs, amHost, hostP, roster, onSet, 
         <DinoTemas opts={['Mixto', ...CATS]} val={st.triviaCat || 'Mixto'} on={c => set(x => ({ ...x, triviaCat: c }))} />
         <Pick wrap label="Dificultad" opts={['Todas', 'Fácil', 'Media', 'Difícil']} val={st.triviaDiff || 'Todas'} on={c => set(x => ({ ...x, triviaDiff: c }))} />
       </> : !tour && <p className="text-xs opacity-60">La categoría y la dificultad las elige el anfitrión.</p>)}
+      {two && step === 2 && has('g23') && <Pick wrap label={tour ? 'Categoría · ¿Quién soy?' : 'Categoría'} opts={['Mixto', ...QUIEN_CATS].map(c => [c, c])} val={st.quienCat || 'Mixto'} on={v => set(x => ({ ...x, quienCat: v }))} />}
       {two && step === 2 && has('g1') && <Pick wrap label={tour ? 'Dificultad · Dos verdades' : 'Dificultad'} opts={[[false, 'Normal'], [true, 'Difícil · país oculto']]} val={!!st.dosHard} on={v => set(x => ({ ...x, dosHard: v }))} />}
       {two && step === 2 && has('g8') && <Pick wrap label={tour ? 'Dificultad · Banderas' : 'Dificultad'} opts={[[false, 'Normal'], [true, 'Difícil · banderas parecidas']]} val={!!st.flagHard} on={v => set(x => ({ ...x, flagHard: v }))} />}
       {tour ? <p className="text-sm font-semibold opacity-80 text-center">🏆 {tour.map(short).join(' → ')} · {gs.n} preguntas · {gs.tl ? `${gs.tl} s por pregunta` : 'sin tiempo'}{tour.length < TOUR_MIN ? ' · elige al menos ' + TOUR_MIN + ' juegos' : ''}</p>
@@ -566,7 +573,8 @@ function Question({ gs, roster, me, myAns, left, answer, amHost, pid, onNext, on
         {!rev && <span className={`ml-auto h-10 w-10 grid place-items-center rounded-full font-display text-lg tabular-nums ${gs.tl && left < 4 ? 'bg-white text-rose-600 animate-pulse' : 'bg-black/20'}`}>{gs.tl ? Math.ceil(left) : '∞'}</span>}</div>
       {q.sil && q.f && <div className="mt-4 mx-auto w-[min(70%,260px)] aspect-square rounded-3xl bg-black/20 p-2"><Silhouette iso={q.f} reveal={rev} className="w-full h-full" /></div>}
       {!q.sil && q.f && <div className={`mt-4 ${q.big ? 'flex justify-center' : ''}`}><Flag iso={q.f} className={q.big ? '!h-32 sm:!h-44 shadow-2xl !rounded-lg' : 'h-10 shadow-lg'} /></div>}
-      <div className={`mt-4 font-display font-extrabold leading-tight ${q.p.length > 140 ? 'text-xl sm:text-2xl' : 'text-2xl sm:text-3xl'}`}>{q.p}</div>
+      {q.g === 'g23' ? <PistasOnline key={rk} h={q.p.split('¦').slice(0, 5)} tl={gs.tl} all={rev} />
+        : <div className={`mt-4 font-display font-extrabold leading-tight ${q.p.length > 140 ? 'text-xl sm:text-2xl' : 'text-2xl sm:text-3xl'}`}>{q.p}</div>}
       <div className="mt-4 h-2 rounded-full bg-black/20 overflow-clip"><div className="h-full bg-white transition-[width] duration-200 ease-linear" style={{ width: `${frac * 100}%` }} /></div>
     </div>}
     {q.num && showRes && <NumReveal q={q} gs={gs} roster={roster} />}
@@ -588,7 +596,7 @@ function Question({ gs, roster, me, myAns, left, answer, amHost, pid, onNext, on
         <div className="flex-1 text-sm"><b className="text-base">{myRes?.ok ? '¡Correcto!' : myRes && myRes.c >= 0 ? 'Fallaste' : 'Sin respuesta'}</b>{q.x && <div className="opacity-80 mt-0.5">{q.x}</div>}</div>
         <div className="font-display text-2xl font-black tabular-nums">+{myRes?.p || 0}</div>
       </div>
-      {(['g1', 'g2', 'g3', 'g4'].includes(q.g) || q.ai) && (() => { const d = q.num ? { q: q.p, a: `${q.v} ${q.u}` } : { q: q.p, a: q.o?.[q.a]?.t || '' }; return <ReportButton st={st} gid={q.g} id={q.id} q={d.q} a={d.a} onReport={why => onReport(why, d)} />; })()}
+      {(['g1', 'g2', 'g3', 'g4', 'g23'].includes(q.g) || q.ai) && (() => { const d = q.num ? { q: q.p, a: `${q.v} ${q.u}` } : { q: q.g === 'g23' ? '¿Quién soy? ' + q.p.split('¦')[0] : q.p, a: q.o?.[q.a]?.t || '' }; return <ReportButton st={st} gid={q.g} id={q.id} q={d.q} a={d.a} onReport={why => onReport(why, d)} />; })()}
       {legEnd && <div className="p-4 rounded-2xl bg-amber-400/20 border-2 border-amber-400 text-center animate-rise"><div className="text-xs font-bold uppercase tracking-widest opacity-70">Terminado el juego {leg + 1} de {tour.length}</div><div className="font-display text-2xl font-extrabold">Clasificación del torneo</div><div className="text-sm font-semibold">Ahora toca: {nextGame}</div></div>}
       <div className="p-3 rounded-2xl bg-white/80 dark:bg-white/5 border border-black/5 dark:border-white/10 space-y-1.5">{ranking.slice(0, legEnd ? MAX_PLAYERS : 8).map((p, k) => <div key={p.pid} className={`flex items-center gap-2 px-2 h-11 rounded-xl ${p.me ? 'bg-emerald-500/10' : ''}`}>
         <span className="w-5 text-sm font-black opacity-60">{k + 1}</span><Avatar p={p} size={30} /><span className="flex-1 font-bold truncate">{p.nm}</span>
@@ -597,6 +605,14 @@ function Question({ gs, roster, me, myAns, left, answer, amHost, pid, onNext, on
         : <div className="text-center text-sm opacity-60">La siguiente empieza en unos segundos…</div>}
     </div>}
   </div>;
+}
+
+/* «¿Quién soy?» online: una pista nueva cada poco; como puntúa la rapidez, cuantas menos esperes, más ganas */
+function PistasOnline({ h, tl, all }) {
+  const paso = (tl || 30) * 160;
+  const [n, setN] = useState(1);
+  useEffect(() => { const t0 = Date.now(); const i = setInterval(() => setN(Math.min(h.length, 1 + Math.floor((Date.now() - t0) / paso))), 250); return () => clearInterval(i); }, []);
+  return <div className="mt-4"><div className="mb-2 font-display text-2xl font-extrabold">¿Quién soy?</div><Pistas h={h} n={all ? h.length : n} /></div>;
 }
 
 function NumReveal({ q, gs, roster }) {
