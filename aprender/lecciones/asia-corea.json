@@ -1,0 +1,163 @@
+{
+ "id": "asia-corea",
+ "title": "Historia de Corea",
+ "minutes": 9,
+ "cards": [
+  {
+   "type": "truth",
+   "title": "¿Verdadero o falso?",
+   "text": "El hangul es el alfabeto coreano.",
+   "answer": true,
+   "why": "Verdadero."
+  },
+  {
+   "type": "order",
+   "title": "En orden",
+   "text": "Ordénalos del más antiguo al más reciente.",
+   "items": [
+    "Silla expulsa a los Tang",
+    "Fundación de Joseon",
+    "Anexión japonesa",
+    "Guerra de Corea"
+   ]
+  }
+ ],
+ "quiz": [
+  {
+   "q": "¿Cómo se llama el alfabeto coreano?",
+   "o": [
+    "Kanji",
+    "Hangul",
+    "Hiragana",
+    "Pinyin"
+   ],
+   "a": 1,
+   "x": "Hangul.",
+   "n": 1
+  },
+  {
+   "q": "¿Qué rey coreano creó el hangul en el siglo XV?",
+   "o": [
+    "Gwanggaeto",
+    "Yi Seong-gye",
+    "Jumong",
+    "Sejong"
+   ],
+   "a": 3,
+   "x": "Sejong.",
+   "n": 1
+  },
+  {
+   "q": "¿Qué reino coreano logró unificar gran parte de la península en el siglo VII?",
+   "o": [
+    "Baekje",
+    "Goguryeo",
+    "Balhae",
+    "Silla"
+   ],
+   "a": 3,
+   "x": "Silla.",
+   "n": 1
+  },
+  {
+   "q": "¿Qué país se anexionó Corea en 1910?",
+   "o": [
+    "China",
+    "Japón",
+    "Rusia",
+    "Estados Unidos"
+   ],
+   "a": 1,
+   "x": "Japón.",
+   "n": 1
+  },
+  {
+   "q": "¿Por qué paralelo se dividió Corea en 1945?",
+   "o": [
+    "El 38",
+    "El 17",
+    "El 49",
+    "El 25"
+   ],
+   "a": 0,
+   "x": "El 38.",
+   "n": 1
+  },
+  {
+   "q": "¿Entre qué años se libró la Guerra de Corea?",
+   "o": [
+    "1914-1918",
+    "1950-1953",
+    "1939-1945",
+    "1964-1975"
+   ],
+   "a": 1,
+   "x": "1950-1953.",
+   "n": 1
+  }
+ ],
+ "sources": [
+  {
+   "t": "Wikipedia: History of Korea",
+   "u": "https://en.wikipedia.org/wiki/History_of_Korea"
+  }
+ ],
+ "checked": "2026-12-24",
+ "article": {
+  "kicker": "Historia de Asia",
+  "headline": "Tres reinos y una división",
+  "standfirst": "Una península con su propio alfabeto, hoy partida en dos países.",
+  "facts": [
+   [
+    "Silla se impone tras expulsar a los Tang",
+    "676"
+   ],
+   [
+    "Fundación de Joseon",
+    "1392"
+   ],
+   [
+    "Anexión por Japón",
+    "1910"
+   ],
+   [
+    "Guerra de Corea",
+    "1950-1953"
+   ]
+  ],
+  "sections": [
+   {
+    "h": "Los tres reinos",
+    "p": [
+     "Según la tradición, Silla, Goguryeo y Baekje se fundaron en el siglo I a. C. Goguryeo adoptó el budismo en 372."
+    ]
+   },
+   {
+    "h": "La unificación",
+    "p": [
+     "Silla, aliada de la dinastía china Tang, derrotó a Baekje en 660 y a Goguryeo en 668, y en 676 expulsó a las tropas chinas."
+    ]
+   },
+   {
+    "h": "Goryeo y Joseon",
+    "p": [
+     "Más tarde Goryeo unificó la península. En 1392 Yi Seong-gye fundó Joseon, y en el siglo XV el rey Sejong creó el hangul, el alfabeto coreano."
+    ],
+    "card": 0
+   },
+   {
+    "h": "Colonia",
+    "p": [
+     "En el siglo XVI el almirante Yi Sun-sin ayudó a rechazar a Japón. En 1910 Japón se anexionó Corea, que fue colonia hasta 1945."
+    ]
+   },
+   {
+    "h": "Dos Coreas",
+    "p": [
+     "En 1945 los aliados dividieron el país por el paralelo 38 y en 1948 nacieron dos Estados. La guerra de 1950 a 1953 acabó en un alto el fuego."
+    ],
+    "card": 1
+   }
+  ]
+ }
+}

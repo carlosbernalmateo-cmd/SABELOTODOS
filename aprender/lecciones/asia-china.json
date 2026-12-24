@@ -1,0 +1,163 @@
+{
+ "id": "asia-china",
+ "title": "La China imperial",
+ "minutes": 9,
+ "cards": [
+  {
+   "type": "truth",
+   "title": "¿Verdadero o falso?",
+   "text": "Los Qing fueron la última dinastía imperial de China.",
+   "answer": true,
+   "why": "Verdadero."
+  },
+  {
+   "type": "order",
+   "title": "En orden",
+   "text": "Ordénalos del más antiguo al más reciente.",
+   "items": [
+    "Dinastía Han",
+    "Dinastía Tang",
+    "Dinastía Ming",
+    "Dinastía Qing"
+   ]
+  }
+ ],
+ "quiz": [
+  {
+   "q": "¿Quién fue el primer emperador que unificó China, en 221 a. C.?",
+   "o": [
+    "Liu Bang",
+    "Kublai Kan",
+    "Qin Shi Huang",
+    "Wang Mang"
+   ],
+   "a": 2,
+   "x": "Qin Shi Huang.",
+   "n": 1
+  },
+  {
+   "q": "¿Qué doctrina se hizo oficial en China con la dinastía Han?",
+   "o": [
+    "El budismo zen",
+    "El cristianismo",
+    "El sintoísmo",
+    "El confucianismo"
+   ],
+   "a": 3,
+   "x": "El confucianismo.",
+   "n": 1
+  },
+  {
+   "q": "¿Qué dinastía china fundaron los mongoles?",
+   "o": [
+    "La Ming",
+    "La Tang",
+    "La Sui",
+    "La Yuan"
+   ],
+   "a": 3,
+   "x": "La Yuan.",
+   "n": 1
+  },
+  {
+   "q": "¿Bajo qué dinastía china se restauraron la Gran Muralla y el Gran Canal entre 1368 y 1644?",
+   "o": [
+    "La Han",
+    "La Song",
+    "La Ming",
+    "La Tang"
+   ],
+   "a": 2,
+   "x": "La Ming.",
+   "n": 1
+  },
+  {
+   "q": "¿Cuál fue la última dinastía imperial de China?",
+   "o": [
+    "La Qing",
+    "La Ming",
+    "La Yuan",
+    "La Tang"
+   ],
+   "a": 0,
+   "x": "La Qing.",
+   "n": 1
+  },
+  {
+   "q": "¿Qué gran ruta comercial se abrió con las expediciones de Zhang Qian?",
+   "o": [
+    "La Ruta del Ámbar",
+    "La Vía Apia",
+    "La Ruta de la Seda",
+    "El Camino Inca"
+   ],
+   "a": 2,
+   "x": "La Ruta de la Seda.",
+   "n": 1
+  }
+ ],
+ "sources": [
+  {
+   "t": "Wikipedia: History of China",
+   "u": "https://en.wikipedia.org/wiki/History_of_China"
+  }
+ ],
+ "checked": "2026-12-24",
+ "article": {
+  "kicker": "Historia de Asia",
+  "headline": "Dos mil años de emperadores",
+  "standfirst": "Desde que Qin Shi Huang unificó el país en 221 a. C. hasta la caída del último emperador.",
+  "facts": [
+   [
+    "Primer Emperador",
+    "221 a. C."
+   ],
+   [
+    "Dinastía Han",
+    "202 a. C.-220 d. C."
+   ],
+   [
+    "Dinastía Tang",
+    "618-907"
+   ],
+   [
+    "Fin del imperio",
+    "1912"
+   ]
+  ],
+  "sections": [
+   {
+    "h": "El Primer Emperador",
+    "p": [
+     "En 221 a. C. Qin Shi Huang unificó China y además estandarizó pesos, medidas, escritura y moneda. Se enlazaron murallas antiguas en lo que sería la Gran Muralla."
+    ]
+   },
+   {
+    "h": "Los Han",
+    "p": [
+     "Los Han, desde 202 a. C., hicieron del confucianismo la doctrina oficial. Las expediciones de Zhang Qian abrieron la Ruta de la Seda."
+    ]
+   },
+   {
+    "h": "Reunificación y esplendor",
+    "p": [
+     "Tras siglos de división, los Sui, en el poder desde 581, reunificaron China en 589. Los Tang fueron una edad dorada de la poesía y el comercio, y los Song impulsaron la imprenta con bloques de madera y los exámenes para funcionarios."
+    ],
+    "card": 0
+   },
+   {
+    "h": "Mongoles y Ming",
+    "p": [
+     "Los mongoles fundaron la dinastía Yuan en 1271. Los Ming gobernaron de 1368 a 1644, restauraron la Gran Muralla y el Gran Canal y exploraron los mares."
+    ]
+   },
+   {
+    "h": "El final",
+    "p": [
+     "La dinastía Qing, manchú, gobernó desde 1644. La revolución que empezó en 1911 acabó con el imperio y nació la República de China."
+    ],
+    "card": 1
+   }
+  ]
+ }
+}

@@ -1,0 +1,163 @@
+{
+ "id": "asia-sudeste",
+ "title": "El sudeste asiático",
+ "minutes": 9,
+ "cards": [
+  {
+   "type": "truth",
+   "title": "¿Verdadero o falso?",
+   "text": "Navegantes austronesios llegaron hasta Madagascar.",
+   "answer": true,
+   "why": "Verdadero."
+  },
+  {
+   "type": "order",
+   "title": "En orden",
+   "text": "Ordénalos del más antiguo al más reciente.",
+   "items": [
+    "Expansión austronesia",
+    "Tambores de Dong Son",
+    "Llegada a Madagascar",
+    "Primeras sociedades musulmanas hacia el siglo XIII"
+   ]
+  }
+ ],
+ "quiz": [
+  {
+   "q": "¿Qué pueblos navegantes poblaron las islas del sudeste asiático desde Taiwán y el sur de China?",
+   "o": [
+    "Los austronesios",
+    "Los fenicios",
+    "Los vikingos",
+    "Los mongoles"
+   ],
+   "a": 0,
+   "x": "Los austronesios.",
+   "n": 1
+  },
+  {
+   "q": "¿A qué gran isla africana llegaron los navegantes austronesios?",
+   "o": [
+    "Zanzíbar",
+    "Madagascar",
+    "Santo Tomé",
+    "Sri Lanka"
+   ],
+   "a": 1,
+   "x": "Madagascar.",
+   "n": 1
+  },
+  {
+   "q": "¿En qué país actual se desarrolló la cultura de Dong Son?",
+   "o": [
+    "Vietnam",
+    "Indonesia",
+    "Filipinas",
+    "Malasia"
+   ],
+   "a": 0,
+   "x": "Vietnam.",
+   "n": 1
+  },
+  {
+   "q": "¿Qué objetos de bronce hicieron famosa a la cultura de Dong Son?",
+   "o": [
+    "Espejos",
+    "Campanas gigantes",
+    "Cañones",
+    "Grandes tambores"
+   ],
+   "a": 3,
+   "x": "Grandes tambores.",
+   "n": 1
+  },
+  {
+   "q": "¿Desde qué país llegaron al sudeste asiático las ideas hinduistas?",
+   "o": [
+    "Japón",
+    "La India",
+    "Persia",
+    "Grecia"
+   ],
+   "a": 1,
+   "x": "La India.",
+   "n": 1
+  },
+  {
+   "q": "¿Qué gran red comercial por mar conectó China con la India, Arabia y Egipto?",
+   "o": [
+    "La Hansa",
+    "La ruta del galeón de Manila",
+    "La Ruta Marítima de la Seda",
+    "El comercio transahariano"
+   ],
+   "a": 2,
+   "x": "La Ruta Marítima de la Seda.",
+   "n": 1
+  }
+ ],
+ "sources": [
+  {
+   "t": "Wikipedia: History of Southeast Asia",
+   "u": "https://en.wikipedia.org/wiki/History_of_Southeast_Asia"
+  }
+ ],
+ "checked": "2026-12-24",
+ "article": {
+  "kicker": "Historia de Asia",
+  "headline": "Cruce de mares",
+  "standfirst": "Entre la India y China: navegantes, comercio y religiones que llegaron por el mar.",
+  "facts": [
+   [
+    "Expansión austronesia",
+    "desde hacia 3500 a. C."
+   ],
+   [
+    "Tambores de Dong Son",
+    "hacia 500 a. C."
+   ],
+   [
+    "Ruta Marítima de la Seda",
+    "desde el siglo II a. C."
+   ],
+   [
+    "Llega el islam a las islas",
+    "desde el siglo VIII"
+   ]
+  ],
+  "sections": [
+   {
+    "h": "Muy antiguo",
+    "p": [
+     "Hubo Homo erectus hace más de un millón de años. El arte rupestre de Célebes y Borneo tiene decenas de miles de años."
+    ]
+   },
+   {
+    "h": "Navegantes",
+    "p": [
+     "Desde hacia 3500 a. C. los pueblos austronesios salieron de Taiwán y el sur de China y poblaron las islas. Hacia 500 d. C. llegaron hasta Madagascar."
+    ]
+   },
+   {
+    "h": "Bronce",
+    "p": [
+     "La cultura de Dong Son, en el actual Vietnam, fundía grandes tambores de bronce."
+    ],
+    "card": 0
+   },
+   {
+    "h": "Rutas del mar",
+    "p": [
+     "La Ruta Marítima de la Seda unió China, el sudeste asiático, la India, Arabia y Egipto desde el siglo II a. C. hasta el XV."
+    ]
+   },
+   {
+    "h": "Ideas que viajan",
+    "p": [
+     "Con el comercio llegaron desde la India ideas hinduistas y budistas, aunque los historiadores discuten cuánto calaron. Hacia el siglo VIII las ideas del islam llegaron a las islas, y las primeras sociedades musulmanas surgieron hacia el XIII."
+    ],
+    "card": 1
+   }
+  ]
+ }
+}
