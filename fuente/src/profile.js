@@ -2,6 +2,28 @@
    Todo es lógica pura (sin React) para poder probarla en Node. */
 import { DAILY_GAMES, dayKey } from './progress.js';
 
+/* ---------- perfil: nombre de usuario y dino ---------- */
+// st.me = { nm, emo, col, v }. Es el mismo para jugar solo (jugador st.soloId), «con amigos» y online.
+export function applyProfile(st, patch) {
+  const solo = (st.players || []).find(p => p.id === st.soloId);
+  const me = { nm: '', col: solo?.color, emo: solo?.emo, ...(st.me || {}), ...patch, v: 2 };
+  const nm = String(me.nm || '').slice(0, 16);
+  return { ...st, me: { ...me, nm }, players: (st.players || []).map(p => p.id !== st.soloId ? p : { ...p, name: nm.trim() || 'Tú', emo: me.emo, color: me.col || p.color }) };
+}
+// quien ya tenía perfil online lo hereda en el jugador de «solo» (una sola vez)
+export function syncProfile(st) {
+  if (!st.me || st.me.v) return st;
+  const solo = (st.players || []).find(p => p.id === st.soloId);
+  const emo = solo?.emo && solo.emo !== 'd:base' ? solo.emo : st.me.emo || solo?.emo;
+  return applyProfile(st, { emo });
+}
+
+/* de las preguntas de un banco, cuántas están entre las ya vistas */
+export function bankProgress(rows, seen) {
+  const got = new Set(seen || []);
+  return { n: (rows || []).reduce((a, r) => a + (got.has(r.id) ? 1 : 0), 0), total: rows?.length || 0 };
+}
+
 /* ---------- estadísticas ---------- */
 // st.stats[gid] = { q: preguntas respondidas, c: aciertos, g: partidas terminadas, p: partidas perfectas, run: racha actual, best: mejor racha, ow: victorias online, og: partidas online }
 export const emptyS = () => ({ q: 0, c: 0, g: 0, p: 0, run: 0, best: 0, ow: 0, og: 0 });

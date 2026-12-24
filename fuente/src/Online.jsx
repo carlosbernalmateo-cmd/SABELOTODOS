@@ -7,8 +7,9 @@ import { CATS } from './data4.js';
 import { POSTER } from './art.jsx';
 import { COUNTRIES } from './world.js';
 import { Flag, Burst, useUI, shareOut } from './ui.jsx';
-import { DinoIcon, DINOS, DINO_IDS } from './DinoIcon.jsx';
-import { recordQ, recordEnd, eloUpdate, eloOf, withPeriods, addMatch, seriesOf, seriesText, podiumText } from './profile.js';
+import { DinoIcon, isDino, DEFAULT_DINO } from './DinoIcon.jsx';
+import { Vestuario } from './Vestuario.jsx';
+import { recordQ, recordEnd, eloUpdate, eloOf, withPeriods, addMatch, seriesOf, seriesText, podiumText, applyProfile } from './profile.js';
 import { ReportButton, sendReportNow } from './Perfil.jsx';
 import { Silhouette, flagOptions } from './Choice.jsx';
 import { sfx, shuffle, buzz, estimateScore, timesOff, fmt, topicKey, markSeen, unidadCorta } from './core.js';
@@ -27,8 +28,8 @@ export const ART_URL = 'https://claude.ai/artifact/Ds1fSsD19g3B2129sSbu6f';
 export const ONLINE_GAMES = ['g4', 'g3', 'g8', 'g22', 'g1', 'g2'];
 const EMOJIS = ['🦊', '🐼', '🐸', '🦁', '🐙', '🦄', '🐧', '🐯', '🐨', '🦉', '🐳', '🌵'];
 // los emojis ya no se ofrecen, pero quien tuviera uno guardado lo conserva
-const ICONS = [...DINO_IDS, ...EMOJIS];
-const icon = e => DINO_IDS.includes(e) ? <DinoIcon id={e} className="w-[92%] h-[92%]" /> : e;
+const okIcon = e => isDino(e) || EMOJIS.includes(e);
+const icon = e => isDino(e) ? <DinoIcon id={e} className="w-[92%] h-[92%]" /> : e;
 const COLORS = ['#f43f5e', '#f59e0b', '#10b981', '#0ea5e9', '#8b5cf6', '#ec4899', '#14b8a6', '#64748b'];
 const REACTS = ['👏', '😂', '😱', '🔥', '🤯', '😭'];
 const ROUNDS = [5, 10, 15], ALL_ROUNDS = [5, 10, 15, 20, 30], TIMES = [0, 10, 15, 20, 30];
@@ -69,7 +70,7 @@ function readPlayer(p) {
   const pr = p.presence || {}; const pid = PID(pr.pid); if (!pid || p.kind !== 'viewer') return null;
   const ans = pr.ans && typeof pr.ans === 'object' ? { e: N(pr.ans.e, 0, 1e14), r: Math.round(N(pr.ans.r, -1, 30, -1)), c: Math.round(N(pr.ans.c, -1, 3, -1)), v: typeof pr.ans.v === 'number' && pr.ans.v > 0 ? pr.ans.v : 0, t: N(pr.ans.t, 0, 60000, 60000), ts: N(pr.ans.ts, 0, 1e14) } : null;
   const rx = pr.rx && typeof pr.rx === 'object' && REACTS.includes(pr.rx.e) ? { e: pr.rx.e, n: Math.round(N(pr.rx.n, 0, 1e9)) } : null;
-  return { peer: p.peer, pid, me: p.isMe && p.sameTab, nm: S(pr.nm, 16) || 'Jugador', emo: ICONS.includes(pr.emo) ? pr.emo : DINO_IDS[0], col: COLORS.includes(pr.col) ? pr.col : COLORS[7],
+  return { peer: p.peer, pid, me: p.isMe && p.sameTab, nm: S(pr.nm, 16) || 'Jugador', emo: okIcon(pr.emo) ? pr.emo : DEFAULT_DINO, col: COLORS.includes(pr.col) ? pr.col : COLORS[7],
     vis: typeof pr.vis === 'string' && /^[0-9a-z]{0,30000}$/.test(pr.vis) ? pr.vis : '', host: pr.host === true, hs: N(pr.hs, 0, 1e14, 1e14), gs: pr.host === true ? readGs(pr.gs) : null, ans, rx, at: p.updatedAt };
 }
 
@@ -184,7 +185,7 @@ export default function OnlineHub({ st, set, claude, onExit, onTurns }) {
   const [, setTick] = useState(0);
   useEffect(() => { let alive = true; NET.ready().then(() => alive && setTick(t => t + 1)).catch(() => { }); return () => { alive = false; }; }, []);
   const pid = (NET.backend() === 'firebase' && NET.myPidNow()) || localPid;   // con Firebase, el pid es el uid anónimo
-  const profile = { nm: S(st.me?.nm, 16), emo: ICONS.includes(st.me?.emo) ? st.me.emo : DINO_IDS[0], col: COLORS.includes(st.me?.col) ? st.me.col : COLORS[0] };
+  const profile = { nm: S(st.me?.nm, 16), emo: okIcon(st.me?.emo) ? st.me.emo : DEFAULT_DINO, col: COLORS.includes(st.me?.col) ? st.me.col : COLORS[0] };
   const [code, setCode] = useState(null);
   const [creator, setCreator] = useState(false);
   const R = useOnlineRoom(code, profile, pid);
@@ -233,14 +234,15 @@ export default function OnlineHub({ st, set, claude, onExit, onTurns }) {
 function Entry({ st, set, onExit, onCreate, onJoin, onTurns }) {
   const [nm, setNm] = useState(st.me?.nm || '');
   const [busy, setBusy] = useState(false);
-  const [emo, setEmo] = useState(ICONS.includes(st.me?.emo) ? st.me.emo : DINO_IDS[0]);
+  const [dressing, setDressing] = useState(false);
+  const [emo, setEmo] = useState(() => { const e = st.me?.emo || st.players.find(p => p.id === st.soloId)?.emo; return okIcon(e) ? e : DEFAULT_DINO; });
   const [col, setCol] = useState(st.me?.col || COLORS[0]);
   const hashCode = useMemo(() => { try { const m = (location.hash + location.search).match(/sala=([A-Za-z]{4})/); return m ? m[1].toUpperCase() : ''; } catch (e) { return ''; } }, []);
   const saved = useMemo(() => { try { const r = JSON.parse(localStorage.getItem('glh:room') || 'null'); return r && CODE(r.code) && Date.now() - r.at < 3 * 3600e3 ? r.code : null; } catch (e) { return null; } }, []);
   const [code, setCode] = useState(hashCode);
   // enlace directo (…#sala=ABCD): si ya tengo nombre guardado, entro sin pasos intermedios
   useEffect(() => { if (hashCode && st.me?.nm) onJoin(hashCode); }, []);
-  const save = () => set(s => ({ ...s, me: { nm: nm.trim().slice(0, 16), emo, col } }));
+  const save = () => set(s => applyProfile(s, { nm: nm.trim().slice(0, 16), emo, col }));
   const ok = nm.trim().length > 0;
   return <div className="max-w-3xl mx-auto animate-rise space-y-5">
     <div className="relative overflow-clip rounded-[28px] bg-gradient-to-br from-emerald-500 via-cyan-600 to-indigo-700 text-white p-6 sm:p-8 shadow-2xl">
@@ -258,7 +260,9 @@ function Entry({ st, set, onExit, onCreate, onJoin, onTurns }) {
         <span className="h-14 w-14 shrink-0 grid place-items-center rounded-2xl text-3xl shadow-inner" style={{ background: col + '33', boxShadow: `inset 0 0 0 3px ${col}` }}>{icon(emo)}</span>
         <input value={nm} onChange={e => setNm(e.target.value.slice(0, 16))} placeholder="Tu nombre" maxLength={16} className="flex-1 min-w-0 h-14 px-4 rounded-2xl bg-stone-100 dark:bg-white/10 outline-none focus:ring-2 ring-emerald-400 text-lg font-bold" />
       </div>
-      <div className="mt-3 grid grid-cols-4 sm:grid-cols-6 gap-1.5">{(EMOJIS.includes(st.me?.emo) ? [[st.me.emo, st.me.emo], ...DINOS] : DINOS).map(([v, label]) => <button type="button" key={v} onClick={() => setEmo(v)} aria-label={`Avatar ${label}`} aria-pressed={emo === v} title={label} className={`aspect-square max-h-20 w-full grid place-items-center rounded-xl text-3xl transition ${emo === v ? 'bg-emerald-500/20 ring-2 ring-emerald-500 scale-105' : 'bg-stone-100 dark:bg-white/5 hover:scale-105'}`}>{icon(v)}</button>)}</div>
+      <button type="button" aria-expanded={dressing} onClick={() => setDressing(o => !o)} className="mt-3 w-full min-h-11 rounded-2xl bg-stone-100 dark:bg-white/10 font-bold">{dressing ? 'Cerrar el vestuario' : 'Vestuario: vestir a mi dino'}</button>
+      {dressing && <div className="mt-3"><Vestuario value={emo} onChange={setEmo} /></div>}
+      <div className="mt-3 text-xs font-bold opacity-60">Color del marco</div>
       <div className="mt-3 flex flex-wrap gap-2">{COLORS.map(c => <button type="button" key={c} onClick={() => setCol(c)} aria-label={`Color ${c}`} className={`h-11 w-11 rounded-full transition ${col === c ? 'ring-4 ring-offset-2 ring-offset-white dark:ring-offset-slate-900 scale-105' : ''}`} style={{ background: c, '--tw-ring-color': c }} />)}</div>
     </div>
     {saved && <button type="button" disabled={!ok} onClick={() => { save(); onJoin(saved); }} className="w-full p-4 rounded-2xl bg-amber-400/20 border-2 border-amber-400 font-bold flex items-center gap-3 disabled:opacity-40"><RotateCcw className="w-5 h-5" />Volver a la sala {saved}<ChevronRight className="ml-auto w-5 h-5" /></button>}
