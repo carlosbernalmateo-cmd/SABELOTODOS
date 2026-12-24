@@ -86,6 +86,11 @@ export const FAMILIAS = [
 ];
 /* lecciones ya escritas: 'Tema/Lección' → id del archivo */
 export const LISTAS = {
+  'Revoluciones/Las independencias americanas': 'rev-hispano',
+  'Imperios/Azteca': 'imp-azteca',
+  'Imperios/Persa': 'imp-persa',
+  'Siglo XX/La Guerra Fría': 's20-fria',
+  'Siglo XX/Segunda Guerra Mundial': 's20-2gm',
   'Historia de África/Cartago': 'afr-cartago',
   'Culturas de América/Mayas': 'ame-mayas',
   'Edad Media/Los castillos': 'med-castillos',

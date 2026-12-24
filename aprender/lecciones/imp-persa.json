@@ -1,0 +1,163 @@
+{
+ "id": "imp-persa",
+ "title": "El Imperio persa",
+ "minutes": 9,
+ "cards": [
+  {
+   "type": "truth",
+   "title": "¿Verdadero o falso?",
+   "text": "Ciro el Grande fundó el Imperio aqueménida.",
+   "answer": true,
+   "why": "Verdadero."
+  },
+  {
+   "type": "order",
+   "title": "En orden",
+   "text": "Ordénalos del más antiguo al más reciente.",
+   "items": [
+    "Ciro funda el imperio",
+    "Conquista de Egipto",
+    "Batalla de Maratón",
+    "Caída ante Alejandro"
+   ]
+  }
+ ],
+ "quiz": [
+  {
+   "q": "¿Quién fundó el Imperio persa aqueménida?",
+   "o": [
+    "Ciro el Grande",
+    "Jerjes",
+    "Alejandro Magno",
+    "Nabucodonosor"
+   ],
+   "a": 0,
+   "x": "Ciro el Grande.",
+   "n": 1
+  },
+  {
+   "q": "¿Qué rey persa conquistó Egipto en 525 a. C.?",
+   "o": [
+    "Ciro el Grande",
+    "Jerjes",
+    "Cambises II",
+    "Artajerjes I"
+   ],
+   "a": 2,
+   "x": "Cambises II.",
+   "n": 1
+  },
+  {
+   "q": "¿En qué batalla de 490 a. C. perdieron los persas ante los griegos?",
+   "o": [
+    "Gaugamela",
+    "Cannas",
+    "Accio",
+    "Maratón"
+   ],
+   "a": 3,
+   "x": "Maratón.",
+   "n": 1
+  },
+  {
+   "q": "¿Qué batalla naval perdió la flota de Jerjes en 480 a. C.?",
+   "o": [
+    "Lepanto",
+    "Accio",
+    "Salamina",
+    "Trafalgar"
+   ],
+   "a": 2,
+   "x": "Salamina.",
+   "n": 1
+  },
+  {
+   "q": "¿Quién conquistó el Imperio persa aqueménida?",
+   "o": [
+    "Julio César",
+    "Leónidas",
+    "Alejandro Magno",
+    "Aníbal"
+   ],
+   "a": 2,
+   "x": "Alejandro Magno.",
+   "n": 1
+  },
+  {
+   "q": "¿Qué gran ciudad tomó Ciro el Grande en 539 a. C.?",
+   "o": [
+    "Babilonia",
+    "Atenas",
+    "Roma",
+    "Cartago"
+   ],
+   "a": 0,
+   "x": "Babilonia.",
+   "n": 1
+  }
+ ],
+ "sources": [
+  {
+   "t": "Wikipedia: Achaemenid Empire",
+   "u": "https://en.wikipedia.org/wiki/Achaemenid_Empire"
+  }
+ ],
+ "checked": "2026-12-24",
+ "article": {
+  "kicker": "Imperios",
+  "headline": "De Ciro a Alejandro",
+  "standfirst": "La dinastía aqueménida levantó un imperio enorme en unas décadas y lo perdió en 330 a. C.",
+  "facts": [
+   [
+    "Fundación",
+    "550 a. C."
+   ],
+   [
+    "Toma de Babilonia",
+    "539 a. C."
+   ],
+   [
+    "Batalla de Maratón",
+    "490 a. C."
+   ],
+   [
+    "Caída ante Alejandro",
+    "330 a. C."
+   ]
+  ],
+  "sections": [
+   {
+    "h": "El fundador",
+    "p": [
+     "En 550 a. C. Ciro el Grande venció a los medos y fundó el imperio. Después conquistó el reino de Lidia, con su capital Sardes, y en 539 a. C. tomó Babilonia."
+    ]
+   },
+   {
+    "h": "Egipto y Darío",
+    "p": [
+     "Cambises II, hijo de Ciro, conquistó Egipto en 525 a. C. A su muerte, en 522 a. C., un usurpador ocupó el trono; Darío el Grande lo derrocó ese mismo año y luego hizo campañas en los Balcanes y contra los escitas."
+    ]
+   },
+   {
+    "h": "Contra los griegos",
+    "p": [
+     "Las ciudades jonias se rebelaron entre 499 y 493 a. C. En 490 a. C. los persas perdieron en Maratón."
+    ],
+    "card": 0
+   },
+   {
+    "h": "Jerjes",
+    "p": [
+     "En 480 a. C. Jerjes venció en las Termópilas, pero su flota cayó en Salamina. En 479 a. C. su ejército fue destruido en Platea. La paz de Calias, en 449 a. C., cerró la lucha."
+    ]
+   },
+   {
+    "h": "El final",
+    "p": [
+     "Alejandro Magno atacó el imperio y en 330 a. C. ya era suyo."
+    ],
+    "card": 1
+   }
+  ]
+ }
+}

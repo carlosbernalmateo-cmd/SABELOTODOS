@@ -1,0 +1,163 @@
+{
+ "id": "rev-hispano",
+ "title": "Las independencias de Hispanoamérica",
+ "minutes": 9,
+ "cards": [
+  {
+   "type": "truth",
+   "title": "¿Verdadero o falso?",
+   "text": "Cuba siguió siendo española hasta 1898.",
+   "answer": true,
+   "why": "Verdadero."
+  },
+  {
+   "type": "order",
+   "title": "En orden",
+   "text": "Ordénalos del más antiguo al más reciente.",
+   "items": [
+    "Abdicaciones forzadas por Napoleón",
+    "Junta de Caracas",
+    "Independencia del Río de la Plata",
+    "Campaña de Tampico"
+   ]
+  }
+ ],
+ "quiz": [
+  {
+   "q": "¿Qué hecho de 1808 desencadenó la crisis que llevó a las independencias hispanoamericanas?",
+   "o": [
+    "La Revolución rusa",
+    "La invasión napoleónica y las abdicaciones",
+    "La caída de Constantinopla",
+    "La guerra de Cuba"
+   ],
+   "a": 1,
+   "x": "La invasión napoleónica y las abdicaciones.",
+   "n": 1
+  },
+  {
+   "q": "¿A quién puso Napoleón en el trono de España en 1808?",
+   "o": [
+    "Fernando VII",
+    "Carlos III",
+    "Su hijo Napoleón II",
+    "Su hermano José"
+   ],
+   "a": 3,
+   "x": "Su hermano José.",
+   "n": 1
+  },
+  {
+   "q": "¿Qué rey español restauró el absolutismo en 1814?",
+   "o": [
+    "Carlos IV",
+    "Felipe V",
+    "Alfonso XIII",
+    "Fernando VII"
+   ],
+   "a": 3,
+   "x": "Fernando VII.",
+   "n": 1
+  },
+  {
+   "q": "¿Qué militar encabezó en 1820 la rebelión en España que abrió el Trienio Liberal?",
+   "o": [
+    "Hidalgo",
+    "Riego",
+    "San Martín",
+    "Prim"
+   ],
+   "a": 1,
+   "x": "Riego.",
+   "n": 1
+  },
+  {
+   "q": "¿Qué dos islas del Caribe siguieron siendo españolas hasta 1898?",
+   "o": [
+    "Jamaica y Haití",
+    "Trinidad y Barbados",
+    "Aruba y Curazao",
+    "Cuba y Puerto Rico"
+   ],
+   "a": 3,
+   "x": "Cuba y Puerto Rico.",
+   "n": 1
+  },
+  {
+   "q": "¿Cuál de estos territorios se declaró independiente en 1811?",
+   "o": [
+    "Paraguay",
+    "Chile",
+    "Puerto Rico",
+    "Río de la Plata"
+   ],
+   "a": 0,
+   "x": "Paraguay.",
+   "n": 1
+  }
+ ],
+ "sources": [
+  {
+   "t": "Wikipedia: Spanish American wars of independence",
+   "u": "https://en.wikipedia.org/wiki/Spanish_American_wars_of_independence"
+  }
+ ],
+ "checked": "2026-12-24",
+ "article": {
+  "kicker": "Revoluciones",
+  "headline": "Un continente rompe con España",
+  "standfirst": "La crisis abierta por Napoleón en 1808 acabó con casi todo el dominio español en América.",
+  "facts": [
+   [
+    "Napoleón fuerza las abdicaciones",
+    "1808"
+   ],
+   [
+    "Juntas en varios territorios",
+    "1810"
+   ],
+   [
+    "El Río de la Plata se declara independiente",
+    "1816"
+   ],
+   [
+    "Última campaña, en Tampico",
+    "1829"
+   ]
+  ],
+  "sections": [
+   {
+    "h": "La chispa",
+    "p": [
+     "En 1808 Napoleón obligó a abdicar a la familia real española y puso en el trono a su hermano José. En España se formó una Junta Central, y en América surgieron las primeras juntas en 1809."
+    ]
+   },
+   {
+    "h": "1810",
+    "p": [
+     "Al disolverse la Junta Central, ciudades como Caracas formaron sus propias juntas. Ocurrió también en Nueva Granada, Chile y el Río de la Plata."
+    ]
+   },
+   {
+    "h": "Las declaraciones",
+    "p": [
+     "Paraguay se declaró independiente en 1811, igual que los congresos de Venezuela y Nueva Granada. En México, Hidalgo fue ejecutado ese año; los insurgentes declararon la independencia en 1813."
+    ],
+    "card": 0
+   },
+   {
+    "h": "El rey vuelve",
+    "p": [
+     "Fernando VII restauró el absolutismo en 1814 y anuló la Constitución de Cádiz. Aun así, el Río de la Plata declaró su independencia en 1816 y Chile en 1818. En 1820 la rebelión de Riego, en España, obligó al rey a ceder."
+    ]
+   },
+   {
+    "h": "El final",
+    "p": [
+     "Estados Unidos y Reino Unido reconocieron los nuevos países en la década de 1820. La última campaña fue en Tampico, en 1829. Cuba y Puerto Rico siguieron siendo españolas hasta 1898."
+    ],
+    "card": 1
+   }
+  ]
+ }
+}
