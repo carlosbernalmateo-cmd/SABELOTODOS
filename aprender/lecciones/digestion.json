@@ -1,7 +1,7 @@
 {
  "id": "digestion",
  "title": "La digestión",
- "minutes": 6,
+ "minutes": 12,
  "cards": [
   {
    "type": "text",
@@ -16,7 +16,7 @@
   {
    "type": "text",
    "title": "Los intestinos",
-   "text": "El intestino delgado absorbe la mayoría de los nutrientes. El grueso absorbe agua y convierte los desechos en heces."
+   "text": "El intestino delgado absorbe la mayoría de los nutrientes. El grueso recupera agua y minerales; lo que sobra sale como heces."
   },
   {
    "type": "order",
@@ -25,6 +25,7 @@
    "items": [
     "Boca",
     "Estómago",
+    "Intestino delgado",
     "Intestino grueso"
    ]
   }
@@ -126,6 +127,10 @@
   {
    "t": "NIDDK: Your digestive system",
    "u": "https://www.niddk.nih.gov/health-information/digestive-diseases/digestive-system-how-it-works"
+  },
+  {
+   "t": "Wikipedia: Human digestive system",
+   "u": "https://en.wikipedia.org/wiki/Human_digestive_system"
   }
  ],
  "checked": "2026-12-23",
@@ -182,9 +187,33 @@
    {
     "h": "Ordena el viaje",
     "p": [
-     "Boca, estómago, intestino grueso."
+     "Boca, estómago, intestino delgado, intestino grueso."
     ],
     "card": 3
+   },
+   {
+    "h": "Antes de tragar",
+    "p": [
+     "La saliva empieza a deshacer el almidón y también lleva una enzima que ataca las grasas. Al masticar, la comida se convierte en una bola, el bolo, y al tragar una tapa, la epiglotis, se cierra para que vaya al esófago y no a la tráquea."
+    ]
+   },
+   {
+    "h": "El estómago por dentro",
+    "p": [
+     "Su ácido es sobre todo ácido clorhídrico, y ayuda a activar la pepsina, que empieza a digerir las proteínas. Es elástico: en un adulto suele guardar alrededor de un litro, y en un recién nacido unos 30 mililitros."
+    ]
+   },
+   {
+    "h": "La bilis y las grasas",
+    "p": [
+     "Cuando llega grasa, el intestino avisa con una hormona y la vesícula suelta bilis. La bilis rompe la grasa en gotitas diminutas para que las enzimas del páncreas puedan trabajar mejor, y ayuda a absorber la vitamina K."
+    ]
+   },
+   {
+    "h": "Un viaje largo",
+    "p": [
+     "De la boca al ano el tubo digestivo recorre unos nueve metros."
+    ]
    }
   ]
  }
