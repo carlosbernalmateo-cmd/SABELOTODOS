@@ -1,0 +1,163 @@
+{
+ "id": "s20-fria",
+ "title": "La Guerra Fría",
+ "minutes": 9,
+ "cards": [
+  {
+   "type": "truth",
+   "title": "¿Verdadero o falso?",
+   "text": "La OTAN se fundó en 1949.",
+   "answer": true,
+   "why": "Verdadero."
+  },
+  {
+   "type": "order",
+   "title": "En orden",
+   "text": "Ordénalos del más antiguo al más reciente.",
+   "items": [
+    "Discurso del telón de acero",
+    "Fundación de la OTAN",
+    "Crisis de los misiles de Cuba",
+    "Disolución de la URSS"
+   ]
+  }
+ ],
+ "quiz": [
+  {
+   "q": "¿Quién habló en 1946 de un «telón de acero» sobre Europa?",
+   "o": [
+    "Iósif Stalin",
+    "Winston Churchill",
+    "Charles de Gaulle",
+    "John F. Kennedy"
+   ],
+   "a": 1,
+   "x": "Winston Churchill.",
+   "n": 1
+  },
+  {
+   "q": "¿Qué ciudad se abasteció por avión durante un bloqueo soviético en 1948 y 1949?",
+   "o": [
+    "Viena",
+    "Praga",
+    "Varsovia",
+    "Berlín"
+   ],
+   "a": 3,
+   "x": "Berlín.",
+   "n": 1
+  },
+  {
+   "q": "¿Cómo se llamó el plan de ayuda de Estados Unidos aprobado en 1948?",
+   "o": [
+    "Plan Marshall",
+    "Plan Schuman",
+    "New Deal",
+    "Plan Dawes"
+   ],
+   "a": 0,
+   "x": "Plan Marshall.",
+   "n": 1
+  },
+  {
+   "q": "¿En qué país estaban los misiles de la crisis de 1962?",
+   "o": [
+    "Corea",
+    "Vietnam",
+    "Chile",
+    "Cuba"
+   ],
+   "a": 3,
+   "x": "Cuba.",
+   "n": 1
+  },
+  {
+   "q": "¿Qué país invadió el Pacto de Varsovia en 1968?",
+   "o": [
+    "Austria",
+    "Yugoslavia",
+    "Finlandia",
+    "Checoslovaquia"
+   ],
+   "a": 3,
+   "x": "Checoslovaquia.",
+   "n": 1
+  },
+  {
+   "q": "¿En qué año desapareció la Unión Soviética?",
+   "o": [
+    "1975",
+    "1985",
+    "1991",
+    "2001"
+   ],
+   "a": 2,
+   "x": "1991.",
+   "n": 1
+  }
+ ],
+ "sources": [
+  {
+   "t": "Wikipedia: Cold War",
+   "u": "https://en.wikipedia.org/wiki/Cold_War"
+  }
+ ],
+ "checked": "2026-12-24",
+ "article": {
+  "kicker": "Siglo XX",
+  "headline": "Dos bloques frente a frente",
+  "standfirst": "Estados Unidos y la Unión Soviética pasaron de aliados a rivales durante más de cuatro décadas.",
+  "facts": [
+   [
+    "Discurso del «telón de acero»",
+    "1946"
+   ],
+   [
+    "Nace la OTAN",
+    "1949"
+   ],
+   [
+    "Crisis de los misiles de Cuba",
+    "1962"
+   ],
+   [
+    "Fin de la URSS",
+    "1991"
+   ]
+  ],
+  "sections": [
+   {
+    "h": "De aliados a rivales",
+    "p": [
+     "En 1945, apenas terminada la guerra, los antiguos aliados empezaron a enfrentarse. En 1946 Churchill habló de un «telón de acero» sobre Europa, y en 1947 Truman anunció que ayudaría a frenar al comunismo, empezando por Grecia y Turquía."
+    ]
+   },
+   {
+    "h": "Europa partida",
+    "p": [
+     "Estados Unidos aprobó en 1948 el Plan Marshall. Entre junio de 1948 y mayo de 1949 los soviéticos bloquearon Berlín y la ciudad se abasteció por avión. En 1949 nacieron la OTAN y las dos Alemanias."
+    ]
+   },
+   {
+    "h": "La bomba y Asia",
+    "p": [
+     "La Unión Soviética probó su primera bomba atómica en 1949, el mismo año en que triunfó la China comunista. Entre 1950 y 1953 la guerra de Corea acabó en tablas."
+    ],
+    "card": 0
+   },
+   {
+    "h": "Crisis",
+    "p": [
+     "En 1956 los soviéticos aplastaron la revolución de Hungría y en 1968 invadieron Checoslovaquia. En 1962 la crisis de los misiles de Cuba fue uno de los momentos más peligrosos."
+    ]
+   },
+   {
+    "h": "El final",
+    "p": [
+     "En los años setenta hubo una distensión con tratados de armas. Gorbachov llegó al poder en 1985, en 1989 cayeron los regímenes comunistas del este y en 1991 desapareció la Unión Soviética."
+    ],
+    "card": 1
+   }
+  ]
+ }
+}
