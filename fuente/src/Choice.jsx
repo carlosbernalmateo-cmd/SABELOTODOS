@@ -236,7 +236,7 @@ export function RoundG22({ tlim, r, timed, sound, onResult, onNext, nextLabel, c
     <Burst k={c.burst} />
     <div className="relative overflow-clip rounded-[28px] bg-gradient-to-br from-teal-600 via-emerald-800 to-slate-900 text-white shadow-2xl p-5 sm:p-8">
       <div className="relative text-center text-[11px] font-bold uppercase tracking-[0.3em] text-emerald-100/80">Formas de países · ¿Qué país es?</div>
-      <div className="relative mx-auto mt-4 w-[min(78%,300px)] aspect-square rounded-3xl bg-black/20 ring-1 ring-white/15 p-2"><Silhouette iso={r.c} reveal={done} className="w-full h-full drop-shadow-lg" /></div>
+      <div className="relative mx-auto mt-4 w-[min(78%,300px,30dvh)] aspect-square rounded-3xl bg-black/20 ring-1 ring-white/15 p-2"><Silhouette iso={r.c} reveal={done} className="w-full h-full drop-shadow-lg" /></div>
       {limit > 0 ? <div className="relative mt-6 mb-4"><TimeBar frac={done ? 0 : frac} danger={frac < .25} className="bg-emerald-300" /></div> : <div className="mt-6 mb-4" />}
       <div className="relative grid grid-cols-1 sm:grid-cols-2 gap-4">{c.order.map((i, k) => {
         const o = opts[i]; const picked = c.answer === i, ok = i === 0;

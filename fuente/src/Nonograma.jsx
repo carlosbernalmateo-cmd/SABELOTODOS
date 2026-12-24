@@ -121,7 +121,7 @@ export default function NonogramaGame({ st, set, onExit }) {
   const cs = n >= 12 ? 'text-[10px]' : 'text-[11px] sm:text-sm';
   return <Frame gid="g17" onExit={onExit} wide right={<button type="button" onClick={() => setPz(null)} className="h-11 px-3 rounded-xl hover:bg-black/5 dark:hover:bg-white/10 font-semibold text-sm">Cambiar tamaño</button>}>
     <div className="flex gap-2 max-w-xl"><Stat icon={Timer} label="Tiempo" value={fmtTime(secs)} /><Stat icon={Trophy} label="Récord" value={rec.best ? fmtTime(rec.best) : '—'} /></div>
-    <div className="max-w-xl no-select relative">{fx}
+    <div className="arcade-board max-w-xl no-select relative">{fx}
       <div className="grid gap-px" style={{ gridTemplateColumns: `${maxR * 1.1 + 0.4}em repeat(${n}, minmax(0,1fr))`, fontSize: n >= 10 ? 11 : 13 }}>
         <div />
         {pz.cols.map((cl, j) => <div key={j} className={`flex flex-col justify-end items-center pb-1 font-bold tabular-nums leading-[1.15] ${ok?.c[j] ? 'text-stone-400 dark:text-slate-600' : 'text-stone-800 dark:text-slate-100'}`}>{cl.map((x, i) => <span key={i}>{x}</span>)}</div>)}
