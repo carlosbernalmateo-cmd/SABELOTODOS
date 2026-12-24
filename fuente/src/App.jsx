@@ -11,7 +11,7 @@ import { POSTER, PosterArt, HeroCollage } from './art.jsx';
 import { AddPlayer, WhoPlays, useTeam } from './players.jsx';
 import { Scoreboard, Handoff, Results } from './Match.jsx';
 import { RoundG1, RoundG2, RoundG4, RoundG8, RoundG10, RoundG11, RoundG22 } from './Choice.jsx';
-import { RoundG7, MAP_REGIONS, inRegion } from './Mapa.jsx';
+import { RoundG7, MAP_REGIONS, inRegion, prepararMapa } from './Mapa.jsx';
 import MurdokuGame from './Murdoku.jsx';
 import Aprender from './Aprender.jsx';
 import DinoStage from './DinoFrame.jsx';
@@ -195,6 +195,7 @@ function GameShell({ gid, st, set, onExit, claude, duel, onDuelEnd, tour, onTour
   const futbol = gid === 'g4' && st.triviaCat === 'Fútbol';
   const meta = GAMES.find(g => g.id === gid); const P = POSTER[futbol ? 'fb' : gid];
   const { toast } = useUI();
+  useEffect(() => { if (gid !== 'g7') return; const t = setTimeout(prepararMapa, 350); return () => clearTimeout(t); }, [gid]);
   const pool = poolFilter(gid, st);
   const QG = ['g1', 'g2', 'g3', 'g4', 'g8', 'g10', 'g11', 'g22'].includes(gid);
   const tlRaw = QG ? st.tl?.[gid] : undefined;

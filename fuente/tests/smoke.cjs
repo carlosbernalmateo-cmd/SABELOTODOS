@@ -236,6 +236,10 @@ async function onlineRoom(browser, url, title, errors) {
     await tap(btn(a.page, /^Siguiente/)); await a.page.waitForTimeout(400);
     await btn(a.page, /^Empezar/).first().click();
     for (const p of [a.page, b.page]) await p.locator('button.quiz-opt, input[inputmode="decimal"]').or(p.getByText('Bloquear respuesta')).first().waitFor({ timeout: 25000 });
+  } catch (e) {
+    // si vuelve a fallar, que quede escrito qué veía cada uno
+    for (const [quien, p] of [['anfitrión', a.page], ['invitado', b.page]]) console.log('   ', quien, 'veía:', (await p.locator('#root').innerText().catch(() => '')).replace(/\n+/g, ' · ').slice(0, 300));
+    throw e;
   } finally { errors.push(...a.errors, ...b.errors); await a.ctx.close(); await b.ctx.close(); }
 }
 
