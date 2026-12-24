@@ -194,8 +194,8 @@ export const AiTag = () => <span className="text-[10px] font-bold px-1.5 py-0.5 
 
 /* Selector de opciones común a la partida online y a la offline (opciones: valor o [valor, etiqueta]) */
 /* Ajustes de partida en dos pantallas: 1) partida, 2) preguntas */
-export function Steps({ step, go }) {
-  return <div className="grid grid-cols-2 gap-2">{['Partida', 'Preguntas y tema'].map((l, i) => <button type="button" key={l} aria-current={step === i + 1 ? 'step' : undefined} onClick={() => go(i + 1)}
+export function Steps({ step, go, dos = 'Preguntas y tema' }) {
+  return <div className="grid grid-cols-2 gap-2">{['Partida', dos].map((l, i) => <button type="button" key={l} aria-current={step === i + 1 ? 'step' : undefined} onClick={() => go(i + 1)}
     className={`min-h-11 px-2 rounded-xl font-bold text-sm border-2 flex items-center justify-center gap-2 transition ${step === i + 1 ? 'bg-slate-900 border-slate-900 text-white dark:bg-white dark:text-slate-900' : 'border-stone-300 dark:border-white/15 opacity-70'}`}><span className="tabular-nums">{i + 1}</span>{l}</button>)}</div>;
 }
 export function Pick({ label, opts, val, on, wrap, cols, tone = 'emerald' }) {

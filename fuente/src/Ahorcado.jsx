@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { DinoTemas } from './DinoTemas.jsx';
 import { Heart, Lightbulb, Trophy, Flame } from 'lucide-react';
 import { sfx, buzz, markSeen } from './core.js';
 import { freshOrder } from './antirep.js';
@@ -99,7 +100,7 @@ export default function AhorcadoGame({ st, set, onExit }) {
     <p className="text-stone-600 dark:text-slate-400">Adivina la palabra letra a letra antes de que se complete el dibujo. Tienes {MAX} fallos.</p>
     <Seguir gid="g15" onResume={resume} />
     <div className={`${CARD} space-y-4`}>
-      <Chips label="Tema" value={mode} options={MODES} onChange={setMode} />
+      <DinoTemas opts={MODES} val={mode} on={setMode} />
       <div className="flex items-center gap-3 flex-wrap"><button type="button" onClick={next} className={`${BTN_MAIN} h-14 px-8 text-lg`}>Jugar</button>
         {rec.best > 0 && <span className="text-sm font-semibold flex items-center gap-1.5"><Trophy className="w-4 h-4 text-amber-500" />Mejor racha: {rec.best}</span>}</div>
     </div>

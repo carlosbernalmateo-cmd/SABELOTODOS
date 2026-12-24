@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { DinoTemas } from './DinoTemas.jsx';
 import { Timer, Trophy, Lightbulb } from 'lucide-react';
 import { sfx, buzz } from './core.js';
 import { useFx, useShake } from './juice.jsx';
@@ -101,7 +102,7 @@ export default function SopaGame({ st, set, onExit }) {
     <p className="text-stone-600 dark:text-slate-400">Encuentra todas las palabras de la lista. Arrastra el dedo sobre las letras, o toca la primera y la última.</p>
     <Seguir gid="g19" onResume={resume} />
     <div className={`${CARD} space-y-4`}>
-      <Chips label="Tema" value={theme} options={THEMES} onChange={setTheme} />
+      <DinoTemas opts={THEMES} val={theme} on={setTheme} />
       <Chips label="Nivel" value={lv} options={Object.entries(LEVELS).map(([k, v]) => [Number(k), v.n])} onChange={setLv} />
       <p className="text-sm text-stone-600 dark:text-slate-400">{L.s}×{L.s} · {L.w} palabras · {lv === 1 ? 'solo en horizontal y vertical' : lv === 2 ? 'también en diagonal' : 'en las ocho direcciones, también del revés'}</p>
       <div className="flex items-center gap-3 flex-wrap"><button type="button" onClick={start} className={`${BTN_MAIN} h-14 px-8 text-lg`}>Jugar</button>

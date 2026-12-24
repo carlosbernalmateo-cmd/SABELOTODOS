@@ -299,3 +299,8 @@ main:has([data-futbol]) .dino-top{background:repeating-linear-gradient(90deg,#12
 .dino-phone .arcade-title{font-size:1.35rem;line-height:1.7rem;margin-top:0}
 .dino-phone .arcade-stat{padding-top:.25rem;padding-bottom:.25rem}
 .dino-phone .ahorcado-dibujo svg{max-width:110px}
+
+/* tarjetas de tema con el dino (DinoTemas.jsx): borde negro en claro y oscuro */
+button.tema-card.tema-card{border:3px solid #111}
+button.tema-card.tema-card.tema-on{box-shadow:0 0 0 3px #7C3AED;translate:0 -2px}
+html:not(.dark) button.tema-card.tema-card.tema-on{box-shadow:4px 4px 0 #111}

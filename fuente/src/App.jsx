@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState, useCallback } from 'react';
+import { DinoTemas } from './DinoTemas.jsx';
 import { UpdateNotice, VersionLine } from './Update.jsx';
 import { Trophy, Sun, Moon, Settings, Settings2, Users, User, Plus, Pencil, Trash2, Check, X, Zap, Sparkles, ChevronLeft, ChevronRight, Medal, Crown, RotateCcw, ArrowRight, GraduationCap, Skull, Volume2, VolumeX, Play, Timer, Shuffle, Gauge, Target, Loader2, PlugZap, CircleCheck, CircleAlert, Search, Gamepad2, Home } from 'lucide-react';
 import { CATS } from './data4.js';
@@ -333,7 +334,7 @@ function GameShell({ gid, st, set, onExit, claude, duel, onDuelEnd, tour, onTour
         <p className="font-bold">Tienes una partida a medias (ibas por la pregunta {sigue.n + 1}).</p>
         <div className="flex gap-2"><button type="button" onClick={() => resume(sigue)} className="flex-1 h-12 rounded-xl bg-violet-600 text-white font-bold">Continuar</button>
           <button type="button" onClick={() => { borrarPartida(gid); setDescartes(x => x + 1); }} className="h-12 px-4 rounded-xl font-bold opacity-70">Descartar</button></div></div>}
-      {twoSteps && <Steps step={step} go={goStep} />}
+      {twoSteps && <Steps step={step} go={goStep} dos={futbol ? 'Preguntas' : undefined} />}
       {step === 1 || !twoSteps ? <>
       <p className="text-sm text-stone-600 dark:text-slate-300 flex gap-2"><Target className="w-4 h-4 mt-0.5 shrink-0" />{RULES[gid][1]}</p>
       {duel && <div className="p-4 rounded-2xl border-2 border-emerald-500 bg-emerald-500/10 space-y-3">
@@ -362,7 +363,7 @@ function GameShell({ gid, st, set, onExit, claude, duel, onDuelEnd, tour, onTour
       </div>}
       </> : <>
       {gid === 'g4' && <div className="space-y-3">
-        <Pick wrap tone="violet" label="Tema" opts={['Mixto', ...CATS].map(c => [c, c === 'Mixto' ? '🎲 Mixto' : c])} val={st.triviaCat || 'Mixto'} on={c => set(s => ({ ...s, triviaCat: c }))} />
+        {!futbol && <DinoTemas opts={['Mixto', ...CATS]} val={st.triviaCat || 'Mixto'} on={c => set(s => ({ ...s, triviaCat: c }))} />}
         <Pick wrap label="Dificultad" opts={['Todas', 'Fácil', 'Media', 'Difícil']} val={st.triviaDiff || 'Todas'} on={c => set(s => ({ ...s, triviaDiff: c }))} />
       </div>}
       {gid === 'g1' && <div><div className="text-xs font-bold uppercase tracking-[0.16em] opacity-60 mb-2">Dificultad</div>
@@ -371,8 +372,7 @@ function GameShell({ gid, st, set, onExit, claude, duel, onDuelEnd, tour, onTour
       {gid === 'g8' && <div><div className="text-xs font-bold uppercase tracking-[0.16em] opacity-60 mb-2">Dificultad</div>
         <div className="flex flex-wrap gap-2">{[[false, 'Normal'], [true, 'Difícil · banderas parecidas']].map(([v, l]) => <button type="button" key={l} onClick={() => set(s => ({ ...s, flagHard: v }))} className={`min-h-11 px-4 rounded-xl text-sm font-semibold border transition ${!!st.flagHard === v ? 'bg-slate-900 border-slate-900 text-white dark:bg-white dark:text-slate-900' : 'border-stone-300 dark:border-white/15'}`}>{l}</button>)}</div></div>}
       {(st.missed?.[gid] || []).length > 0 && <Pick label="Tipo de preguntas" tone="violet" opts={[[false, 'Todas'], [true, `Mis fallos (${st.missed[gid].length})`]]} val={!!st.review?.[gid]} on={v => set(x => ({ ...x, review: { ...(x.review || {}), [gid]: v } }))} />}
-      {(gid === 'g7' || gid === 'g8' || gid === 'g10' || gid === 'g22') && <div><div className="text-xs font-bold uppercase tracking-[0.16em] opacity-60 mb-2">Tema · región</div>
-        <div className="flex flex-wrap gap-2">{Object.keys(MAP_REGIONS).map(c => <button type="button" key={c} onClick={() => set(s => ({ ...s, mapRegion: c }))} className={`h-11 px-4 rounded-xl text-sm font-semibold border transition ${(st.mapRegion || 'Mundo') === c ? 'bg-sky-600 border-sky-600 text-white' : 'border-stone-300 dark:border-white/15 hover:border-sky-400'}`}>{c === 'Mundo' ? '🌍 Todo el mundo' : c}</button>)}</div></div>}
+      {(gid === 'g7' || gid === 'g8' || gid === 'g10' || gid === 'g22') && <DinoTemas label="Tema · región" opts={Object.keys(MAP_REGIONS)} val={st.mapRegion || 'Mundo'} on={c => set(s => ({ ...s, mapRegion: c }))} />}
       {st.topicOnly?.[gid] && <div className="flex items-center gap-2 p-3 rounded-2xl bg-violet-500/10 text-violet-800 dark:text-violet-200 text-sm font-semibold"><Sparkles className="w-4 h-4 shrink-0" /><span className="flex-1 min-w-0">Jugando solo con el tema «{st.topicOnly[gid]}»</span>
         <button type="button" onClick={() => set(s => { const o = { ...(s.topicOnly || {}) }; delete o[gid]; return { ...s, topicOnly: o }; })} className="h-9 px-3 rounded-xl bg-white/70 dark:bg-white/10 font-bold shrink-0">Volver a todos</button></div>}
       {!['g7', 'g10', 'g11', 'g22'].includes(gid) && <AIPanel gid={gid} st={st} set={set} claude={claude} />}

@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { DinoTemas } from './DinoTemas.jsx';
 import qrcode from 'qrcode-generator';
 import { Users, Wifi, WifiOff, Loader2, Copy, Share2, QrCode, Crown, Check, X, Play, RotateCcw, Home, Timer, LogOut, ChevronLeft, ChevronRight, Sparkles, Target } from 'lucide-react';
 import { BASE, GAMES, Pick, Steps, AIPanel } from './shared.jsx';
@@ -522,7 +523,7 @@ function Lobby({ st, set, claude, code, link, gs, amHost, hostP, roster, onSet, 
       </>}
       {two && step === 2 && !tour && (st.missed?.[gs.g] || []).length > 0 && <Pick label="Tipo de preguntas" tone="violet" opts={[[false, 'Todas'], [true, `Mis fallos (${st.missed[gs.g].length})`]]} val={!!st.review?.[gs.g]} on={v => set(x => ({ ...x, review: { ...(x.review || {}), [gs.g]: v } }))} />}
       {has('g4') && (amHost ? step === 2 && <>
-        <Pick wrap label="Tema" opts={['Mixto', ...CATS].map(c => [c, c === 'Mixto' ? '🎲 Mixto' : c])} val={st.triviaCat || 'Mixto'} on={c => set(x => ({ ...x, triviaCat: c }))} />
+        <DinoTemas opts={['Mixto', ...CATS]} val={st.triviaCat || 'Mixto'} on={c => set(x => ({ ...x, triviaCat: c }))} />
         <Pick wrap label="Dificultad" opts={['Todas', 'Fácil', 'Media', 'Difícil']} val={st.triviaDiff || 'Todas'} on={c => set(x => ({ ...x, triviaDiff: c }))} />
       </> : !tour && <p className="text-xs opacity-60">La categoría y la dificultad las elige el anfitrión.</p>)}
       {two && step === 2 && has('g1') && <Pick wrap label={tour ? 'Dificultad · Dos verdades' : 'Dificultad'} opts={[[false, 'Normal'], [true, 'Difícil · país oculto']]} val={!!st.dosHard} on={v => set(x => ({ ...x, dosHard: v }))} />}
