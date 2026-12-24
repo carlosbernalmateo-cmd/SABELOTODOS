@@ -125,11 +125,11 @@ export default function Game2048({ st, set, onExit }) {
 
   return <Frame gid="g13" onExit={onExit}>
     <div className="flex gap-2"><Stat label="Puntos" value={score} /><Stat icon={Trophy} label="Récord" value={best} /><Stat label="Mayor" value={maxTile} /></div>
-    <p className="text-sm text-stone-600 dark:text-slate-400">Desliza el dedo (o usa las flechas) para juntar fichas iguales. Llega al <b>2048</b>.</p>
+    <p className="text-sm text-stone-600 dark:text-slate-400 [@media(max-height:700px)]:hidden">Desliza el dedo (o usa las flechas) para juntar fichas iguales. Llega al <b>2048</b>.</p>
     <div className="relative no-select">
       {fx}<Burst k={boom} big />
       <div onPointerDown={down} onPointerUp={up} onPointerCancel={() => { start.current = null; }} style={{ touchAction: 'none', transition: 'transform 120ms', transform: bump === null ? undefined : `translate(${[-8, 0, 8, 0][bump]}px, ${[0, -8, 0, 8][bump]}px)` }}
-        className="relative w-full aspect-square rounded-[20px] bg-stone-300/80 dark:bg-slate-800 p-2" role="group" aria-label="Tablero del 2048">
+        className="relative w-full max-w-[max(280px,46dvh)] mx-auto aspect-square rounded-[20px] bg-stone-300/80 dark:bg-slate-800 p-2" role="group" aria-label="Tablero del 2048">
         <div className="relative w-full h-full">
           {Array.from({ length: SIZE * SIZE }, (_, i) => <div key={i} className="absolute p-[3px]" style={{ width: '25%', height: '25%', left: `${(i % SIZE) * 25}%`, top: `${Math.floor(i / SIZE) * 25}%` }}>
             <div className="w-full h-full rounded-xl bg-stone-400/40 dark:bg-slate-700/70" /></div>)}

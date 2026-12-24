@@ -37,14 +37,14 @@ export function useClock(running) {
 
 export function Frame({ gid, onExit, right, children, wide }) {
   const meta = GAMES.find(g => g.id === gid);
-  return <div className={`mx-auto ${wide ? 'max-w-3xl' : 'max-w-xl'} space-y-4`}>
+  return <div className={`arcade-frame mx-auto ${wide ? 'max-w-3xl' : 'max-w-xl'} space-y-4`}>
     <div className="flex items-center gap-2">
       <button type="button" onClick={onExit} className="h-11 px-3 -ml-2 rounded-xl hover:bg-black/5 dark:hover:bg-white/10 flex items-center gap-1 font-semibold"><ChevronLeft className="w-5 h-5" />Inicio</button>
       <div className="ml-auto flex items-center gap-2">{right}</div>
     </div>
     <div>
-      <div className="text-xs font-bold uppercase tracking-[0.16em] text-stone-600 dark:text-slate-400">{meta.sub}</div>
-      <h1 className="font-display text-3xl sm:text-5xl font-extrabold tracking-tight mt-1">{meta.title}</h1>
+      <div className="arcade-sub text-xs font-bold uppercase tracking-[0.16em] text-stone-600 dark:text-slate-400">{meta.sub}</div>
+      <h1 className="arcade-title font-display text-3xl sm:text-5xl font-extrabold tracking-tight mt-1">{meta.title}</h1>
     </div>
     {children}
   </div>;
