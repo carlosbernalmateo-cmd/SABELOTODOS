@@ -8,6 +8,7 @@ import { Avatar, Burst, useUI } from './ui.jsx';
 import { WhoPlays, useTeam } from './players.jsx';
 import { POSTER, PosterArt } from './art.jsx';
 import { X, Home } from 'lucide-react';
+import { useSolo } from './partida.js';
 
 const LEVEL_NAME = (l) => l <= 3 ? 'Iniciación' : l <= 5 ? 'Fácil' : l <= 8 ? 'Medio' : l <= 10 ? 'Difícil' : l <= 13 ? 'Experto' : 'Diabólico';
 const LEVEL_COLOR = (l) => l <= 3 ? 'from-emerald-400 to-teal-500' : l <= 5 ? 'from-sky-400 to-cyan-500' : l <= 8 ? 'from-indigo-400 to-violet-500' : l <= 10 ? 'from-amber-400 to-orange-500' : l <= 13 ? 'from-rose-500 to-pink-600' : 'from-slate-800 via-red-900 to-black';
@@ -52,6 +53,7 @@ export default function SudokuGame({ st, set, onExit }) {
     if (units || digit) { sfx('great', st.sound); buzz([20, 30, 40]); } else { sfx('combo', st.sound, combo.current - 1); buzz(10); }
   };
   const upd = useCallback((f) => set(s => ({ ...s, sudoku: f(s.sudoku) })), [set]);
+  useSolo(set, 'g6', !!game && game.status !== 'play', () => `Nivel ${game.level} · ${game.status === 'won' ? 'resuelto' : 'perdido'}`);
 
   // cronómetro
   useEffect(() => {

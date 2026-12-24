@@ -5,7 +5,7 @@ import { HIST } from './data_hist.js';
 import { markSeen } from './core.js';
 import { freshOrder } from './antirep.js';
 import { Frame, Stat, Chips, EndCard, BTN_MAIN, CARD, Seguir, useRecord, shuffle } from './arcade.jsx';
-import { usePartida } from './partida.js';
+import { useSolo, usePartida } from './partida.js';
 
 const ROUNDS = 6; const PER = 5;
 const GAPS = { 1: ['Fácil', 120], 2: ['Medio', 35], 3: ['Difícil', 6] };
@@ -29,6 +29,7 @@ export default function CronologiaGame({ st, set, onExit }) {
   const [hits, setHits] = useState(0); const [burst, setBurst] = useState(0); const [isRec, setIsRec] = useState(false);
 
   usePartida('g16', phase === 'end' ? false : phase === 'menu' ? null : { lvl, rd, items, score, hits, phase });
+  useSolo(set, 'g16', phase === 'end', () => `${score} puntos`);
   const resume = p => { setLvl(p.lvl); setRd(p.rd); setItems(p.items); setScore(p.score); setHits(p.hits); setIsRec(false); setPhase(p.phase); };
   const deal = () => {
     const d = draw(GAPS[lvl][1], st.seen?.g16);

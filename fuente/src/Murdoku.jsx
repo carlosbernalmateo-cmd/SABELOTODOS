@@ -3,7 +3,7 @@ import { HelpCircle, X, Heart, Timer, Lightbulb, Users, Copy, Wifi, WifiOff, Pla
 import { generate, clueText, LEVELS, OBJECTS, inRoomText, lowerArt } from './murdoku.js';
 import { sfx, fmt, buzz } from './core.js';
 import { Seguir } from './arcade.jsx';
-import { usePartida } from './partida.js';
+import { useSolo, usePartida } from './partida.js';
 import { Burst, useUI, Modal } from './ui.jsx';
 import { POSTER, PosterArt } from './art.jsx';
 
@@ -76,6 +76,7 @@ export default function MurdokuGame({ st, set, onExit }) {
   // partida a medias, solo en solitario (el caso se vuelve a generar con su semilla)
   const solo = game && !game.code ? game : null;
   usePartida('g9', !solo ? null : solo.status !== 'play' ? false : { level: solo.G.level, seed: solo.seed, placed: solo.placed, marks: solo.marks, sel: solo.sel, errors: solo.errors, hints: solo.hints, secs: solo.secs });
+  useSolo(set, 'g9', solo?.status === 'won' || solo?.status === 'lost', () => `Nivel ${solo.G.level} · ${solo.status === 'won' ? 'caso resuelto' : 'sin resolver'}`);
   const resume = p => { const G = generate(p.level, p.seed); if (!G) return; setOnline(null); setGame({ G, seed: p.seed, code: null, placed: p.placed, marks: p.marks, sel: p.sel, errors: p.errors, hints: p.hints, secs: p.secs, status: 'play', key: p.seed + Date.now() }); setPhase('play'); };
   const exit = async () => {
     if (phase === 'play' && game?.status === 'play' && !(await confirm({ title: '¿Abandonar el caso?', msg: game.code ? 'Se perderá este caso.' : 'Podrás continuarlo más tarde.', ok: 'Salir' }))) return;

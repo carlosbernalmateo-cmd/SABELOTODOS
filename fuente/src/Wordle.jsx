@@ -11,6 +11,7 @@ import { Scoreboard, Handoff, Results } from './Match.jsx';
 
 import { Seguir } from './arcade.jsx';
 import { usePartida } from './partida.js';
+import { addSolo } from './profile.js';
 const VALID_SET = (() => { const s = new Set(ANSWERS); for (let i = 0; i < VALID.length; i += 5) s.add(VALID.slice(i, i + 5)); return s; })();
 const norm = (s) => s.toLowerCase().normalize('NFD').replace(/(?!̃)[̀-ͯ]/g, '').normalize('NFC');
 const ROWS = ['qwertyuiop', 'asdfghjklñ', 'zxcvbnm'];
@@ -73,6 +74,7 @@ export default function WordleGame({ st, set, onExit, claude }) {
       if (win || nr.length === 6) {
         const pts = win ? Math.max(50, wordleScore(nr.length) - (hint ? 100 : 0)) : 0;
         setStatus(win ? 'won' : 'lost'); setLastPts(pts);
+        if (!multi) set(s => addSolo(s, 'g5', win ? `Acertada en ${nr.length} ${nr.length === 1 ? 'intento' : 'intentos'}` : `No acertada: ${answer.toUpperCase()}`));
         setScores(s => ({ ...s, [player.id]: (s[player.id] || 0) + pts }));
         if (win) setSolved(s => ({ ...s, [player.id]: (s[player.id] || 0) + 1 }));
         if (win) {

@@ -5,7 +5,7 @@ import { useFx } from './juice.jsx';
 import { COUNTRIES } from './world.js';
 import { Flag } from './ui.jsx';
 import { Frame, Stat, Chips, EndCard, BTN_MAIN, CARD, Seguir, useRecord, useClock, shuffle, fmtTime } from './arcade.jsx';
-import { usePartida } from './partida.js';
+import { useSolo, usePartida } from './partida.js';
 
 // países que casi todo el mundo reconoce
 const KNOWN = 'ES FR DE IT PT GB IE NL BE CH AT SE NO DK FI PL CZ HU GR TR RU UA RO BG HR RS IS US CA MX BR AR CL CO PE VE CU UY EC BO CN JP KR IN TH VN ID PH MY SG AU NZ EG MA ZA NG KE ET DZ TN SA AE IL IR IQ PK BD'.split(' ');
@@ -38,6 +38,7 @@ export default function MemoriaGame({ st, set, onExit }) {
   useEffect(() => () => clearTimeout(timer.current), []);
 
   usePartida('g14', fin ? false : cards && moves > 0 ? { cards, done: [...done], moves, mode, n, secs } : null);
+  useSolo(set, 'g14', fin, () => `${moves} movimientos en ${fmtTime(secsFinal)}`);
   const resume = p => { clearTimeout(timer.current); setMode(p.mode); setN(p.n); setCards(p.cards); setDone(new Set(p.done)); setOpen([]); setMoves(p.moves); setLock(false); setFin(false); setIsRec(false); setLast([]); resetClock(p.secs); };
   const start = () => { clearTimeout(timer.current); setCards(deal(mode, n)); setOpen([]); setDone(new Set()); setMoves(0); setLock(false); setFin(false); setIsRec(false); combo.current = 0; setLast([]); setBurst(0); clearFx(); resetClock(); };
   const flip = i => {

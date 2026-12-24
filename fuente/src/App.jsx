@@ -26,7 +26,7 @@ import SudokuGame from './Sudoku.jsx';
 import CalculoGame from './Calculo.jsx';
 import Portal from './Portal.jsx';
 import { countOpen } from './progress.js';
-import { recordQ, recordEnd, newAchievements, describeQ, addMatch, DUEL_GAMES, encodeDuel, parseDuel } from './profile.js';
+import { recordQ, recordEnd, newAchievements, describeQ, addMatch, addSolo, DUEL_GAMES, encodeDuel, parseDuel } from './profile.js';
 import { ProfilePanel, ReportButton, sendReportNow } from './Perfil.jsx';
 import Game2048 from './Game2048.jsx';
 import MemoriaGame from './Memoria.jsx';
@@ -223,8 +223,9 @@ function GameShell({ gid, st, set, onExit, claude, duel, onDuelEnd, tour, onTour
       const withHist = multi ? addMatch(base, { t: Date.now(), g: gid, m: 'local', p: players.map(pl => ({ n: pl.name, s: scores[pl.id] || 0, ...(pl.id === s.soloId ? { me: true } : {}) })) }) : base;
       const mine = gid === 'g3' ? (scores[player?.id] || 0) : (hits[player?.id] || 0);
       const withDuel = dueling.current && duel ? addMatch(withHist, { t: Date.now(), g: gid, m: 'duelo', p: [{ n: 'Tú', s: mine, me: true }, { n: duel.n, s: duel.s }] }) : withHist;
+      const solo = multi || tour || (dueling.current && duel) ? null : (gid === 'g3' ? `${fmt(mine)} puntos` : mode ? `${mine} aciertos` : `${mine} de ${roundLen} aciertos`) + (mode === 'crono' ? ' · contrarreloj' : mode ? ' · muerte súbita' : daily ? ' · reto del día' : '');
       const bk = `${gid}:${mode}`; const withBest = mode ? { ...withDuel, best: { ...(s.best || {}), [bk]: Math.max(s.best?.[bk] || 0, hits[player?.id] || 0) } } : withDuel;
-      return { ...withBest, streak: { last: t, n, best: Math.max(n, s.streak?.best || 0) }, ...(daily ? { dailyDone: { ...(s.dailyDone || {}), [gid]: t } } : {}) }; });
+      return { ...(solo ? addSolo(withBest, gid, solo) : withBest), streak: { last: t, n, best: Math.max(n, s.streak?.best || 0) }, ...(daily ? { dailyDone: { ...(s.dailyDone || {}), [gid]: t } } : {}) }; });
   }, [phase]);
   const [team, setTeamIds] = useState([]); const [turn, setTurn] = useState(0);
   useEffect(() => { if (tour && phase === 'done') onTourEnd(scores); }, [phase]);   // en torneo, el resultado va a la clasificación

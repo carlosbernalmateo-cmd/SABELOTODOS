@@ -4,7 +4,7 @@ import { sfx, buzz } from './core.js';
 import { useFx, useShake } from './juice.jsx';
 import { COUNTRIES } from './world.js';
 import { Frame, Stat, Chips, EndCard, BTN_MAIN, BTN_SOFT, CARD, Seguir, flechas, useRecord, useClock, fmtTime, shuffle, rnd } from './arcade.jsx';
-import { usePartida } from './partida.js';
+import { useSolo, usePartida } from './partida.js';
 
 const norm = w => w.normalize('NFD').replace(/[̀-ͯ]/g, '').toUpperCase();
 const ok = w => /^[A-Z]{4,11}$/.test(w);
@@ -54,6 +54,7 @@ export default function SopaGame({ st, set, onExit }) {
   const combo = useRef({ n: 0, t: 0 });
 
   usePartida('g19', win ? false : pz ? { pz, found, theme, lv, hints, secs } : null);
+  useSolo(set, 'g19', win, () => `Completada en ${fmtTime(fin)}`);
   const resume = p => { setTheme(p.theme); setLv(p.lv); setPz(p.pz); setFound(p.found); setSel([]); setAnchor(null); setHintW(null); setWin(false); setIsRec(false); setHints(p.hints); resetClock(p.secs); };
   const start = () => { const p = build(theme, L, st.seen?.g19); set(x => ({ ...x, seen: { ...x.seen, g19: markSeen(x.seen?.g19, p.words.map(y => y.w)) } })); setPz(p); setFound([]); setSel([]); setAnchor(null); setWin(false); setHints(0); setIsRec(false); combo.current = { n: 0, t: 0 }; setBurst(0); clearFx(); resetClock(); };
   const line = (a, b) => {

@@ -13,6 +13,10 @@ export const recordEnd = (st, gid, { perfect = false, online = false, won = fals
 /* ---------- historial de partidas entre amigos ---------- */
 // st.history = [{ t: fecha ms, g: juego, m: 'online'|'local', p: [{ n: nombre, s: puntos, me?: true }] }], las últimas 100, la más reciente primero
 export const addMatch = (st, rec) => ({ ...st, history: [rec, ...(st.history || [])].slice(0, 100) });
+/* Partidas sin compañía: lista aparte (st.solo) para que no desplacen a las de amigos ni rompan las series y el cara a cara.
+   st.solo = [{ t, g: juego, d: cómo fue }], las últimas 100 */
+export const addSolo = (st, g, d, t = Date.now()) => ({ ...st, solo: [{ t, g, d: String(d) }, ...(st.solo || [])].slice(0, 100) });
+export const historial = st => [...(st.history || []), ...(st.solo || []).map(r => ({ ...r, m: 'solo' }))].sort((a, b) => b.t - a.t);
 export const matchWinner = rec => { const ps = [...rec.p].sort((a, b) => b.s - a.s); return ps.length > 1 && ps[0].s > ps[1].s ? ps[0] : null; };
 /* Balance contra cada amigo: cuántas veces ganó cada uno cuando coincidisteis (solo cuenta si hay un jugador marcado como yo) */
 export const headToHead = hist => { const m = {};
