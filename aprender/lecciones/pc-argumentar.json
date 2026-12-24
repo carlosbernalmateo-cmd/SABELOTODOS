@@ -121,7 +121,7 @@
     "puede ser válido y sólido"
    ],
    [
-    "Inductivo",
+    "Inductivo y rebatible",
     "da probabilidad"
    ]
   ],
@@ -146,9 +146,9 @@
     "card": 0
    },
    {
-    "h": "Inductivo",
+    "h": "Inductivo y rebatible",
     "p": [
-     "Da probabilidad, no certeza. «Tweety es un pájaro y los pájaros suelen volar» se derrumba si Tweety resulta ser un pingüino."
+     "Da probabilidad, no certeza. Hay también argumentos rebatibles, que tampoco dan certeza: «Tweety es un pájaro y los pájaros suelen volar» se derrumba si Tweety resulta ser un pingüino."
     ]
    },
    {

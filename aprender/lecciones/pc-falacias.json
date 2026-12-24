@@ -16,7 +16,7 @@
    "text": "Ordena los pasos para analizar un argumento sospechoso.",
    "items": [
     "Escuchas un argumento",
-    "Separas sus premisas y su conclusión",
+    "Separas las frases de partida de la conclusión",
     "Buscas el fallo en el razonamiento",
     "Compruebas aparte si la conclusión es cierta"
    ]

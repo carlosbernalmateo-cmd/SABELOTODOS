@@ -48,7 +48,7 @@
    "n": 1
   },
   {
-   "q": "¿Cómo se llama creer, después de ocurrido, que era fácil preverlo?",
+   "q": "¿Cómo se llama creer, una vez ocurrido, que era fácil preverlo?",
    "o": [
     "Sesgo de confirmación",
     "Anclaje",
@@ -84,7 +84,7 @@
    "n": 1
   },
   {
-   "q": "En el problema de Linda, ¿qué es más probable?",
+   "q": "¿Qué es más probable: que Linda sea cajera de banco, o que sea cajera de banco y además feminista?",
    "o": [
     "Que sea cajera y feminista",
     "Las dos por igual",
@@ -142,7 +142,7 @@
    {
     "h": "El problema de Linda",
     "p": [
-     "Muchas personas creyeron más probable que Linda fuera cajera de banco y feminista que solo cajera. Es imposible: el grupo de las dos cosas es más pequeño."
+     "En el experimento se describe a Linda como alguien muy preocupado por la justicia social. Muchas personas creyeron más probable que Linda fuera cajera de banco y feminista que solo cajera. Es imposible: el grupo de las dos cosas es más pequeño."
     ],
     "card": 0
    },
