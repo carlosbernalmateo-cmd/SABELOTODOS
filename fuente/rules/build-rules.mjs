@@ -52,7 +52,7 @@ const rules = { rules: {
         col: { '.validate': "newData.isString() && newData.val().matches(/^#[0-9a-fA-F]{6}$/)" },
         v: NUM, online: BOOL, seen: NUM, host: BOOL, hs: NUM,
         // cap: la web lo escribe para saber si estas reglas están publicadas · vis: resumen de lo ya visto, para no repetir a nadie
-        cap: { '.validate': 'newData.val() === 2' },
+        cap: { '.validate': 'newData.val() === 2 || newData.val() === 3' },   // 3: estas reglas admiten «¿Quién soy?» (g23)
         vis: { '.validate': "newData.isString() && newData.val().length <= 30000 && newData.val().matches(/^[0-9a-z]*$/)" },
         rx: { '.validate': "newData.hasChildren(['e', 'n'])", e: STR(8, 1), n: NUM, $o: NO },
         // 3) «ya ha respondido»: público, sin la opción elegida
@@ -61,11 +61,11 @@ const rules = { rules: {
         gs: {
           '.validate': `newData.hasChildren(['e', 'g', 'n', 'tl', 'ph', 'r']) && ${HOST} === $pid`,
           e: NUM, rs: { '.validate': 'newData.isNumber() && newData.val() <= now + 10000' },
-          g: ONEOF(['g4', 'g3', 'g8', 'g1', 'g2', 'g22']), n: ONEOF([5, 10, 15, 20, 30]), tl: ONEOF([0, 10, 15, 20, 30]), ph: ONEOF(['lobby', 'q', 'rev', 'end']),
+          g: ONEOF(['g4', 'g3', 'g8', 'g1', 'g2', 'g22', 'g23']), n: ONEOF([5, 10, 15, 20, 30]), tl: ONEOF([0, 10, 15, 20, 30]), ph: ONEOF(['lobby', 'q', 'rev', 'end']),
           r: { '.validate': INT('newData', 0, 29) },
           q: {
             '.validate': "newData.hasChildren(['p'])",
-            id: STR(40), g: ONEOF(['g4', 'g3', 'g8', 'g1', 'g2', 'g22']), p: STR(420), f: ISO, big: BOOL, cat: STR(30), ai: BOOL, sil: BOOL, a: { '.validate': INT('newData', 0, 3) }, x: STR(520), num: BOOL, u: STR(12), v: { '.validate': 'newData.isNumber() && newData.val() > 0 && newData.val() <= 1e15' },
+            id: STR(40), g: ONEOF(['g4', 'g3', 'g8', 'g1', 'g2', 'g22', 'g23']), p: STR(420), f: ISO, big: BOOL, cat: STR(30), ai: BOOL, sil: BOOL, a: { '.validate': INT('newData', 0, 3) }, x: STR(520), num: BOOL, u: STR(12), v: { '.validate': 'newData.isNumber() && newData.val() > 0 && newData.val() <= 1e15' },
             o: { '.validate': 'newData.hasChildren()', $i: { '.validate': "$i.matches(/^[0-3]$/) && newData.hasChild('t')", t: STR(220), f: ISO, $o: NO } },
             $o: NO,
           },

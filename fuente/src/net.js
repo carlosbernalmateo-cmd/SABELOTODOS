@@ -253,8 +253,9 @@ async function joinFirebase(code, prof) {
   try { await withTimeout(announce(), 12000, 'offline'); } catch (e) { subs.forEach(stop); throw e; }
   firstDone = true;
   // ¿están publicadas las reglas nuevas? Las antiguas no admiten «cap»: entonces no hay 20/30 preguntas ni se comparte lo visto
-  let full = false;
-  try { await withTimeout(D.update(meRef, { cap: 2 }), 6000); full = true; } catch (e) { }
+  let full = false, quien = false;   // quien: reglas con «¿Quién soy?» (cap 3)
+  try { await withTimeout(D.update(meRef, { cap: 3 }), 6000); full = quien = true; }
+  catch (e) { try { await withTimeout(D.update(meRef, { cap: 2 }), 6000); full = true; } catch (e2) { } }
 
   // ---- escrituras: una cola, para que «reclamar anfitrión» llegue antes que «publicar estado» ----
   let queue = Promise.resolve();
@@ -281,7 +282,7 @@ async function joinFirebase(code, prof) {
   const presence = (patch) => { if (patch.nm !== undefined || patch.emo !== undefined || patch.col !== undefined) profile = { ...profile, ...patch }; queue = queue.then(() => closed ? null : doPatch(patch)).catch(() => { }); return queue; };
 
   return {
-    presence, full,
+    presence, full, quien,
     onPeers(cb, onLost) { peerCbs.push(cb); lostCb = onLost || null; emit(); return () => { const i = peerCbs.indexOf(cb); if (i >= 0) peerCbs.splice(i, 1); }; },
     onConnection(cb) { connCbs.push(cb); cb(connected); return () => { const i = connCbs.indexOf(cb); if (i >= 0) connCbs.splice(i, 1); }; },
     connected: () => connected,

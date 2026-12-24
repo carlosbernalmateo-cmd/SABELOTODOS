@@ -81,7 +81,7 @@ export function rankRows(list, view, now = new Date()) {
     .map(e => ({ ...e, score: view === 't' ? e.r : view === 'w' ? e.wp : e.mp }))
     .sort((a, b) => b.score - a.score || b.r - a.r || (a.nm < b.nm ? -1 : 1));
 }
-export const RANK_GAMES = ['g4', 'g3', 'g8', 'g22', 'g1', 'g2'];
+export const RANK_GAMES = ['g4', 'g3', 'g8', 'g22', 'g1', 'g2', 'g23'];
 export const eloOf = (st, gid) => (st.elo || {})[gid] || { r: ELO_START, n: 0 };
 
 /* ---------- logros ---------- */
@@ -121,6 +121,7 @@ export const addReport = (st, rep) => hasReport(st, rep.g, rep.id) ? st : { ...s
 export function describeQ(gid, r) {
   if (!r) return { q: '', a: '' };
   if (gid === 'g1') return { q: `Dos verdades · ${r.country}: ${(r.s || []).join(' / ')}`, a: `Mentira: ${r.s?.[r.lie] ?? ''}` };
+  if (gid === 'g23') return { q: r.q || (r.h && r.h[0]) || '', a: String(r.o?.[r.a] ?? '') };
   if (gid === 'g2') return { q: r.q || '', a: String(r.o?.[r.a]?.[0] ?? '') };
   if (gid === 'g3') return { q: r.q || '', a: `${r.a ?? ''} ${r.u || ''}`.trim() };
   if (gid === 'g11') return { q: r.q || '', a: `${r.a ?? ''} ${r.u || ''}`.trim() };
@@ -146,7 +147,7 @@ export const weakCats = (stats, min = 3) => Object.entries(stats || {}).flatMap(
 export const podiumText = (game, rows) => `🏆 Sabelotodos · ${game}\n` + [...rows].sort((a, b) => b.s - a.s).slice(0, 8).map((r, i) => `${['🥇', '🥈', '🥉'][i] || `${i + 1}.`} ${r.n}: ${r.s}`).join('\n') + '\n¿Quién se apunta a la revancha?';
 
 /* Duelo por enlace: las mismas preguntas y la marca a superar viajan en la propia dirección (no hay servidor) */
-export const DUEL_GAMES = ['g1', 'g2', 'g3', 'g4', 'g8', 'g10', 'g22'];
+export const DUEL_GAMES = ['g1', 'g2', 'g3', 'g4', 'g8', 'g10', 'g22', 'g23'];
 export const encodeDuel = ({ g, s, n, ids }) => '#duelo=' + encodeURIComponent(JSON.stringify([g, s, n, ids]));
 export const parseDuel = hash => { try { const m = /[#&]duelo=([^&]+)/.exec(hash || ''); if (!m) return null; const [g, s, n, ids] = JSON.parse(decodeURIComponent(m[1]));
   if (!DUEL_GAMES.includes(g) || !Number.isFinite(s) || s < 0 || !Array.isArray(ids) || !ids.length || ids.length > 30 || !ids.every(i => typeof i === 'string' || typeof i === 'number')) return null;

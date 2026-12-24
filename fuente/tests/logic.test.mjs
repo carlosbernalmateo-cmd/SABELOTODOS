@@ -283,7 +283,8 @@ test('torneo con amigos: puntos por puesto y avance', () => {
   assert.equal(tourAdvance(t, 'g8', { a: 1 }), t);   // otro juego no cuenta
   t = tourAdvance(t, 'g4', { a: 3, b: 1 }); t = tourAdvance(t, 'g3', { a: 100, b: 900 });
   assert.equal(t.i, 2); assert.deepEqual(t.pts, { a: 3, b: 3 });
-  assert.equal(TOUR_GAMES.length, 6);
+  assert.equal(TOUR_GAMES.length, 7);
+  for (const g of [['g23', 'g4'], ['g2', 'g23', 'g1'], ['g23', 'g23', 'g23', 'g23', 'g23']]) assert.deepEqual(tourGames(tourE(g)), g);   // la 7.ª cifra
 });
 
 test('el resultado de una partida con amigos se pinta sin errores', () => {

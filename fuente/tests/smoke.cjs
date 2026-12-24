@@ -62,7 +62,7 @@ async function comprobarDatos(browser) {
 const PLAYERS = [{ id: 'p1', name: 'Ana', color: '#10b981', streak: 0 }, { id: 'p2', name: 'Beto', color: '#f43f5e', streak: 0 }];
 const STATE = { players: PLAYERS, activeId: 'p1', soloId: 'p1', roundLen: 5, skin: 1, sound: false };
 
-const QUIZ = /trivia|ojímetro|dónde ocurre|dos verdades|mapamundi|banderas|formas|capitales|mayor o menor/i;
+const QUIZ = /trivia|ojímetro|dónde ocurre|dos verdades|mapamundi|banderas|formas|capitales|mayor o menor|quién soy/i;
 const WORDS = ['perro', 'gatos', 'mundo', 'playa', 'nieve', 'fuego', 'libro', 'campo', 'silla', 'verde', 'nubes', 'barco'];
 // Texto que solo aparece cuando la partida ha terminado
 const END = {
@@ -304,7 +304,7 @@ async function fakeServer() {
   for (let i = 0; i < 50; i++) { try { if ((await fetch(url)).ok) return { url, srv }; } catch {} await new Promise(r => setTimeout(r, 200)); }
   srv.kill(); throw new Error('el servidor falso no arranca');
 }
-const ONLINE = ['Trivia', 'Ojímetro', 'Banderas', 'Formas de países', 'Dos verdades y una mentira', '¿Dónde ocurre esto?'];
+const ONLINE = ['Trivia', '¿Quién soy?', 'Ojímetro', 'Banderas', 'Formas de países', 'Dos verdades y una mentira', '¿Dónde ocurre esto?'];
 async function onlineRoom(browser, url, title, errors) {
   const who = nm => ({ ...STATE, me: { nm, emo: '🐼', col: '#0ea5e9' } });
   const a = await open(browser, { url, state: who('Ana') }), b = await open(browser, { url, state: who('Beto') });

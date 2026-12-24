@@ -6,7 +6,8 @@ function arreglar(g, r) {
   const o = { ...r };
   if (f.q) o.q = f.q;
   if (f.x !== undefined) o.x = f.x;
-  if (g === 'g4') {
+  if (g === 'g23' && f.h) { o.h = f.h; o.q = '¿Quién soy? ' + f.h[0]; }
+  if (g === 'g4' || g === 'g23') {
     if (f.d) o.d = f.d;
     if (f.correct || f.wrong) {
       o.o = r.o.slice();

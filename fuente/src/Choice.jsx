@@ -22,7 +22,7 @@ function useChoice({ r, n, correct, limit, timed, sound, onResult, score }) {
     if (answer !== null) return;
     const secs = clock.since(); const ok = i === correct;
     let pts, base = isHard(r) ? 150 : 100, speed = 0;
-    if (ok) { const win = limit ? limit * 0.5 : SPEED_WINDOW; speed = Math.max(0, Math.round(50 * (1 - secs / win))); pts = base + speed; setBurst(b => b + 1); sfx('ok', sound); buzz(25); }
+    if (ok) { const win = limit ? limit * 0.5 : SPEED_WINDOW; if (score) base = score(); else speed = Math.max(0, Math.round(50 * (1 - secs / win))); pts = base + speed; setBurst(b => b + 1); sfx('ok', sound); buzz(25); }
     else { pts = timed ? -50 : 0; setShake(true); setTimeout(() => setShake(false), 500); sfx('bad', sound); buzz(60) }
     if (score) { pts = base = score(ok, secs); speed = 0; }   // el reto semanal puntúa a su manera
     setAnswer(i); setGain({ ok, pts, base, speed, timeout: i === TIMEOUT });
@@ -316,6 +316,36 @@ export function RoundG11({ tlim, r, timed, sound, onResult, onNext, nextLabel, c
         </button>; })}</div>
       {done && <div className="relative"><Result r={{ ...r, x: `${items[win].q} (${show(items[win])}) supera a ${items[1 - win].q} (${show(items[1 - win])}).` }} gain={c.gain} onNext={onNext} nextLabel={nextLabel} claude={claude} dark btn="bg-white text-orange-700 hover:bg-amber-100"
         deep={`En español de España y en 3-4 frases, compara estos dos datos y da una pista para recordar cuál es mayor: «${r.q}» y «${p.q}» (${r.ask}). Sin markdown.`} /></div>}
+    </div>
+  </div>;
+}
+
+/* =========== JUEGO 23 · ¿Quién soy? =========== */
+export const PTS_PISTA = [200, 170, 140, 120, 100];
+export function Pistas({ h, n }) {
+  return <ol className="space-y-2 text-left">{h.slice(0, n).map((t, i) => <li key={i} className="flex gap-3 items-start p-3 rounded-2xl bg-white/10 animate-rise">
+    <span className="h-7 w-7 shrink-0 grid place-items-center rounded-full bg-white text-purple-900 font-black text-sm">{i + 1}</span>
+    <span className="flex-1 text-base sm:text-lg leading-snug">{t}</span></li>)}</ol>;
+}
+export function RoundG23({ tlim, r, timed, sound, onResult, onNext, nextLabel, claude }) {
+  const limit = tlim !== undefined ? tlim : timed ? 30 : 0;
+  const [n, setN] = useState(1);
+  const c = useChoice({ r, n: 4, correct: r.a, limit, timed, sound, onResult, score: () => PTS_PISTA[n - 1] });
+  const done = c.answer !== null; const frac = limit ? Math.max(0, 1 - c.elapsed / limit) : 0;
+  return <div className={`relative ${c.shake ? 'animate-shake' : ''}`}>
+    <Burst k={c.burst} />
+    <div className="relative overflow-clip rounded-[28px] bg-gradient-to-br from-pink-600 via-purple-700 to-slate-900 text-white shadow-2xl p-5 sm:p-8">
+      <div className="relative flex items-center justify-between gap-2 text-[11px] font-bold uppercase tracking-[0.2em] text-pink-100/90"><span>¿Quién soy? · {r.cat}{r.ai ? ' · IA' : ''}</span>{!done && <span className="shrink-0 px-2 py-1 rounded-lg bg-black/25 tabular-nums">{PTS_PISTA[n - 1]} pts</span>}</div>
+      <div className="relative mt-4"><Pistas h={r.h} n={done ? 5 : n} /></div>
+      {!done && n < 5 && <button type="button" onClick={() => setN(n + 1)} className="relative mt-3 w-full h-12 rounded-2xl border-2 border-white/40 font-bold hover:bg-white/10 active:scale-[.98] transition">Otra pista (quedarán {PTS_PISTA[n]} pts)</button>}
+      {limit > 0 ? <div className="relative mt-4 mb-4"><TimeBar frac={done ? 0 : frac} danger={frac < .25} className="bg-pink-300" /></div> : <div className="mt-5 mb-4" />}
+      <div className="relative grid grid-cols-1 sm:grid-cols-2 gap-4">{c.order.map(i => {
+        const picked = c.answer === i, ok = i === r.a;
+        return <button type="button" key={i} disabled={done} onClick={() => c.choose(i)} className="quiz-opt" data-st={optSt(done, ok, picked)}>
+          <span className="flex-1 leading-snug">{r.o[i]}</span>
+        </button>; })}</div>
+      {done && <div className="relative"><Result r={r} gain={c.gain} onNext={onNext} nextLabel={nextLabel} claude={claude} dark btn="bg-pink-300 text-purple-950 hover:bg-pink-200"
+        deep={`En español de España y en 4-5 frases, cuenta quién fue ${r.o[r.a]} y un dato curioso para recordarlo. Si algún dato es discutido, dilo. Sin markdown.`} /></div>}
     </div>
   </div>;
 }
