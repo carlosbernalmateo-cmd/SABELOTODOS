@@ -86,6 +86,10 @@ export const FAMILIAS = [
 ];
 /* lecciones ya escritas: 'Tema/Lección' → id del archivo */
 export const LISTAS = {
+  'Historia de Asia/El sudeste asiático': 'asia-sudeste',
+  'Historia de Asia/Corea': 'asia-corea',
+  'Historia de Asia/China imperial': 'asia-china',
+  'Historia de Asia/India': 'asia-india',
   'Historia de Asia/Japón': 'asia-japon',
   'Historia de África/Gran Zimbabue': 'afr-zimbabue',
   'Historia de África/Malí': 'afr-mali',

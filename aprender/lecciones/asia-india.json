@@ -1,0 +1,163 @@
+{
+ "id": "asia-india",
+ "title": "La India antigua",
+ "minutes": 9,
+ "cards": [
+  {
+   "type": "truth",
+   "title": "¿Verdadero o falso?",
+   "text": "La escritura de la civilización del Indo todavía no se ha descifrado.",
+   "answer": true,
+   "why": "Verdadero."
+  },
+  {
+   "type": "order",
+   "title": "En orden",
+   "text": "Ordénalos del más antiguo al más reciente.",
+   "items": [
+    "Civilización del Indo",
+    "Periodo védico",
+    "Imperio maurya",
+    "Imperio gupta"
+   ]
+  }
+ ],
+ "quiz": [
+  {
+   "q": "¿Cuál de estas fue una gran ciudad de la civilización del Indo?",
+   "o": [
+    "Harappa",
+    "Babilonia",
+    "Menfis",
+    "Nínive"
+   ],
+   "a": 0,
+   "x": "Harappa.",
+   "n": 1
+  },
+  {
+   "q": "¿Quién fundó el Imperio maurya de la India?",
+   "o": [
+    "Ashoka",
+    "Chandragupta Maurya",
+    "Harsha",
+    "Akbar"
+   ],
+   "a": 1,
+   "x": "Chandragupta Maurya.",
+   "n": 1
+  },
+  {
+   "q": "¿Qué emperador maurya abrazó el budismo tras la guerra de Kalinga?",
+   "o": [
+    "Chandragupta",
+    "Harsha",
+    "Ashoka",
+    "Kanishka"
+   ],
+   "a": 2,
+   "x": "Ashoka.",
+   "n": 1
+  },
+  {
+   "q": "¿Qué dinastía gobernó la llamada edad de oro de la India, entre los siglos IV y VI?",
+   "o": [
+    "Los mogoles",
+    "Los Nanda",
+    "Los Gupta",
+    "Los Haryanka"
+   ],
+   "a": 2,
+   "x": "Los Gupta.",
+   "n": 1
+  },
+  {
+   "q": "¿Cómo se llaman los textos sagrados que dan nombre al periodo védico?",
+   "o": [
+    "Analectas",
+    "Salmos",
+    "Vedas",
+    "Gathas"
+   ],
+   "a": 2,
+   "x": "Vedas.",
+   "n": 1
+  },
+  {
+   "q": "¿En qué país actual está Mehrgarh, uno de los primeros poblados agrícolas del subcontinente?",
+   "o": [
+    "Nepal",
+    "Sri Lanka",
+    "Myanmar",
+    "Pakistán"
+   ],
+   "a": 3,
+   "x": "Pakistán.",
+   "n": 1
+  }
+ ],
+ "sources": [
+  {
+   "t": "Wikipedia: History of India",
+   "u": "https://en.wikipedia.org/wiki/History_of_India"
+  }
+ ],
+ "checked": "2026-12-24",
+ "article": {
+  "kicker": "Historia de Asia",
+  "headline": "Del Indo a los Gupta",
+  "standfirst": "Ciudades muy antiguas, los Vedas y los primeros grandes imperios del subcontinente.",
+  "facts": [
+   [
+    "Civilización del Indo",
+    "hacia 2600-1900 a. C."
+   ],
+   [
+    "Imperio maurya",
+    "322-185 a. C."
+   ],
+   [
+    "Campaña de Ashoka en Kalinga",
+    "hacia 260 a. C."
+   ],
+   [
+    "Imperio gupta",
+    "siglos IV-VI"
+   ]
+  ],
+  "sections": [
+   {
+    "h": "Los comienzos",
+    "p": [
+     "Hacia 7000 a. C. en Mehrgarh, en el actual Pakistán, ya había agricultura y animales domesticados. Entre 2600 y 1900 a. C. floreció la civilización del Indo, con ciudades como Harappa y Mohenjo-daro. Su escritura sigue sin descifrarse."
+    ]
+   },
+   {
+    "h": "Los Vedas",
+    "p": [
+     "Entre 1500 y 500 a. C., en el periodo védico, los Vedas se transmitieron de viva voz."
+    ]
+   },
+   {
+    "h": "Nuevas ideas",
+    "p": [
+     "En los siglos VI y V a. C., aproximadamente, vivieron Mahavira, figura clave del jainismo, y Buda."
+    ],
+    "card": 0
+   },
+   {
+    "h": "Los mauryas",
+    "p": [
+     "Chandragupta Maurya, con su consejero Chanakya, derrocó a los Nanda y creó un gran imperio. Su nieto Ashoka, tras la matanza de la guerra de Kalinga, rechazó la violencia y abrazó el budismo."
+    ]
+   },
+   {
+    "h": "Los gupta",
+    "p": [
+     "Entre los siglos IV y VI gobernaron los Gupta, época considerada la edad de oro de la India."
+    ],
+    "card": 1
+   }
+  ]
+ }
+}
