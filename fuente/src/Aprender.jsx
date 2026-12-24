@@ -166,7 +166,7 @@ function Article({ l, back, test, reto }) {
     <Sources lesson={l} />
   </article>;
 }
-function Lesson({ id, st, set, back, reto }) {
+export function Lesson({ id, st, set, back, reto, top = () => window.scrollTo({ top: 0 }) }) {
   const [l, setL] = useState(null); const [err, setErr] = useState(false); const [i, setI] = useState(0); const [ok, setOk] = useState(false); const [result, setResult] = useState(null); const [mio, setMio] = useState(null);
   const [clave] = useState(() => reto?.k || nuevaClave());
   const [previo] = useState(() => reto && st.learn?.retos?.[reto.k]);   // ya jugado antes de abrirlo: cuenta aquella marca
@@ -185,7 +185,7 @@ function Lesson({ id, st, set, back, reto }) {
     {previo?.yo && !reto.b ? <TarjetaDuelo mio={previo} id={l.id} clave={clave} q={previo.q} titulo={l.title} st={st} set={set} />
       : <TarjetaDuelo d={reto} mio={previo} soyA={soyA} id={l.id} clave={clave} q={previo?.q || reto.q} titulo={l.title} st={st} set={set} />}
     <button type="button" onClick={() => setI(-1)} className={`${BTN} bg-white`}>Leer la lección</button></div>;
-  if (art && !testing && result === null) return <Article l={l} back={back} reto={reto && !previo && !reto.b ? reto : null} test={() => { setI(1); window.scrollTo({ top: 0 }); }} />;
+  if (art && !testing && result === null) return <Article l={l} back={back} reto={reto && !previo && !reto.b ? reto : null} test={() => { setI(1); top(); }} />;
   return <div className="space-y-4 max-w-md mx-auto"><Back onClick={back}>Salir</Back>
     <p className="text-sm font-bold">{l.title} · {result !== null ? 'Resultado' : testing ? 'Mini test' : `${i + 1} de ${n}`}</p>
     {result !== null ? <div className={`${CARD} p-5 text-center space-y-3`}><p className="font-display text-3xl font-extrabold">{result} de {l.quiz.length}</p><Stars n={starsFor(result, l.quiz.length)} />
@@ -193,7 +193,7 @@ function Lesson({ id, st, set, back, reto }) {
         {mio && <TarjetaDuelo d={reto && !previo && !reto.b ? reto : null} mio={mio} id={l.id} clave={clave} q={l.quiz.length} titulo={l.title} st={st} set={set} />}</div>
       : testing ? <Quiz items={l.quiz.map((q, k) => ({ ...q, key: l.id + ':' + k }))} st={st} set={set} done={finish} />
       : <><LessonCard key={i} c={l.cards[i]} lesson={l} ready={() => setOk(true)} />
-        <button type="button" disabled={!ok} onClick={() => { setOk(false); setI(i + 1); window.scrollTo({ top: 0 }); }} className={`${BTN} !bg-[#111] !text-white disabled:opacity-40`}>{i + 1 < n ? 'Siguiente' : 'Ir al test'}</button></>}
+        <button type="button" disabled={!ok} onClick={() => { setOk(false); setI(i + 1); top(); }} className={`${BTN} !bg-[#111] !text-white disabled:opacity-40`}>{i + 1 < n ? 'Siguiente' : 'Ir al test'}</button></>}
     <Sources lesson={l} />
   </div>;
 }
