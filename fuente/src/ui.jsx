@@ -7,6 +7,7 @@ import { unzlibSync, strFromU8 } from 'fflate';
 let FLAGS = null;
 const loadFlags = () => {
   if (FLAGS) return FLAGS;
+  if (!window.__FLAGSZ) return {};   // aún no han llegado: no se guarda el vacío
   try { const b = atob(window.__FLAGSZ || ''); const u = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) u[i] = b.charCodeAt(i); FLAGS = JSON.parse(strFromU8(unzlibSync(u))); }
   catch (e) { FLAGS = {}; }
   return FLAGS;

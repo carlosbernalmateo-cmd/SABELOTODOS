@@ -5,7 +5,8 @@
   "main": "index.js",
   "scripts": {
     "test": "./run-tests.sh && node --test tests/rules.test.mjs",
-    "smoke": "node tests/smoke.cjs"
+    "smoke": "node tests/smoke.cjs",
+    "publicar": "node publicar.mjs"
   },
   "keywords": [],
   "author": "",

@@ -4,6 +4,7 @@ import { Trophy, Sun, Moon, Settings2, Users, User, Plus, Pencil, Trash2, Check,
 import { CATS } from './data4.js';
 import { uid, fmt, PLAYER_COLORS, DEFAULT, load, save, sfx, setBuzz, AI_PROMPTS, normalizeAI, claudeGenerate, topicKey, markSeen, freshCandidates } from './core.js';
 import { spaced, recentRows } from './antirep.js';
+import { useDatos } from './datos.js';
 import { Avatar, Modal, Burst, UIProvider, useUI, useClaude, Logo, shareOut, SITE } from './ui.jsx';
 import { BASE, GAMES, card, AIPanel, KeyHelp, Pick, Steps } from './shared.jsx';
 import { POSTER, PosterArt, HeroCollage } from './art.jsx';
@@ -435,6 +436,7 @@ function Shell() {
   const [profTab, setProfTab] = useState('perfil');
   const [query, setQuery] = useState('');
   const claude = useClaude();
+  const [datos, reintentar] = useDatos();
   const { toast: shellToast } = useUI();
   useEffect(() => setBuzz(st.vibrate), [st.vibrate]);
   useEffect(() => { const h = e => { setProfTab(e?.detail?.tab || 'perfil'); setModal('profile'); }; window.addEventListener('sbl:profile', h); return () => window.removeEventListener('sbl:profile', h); }, []);
@@ -496,6 +498,7 @@ function Shell() {
       <Stage framed={framed} id={view}>
       {view === 'home' && <Dashboard st={st} open={go} q={query} />}
       {view === 'aprender' && <Aprender st={st} set={set} />}
+      {datos !== 'ok' && CON_DATOS.includes(view) ? <Espera estado={datos} reintentar={reintentar} onExit={() => go('home')} /> : <>
       {['g1', 'g2', 'g3', 'g4', 'g7', 'g8', 'g10', 'g11', 'g22'].includes(view) && <GameShell key={view + (duel && duel.g === view ? '-duelo' : '') + (tour ? '-torneo' : '')} gid={view} st={st} set={set} tour={tour} onTourEnd={s => tourEnd(view, s)} onExit={() => { setDuel(null); go(tour ? 'torneo' : 'home'); }} claude={claude} duel={duel && duel.g === view ? duel : null} onDuelEnd={() => setDuel(null)} />}
       {view === 'g5' && <WordleGame st={st} set={set} onExit={() => go('home')} claude={claude} />}
       {view === 'g12' && <CalculoGame st={st} set={set} onExit={() => go('home')} />}
@@ -512,6 +515,7 @@ function Shell() {
       {view === 'g9' && <MurdokuGame st={st} set={set} onExit={() => go('home')} />}
       {view === 'torneo' && <TorneoView st={st} set={set} onPlay={playLeg} onExit={() => go('home')} />}
       {view === 'online' && <OnlineHub st={st} set={set} claude={claude} onExit={() => go('home')} onTurns={() => { go('home'); setTimeout(() => document.getElementById('modo-fiesta')?.scrollIntoView({ behavior: 'smooth' }), 300); }} />}
+      </>}
       </Stage>
     </main>
     <UpdateNotice hidden={framed} />
@@ -528,5 +532,18 @@ function NavBar({ active, go }) {
   return <nav className="fixed left-1/2 -translate-x-1/2 z-30 bottom-[calc(12px+env(safe-area-inset-bottom))] w-[min(94vw,440px)] p-1.5 grid grid-cols-4 gap-1 rounded-full bg-[#111] text-white border border-white/15 shadow-2xl" aria-label="Secciones">
     {[['inicio', 'Inicio', Home], ['aprender', 'Aprender', GraduationCap], ['rank', 'Ranking', Trophy], ['perfil', 'Perfil', User]].map(([k, t, I]) => <button type="button" key={k} onClick={() => go(k)} aria-current={active === k ? 'page' : undefined} className={`h-11 flex items-center justify-center gap-1 sm:gap-1.5 text-xs sm:text-sm font-bold rounded-full ${active === k ? 'bg-white text-[#111]' : 'hover:bg-white/10'}`}><I className="max-[359px]:hidden w-4 h-4" />{t}</button>)}
   </nav>;
+}
+// pantallas que necesitan las preguntas o las banderas (llegan en archivos aparte, ver datos.js)
+const CON_DATOS = ['g1', 'g2', 'g3', 'g4', 'g7', 'g8', 'g10', 'g11', 'g14', 'g18', 'g20', 'g22', 'torneo', 'online'];
+function Espera({ estado, reintentar, onExit }) {
+  return <div className="max-w-md mx-auto mt-16 p-6 text-center rounded-[24px] border-2 border-black bg-white text-black shadow-xl space-y-4" role={estado === 'error' ? 'alert' : 'status'}>
+    {estado === 'error' ? <>
+      <p className="font-display text-xl font-extrabold">No se han podido cargar las preguntas</p>
+      <p className="text-sm">Comprueba la conexión y pulsa «Reintentar». Si sigue igual, recarga la página.</p>
+      <button type="button" onClick={reintentar} className="w-full min-h-11 rounded-xl bg-black text-white font-bold">Reintentar</button>
+      <button type="button" onClick={() => location.reload()} className="w-full min-h-11 rounded-xl border-2 border-black font-bold">Recargar la página</button>
+    </> : <p className="flex items-center justify-center gap-2 font-bold"><Loader2 className="w-5 h-5 animate-spin" />Cargando preguntas…</p>}
+    <button type="button" onClick={onExit} className="min-h-11 px-3 text-sm font-semibold underline">Volver al inicio</button>
+  </div>;
 }
 export default function App() { return <UIProvider><Shell /></UIProvider>; }

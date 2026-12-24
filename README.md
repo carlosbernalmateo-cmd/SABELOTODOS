@@ -48,5 +48,5 @@ Las preguntas están escritas de memoria y solo se ha verificado una muestra con
 ## Antes de publicar
 
 1. `cd fuente && npm ci && node build.js` (se detiene si hay nombres sin definir o errores en las preguntas).
-2. Copia la compilación a `index.html` como siempre.
+2. `npm run publicar`: escribe `index.html`, la carpeta `datos/` (preguntas y banderas, para que la portada abra antes) y sube el número de caché de `sw.js`. No copies la compilación a mano. Sube `datos/` junto con `index.html` (`git add ../index.html ../sw.js ../datos`). Para volver a tenerlo todo en un solo archivo: `npm run publicar -- --un-solo-archivo`.
 3. `NODE_PATH=$(npm root -g) npm run smoke` juega todos los juegos y modos (solo, «Con amigos», torneo) hasta el resultado y falla si hay pantalla en blanco o errores de consola. Necesita Playwright; tarda un par de minutos. También crea una sala online y empieza cada juego (contra un Firebase falso); las rondas online completas están en `tests/e2e-*.py`.
