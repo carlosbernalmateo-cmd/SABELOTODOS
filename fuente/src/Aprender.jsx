@@ -7,21 +7,24 @@ import { addReport, hasReport } from './profile.js';
 import { ReportButton } from './Perfil.jsx';
 import { Mascot, Flag, useUI } from './ui.jsx';
 import { sfx } from './core.js';
+import { RutasPortada, Ruta } from './Rutas.jsx';
+import Linea from './Linea.jsx';
+import { Escuchar } from './Escuchar.jsx';
 
 const fold = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
-const INK = 'border-[3px] border-[#111] text-[#111] shadow-[4px_4px_0_#111]';
-const CARD = `rounded-3xl bg-white ${INK}`;
-const BTN = `w-full min-h-12 px-4 py-2 rounded-2xl font-bold ${INK}`;
+export const INK = 'border-[3px] border-[#111] text-[#111] shadow-[4px_4px_0_#111]';
+export const CARD = `rounded-3xl bg-white ${INK}`;
+export const BTN = `w-full min-h-12 px-4 py-2 rounded-2xl font-bold ${INK}`;
 const cache = {};
-const loadLesson = async id => cache[id] || (cache[id] = await fetch(`aprender/lecciones/${id}.json`).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }));
-const Stars = ({ n }) => <span className="inline-flex" aria-label={`${n} de 3 estrellas`}>{[1, 2, 3].map(i => <Star key={i} className="w-4 h-4" fill={i <= n ? '#111' : 'none'} />)}</span>;
-const Back = ({ onClick, children }) => <button type="button" onClick={onClick} className="min-h-11 inline-flex items-center gap-1 font-bold"><ChevronLeft className="w-5 h-5" />{children}</button>;
+export const loadLesson = async id => cache[id] || (cache[id] = await fetch(`aprender/lecciones/${id}.json`).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }));
+export const Stars = ({ n }) => <span className="inline-flex" aria-label={`${n} de 3 estrellas`}>{[1, 2, 3].map(i => <Star key={i} className="w-4 h-4" fill={i <= n ? '#111' : 'none'} />)}</span>;
+export const Back = ({ onClick, children }) => <button type="button" onClick={onClick} className="min-h-11 inline-flex items-center gap-1 font-bold"><ChevronLeft className="w-5 h-5" />{children}</button>;
 
 /* ---------- portada ---------- */
-const PAPER = `rounded-2xl bg-[#FFFDF5] ${INK}`;
-const SERIF = { fontFamily: 'Georgia, "Times New Roman", serif' };
+export const PAPER = `rounded-2xl bg-[#FFFDF5] ${INK}`;
+export const SERIF = { fontFamily: 'Georgia, "Times New Roman", serif' };
 const lessonsOf = n => FAMILIAS.flatMap(f => f.temas).find(t => t.n === n).l.map(l => [l, LISTAS[n + '/' + l]]).filter(x => x[1]);
-const Kicker = ({ children }) => <p className="text-[11px] font-extrabold uppercase tracking-widest">{children}</p>;
+export const Kicker = ({ children }) => <p className="text-[11px] font-extrabold uppercase tracking-widest">{children}</p>;
 /* Una cosa al día: sale de las lecciones ya publicadas (con sus fuentes); cambia a medianoche y recorre todas antes de repetir */
 const ALL = PUBLICADOS.flatMap(([n]) => lessonsOf(n).map(([, id]) => [id, n]));
 const gcd = (a, b) => b ? gcd(b, a % b) : a;
@@ -39,7 +42,7 @@ function Daily({ openLesson }) {
     <button type="button" onClick={() => openLesson(id, tema)} className="min-h-11 font-extrabold underline">Leer la lección →</button>
   </section>;
 }
-function Catalog({ st, q, setQ, openTopic, openLesson, review, due }) {
+function Catalog({ st, q, setQ, openTopic, openLesson, openRuta, openLinea, review, due }) {
   const f = fold(q.trim());
   const fams = FAMILIAS.map(x => ({ ...x, temas: x.temas.filter(t => !f || fold(t.n + ' ' + t.l.join(' ')).includes(f)) })).filter(x => x.temas.length);
   const done = st.learn?.done || {};
@@ -60,6 +63,8 @@ function Catalog({ st, q, setQ, openTopic, openLesson, review, due }) {
           <span className="block text-base sm:text-lg" style={SERIF}>{PORTADA.standfirst}</span>
           <span className="inline-block mt-3 font-extrabold underline">Leer el reportaje →</span></span>
         <img src={PORTADA.img} alt="" className="w-full max-w-sm mx-auto rounded-lg border-2 border-[#111] self-start" /></button>
+      <RutasPortada st={st} open={openRuta} />
+      <button type="button" onClick={openLinea} className={`${BTN} bg-[#8FD3FF] text-left flex items-center justify-between gap-3`}><span><span className="block text-xl font-black" style={SERIF}>Línea del tiempo</span><span className="block text-sm font-semibold">¿Qué pasaba en China mientras Roma crecía?</span></span><span aria-hidden="true">→</span></button>
       <section aria-label="Ya disponibles" className="sm:columns-2 lg:columns-3 gap-6">{PUBLICADOS.map(([n, thumb]) => { const ls = lessonsOf(n);
         return <div key={n} className="break-inside-avoid mb-6">
           <button type="button" onClick={() => openTopic(n)} className="w-full text-left border-y-2 border-[#111] py-1 font-black uppercase text-sm min-h-9">{n}</button>
@@ -116,7 +121,7 @@ function LessonCard({ c, lesson, ready }) {
 }
 
 /* ---------- test y repaso ---------- */
-function Quiz({ items, st, set, done }) {          // items: [{key, q, o, a, x, sources}]
+export function Quiz({ items, st, set, done }) {          // items: [{key, q, o, a, x, sources}]
   const { toast } = useUI();
   const [i, setI] = useState(0); const [sel, setSel] = useState(null); const [res, setRes] = useState([]);
   const it = items[i], rid = 'ap-' + it.key.replace(':', '-');
@@ -141,6 +146,7 @@ function Article({ l, back, test }) {
     <header className="border-b-4 border-double border-[#111] pb-4"><Kicker>{a.kicker} · {l.minutes} min</Kicker>
       <h1 className="text-3xl sm:text-5xl font-black leading-tight my-2" style={SERIF}>{a.headline}</h1>
       <p className="text-lg sm:text-xl italic max-w-3xl" style={SERIF}>{a.standfirst}</p></header>
+    <Escuchar textos={[a.headline, a.standfirst, ...a.sections.flatMap(s => [s.h.replace(/\.?$/, '.'), ...s.p])]} />
     <div className={l.image ? 'grid md:grid-cols-2 gap-4 md:gap-6 items-start' : ''}>
       {lead >= 0 ? <LessonCard c={l.cards[lead]} lesson={l} ready={noop} /> : l.image && <Picture image={l.image} />}
       <aside className="rounded-xl bg-[#FFD23F] border-2 border-[#111] p-3"><h2 className="font-black uppercase text-sm border-b-2 border-[#111] pb-1">En datos</h2>
@@ -187,9 +193,12 @@ function Review({ st, set, back }) {
 
 export default function Aprender({ st, set }) {
   const [page, setPage] = useState({ k: 'home' }); const [q, setQ] = useState('');
+  const [linea, setLinea] = useState({ zona: '', y: 100 });
   const go = p => { setPage(p); window.scrollTo({ top: 0 }); };
   if (page.k === 'topic') return <Topic st={st} name={page.name} back={() => go({ k: 'home' })} start={id => go({ k: 'lesson', id, name: page.name })} />;
-  if (page.k === 'lesson') return <Lesson id={page.id} st={st} set={set} back={() => go({ k: 'topic', name: page.name })} />;
+  if (page.k === 'lesson') return <Lesson key={page.id} id={page.id} st={st} set={set} back={() => go(page.de || { k: 'topic', name: page.name })} />;
+  if (page.k === 'ruta') return <Ruta key={page.id} id={page.id} st={st} set={set} back={() => go({ k: 'home' })} start={l => go({ k: 'lesson', id: l, de: page })} />;
+  if (page.k === 'linea') return <Linea back={() => go({ k: 'home' })} zona={linea.zona} y={linea.y} setZona={zona => setLinea(v => ({ ...v, zona }))} setY={y => setLinea(v => ({ ...v, y }))} open={id => go({ k: 'lesson', id, de: page })} />;
   if (page.k === 'review') return <Review st={st} set={set} back={() => go({ k: 'home' })} />;
-  return <Catalog st={st} q={q} setQ={setQ} due={dueKeys(st.learn).length} openLesson={(id, name) => go({ k: 'lesson', id, name })} openTopic={name => go({ k: 'topic', name })} review={() => go({ k: 'review' })} />;
+  return <Catalog st={st} q={q} setQ={setQ} due={dueKeys(st.learn).length} openLesson={(id, name) => go({ k: 'lesson', id, name })} openTopic={name => go({ k: 'topic', name })} review={() => go({ k: 'review' })} openRuta={id => go({ k: 'ruta', id })} openLinea={() => go({ k: 'linea' })} />;
 }

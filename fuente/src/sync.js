@@ -60,7 +60,8 @@ export function merge3(base, local, remote) {
     arc: each(b.arc, l.arc, r.arc, arcade),
     calc: each(b.calc, l.calc, r.calc, calc),
     learn: { done: each(b.learn?.done, l.learn?.done, r.learn?.done, (_, x, y) => !x ? y : !y ? x : { stars: max(x.stars, y.stars), d: later(x.d, y.d) }),
-      rev: each(b.learn?.rev, l.learn?.rev, r.learn?.rev, (z, x, y) => z && (!x || !y) ? undefined : changed(z, x, y)) },
+      rev: each(b.learn?.rev, l.learn?.rev, r.learn?.rev, (z, x, y) => z && (!x || !y) ? undefined : changed(z, x, y)),
+      ...(l.learn?.rutas || r.learn?.rutas ? { rutas: each(b.learn?.rutas, l.learn?.rutas, r.learn?.rutas, (_, x, y) => !x ? y : !y ? x : { hits: max(x.hits, y.hits), total: x.total, d: x.d < y.d ? x.d : y.d }) } : {}) },
   };
 }
 

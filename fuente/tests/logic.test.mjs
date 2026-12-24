@@ -436,3 +436,46 @@ test('reto semanal: 10 preguntas fijas, puntos dentro del límite de las reglas 
   assert.deepEqual(tabla([{ nm: 'b', wk: 'w', wp: 5, n: 1 }, { nm: 'a', wk: 'w', wp: 9, n: 1 }, { nm: 'c', wk: 'x', wp: 50, n: 1 }, { nm: 'd', wk: 'w', wp: 9, n: 1 }], 'w').map(e => [e.nm, e.pos]), [['a', 1], ['d', 1], ['b', 3]]);
   assert.equal(juntarSemana({ wk: 'b', n: 1 }, { wk: 'a', n: 10 }).wk, 'b');
 });
+
+/* ---------- Aprender: rutas, voz y línea del tiempo ---------- */
+import { RUTAS, montarExamen, aprobado, apuntarExamen } from '../src/rutas.js';
+import { trozos } from '../src/trozos.js';
+import { EPOCAS, HITOS, ZONAS, activas } from '../src/linea.js';
+import { LISTAS as APR_LISTAS } from '../src/temas.js';
+import { readFileSync as leerApr } from 'node:fs';
+const leccion = id => JSON.parse(leerApr(`../aprender/lecciones/${id}.json`, 'utf8'));
+
+test('rutas: las lecciones existen y el examen sale de todas, sin repetir y con la respuesta buena', () => {
+  for (const r of RUTAS) {
+    for (const id of r.ls) assert.ok(Object.values(APR_LISTAS).includes(id), id);
+    const ls = r.ls.map(leccion), ex = montarExamen(ls);
+    assert.equal(ex.length, 15, r.id);
+    assert.equal(new Set(ex.map(q => q.key)).size, 15);
+    for (const id of r.ls) assert.ok(ex.filter(q => q.key.startsWith(id + ':')).length >= 3, id);
+    for (const q of ex) { const [id, k] = q.key.split(':'), orig = leccion(id).quiz[k]; assert.equal(q.o[q.a], orig.o[orig.a]); }
+  }
+});
+test('rutas: se aprueba con 12 de 15, el diploma no se pierde y se sincroniza', () => {
+  assert.equal(aprobado(11, 15), false); assert.equal(aprobado(12, 15), true);
+  assert.equal(apuntarExamen({}, 'civ', 11, 15).rutas, undefined);
+  let l = apuntarExamen({}, 'civ', 14, 15, new Date(2026, 0, 2));
+  l = apuntarExamen(l, 'civ', 12, 15, new Date(2026, 1, 2));
+  assert.deepEqual(l.rutas.civ, { hits: 14, total: 15, d: l.rutas.civ.d });
+  assert.ok(l.rutas.civ.d.includes('2026'));
+  assert.deepEqual(unir({}, { learn: {} }, { learn: l }).learn.rutas, l.rutas);
+  assert.deepEqual(unir({}, { learn: l }, { learn: { rutas: { arte: { hits: 13, total: 15, d: '2026-03-03' } } } }).learn.rutas.arte.hits, 13);
+  assert.ok(!('rutas' in unir({}, {}, {}).learn));
+});
+test('voz: no corta en «a. C.» ni en iniciales', () => {
+  const t = trozos(['Roma se fundó, según la leyenda, en el año 753 a. C. por Rómulo. Después vino J. R. y todo cambió bastante.']);
+  assert.equal(t.length, 2);
+  assert.ok(t[0].includes('753 antes de Cristo'));
+});
+test('línea del tiempo: cada fecha sale de su lección', () => {
+  const siglo = y => ['', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII', 'XIII', 'XIV', 'XV', 'XVI', 'XVII'][Math.ceil(y / 100)];
+  const esta = (id, y) => new RegExp(`(^|\\D)${Math.abs(y)}(\\D|$)`).test(JSON.stringify(leccion(id)));
+  for (const h of HITOS) { assert.ok(ZONAS[h.z], h.t); assert.ok(esta(h.id, h.a), `${h.id} ${h.a}`); }
+  for (const e of EPOCAS) { assert.ok(ZONAS[e.z] && e.a < e.b, e.n); if (!e.siglos) for (const y of [e.a, e.b]) assert.ok(esta(e.id, y), `${e.id} ${y}`); }
+  assert.deepEqual(HITOS.map(h => h.a), HITOS.map(h => h.a).sort((a, b) => a - b));
+  assert.ok(['roma', 'china'].every(id => activas(100).some(e => e.id === id)));
+});
