@@ -3,7 +3,8 @@ import { Timer, Trophy, Lightbulb } from 'lucide-react';
 import { sfx, buzz } from './core.js';
 import { useFx, useShake } from './juice.jsx';
 import { COUNTRIES } from './world.js';
-import { Frame, Stat, Chips, EndCard, BTN_MAIN, BTN_SOFT, CARD, useRecord, useClock, fmtTime, shuffle, rnd } from './arcade.jsx';
+import { Frame, Stat, Chips, EndCard, BTN_MAIN, BTN_SOFT, CARD, Seguir, flechas, useRecord, useClock, fmtTime, shuffle, rnd } from './arcade.jsx';
+import { usePartida } from './partida.js';
 
 const norm = w => w.normalize('NFD').replace(/[̀-ͯ]/g, '').toUpperCase();
 const ok = w => /^[A-Z]{4,11}$/.test(w);
@@ -52,6 +53,8 @@ export default function SopaGame({ st, set, onExit }) {
   const [fx, say, clearFx] = useFx(); const [shake, doShake] = useShake();
   const combo = useRef({ n: 0, t: 0 });
 
+  usePartida('g19', win ? false : pz ? { pz, found, theme, lv, hints, secs } : null);
+  const resume = p => { setTheme(p.theme); setLv(p.lv); setPz(p.pz); setFound(p.found); setSel([]); setAnchor(null); setHintW(null); setWin(false); setIsRec(false); setHints(p.hints); resetClock(p.secs); };
   const start = () => { const p = build(theme, L, st.seen?.g19); set(x => ({ ...x, seen: { ...x.seen, g19: markSeen(x.seen?.g19, p.words.map(y => y.w)) } })); setPz(p); setFound([]); setSel([]); setAnchor(null); setWin(false); setHints(0); setIsRec(false); combo.current = { n: 0, t: 0 }; setBurst(0); clearFx(); resetClock(); };
   const line = (a, b) => {
     const dr = b[0] - a[0], dc = b[1] - a[1]; if (!dr && !dc) return [a];
@@ -83,6 +86,10 @@ export default function SopaGame({ st, set, onExit }) {
     if (anchor) { const l = line(anchor, d.a); if (!(l.length > 1 && evalSel(l))) { sfx('bad', st.sound); doShake(); } setAnchor(null); setSel([]); }
     else { setAnchor(d.a); setSel([d.a]); }
   };
+  const tecla = (e, r, c) => {
+    if (flechas(e, r, c) || win || (e.key !== 'Enter' && e.key !== ' ')) return;
+    e.preventDefault(); drag.current = { a: [r, c], moved: false }; up();   // como un toque: primera y última letra
+  };
   useEffect(() => { const h = e => up(e); window.addEventListener('pointerup', h); return () => window.removeEventListener('pointerup', h); });
 
   const hint = () => { if (!pz || win) return; const rest = pz.words.filter(x => !found.some(f => f.w === x.w)); if (!rest.length) return; setHintW(rest[rnd(rest.length)]); setHints(h => h + 1); sfx('tick', st.sound); };
@@ -91,6 +98,7 @@ export default function SopaGame({ st, set, onExit }) {
 
   if (!pz) return <Frame gid="g19" onExit={onExit}>
     <p className="text-stone-600 dark:text-slate-400">Encuentra todas las palabras de la lista. Arrastra el dedo sobre las letras, o toca la primera y la última.</p>
+    <Seguir gid="g19" onResume={resume} />
     <div className={`${CARD} space-y-4`}>
       <Chips label="Tema" value={theme} options={THEMES} onChange={setTheme} />
       <Chips label="Nivel" value={lv} options={Object.entries(LEVELS).map(([k, v]) => [Number(k), v.n])} onChange={setLv} />
@@ -106,7 +114,7 @@ export default function SopaGame({ st, set, onExit }) {
     <div className={`arcade-board max-w-xl no-select relative ${shake}`}>{fx}
       <div className="grid gap-px p-1.5 rounded-2xl bg-stone-300/70 dark:bg-slate-800" style={{ gridTemplateColumns: `repeat(${L.s}, minmax(0,1fr))`, touchAction: 'none' }} onPointerDown={down} onPointerMove={move} role="group" aria-label="Sopa de letras">
         {pz.g.map((row, r) => row.map((ch, c) => { const k = `${r},${c}`; const fc = foundCell.get(k);
-          return <div key={k} data-rc={k} style={lastCell.has(k) ? { animationDelay: `${lastCell.get(k) * 45}ms` } : undefined} className={`${lastCell.has(k) ? 'fx-wave' : ''} aspect-square grid place-items-center rounded-md font-extrabold text-base sm:text-xl cursor-pointer ${fc !== undefined ? COLORS[fc] : selSet.has(k) ? 'bg-stone-900 text-white dark:bg-white dark:text-stone-900' : 'bg-white dark:bg-slate-900'} ${hintCell === k ? 'ring-4 ring-amber-400 animate-pulse' : ''}`}>{ch}</div>; }))}
+          return <div key={k} data-rc={k} tabIndex={r === 0 && c === 0 ? 0 : -1} role="button" aria-label={`${ch}, fila ${r + 1}, columna ${c + 1}`} onKeyDown={e => tecla(e, r, c)} style={lastCell.has(k) ? { animationDelay: `${lastCell.get(k) * 45}ms` } : undefined} className={`${lastCell.has(k) ? 'fx-wave' : ''} aspect-square grid place-items-center rounded-md font-extrabold text-base sm:text-xl cursor-pointer ${fc !== undefined ? COLORS[fc] : selSet.has(k) ? 'bg-stone-900 text-white dark:bg-white dark:text-stone-900' : 'bg-white dark:bg-slate-900'} ${hintCell === k ? 'ring-4 ring-amber-400 animate-pulse' : ''}`}>{ch}</div>; }))}
       </div>
     </div>
     <ul className="flex flex-wrap gap-2 max-w-xl" aria-label="Palabras por encontrar">

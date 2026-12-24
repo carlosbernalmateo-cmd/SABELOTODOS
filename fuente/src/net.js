@@ -107,11 +107,18 @@ export async function putElo(gid, e) {
   return true;
 }
 
+/** Las reglas solo dejan subir una partida y 64 puntos por escritura. */
+export function ajustarFila(antes, e) {
+  if (!antes || typeof antes.n !== 'number' || typeof antes.r !== 'number') return e;
+  return { ...e, n: Math.min(e.n, antes.n + 1), r: Math.max(antes.r - 64, Math.min(antes.r + 64, e.r)) };
+}
 /** Publica mi fila del ranking de un juego: {nm, r, n, wk, wp, mo, mp}. */
 export async function putRank(gid, e) {
   if (backend() !== 'firebase') return false;
   const { f, pid } = await signIn();
-  await withTimeout(f.D.set(f.D.ref(f.db, `ranking/${kid(gid)}/${pid}`), { nm: String(e.nm || 'Jugador').replace(/[<>]/g, '').slice(0, 16) || 'Jugador', r: e.r, n: e.n, wk: e.wk, wp: e.wp, mo: e.mo, mp: e.mp }), 10000, 'offline');
+  const ref = f.D.ref(f.db, `ranking/${kid(gid)}/${pid}`);
+  try { const s = await withTimeout(f.D.get(ref), 8000, 'offline'); e = ajustarFila(s.val(), e); } catch (x) { }
+  await withTimeout(f.D.set(ref, { nm: String(e.nm || 'Jugador').replace(/[<>]/g, '').slice(0, 16) || 'Jugador', r: e.r, n: e.n, wk: e.wk, wp: e.wp, mo: e.mo, mp: e.mp }), 10000, 'offline');
   return true;
 }
 /** Ranking de un juego: [{pid, nm, r, n, wk, wp, mo, mp}] (vacío si no hay Firebase). */

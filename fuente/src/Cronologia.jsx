@@ -4,7 +4,8 @@ import { sfx } from './core.js';
 import { HIST } from './data_hist.js';
 import { markSeen } from './core.js';
 import { freshOrder } from './antirep.js';
-import { Frame, Stat, Chips, EndCard, BTN_MAIN, CARD, useRecord, shuffle } from './arcade.jsx';
+import { Frame, Stat, Chips, EndCard, BTN_MAIN, CARD, Seguir, useRecord, shuffle } from './arcade.jsx';
+import { usePartida } from './partida.js';
 
 const ROUNDS = 6; const PER = 5;
 const GAPS = { 1: ['Fácil', 120], 2: ['Medio', 35], 3: ['Difícil', 6] };
@@ -27,6 +28,8 @@ export default function CronologiaGame({ st, set, onExit }) {
   const [rd, setRd] = useState(0); const [items, setItems] = useState([]); const [score, setScore] = useState(0);
   const [hits, setHits] = useState(0); const [burst, setBurst] = useState(0); const [isRec, setIsRec] = useState(false);
 
+  usePartida('g16', phase === 'end' ? false : phase === 'menu' ? null : { lvl, rd, items, score, hits, phase });
+  const resume = p => { setLvl(p.lvl); setRd(p.rd); setItems(p.items); setScore(p.score); setHits(p.hits); setIsRec(false); setPhase(p.phase); };
   const deal = () => {
     const d = draw(GAPS[lvl][1], st.seen?.g16);
     set(x => ({ ...x, seen: { ...x.seen, g16: markSeen(x.seen?.g16, d.map(e => e[0])) } }));
@@ -49,6 +52,7 @@ export default function CronologiaGame({ st, set, onExit }) {
 
   if (phase === 'menu') return <Frame gid="g16" onExit={onExit}>
     <p className="text-stone-600 dark:text-slate-400">Ordena cinco sucesos históricos del más antiguo al más reciente. {ROUNDS} rondas.</p>
+    <Seguir gid="g16" onResume={resume} />
     <div className={`${CARD} space-y-4`}>
       <Chips label="Nivel" value={lvl} options={Object.entries(GAPS).map(([k, v]) => [Number(k), v[0]])} onChange={setLvl} />
       <p className="text-sm text-stone-600 dark:text-slate-400">{lvl === 1 ? 'Épocas muy distintas entre sí.' : lvl === 2 ? 'Separados al menos por unas décadas.' : 'Pueden estar a pocos años de distancia.'}</p>

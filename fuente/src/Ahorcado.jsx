@@ -6,7 +6,8 @@ import { Burst } from './ui.jsx';
 import { useFx, useShake } from './juice.jsx';
 import { COUNTRIES } from './world.js';
 import { ANSWERS } from './words.js';
-import { Frame, Stat, Chips, BTN_MAIN, BTN_SOFT, CARD, useRecord, rnd } from './arcade.jsx';
+import { Frame, Stat, Chips, BTN_MAIN, BTN_SOFT, CARD, Seguir, useRecord, rnd } from './arcade.jsx';
+import { usePartida } from './partida.js';
 
 const MAX = 8;
 const MODES = [['paises', 'Países'], ['capitales', 'Capitales'], ['palabras', 'Palabras']];
@@ -60,6 +61,8 @@ export default function AhorcadoGame({ st, set, onExit }) {
   const lost = !!round && wrong >= MAX;
   const over = won || lost;
   const prev = useRef(null);
+  usePartida('g15', !round ? null : over ? false : { round, tried, extra, streak, mode });
+  const resume = p => { setMode(p.mode); setRound(p.round); setTried(p.tried); setExtra(p.extra); setStreak(p.streak); setBoom(0); combo.current = 0; };
 
   const guess = useCallback(l => {
     if (!round || over || tried.includes(l)) return;
@@ -93,6 +96,7 @@ export default function AhorcadoGame({ st, set, onExit }) {
 
   if (!round) return <Frame gid="g15" onExit={onExit}>
     <p className="text-stone-600 dark:text-slate-400">Adivina la palabra letra a letra antes de que se complete el dibujo. Tienes {MAX} fallos.</p>
+    <Seguir gid="g15" onResume={resume} />
     <div className={`${CARD} space-y-4`}>
       <Chips label="Tema" value={mode} options={MODES} onChange={setMode} />
       <div className="flex items-center gap-3 flex-wrap"><button type="button" onClick={next} className={`${BTN_MAIN} h-14 px-8 text-lg`}>Jugar</button>

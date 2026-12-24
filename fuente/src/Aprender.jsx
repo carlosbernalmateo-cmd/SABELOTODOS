@@ -1,10 +1,11 @@
 import React, { useEffect, useMemo, useState } from 'react';
+import * as NET from './net.js';
 import { ChevronLeft, Search, Star, Check, X } from 'lucide-react';
 import { FAMILIAS, LISTAS, PORTADA, PUBLICADOS } from './temas.js';
 import { applyAnswers, finishLesson, dueKeys, bumpStreak, starsFor } from './aprender.js';
 import { addReport, hasReport } from './profile.js';
 import { ReportButton } from './Perfil.jsx';
-import { Mascot, Flag } from './ui.jsx';
+import { Mascot, Flag, useUI } from './ui.jsx';
 import { sfx } from './core.js';
 
 const fold = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
@@ -116,6 +117,7 @@ function LessonCard({ c, lesson, ready }) {
 
 /* ---------- test y repaso ---------- */
 function Quiz({ items, st, set, done }) {          // items: [{key, q, o, a, x, sources}]
+  const { toast } = useUI();
   const [i, setI] = useState(0); const [sel, setSel] = useState(null); const [res, setRes] = useState([]);
   const it = items[i], rid = 'ap-' + it.key.replace(':', '-');
   const pick = k => { if (sel !== null) return; setSel(k); const ok = k === it.a; sfx(ok ? 'ok' : 'bad', st.sound); setRes(r => [...r, { key: it.key, ok }]); };
@@ -124,7 +126,7 @@ function Quiz({ items, st, set, done }) {          // items: [{key, q, o, a, x, 
     <p className="font-bold text-lg">{it.q}</p>
     {it.o.map((o, k) => <button type="button" key={o} onClick={() => pick(k)} aria-disabled={sel !== null} className={`${BTN} flex items-center justify-between text-left ${sel === null ? 'bg-white' : k === it.a ? 'bg-[#9BE38A]' : k === sel ? 'bg-[#FF8F6B]' : 'bg-white'}`}>{o}{sel !== null && k === it.a && <Check className="w-5 h-5" />}{sel === k && k !== it.a && <X className="w-5 h-5" />}</button>)}
     {sel !== null && <><p className="text-sm">{it.x}</p>
-      <ReportButton key={rid} st={st} gid="aprender" id={rid} q={it.q} a={it.o[it.a]} onReport={why => set(s => addReport(s, { g: 'aprender', id: rid, why, q: it.q, a: it.o[it.a], t: Date.now() }))} />
+      <ReportButton key={rid} st={st} gid="aprender" id={rid} q={it.q} a={it.o[it.a]} onReport={why => { set(s => addReport(s, { g: 'aprender', id: rid, why, q: it.q, a: it.o[it.a], t: Date.now() })); NET.sendReport('g99', 'ap-' + it.key, why, it.q).then(ok => toast(ok ? 'Gracias: reporte enviado.' : 'Reporte guardado en este dispositivo.', 'ok')).catch(() => toast('Reporte guardado en este dispositivo (no se pudo enviar ahora).', 'ok')); }} />
       <button type="button" onClick={() => { if (i + 1 < items.length) { setI(i + 1); setSel(null); } else done(res); }} className={`${BTN} !bg-[#111] !text-white`}>{i + 1 < items.length ? 'Siguiente' : 'Ver resultado'}</button></>}
   </div>;
 }

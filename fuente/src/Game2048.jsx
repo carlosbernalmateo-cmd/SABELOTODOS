@@ -4,6 +4,7 @@ import { sfx, buzz } from './core.js';
 import { Burst } from './ui.jsx';
 import { useFx } from './juice.jsx';
 import { Frame, Stat, EndCard, BTN_SOFT, BTN_MAIN, CARD, useRecord, rnd } from './arcade.jsx';
+import { usePartida, leerPartida } from './partida.js';
 
 const SIZE = 4;
 let uidn = 1;
@@ -62,17 +63,19 @@ export function canMove(tiles) {
 
 export default function Game2048({ st, set, onExit }) {
   const [rec, upd] = useRecord(st, set, 'g13');
-  const [tiles, setTiles] = useState(fresh);
-  const [score, setScore] = useState(0);
+  const [s0] = useState(() => { const s = leerPartida('g13'); if (s?.tiles?.length) { uidn = Math.max(uidn, ...s.tiles.map(t => t.id + 1)); return s; } return null; });
+  const [tiles, setTiles] = useState(() => s0 ? s0.tiles : fresh());
+  const [score, setScore] = useState(s0?.score || 0);
   const [hist, setHist] = useState([]);
-  const [won, setWon] = useState(false); const [keep, setKeep] = useState(false);
+  const [won, setWon] = useState(!!s0?.won); const [keep, setKeep] = useState(!!s0?.keep);
   const [over, setOver] = useState(false);
   const [burst, setBurst] = useState(0);
   const [msg, setMsg] = useState('');
   const [fx, say, clearFx] = useFx();
   const [boom, setBoom] = useState(0); const [bump, setBump] = useState(null); const bumpT = useRef(0);
-  const combo = useRef(0); const top0 = useRef(0); const beat = useRef(false);
+  const combo = useRef(0); const top0 = useRef(s0 ? Math.max(0, ...s0.tiles.map(t => t.v)) : 0); const beat = useRef(false);
   const best = Math.max(rec.best || 0, score);
+  usePartida('g13', over ? false : { tiles: tiles.filter(t => !t.gone).map(({ id, r, c, v }) => ({ id, r, c, v })), score, won, keep });
   const ref = useRef({}); ref.current = { tiles, score, over, won, keep };
 
   const move = useCallback(dir => {

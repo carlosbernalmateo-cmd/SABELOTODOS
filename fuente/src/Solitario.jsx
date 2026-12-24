@@ -3,7 +3,8 @@ import { Undo2, Lightbulb, Wand2, Timer, Hand, Trophy, RotateCcw } from 'lucide-
 import { sfx, buzz } from './core.js';
 import { useFx, useShake } from './juice.jsx';
 import { Burst } from './ui.jsx';
-import { Frame, Stat, Chips, EndCard, BTN_MAIN, BTN_SOFT, CARD, useRecord, useClock, fmtTime, shuffle } from './arcade.jsx';
+import { Frame, Stat, Chips, EndCard, BTN_MAIN, BTN_SOFT, CARD, Seguir, useRecord, useClock, fmtTime, shuffle } from './arcade.jsx';
+import { usePartida } from './partida.js';
 
 const SUITS = ['♠', '♥', '♦', '♣']; const SN = ['picas', 'corazones', 'diamantes', 'tréboles'];
 const RK = ['', 'A', '2', '3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q', 'K']; const RN = ['', 'as', '2', '3', '4', '5', '6', '7', '8', '9', '10', 'sota', 'reina', 'rey'];
@@ -87,6 +88,8 @@ export default function SolitarioGame({ st, set, onExit }) {
   const gap = 4; const cw = Math.max(36, Math.min(92, Math.floor((W - gap * 6 - 8) / 7))); const ch = Math.round(cw * 1.4);
   const offUp = Math.max(20, Math.round(cw * 0.36)); const offDn = Math.max(8, Math.round(cw * 0.16));
 
+  usePartida('g21', win ? false : g ? { g, hist: hist.slice(-30), draw3, secs } : null);
+  const resume = p => { setDraw3(p.draw3); setG(p.g); setHist(p.hist); setSel(null); setHint(null); setWin(false); setAuto(false); setIsRec(false); resetClock(p.secs); };
   const start = () => { setG(deal()); setHist([]); setSel(null); setHint(null); setWin(false); setAuto(false); setIsRec(false); combo.current = 0; setBurst(0); setPop(0); clearFx(); resetClock(); };
   const commit = ng => {
     setHist(h => [...h.slice(-150), g]); setG(ng); setSel(null); setHint(null);
@@ -138,6 +141,7 @@ export default function SolitarioGame({ st, set, onExit }) {
 
   if (!g) return <Frame gid="g21" onExit={onExit}>
     <p className="text-stone-600 dark:text-slate-400">El solitario clásico (Klondike): lleva las cuatro familias de la A al Rey a las casillas de arriba. Toca una carta para elegirla y toca el sitio al que quieres llevarla; si la tocas otra vez, se mueve sola al mejor sitio.</p>
+    <Seguir gid="g21" onResume={resume} />
     <div className={`${CARD} space-y-4`}>
       <Chips label="Robar" value={draw3} options={[[false, 'De 1 en 1'], [true, 'De 3 en 3']]} onChange={setDraw3} />
       <div className="flex items-center gap-3 flex-wrap"><button type="button" onClick={start} className={`${BTN_MAIN} h-14 px-8 text-lg`}>Jugar</button>

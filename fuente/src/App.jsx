@@ -2,13 +2,14 @@ import React, { useEffect, useMemo, useRef, useState, useCallback } from 'react'
 import { UpdateNotice, VersionLine } from './Update.jsx';
 import { Trophy, Sun, Moon, Settings2, Users, User, Plus, Pencil, Trash2, Check, X, Zap, Sparkles, ChevronLeft, ChevronRight, Medal, Crown, RotateCcw, ArrowRight, GraduationCap, Skull, Volume2, VolumeX, Play, Timer, Shuffle, Gauge, Target, Loader2, PlugZap, CircleCheck, CircleAlert, Search, Gamepad2, Home } from 'lucide-react';
 import { CATS } from './data4.js';
-import { uid, fmt, PLAYER_COLORS, DEFAULT, load, save, sfx, setBuzz, AI_PROMPTS, normalizeAI, claudeGenerate, topicKey, markSeen, freshCandidates } from './core.js';
+import { uid, fmt, PLAYER_COLORS, DEFAULT, load, save, sfx, setBuzz, AI_PROMPTS, normalizeAI, claudeGenerate, topicKey, markSeen, freshCandidates, KEY } from './core.js';
 import { spaced, recentRows } from './antirep.js';
 import { useDatos } from './datos.js';
 import { Avatar, Modal, Burst, UIProvider, useUI, useClaude, Logo, shareOut, SITE } from './ui.jsx';
 import { BASE, GAMES, card, AIPanel, KeyHelp, Pick, Steps } from './shared.jsx';
 import { POSTER, PosterArt, HeroCollage } from './art.jsx';
 import { AddPlayer, WhoPlays, useTeam } from './players.jsx';
+import { usePartida, leerPartida, borrarPartida } from './partida.js';
 import { Scoreboard, Handoff, Results } from './Match.jsx';
 import { RoundG1, RoundG2, RoundG4, RoundG8, RoundG10, RoundG11, RoundG22 } from './Choice.jsx';
 import { RoundG7, MAP_REGIONS, inRegion, prepararMapa } from './Mapa.jsx';
@@ -83,6 +84,8 @@ function OfflineCopy() {
       toast('Copia descargada. Ábrela en tu móvil u ordenador para jugar sin conexión.', 'ok');
     } catch (e) { if (e && e.code === 'declined') return; toast('No se pudo descargar desde aquí. Prueba desde un ordenador o con el navegador.'); }
   };
+  if (!window.claude?.use) return <section className="space-y-2"><h3 className="font-display text-base font-bold">Jugar sin conexión</h3>
+    <p className="text-sm text-stone-600 dark:text-slate-400">Añade la web a la pantalla de inicio: en iPhone, botón Compartir de Safari y «Añadir a pantalla de inicio»; en Android, menú de Chrome y «Añadir a pantalla de inicio». Lo que ya has abierto funciona sin internet.</p></section>;
   return <section className="space-y-2"><h3 className="font-display text-base font-bold">Jugar sin conexión</h3>
     <button type="button" onClick={go} className="w-full min-h-11 px-4 py-2 rounded-2xl bg-stone-100 dark:bg-white/5 text-left font-semibold hover:bg-stone-200 dark:hover:bg-white/10">Descargar una copia de la página<span className="block text-xs font-normal text-stone-600 dark:text-slate-400">Todos los juegos funcionan sin internet. Las salas con amigos y la IA necesitan conexión; tus puntos se guardan en cada dispositivo.</span></button></section>;
 }
@@ -191,7 +194,7 @@ function useAutoFill(gid, st, set, claude, ready) {
     })();
   }, [ready, claude, gid, seen.length, aiLeft, st.autoFill, topic]);
 }
-function GameShell({ gid, st, set, onExit, claude, duel, onDuelEnd, tour, onTourEnd }) {
+function GameShell({ gid, st, set, onExit, claude, duel, onDuelEnd, tour, onTourEnd, abrirReto }) {
   const futbol = gid === 'g4' && st.triviaCat === 'Fútbol';
   const meta = GAMES.find(g => g.id === gid); const P = POSTER[futbol ? 'fb' : gid];
   const { toast } = useUI();
@@ -199,11 +202,11 @@ function GameShell({ gid, st, set, onExit, claude, duel, onDuelEnd, tour, onTour
   const pool = poolFilter(gid, st);
   const QG = ['g1', 'g2', 'g3', 'g4', 'g8', 'g10', 'g11', 'g22'].includes(gid);
   const tlRaw = QG ? st.tl?.[gid] : undefined;
-  const timedPref = tlRaw !== undefined ? tlRaw > 0 : !!st.timed[gid];
+  const timedPref = tlRaw !== undefined ? tlRaw > 0 : !!(st.timed[gid] ?? (gid === 'g4'));   // Trivia trae tiempo de serie: «Auto»
   const [mode, setMode] = useState(null);            // null | 'crono' (60 s) | 'muerte' (hasta el primer fallo)
   const timed = mode ? false : timedPref;
   const [left, setLeft] = useState(60);
-  const [step, setStep] = useState(1); const [sel, setSel] = useState('normal');   // pantalla de ajustes y modo elegido
+  const [step, setStep] = useState(1); const [sel, setSel] = useState(abrirReto ? 'daily' : 'normal');   // pantalla de ajustes y modo elegido
   const roundIds = useRef([]); const dueling = useRef(false); const lastOk = useRef(true);
   const [daily, setDaily] = useState(false);
   const roundLen = daily ? 5 : duel ? duel.ids.length : (st.roundLen || 10);
@@ -234,12 +237,12 @@ function GameShell({ gid, st, set, onExit, claude, duel, onDuelEnd, tour, onTour
 
   const today = () => new Date().toLocaleDateString('sv-SE');
   const hash = (t) => { let h = 2166136261; for (let i = 0; i < t.length; i++) { h ^= t.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; };
-  const dailyList = () => BASE[gid].filter(r => r.cat !== 'Fútbol').sort((x, y) => hash(today() + gid + x.id) - hash(today() + gid + y.id)).slice(0, 5);
+  const dailyList = (tot = 5) => BASE[gid].filter(r => r.cat !== 'Fútbol').sort((x, y) => hash(today() + gid + x.id) - hash(today() + gid + y.id)).slice(0, tot);
   const tier = r => gid === 'g4' ? ({ 'Fácil': 0, 'Media': 1, 'Difícil': 2 }[r.d] ?? 1) : (r.difficulty === 'Alta' ? 2 : 1);
   const draw = (prev, idx = 0, tot = 1, d = daily) => {
     if (dueling.current && duel) { const r = BASE[gid].find(r => r.id === duel.ids[idx]) || null; if (r) set(s => ({ ...s, seen: { ...s.seen, [gid]: markSeen(s.seen[gid], [r.id]) } })); return r; }
     if (!pool.length) return null;
-    if (d) { const r = dailyList()[idx % 5]; if (r) set(s => ({ ...s, seen: { ...s.seen, [gid]: markSeen(s.seen[gid], [r.id]) } })); return r; }
+    if (d) { const r = dailyList(Math.max(5, tot))[idx]; if (r) set(s => ({ ...s, seen: { ...s.seen, [gid]: markSeen(s.seen[gid], [r.id]) } })); return r; }
     const review = !!st.review?.[gid];
     let cand, newSeen = st.seen[gid] || [];
     if (review) {
@@ -286,8 +289,9 @@ function GameShell({ gid, st, set, onExit, claude, duel, onDuelEnd, tour, onTour
   const launch = () => { if (solo) begin([st.soloId], false, sel); else if (sel === 'daily') startDaily(); else start(); };
   const onResult = (ok, pts) => {
     setAnswered(true); lastOk.current = ok;
-    set(s => recordQ(s, gid, ok, q?.cat));
-    if (q && gid !== 'g11') set(s => { const m = new Set(s.missed?.[gid] || []); if (ok) m.delete(q.id); else m.add(q.id); return { ...s, missed: { ...(s.missed || {}), [gid]: [...m] } }; });
+    const mia = !multi || player.id === st.soloId;
+    if (mia) set(s => recordQ(s, gid, ok, q?.cat));
+    if (mia && q && gid !== 'g11') set(s => { const m = new Set(s.missed?.[gid] || []); if (ok) m.delete(q.id); else m.add(q.id); return { ...s, missed: { ...(s.missed || {}), [gid]: [...m] } }; });
     setScores(s => ({ ...s, [player.id]: Math.max(0, (s[player.id] || 0) + pts) }));
     if (ok) setHits(h => ({ ...h, [player.id]: (h[player.id] || 0) + 1 }));
   };
@@ -300,11 +304,32 @@ function GameShell({ gid, st, set, onExit, claude, duel, onDuelEnd, tour, onTour
     const nx = draw(q, n + 1, total); if (!nx) { setPhase('done'); return; }
     roundIds.current.push(nx.id); setTurn(t => t + 1); setN(n + 1); setQ(nx); setAnswered(false); if (multi) setHandoff(true); window.scrollTo({ top: 0, behavior: 'smooth' });
   };
+  // partida a medias: se guarda para seguir después de recargar (no en torneo, contrarreloj ni retos por enlace)
+  usePartida(gid, phase === 'done' && !tour && !dueling.current && mode !== 'crono' ? false
+    : phase === 'play' && q && !tour && !dueling.current && mode !== 'crono' ? { team, turn, n, scores, hits, q, answered, mode, daily, dia: today(), lastOk: lastOk.current, ids: roundIds.current, cat: gid === 'g4' ? st.triviaCat : undefined, len: st.roundLen || 10 } : null);
+  const guardada = phase === 'intro' && !tour && !duel ? leerPartida(gid) : null;
+  const sigue = guardada && (!guardada.daily || guardada.dia === today()) && guardada.q && guardada.team?.every(id => st.players.some(p => p.id === id)) ? guardada : null;
+  const [, setDescartes] = useState(0);
+  const resume = (g) => {
+    const k = g.team.length, tot = g.mode ? Math.max(1, pool.length) : (g.daily ? 5 : g.len) * (k > 1 ? k : 1);
+    used.current = new Set(g.ids); roundIds.current = [...g.ids]; dueling.current = false; lastOk.current = g.lastOk;
+    set(s => ({ ...s, roundLen: g.daily ? s.roundLen : g.len, ...(g.cat ? { triviaCat: g.cat } : {}) }));
+    setDaily(g.daily); setMode(g.mode); setTeamIds(g.team); setScores(g.scores); setHits(g.hits); window.scrollTo({ top: 0 });
+    if (!g.answered) { setTurn(g.turn); setN(g.n); setQ(g.q); setAnswered(false); setHandoff(k > 1); setPhase('play'); return; }
+    // la pregunta guardada ya estaba contestada: se sigue por la siguiente
+    const nx = g.n + 1 >= tot || (g.mode === 'muerte' && !g.lastOk) ? null : draw(g.q, g.n + 1, tot, g.daily);
+    setTurn(g.turn + 1); setN(nx ? g.n + 1 : g.n); setQ(nx || g.q); setAnswered(!nx); setHandoff(!!nx && k > 1); setPhase(nx ? 'play' : 'done');
+    if (nx) roundIds.current.push(nx.id);
+  };
   const back = <button type="button" onClick={onExit} className="mb-4 h-11 pl-2 pr-4 inline-flex items-center gap-1 rounded-2xl glass font-semibold text-sm hover:scale-[1.02] active:scale-95 transition" aria-label="Volver al inicio"><ChevronLeft className="w-5 h-5" />Inicio</button>;
 
   if (phase === 'intro') return <div className="max-w-3xl mx-auto animate-rise">{back}
     <GameHero gid={gid} futbol={futbol} />
     <div className={`${card} mt-4 p-6 sm:p-8 space-y-6`}>
+      {sigue && <div className="p-4 rounded-2xl border-2 border-violet-600 bg-violet-500/10 space-y-2">
+        <p className="font-bold">Tienes una partida a medias (ibas por la pregunta {sigue.n + 1}).</p>
+        <div className="flex gap-2"><button type="button" onClick={() => resume(sigue)} className="flex-1 h-12 rounded-xl bg-violet-600 text-white font-bold">Continuar</button>
+          <button type="button" onClick={() => { borrarPartida(gid); setDescartes(x => x + 1); }} className="h-12 px-4 rounded-xl font-bold opacity-70">Descartar</button></div></div>}
       {twoSteps && <Steps step={step} go={goStep} />}
       {step === 1 || !twoSteps ? <>
       <p className="text-sm text-stone-600 dark:text-slate-300 flex gap-2"><Target className="w-4 h-4 mt-0.5 shrink-0" />{RULES[gid][1]}</p>
@@ -313,10 +338,10 @@ function GameShell({ gid, st, set, onExit, claude, duel, onDuelEnd, tour, onTour
         <div className="flex gap-2"><button type="button" onClick={() => begin([st.soloId], false, null, true)} className="flex-1 h-12 rounded-xl bg-emerald-600 text-white font-bold">Aceptar el reto</button>
           <button type="button" onClick={onDuelEnd} className="h-12 px-4 rounded-xl font-bold opacity-70">No, gracias</button></div></div>}
       {!solo && (tour ? <p className="p-3 rounded-2xl bg-amber-400/20 font-bold text-sm">🏆 Torneo · juegan {tour.ids.map(id => st.players.find(p => p.id === id)?.name).filter(Boolean).join(', ')}</p> : <WhoPlays st={st} set={set} {...T} />)}
-      {(DUEL_GAMES.includes(gid) || ['g1', 'g2', 'g3', 'g4', 'g8', 'g10', 'g22'].includes(gid)) && <div>
+      {!tour && (DUEL_GAMES.includes(gid) || ['g1', 'g2', 'g3', 'g4', 'g8', 'g10', 'g22'].includes(gid)) && <div>
         <div className="text-xs font-bold uppercase tracking-[0.16em] opacity-60 mb-2">Modo de juego</div>
         <div className="grid grid-cols-2 gap-2">{[['normal', 'Normal', 'Partida con tus ajustes'],
-          ...(['g1', 'g2', 'g3', 'g4', 'g8', 'g10', 'g22'].includes(gid) ? [['daily', 'Reto del día', st.dailyDone?.[gid] === today() ? '¡Hecho hoy! Puedes repetirlo' : '5 rondas, las mismas para todos']] : []),
+          ...(['g1', 'g2', 'g3', 'g4', 'g8', 'g10', 'g22'].includes(gid) ? [['daily', 'Reto del día', st.dailyDone?.[gid] === today() ? '¡Hecho hoy! Puedes repetirlo' : T.mode === 'grupo' ? '5 rondas, distintas para cada jugador' : '5 rondas, las mismas para todos']] : []),
           ...(DUEL_GAMES.includes(gid) ? [['crono', 'Contrarreloj', 'En solitario, 60 s'], ['muerte', 'Muerte súbita', 'En solitario, un fallo y fuera']] : [])].map(([m, t, d]) =>
           <button type="button" key={m} aria-pressed={sel === m} onClick={() => setSel(m)} className={`min-h-14 p-3 rounded-2xl border-2 text-left font-semibold leading-tight active:scale-[.98] transition ${sel === m ? 'border-violet-600 bg-violet-500/15' : 'border-stone-200 dark:border-white/10'}`}>{(([I, bg]) => <span className={`h-8 w-8 mb-1.5 grid place-items-center rounded-xl text-white ${bg}`}><I className="w-[18px] h-[18px]" /></span>)(MODE_ICON[m])}{t}<span className="block text-xs font-normal opacity-70">{d}{st.best?.[`${gid}:${m}`] ? ` · récord ${st.best[`${gid}:${m}`]}` : ''}</span></button>)}
         </div>
@@ -379,7 +404,7 @@ function GameShell({ gid, st, set, onExit, claude, duel, onDuelEnd, tour, onTour
   return <div data-playing className={`${gid === 'g7' ? 'max-w-5xl' : gid === 'g3' ? 'max-w-3xl lg:max-w-4xl' : 'max-w-2xl lg:max-w-4xl'} mx-auto`}>
     <div className={multi ? 'lg:flex lg:items-center lg:gap-3' : ''}>
     <div className="flex items-center gap-2 mb-3 lg:flex-1 min-w-0">
-      <button type="button" onClick={onExit} className="h-11 w-11 grid place-items-center rounded-2xl glass active:scale-95 transition" aria-label="Salir al inicio" title="Salir (la puntuación se borra)"><X className="w-5 h-5" /></button>
+      <button type="button" onClick={onExit} className="h-11 w-11 grid place-items-center rounded-2xl glass active:scale-95 transition" aria-label="Salir al inicio" title="Salir (puedes continuar luego)"><X className="w-5 h-5" /></button>
       <div className="flex-1 min-w-0 flex items-center gap-2.5 h-11 px-3 rounded-2xl glass">
         <span className="text-sm font-bold truncate">{q?.cat === 'Fútbol' ? 'Fútbol' : meta.title}</span>
         <span className="ml-auto text-xs font-bold tabular-nums text-stone-600 dark:text-slate-400">{mode === 'crono' ? `⏱️ ${left} s` : mode === 'muerte' ? `💀 ${hits[player.id] || 0} seguidas` : multi ? `Ronda ${round}/${roundLen}` : `${round}/${roundLen}`}</span>
@@ -443,14 +468,19 @@ function Shell() {
   useEffect(() => { const h = e => { setProfTab(e?.detail?.tab || 'perfil'); setModal('profile'); }; window.addEventListener('sbl:profile', h); return () => window.removeEventListener('sbl:profile', h); }, []);
   // logros: se comprueban cada vez que cambia el progreso y se avisa de los nuevos
   useEffect(() => { const n = newAchievements(st); if (!n.length) return; const d = new Date().toLocaleDateString('sv-SE'); set(s => ({ ...s, ach: { ...(s.ach || {}), ...Object.fromEntries(n.map(x => [x.id, d])) } })); n.forEach((x, i) => setTimeout(() => shellToast(`${x.ico} Logro: ${x.t}`, 'ok'), i * 1800)); }, [st.stats, st.elo, st.reports, st.opens, st.streak, st.dailyDone]);
-  useEffect(() => save(st), [st]);
+  const ajeno = useRef(null);
+  useEffect(() => { if (st !== ajeno.current) save(st); }, [st]);
+  useEffect(() => { const h = e => { if (e.key !== KEY || !e.newValue) return; const n = withSolo(load()); ajeno.current = n; setSt(n); }; window.addEventListener('storage', h); return () => window.removeEventListener('storage', h); }, []);
   const [sysDark, setSysDark] = useState(() => window.matchMedia?.('(prefers-color-scheme: dark)').matches);
   useEffect(() => { const m = window.matchMedia?.('(prefers-color-scheme: dark)'); if (!m) return; const h = e => setSysDark(e.matches); m.addEventListener?.('change', h); return () => m.removeEventListener?.('change', h); }, []);
   const dark = st.theme === 'dark';
   useEffect(() => { document.documentElement.classList.toggle('dark', !!dark); document.documentElement.style.colorScheme = dark ? 'dark' : 'light'; }, [dark]);
-  const go = (v) => { if (v === 'g4' || v === 'online' || v === 'torneo') set(s => s.triviaCat === 'Fútbol' ? { ...s, triviaCat: 'Mixto' } : s);   // el fútbol solo entra por su banner
+  const [reto, setReto] = useState(null);
+  const go = (v, diario) => { setReto(diario ? v : null); if (v === 'g4' || v === 'online' || v === 'torneo') set(s => s.triviaCat === 'Fútbol' ? { ...s, triviaCat: 'Mixto' } : s);   // el fútbol solo entra por su banner
     if (/^g\d+$/.test(v)) set(s => ({ ...s, recent: [v, ...(s.recent || []).filter(x => x !== v)].slice(0, 4), opens: countOpen(s.opens, v) })); setView(v); window.scrollTo({ top: 0, behavior: 'smooth' }); };
   useEffect(() => { const h = () => { go('g4'); set(s => ({ ...s, triviaCat: 'Fútbol' })); }; window.addEventListener('sbl:futbol', h); return () => window.removeEventListener('sbl:futbol', h); });
+  useEffect(() => { try { if (view !== 'home') { if (!history.state?.sbl) history.pushState({ sbl: 1 }, ''); } else if (history.state?.sbl) history.back(); } catch (e) { } }, [view]);
+  useEffect(() => { const h = () => { if (history.state?.sbl) return; setModal(null); setDuel(null); setView('home'); }; window.addEventListener('popstate', h); return () => window.removeEventListener('popstate', h); }, []);
   const inGame = GAMES.some(g => g.id === view);
   // torneo con amigos: `touring` es true mientras se juega una de sus partidas
   const [touring, setTouring] = useState(false);
@@ -461,7 +491,7 @@ function Shell() {
   useEffect(() => { const h = () => { setModal(null); go('torneo'); }; window.addEventListener('sbl:torneo', h); return () => window.removeEventListener('sbl:torneo', h); });
   const framed = inGame || view === 'online';
   const [duel, setDuel] = useState(null);
-  useEffect(() => { const h = () => { const d = parseDuel(location.hash); if (!d) return; try { history.replaceState(null, '', location.pathname + location.search); } catch (e) { } setDuel(d); go(d.g); }; h(); window.addEventListener('hashchange', h); return () => window.removeEventListener('hashchange', h); }, []);
+  useEffect(() => { const h = () => { if (/sala=[A-Za-z]{4}/.test(location.hash)) { setView('online'); return; } const d = parseDuel(location.hash); if (!d) return; try { history.replaceState(history.state, '', location.pathname + location.search); } catch (e) { } setDuel(d); go(d.g); }; h(); window.addEventListener('hashchange', h); return () => window.removeEventListener('hashchange', h); }, []);
   useEffect(() => { const h = e => { const g = e.detail; set(s => ({ ...s, review: { ...(s.review || {}), [g]: true } })); setModal(null); go(g); }; window.addEventListener('sbl:repasar', h); return () => window.removeEventListener('sbl:repasar', h); });
   const jump = id => { setQuery(''); window.dispatchEvent(new Event('sbl:reset')); if (view !== 'home') setView('home'); setTimeout(() => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 80); };
 
@@ -500,7 +530,7 @@ function Shell() {
       {view === 'home' && <Dashboard st={st} open={go} q={query} />}
       {view === 'aprender' && <Aprender st={st} set={set} />}
       {datos !== 'ok' && CON_DATOS.includes(view) && !((datos === 'preguntas' || datos === 'sin-resto') && SOLO_PREGUNTAS.includes(view)) ? <Espera estado={datos} reintentar={reintentar} onExit={() => go('home')} /> : <>
-      {['g1', 'g2', 'g3', 'g4', 'g7', 'g8', 'g10', 'g11', 'g22'].includes(view) && <GameShell key={view + (duel && duel.g === view ? '-duelo' : '') + (tour ? '-torneo' : '')} gid={view} st={st} set={set} tour={tour} onTourEnd={s => tourEnd(view, s)} onExit={() => { setDuel(null); go(tour ? 'torneo' : 'home'); }} claude={claude} duel={duel && duel.g === view ? duel : null} onDuelEnd={() => setDuel(null)} />}
+      {['g1', 'g2', 'g3', 'g4', 'g7', 'g8', 'g10', 'g11', 'g22'].includes(view) && <GameShell abrirReto={reto === view} key={view + (duel && duel.g === view ? '-duelo' : '') + (tour ? '-torneo' : '')} gid={view} st={st} set={set} tour={tour} onTourEnd={s => tourEnd(view, s)} onExit={() => { setDuel(null); go(tour ? 'torneo' : 'home'); }} claude={claude} duel={duel && duel.g === view ? duel : null} onDuelEnd={() => setDuel(null)} />}
       {view === 'g5' && <WordleGame st={st} set={set} onExit={() => go('home')} claude={claude} />}
       {view === 'g12' && <CalculoGame st={st} set={set} onExit={() => go('home')} />}
       {view === 'g13' && <Game2048 st={st} set={set} onExit={() => go('home')} />}
@@ -522,7 +552,7 @@ function Shell() {
     <UpdateNotice hidden={framed} />
     {!inGame && (view === 'home' || view === 'aprender') && <NavBar active={modal === 'profile' ? (profTab === 'rank' ? 'rank' : 'perfil') : view === 'aprender' ? 'aprender' : 'inicio'} go={k => { if (k === 'aprender') { setModal(null); go('aprender'); } else if (k === 'inicio') { if (view !== 'home') go('home'); setModal(null); setQuery(''); window.dispatchEvent(new Event('sbl:reset')); window.scrollTo({ top: 0, behavior: 'smooth' }); } else { setProfTab(k); setModal('profile'); } }} />}
     {!framed && <footer className="relative max-w-6xl mx-auto px-4 pb-28 text-xs text-stone-600 dark:text-slate-400 flex flex-wrap gap-x-4 gap-y-1 justify-between">
-      <span>Sabelotodos · las puntuaciones solo duran lo que dura la partida.</span><span>Contenido revisado a mano; si ves un error, avisa.</span></footer>}
+      <span>Sabelotodos · tus récords se guardan en este dispositivo.</span><span>Puede haber errores: si ves uno, repórtalo.</span></footer>}
     <Modal open={modal === 'profile'} wide onClose={() => setModal(null)} title="Perfil y ranking" icon={<span className="h-9 w-9 grid place-items-center rounded-xl bg-amber-500/10 text-amber-600"><Trophy className="w-5 h-5" /></span>}><ProfilePanel st={st} set={set} tab={profTab} /></Modal>
     <Modal open={modal === 'settings'} onClose={() => setModal(null)} title="Ajustes" icon={<span className="h-9 w-9 grid place-items-center rounded-xl bg-violet-500/10 text-violet-600"><Settings2 className="w-5 h-5" /></span>}><SettingsPanel st={st} set={set} claude={claude} /></Modal>
   </div>;

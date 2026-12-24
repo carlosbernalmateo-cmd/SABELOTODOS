@@ -90,7 +90,7 @@ function Progress({ st, open, streak }) {
     <div>
       <h3 className="text-sm font-extrabold uppercase tracking-[0.14em] text-stone-600 dark:text-slate-400 mb-2">Retos del día · {doneN}/{daily.length}</h3>
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
-        {daily.map(d => { const g = byId(d.id); return <button key={d.id} type="button" onClick={() => open(d.id)} className={`min-h-14 px-3 py-2 rounded-2xl border text-left flex items-center gap-2.5 transition active:scale-[.97] ${d.done ? 'border-emerald-500/50 bg-emerald-500/10' : 'border-stone-300 dark:border-white/15 hover:bg-black/5 dark:hover:bg-white/10'}`}>
+        {daily.map(d => { const g = byId(d.id); return <button key={d.id} type="button" onClick={() => open(d.id, true)} className={`min-h-14 px-3 py-2 rounded-2xl border text-left flex items-center gap-2.5 transition active:scale-[.97] ${d.done ? 'border-emerald-500/50 bg-emerald-500/10' : 'border-stone-300 dark:border-white/15 hover:bg-black/5 dark:hover:bg-white/10'}`}>
           <span className={`h-7 w-7 shrink-0 grid place-items-center rounded-full ${d.done ? 'bg-emerald-600 text-white' : 'bg-stone-200 dark:bg-white/10'}`}>{d.done ? <Check className="w-4 h-4" /> : <g.icon className="w-4 h-4" />}</span>
           <span className="leading-tight min-w-0"><span className="block font-bold text-sm truncate">{g.short}</span><span className="block text-xs text-stone-600 dark:text-slate-400">{d.done ? 'Hecho hoy' : '5 rondas'}</span></span>
         </button>; })}
@@ -104,7 +104,7 @@ const CLASICOS = ['g21', 'g18', 'g13', 'g15', 'g5', 'g19'];
 
 const Pill = ({ id, t, active, setTab }) => <button type="button" onClick={() => setTab(id)} aria-pressed={active}
   className={`pill shrink-0 min-h-11 px-4 rounded-full text-sm font-semibold transition ${active ? 'bg-slate-900 text-white border-slate-900 dark:bg-[#1E2338] dark:text-white dark:border-[#3B4262]' : 'bg-white text-stone-700 border-stone-300 dark:bg-[#141724] dark:text-slate-300 hover:bg-stone-100 dark:hover:bg-[#1A1F33]'}`}>{t}</button>;
-const Big = ({ id, open, setTab, className = '', children, glow }) => <button type="button" onClick={() => id === 'geo' ? setTab('geo') : open(id)} style={{ '--glow': glow }}
+const Big = ({ id, open, setTab, className = '', children, glow }) => <button type="button" onClick={() => id === 'geo' ? setTab('geo') : open(id, id === 'g4')} style={{ '--glow': glow }}
   className={`hub-card group relative text-left overflow-clip text-white shadow-xl grain ${className}`}>{children}</button>;
 
 export default function Portal({ st, open, q = '' }) {
@@ -135,18 +135,18 @@ export default function Portal({ st, open, q = '' }) {
           <Big open={open} setTab={setTab} id="g4" glow="rgba(109,40,217,.65)" className="rounded-[24px] p-5 sm:p-8 min-h-[260px] sm:min-h-[340px] bg-[#7C5CE6]">
             <TriviaScene />
             <div className="relative flex flex-col h-full min-h-[210px] sm:min-h-[276px] max-w-[64%] min-[420px]:max-w-[68%] sm:max-w-[44%]">
-              <span className="self-start h-7 px-3 grid place-items-center rounded-full bg-white/15 border border-white/25 text-[11px] font-extrabold tracking-[0.16em]">RETO DEL DÍA</span>
+              <span className="self-start h-7 px-3 grid place-items-center rounded-full bg-black/30 border border-white/25 text-[11px] font-extrabold tracking-[0.16em]">RETO DEL DÍA</span>
               <div className="mt-auto">
                 <div className="font-display text-4xl sm:text-5xl font-extrabold tracking-tight leading-none">Trivia</div>
-                <div className="font-display text-lg sm:text-xl font-bold text-violet-200 mt-1">¿Cuánto sabes?</div>
-                <p className="mt-2 text-sm sm:text-[15px] text-white/90 leading-snug">Preguntas contrarreloj sobre cultura, ciencia, arte y lógica. Juega solo o en salas online con amigos.</p>
+                <div className="font-display text-lg sm:text-xl font-bold text-white mt-1">¿Cuánto sabes?</div>
+                <p className="mt-2 text-sm sm:text-[15px] text-white leading-snug">Preguntas contrarreloj sobre cultura, ciencia, arte y lógica. Juega solo o en salas online con amigos.</p>
                 <span className="mt-4 inline-flex h-12 px-6 max-[359px]:px-4 whitespace-nowrap items-center gap-2 rounded-xl bg-white text-slate-900 font-extrabold shadow-lg group-hover:scale-105 transition"><Play className="w-4 h-4 fill-current" />Jugar ahora</span>
               </div>
             </div>
           </Big>
           <Big open={open} setTab={setTab} id="g3" glow="rgba(245,158,11,.6)" className="rounded-[24px] p-5 min-h-[300px] sm:min-h-[340px] bg-[#F5851F]">
             <OjiScene />
-            <span className="absolute left-4 top-4 h-7 px-3 grid place-items-center rounded-full bg-white/20 border border-white/30 text-[11px] font-extrabold tracking-[0.16em]">ESTIMACIÓN</span>
+            <span className="absolute left-4 top-4 h-7 px-3 grid place-items-center rounded-full bg-black/35 border border-white/30 text-[11px] font-extrabold tracking-[0.16em]">ESTIMACIÓN</span>
             <div className="absolute inset-x-0 bottom-0 p-5 pt-12 bg-gradient-to-t from-[#9A3412]/90 via-[#C2410C]/60 to-transparent">
               <div className="font-display text-2xl sm:text-3xl font-extrabold tracking-tight">Ojímetro</div>
               <p className="text-sm text-white/90">Calcula distancias y adivina medidas</p>

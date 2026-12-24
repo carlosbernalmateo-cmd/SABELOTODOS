@@ -173,18 +173,21 @@ export const LOOKALIKES = [
   ['GB', 'AU', 'NZ'], ['SS', 'KE', 'AF', 'JO', 'PS'], ['LY', 'AE', 'KW', 'SD', 'OM'], ['MV', 'LB', 'LA'],
 ];
 /* Las 4 opciones de una bandera (la buena va primera). En difícil, las otras se parecen a ella. Sirve también para las salas online. */
+// parejas que no se distinguen (todas se dibujan a 4:3): si una es la respuesta, la otra no se ofrece
+export const GEMELAS = { ID: 'MC', MC: 'ID', TD: 'RO', RO: 'TD' };
 export function flagOptions(r, hard) {
+  const todas = ALL_C.filter(c => c.c !== GEMELAS[r.c]);
   if (hard) {
     const mates = new Set(); LOOKALIKES.forEach(g => { if (g.includes(r.c)) g.forEach(x => x !== r.c && mates.add(x)); });
-    const look = shuffle(ALL_C.filter(c => mates.has(c.c)));
+    const look = shuffle(todas.filter(c => mates.has(c.c)));
     if (look.length) {
-      const rest = shuffle(ALL_C.filter(c => c.c !== r.c && !mates.has(c.c) && c.reg[0] === r.reg[0]));
+      const rest = shuffle(todas.filter(c => c.c !== r.c && !mates.has(c.c) && c.reg[0] === r.reg[0]));
       const picks = look.slice(0, 3); while (picks.length < 3) picks.push(rest[picks.length]);
       return [r, ...picks].map(c => ({ c: c.c, es: c.es }));
     }
   }
-  const same = shuffle(ALL_C.filter(c => c.c !== r.c && c.reg[0] === r.reg[0]));
-  const other = shuffle(ALL_C.filter(c => c.c !== r.c && c.reg[0] !== r.reg[0]));
+  const same = shuffle(todas.filter(c => c.c !== r.c && c.reg[0] === r.reg[0]));
+  const other = shuffle(todas.filter(c => c.c !== r.c && c.reg[0] !== r.reg[0]));
   const picks = same.slice(0, 3); while (picks.length < 3) picks.push(other[picks.length]);
   return [r, ...picks].map(c => ({ c: c.c, es: c.es }));
 }

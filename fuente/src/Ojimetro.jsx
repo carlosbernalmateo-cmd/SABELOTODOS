@@ -1,7 +1,7 @@
 import React, { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { Minus, Plus, Lock } from 'lucide-react';
 import { Burst } from './ui.jsx';
-import { estimateScore, timesOff, sfx, fmt } from './core.js';
+import { estimateScore, timesOff, sfx, fmt, leerNumero } from './core.js';
 import { NextButton, DeepDive, AiTag } from './shared.jsx';
 
 const PPD = 230; // píxeles por década (cada ×10)
@@ -245,7 +245,7 @@ export function RoundG3({ tlim, r, idx, total, sound, onResult, onNext, nextLabe
   const hv = human(result ? result.g : guess);
   const setFromTyped = (txt) => {
     setTyped(txt);
-    const n = parseFloat(String(txt).replace(/\./g, '').replace(',', '.'));
+    const n = leerNumero(txt);
     if (n > 0) { const l = Math.log10(n); dirRef.current = l > lv ? 1 : -1; setLv(clamp(l, minL, maxL)); }
   };
   const verdict = result && (result.f <= 1.05 ? '¡Clavado!' : `te has quedado ×${fmt(result.f, result.f < 10 ? 1 : 0)} ${result.under ? 'por debajo' : 'por encima'}`);

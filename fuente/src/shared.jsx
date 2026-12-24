@@ -22,7 +22,7 @@ export const GAMES = [
   { id: 'g22', title: 'Formas de países', short: 'Formas', sub: 'Adivina el país por su silueta', icon: Hexagon, accent: 'emerald', active: true, blurb: 'Solo ves el contorno de un país. ¿Cuál es? Cuatro opciones del mismo continente.' },
   { id: 'g10', title: 'Capitales', short: 'Capitales', sub: 'Capitales del mundo', icon: Landmark, accent: 'sky', active: true, blurb: '¿Cuál es la capital de este país? Cuatro opciones.' },
   { id: 'g11', title: 'Mayor o menor', short: 'Mayor o menor', sub: 'Compara dos datos', icon: ArrowUpDown, accent: 'amber', active: true, blurb: 'Dos datos del mundo. ¿Cuál tiene el valor más alto?' },
-  { id: 'g9', title: 'Murdoku', short: 'Murdoku', sub: 'Sudoku + asesinato', icon: Fingerprint, accent: 'rose', active: true, blurb: 'Coloca a los sospechosos con las pistas y descubre quién lo hizo. Online con amigos.' },
+  { id: 'g9', title: 'Murdoku', short: 'Murdoku', sub: 'Sudoku + asesinato', icon: Fingerprint, accent: 'rose', active: true, blurb: 'Coloca a los sospechosos con las pistas y descubre quién lo hizo. Reta a un amigo con el mismo código.' },
   { id: 'g5', title: 'Wordle', short: 'Wordle', sub: 'Palabras de 5 letras', icon: Type, accent: 'cyan', active: true, blurb: 'Adivina la palabra en seis intentos. Infinitas partidas.' },
   { id: 'g12', title: 'Cálculo rápido', short: 'Cálculo rápido', sub: 'Agilidad mental', icon: Calculator, accent: 'amber', active: true, blurb: 'Sumas, restas, multiplicaciones y divisiones contra el reloj. ¿Cuántas haces en 2 minutos?' },
   { id: 'g6', title: 'Sudoku', short: 'Sudoku', sub: '15 niveles', icon: Grid3x3, accent: 'rose', active: true, blurb: 'Del nivel 1 al 15. Notas, deshacer y solución única.' },
