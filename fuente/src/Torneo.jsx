@@ -1,11 +1,12 @@
 /* Torneo «con amigos» en el mismo móvil: elegir jugadores y juegos, clasificación entre juegos y podio final.
    Cada juego se juega en su pantalla de siempre; App.jsx guarda el resultado en st.torneo. */
+import { ShareButton } from './share.jsx';
 import React, { useEffect, useState } from 'react';
-import { Trophy, Play, Home, Share2, X, ChevronRight } from 'lucide-react';
+import { Trophy, Play, Home, X, ChevronRight } from 'lucide-react';
 import { WhoPlays, useTeam } from './players.jsx';
 import { GAMES } from './shared.jsx';
 import { POSTER } from './art.jsx';
-import { Avatar, Burst, shareOut, useUI } from './ui.jsx';
+import { Avatar, Burst, useUI } from './ui.jsx';
 import { fmt, sfx } from './core.js';
 import { addMatch, podiumText } from './profile.js';
 import { TOUR_GAMES, TOUR_MIN, TOUR_MAX, newTour } from './torneo.js';
@@ -74,7 +75,8 @@ function Standings({ st, set, T, onPlay }) {
       <span className="font-display text-xl font-extrabold tabular-nums">{r.pts} <span className="text-xs opacity-60">pts</span></span></div>)}</div>
     <div className="flex flex-wrap gap-1.5 justify-center">{T.games.map((g, i) => <span key={g} className={`px-3 h-8 grid place-items-center rounded-full text-xs font-bold border ${i < T.i ? 'opacity-50 line-through' : i === T.i ? 'bg-emerald-700 border-emerald-700 text-white' : 'border-stone-300 dark:border-white/20'}`}>{gameOf(g).short}</span>)}</div>
     {done ? <>
-      <button type="button" onClick={() => shareOut(podiumText('Torneo (' + T.games.map(g => gameOf(g).short).join(' + ') + ')', rows.map(r => ({ n: r.p.name, s: r.pts }))))} className="w-full h-12 rounded-2xl bg-emerald-600 text-white font-bold flex items-center justify-center gap-2"><Share2 className="w-5 h-5" />Compartir podio</button>
+      <ShareButton text={podiumText('Torneo (' + T.games.map(g => gameOf(g).short).join(' + ') + ')', rows.map(r => ({ n: r.p.name, s: r.pts })))} emo={champs.length > 1 ? undefined : rows[0].p.emo} className="w-full h-12 rounded-2xl bg-emerald-600 text-white font-bold flex items-center justify-center gap-2"
+        card={{ game: 'Torneo', title: champs.length > 1 ? '¡Empate!' : `¡Gana ${champs[0]}!`, rows: rows.map(r => ({ n: r.p.name, s: fmt(r.pts) })) }}>Compartir podio</ShareButton>
       <button type="button" onClick={() => set(s => ({ ...s, torneo: newTour(T.ids, T.games) }))} className={main}>Revancha<ChevronRight className="w-5 h-5" /></button>
     </> : <button type="button" onClick={() => onPlay(T)} className={main}><Play className="w-5 h-5 fill-current" />Jugar {next.title}</button>}
     <button type="button" onClick={quit} className="w-full h-12 rounded-2xl glass font-bold flex items-center justify-center gap-2"><X className="w-4 h-4" />{done ? 'Cerrar y crear otro' : 'Abandonar el torneo'}</button>

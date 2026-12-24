@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { ShareButton } from './share.jsx';
 import { DinoTemas } from './DinoTemas.jsx';
 import qrcode from 'qrcode-generator';
 import { Users, Wifi, WifiOff, Loader2, Copy, Share2, QrCode, Crown, Check, X, Play, RotateCcw, Home, Timer, LogOut, ChevronLeft, ChevronRight, Sparkles, Target } from 'lucide-react';
@@ -7,7 +8,7 @@ import { RoundG3 } from './Ojimetro.jsx';
 import { CATS } from './data4.js';
 import { POSTER } from './art.jsx';
 import { COUNTRIES } from './world.js';
-import { Flag, Burst, useUI, shareOut } from './ui.jsx';
+import { Flag, Burst, useUI } from './ui.jsx';
 import { DinoIcon, isDino, DEFAULT_DINO } from './DinoIcon.jsx';
 import { Vestuario } from './Vestuario.jsx';
 import { recordQ, recordEnd, eloUpdate, eloOf, withPeriods, addMatch, seriesOf, seriesText, podiumText, applyProfile } from './profile.js';
@@ -637,7 +638,8 @@ function Podium({ series, gs, roster, pid, amHost, onAgain, onLobby, elo }) {
         <Avatar p={p} size={k === 1 ? 64 : 48} /><div className="mt-1 font-bold truncate max-w-full text-sm">{p.nm}</div><div className="font-display font-black tabular-nums">{p.score}</div>
         <div className={`mt-1 w-full rounded-t-xl podium-${k === 1 ? 1 : k === 0 ? 2 : 3} grid place-items-center font-display text-2xl font-black ${k === 1 ? 'h-24' : k === 0 ? 'h-16' : 'h-12'}`}>{k === 1 ? 1 : k === 0 ? 2 : 3}</div></div> : <div key={k} className="w-24 sm:w-28" />)}</div>
     </div>
-    <button type="button" onClick={() => shareOut(podiumText(name, rows.map(r => ({ n: r.nm, s: r.score }))))} className="mt-3 w-full h-12 rounded-2xl bg-emerald-600 text-white font-bold flex items-center justify-center gap-2"><Share2 className="w-5 h-5" />Compartir podio</button>
+    <ShareButton text={podiumText(name, rows.map(r => ({ n: r.nm, s: r.score })))} emo={rows[0]?.emo} className="mt-3 w-full h-12 rounded-2xl bg-emerald-600 text-white font-bold flex items-center justify-center gap-2"
+      card={{ game: name, title: rows[0] ? `¡Gana ${rows[0].nm}!` : 'Partida terminada', rows: rows.map(r => ({ n: r.nm, s: fmt(r.score) })) }}>Compartir podio</ShareButton>
     {series && <div className="mt-3 p-3 rounded-2xl bg-amber-500/10 border border-amber-400/40 text-center font-bold">{series}</div>}
     {elo && <div className="mt-3 p-3 rounded-2xl bg-indigo-500/10 border border-indigo-400/30 text-center font-semibold">Tu Elo en {GAMES.find(g => g.id === gs.g)?.short}: <b className="font-display text-xl tabular-nums">{elo.r}</b> <span className={elo.d >= 0 ? 'text-emerald-700 dark:text-emerald-400' : 'text-rose-600'}>({elo.d >= 0 ? '+' : ''}{elo.d})</span></div>}
     {rows.length > 3 && <div className="mt-3 p-3 rounded-2xl bg-white/80 dark:bg-white/5 border border-black/5 dark:border-white/10 space-y-1">{rows.slice(3).map((p, k) => <div key={p.pid} className="flex items-center gap-2 px-2 h-10"><span className="w-5 text-sm font-black opacity-60">{k + 4}</span><Avatar p={p} size={28} dim={!p.here} /><span className="flex-1 font-bold truncate">{p.nm}</span><span className="font-display font-extrabold tabular-nums">{p.score}</span></div>)}</div>}

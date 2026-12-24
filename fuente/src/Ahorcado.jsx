@@ -1,4 +1,5 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { ShareButton } from './share.jsx';
 import { DinoTemas } from './DinoTemas.jsx';
 import { Heart, Lightbulb, Trophy, Flame } from 'lucide-react';
 import { sfx, buzz, markSeen } from './core.js';
@@ -119,7 +120,8 @@ export default function AhorcadoGame({ st, set, onExit }) {
       </div>
       {over && <div className={`text-center rounded-2xl p-3 font-bold ${won ? 'bg-emerald-500/15 text-emerald-800 dark:text-emerald-300' : 'bg-rose-500/15 text-rose-800 dark:text-rose-300'}`} role="status">
         {won ? '¡Bien! Lo has adivinado.' : `Era: ${round.w}`}
-        <div className="mt-2"><button type="button" onClick={next} className={`${BTN_MAIN} mx-auto`}>Siguiente palabra</button></div></div>}
+        <div className="mt-2 flex gap-2 justify-center flex-wrap"><button type="button" onClick={next} className={BTN_MAIN}>Siguiente palabra</button>
+          {won && <ShareButton card={{ title: '¡Adivinada!', big: round.w }} text="He adivinado una palabra en el Ahorcado. ¿Me superas?" className={`${BTN_SOFT} h-12 px-4`} />}</div></div>}
     </div>
     <div className="space-y-1.5 no-select" role="group" aria-label="Teclado">
       {ROWS.map(r => <div key={r} className="flex justify-center gap-1 sm:gap-1.5">{[...r].map(l => { const t = tried.includes(l); const hit = t && letters.includes(l);
