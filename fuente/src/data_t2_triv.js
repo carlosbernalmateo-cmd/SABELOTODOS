@@ -56,4 +56,34 @@ A|D|¿Quién cantaba «La chica de ayer»?|Nacha Pop|Tequila|Alaska y Dinarama|L
 A|D|¿Qué grupo sueco ganó Eurovisión con «Waterloo»?|ABBA|Roxette|Europe|Ace of Base
 A|D|¿Con qué canción ganó España Eurovisión en 1968?|La, la, la|Eres tú|Vivo cantando|Gwendolyne
 A|D|¿Qué diseñador creó a Cobi, la mascota de Barcelona 92?|Javier Mariscal|Oscar Tusquets|Antoni Miralda|Peret
+C|D|¿Qué estrella es la más brillante de la constelación de la Lira?|Vega|Deneb|Altair|Arturo
+C|D|¿Qué nombre recibe el estado de la materia formado por gas ionizado?|Plasma|Condensado|Coloide|Superfluido
+C|D|¿Qué rama de la biología clasifica a los seres vivos?|Taxonomía|Etología|Ecología|Histología
+C|D|¿Qué ciencia estudia el comportamiento de los animales?|Etología|Etnología|Etimología|Ecología
+C|D|¿Qué estudia la micología?|Los hongos|Los moluscos|Las algas|Los músculos
+C|D|¿Cómo se llama el proceso por el que una oruga se transforma en mariposa?|Metamorfosis|Mitosis|Ecdisis|Gemación
+C|D|¿Qué grupo de animales respira por tráqueas?|Los insectos|Los anfibios|Los peces|Los moluscos
+C|D|¿Qué órgano del pez regula su flotabilidad?|La vejiga natatoria|La línea lateral|El opérculo|La aleta caudal
+K|D|En la mitología griega, ¿quién robó el fuego a los dioses?|Prometeo|Sísifo|Tántalo|Ícaro
+K|D|¿Quién fue condenado a empujar una roca cuesta arriba eternamente?|Sísifo|Atlas|Tántalo|Ixión
+K|D|¿Qué héroe mató al Minotauro?|Teseo|Perseo|Heracles|Ulises
+K|D|¿Cómo se llama el caballo de ocho patas de Odín?|Sleipnir|Fenrir|Jörmundgander|Pegaso
+K|D|¿Cómo se llama el martillo del dios Thor?|Mjölnir|Gungnir|Gram|Draupnir
+K|D|¿Cómo se llama el fin del mundo en la mitología nórdica?|Ragnarök|Valhalla|Yggdrasil|Bifröst
+K|D|¿Qué dios egipcio tiene cabeza de ibis?|Thot|Anubis|Ra|Seth
+K|D|¿Quién era la diosa romana de la sabiduría, equivalente a Atenea?|Minerva|Juno|Diana|Ceres
+K|D|¿Qué dios romano tenía dos caras?|Jano|Saturno|Marte|Vulcano
+A|D|¿Cómo se llama la técnica de pintar sobre yeso húmedo?|Fresco|Temple|Encáustica|Gouache
+A|D|¿Cómo se llama el dibujo hecho con pequeñas piezas de piedra o vidrio?|Mosaico|Vidriera|Esmalte|Taracea
+A|D|¿Qué movimiento pictórico encabezaron Braque y Picasso hacia 1908?|El cubismo|El fauvismo|El futurismo|El dadaísmo
+A|D|¿Qué pintor es famoso por sus relojes blandos?|Dalí|Magritte|Miró|De Chirico
+A|D|¿Qué pintor belga escribió «Esto no es una pipa» en un cuadro?|Magritte|Delvaux|Ensor|Dalí
+A|D|¿Cuántas líneas tiene un haiku en su forma occidental habitual?|Tres|Cuatro|Cinco|Dos
+A|D|¿Cómo se llama la estrofa de cuatro versos de arte mayor con rima ABBA?|Cuarteto|Redondilla|Serventesio|Terceto
+A|D|¿Qué figura es una exageración deliberada?|Hipérbole|Elipsis|Antítesis|Aliteración
+K|D|¿Qué significa la palabra «efímero»?|Que dura muy poco|Que no tiene peso|Que se repite|Que es muy frágil
+K|D|¿Qué significa «sempiterno»?|Que no tendrá fin|Que llega tarde|Que es muy sencillo|Que se esconde
+K|D|¿Qué significa «pusilánime»?|Falto de ánimo y valor|Muy presumido|De escasa estatura|Que se ofende rápido
+K|D|¿Qué significa «locuaz»?|Que habla mucho|Que está loco|Que es del lugar|Que aprende rápido
+K|D|¿Qué es un «neologismo»?|Una palabra nueva en una lengua|Una palabra en desuso|Una palabra vulgar|Una palabra compuesta
 `.trim().split('\n').map(l => l.split('|'));

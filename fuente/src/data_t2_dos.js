@@ -47,4 +47,20 @@ Etiopía|ET|F|Su calendario va varios años por detrás del gregoriano.|El café
 Sudáfrica|ZA|F|El primer trasplante de corazón se hizo en Ciudad del Cabo.|Tiene más de diez idiomas oficiales.|Lesoto es una de sus provincias.|Lesoto es un Estado independiente.
 Kenia|KE|F|El pago por móvil M-Pesa se hizo muy popular allí.|El ecuador cruza el país.|El Kilimanjaro está en su territorio.|Está en Tanzania.
 Nueva Zelanda|NZ|O|Rutherford nació allí.|El kiwi fruta procede originalmente de China y allí le dieron nombre.|Edmund Hillary era australiano.|Era neozelandés.
+España|ES|E|El acueducto de Segovia se sostiene sin argamasa.|La Mezquita de Córdoba tiene una catedral en su interior.|La Alhambra la mandaron construir los almorávides.|Es sobre todo obra de la dinastía nazarí.
+España|ES|E|Las Médulas fueron una mina de oro romana.|El Tajo es el río más largo de la península.|El Mulhacén está en los Pirineos.|Está en Sierra Nevada.
+Francia|FR|E|El Mont Saint-Michel queda rodeado por el mar con las mareas altas.|La Guayana le da una frontera con Brasil.|El palacio de Versalles lo mandó levantar Napoleón.|Lo impulsó Luis XIV.
+Italia|IT|E|La torre de Pisa empezó a inclinarse durante su construcción.|Cerdeña es una de sus islas.|El Vesubio se apagó definitivamente tras sepultar Pompeya.|Ha vuelto a entrar en erupción, la última en 1944.
+Alemania|DE|E|La catedral de Colonia tardó siglos en terminarse.|El Danubio nace en la Selva Negra.|Su montaña más alta es el Matterhorn.|Es el Zugspitze.
+Reino Unido|GB|E|El Big Ben es en origen el nombre de la campana.|Gales tiene una lengua celta propia.|El meridiano cero pasa por Oxford.|Pasa por Greenwich.
+Suiza|CH|E|Tiene cuatro lenguas nacionales.|No forma parte de la Unión Europea.|El Rin nace en Austria y no la toca.|El Rin nace en los Alpes suizos.
+Grecia|GR|E|Creta fue la cuna de la civilización minoica.|El alfabeto griego deriva del fenicio.|El monte Olimpo está en la isla de Rodas.|Está en el norte continental.
+Rusia|RU|E|Abarca once husos horarios.|El Volga desemboca en el mar Caspio.|El Kremlin está a orillas del Nevá.|Está junto al río Moscova.
+Estados Unidos|US|N|Yellowstone se declaró parque nacional en 1872.|Hawái fue un reino antes de ser anexionado.|La capital del estado de Nueva York es la ciudad de Nueva York.|Es Albany.
+Canadá|CA|N|Quebec tiene el francés como lengua oficial.|La bahía de Fundy tiene mareas enormes.|Su capital es Toronto.|Es Ottawa.
+Brasil|BR|S|Toma su nombre de un árbol.|Limita con la Guayana Francesa.|Su idioma mayoritario en la Amazonia es el español.|Es el portugués.
+Japón|JP|A|La isla más grande es Honshu.|El shinkansen empezó a circular en 1964.|Hiroshima está en la isla de Hokkaido.|Está en Honshu.
+China|CN|A|El Yangtsé es su río más largo.|La pólvora se conoció allí antes que en Europa.|El ejército de terracota está en Pekín.|Está cerca de Xi’an.
+Egipto|EG|F|El Nilo desemboca formando un delta.|La península del Sinaí es parte de su territorio.|Las pirámides de Guiza se levantaron en el Imperio Nuevo.|Son del Imperio Antiguo.
+Australia|AU|O|La Gran Barrera de Coral está frente a Queensland.|Los emúes no vuelan.|Tasmania es un país independiente.|Es uno de sus estados.
 `.trim().split('\n').map(l => l.split('|'));
