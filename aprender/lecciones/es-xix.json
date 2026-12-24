@@ -85,12 +85,12 @@
    "n": 1
   },
   {
-   "q": "¿Qué rey italiano reinó tras 1868?",
+   "q": "¿Qué príncipe italiano fue rey de España después de 1868?",
    "o": [
     "Víctor Manuel",
     "Amadeo de Saboya",
-    "Humberto I",
-    "Carlos de Borbón"
+    "Humberto",
+    "Fernando de Nápoles"
    ],
    "a": 1,
    "x": "Amadeo de Saboya.",
