@@ -3,7 +3,7 @@ import { DinoTemas } from './DinoTemas.jsx';
 import { UpdateNotice, VersionLine } from './Update.jsx';
 import { Trophy, Sun, Moon, Settings, Settings2, Users, User, Plus, Pencil, Trash2, Check, X, Zap, Sparkles, ChevronLeft, ChevronRight, Medal, Crown, RotateCcw, ArrowRight, GraduationCap, Skull, Volume2, VolumeX, Play, Timer, Shuffle, Gauge, Target, Loader2, PlugZap, CircleCheck, CircleAlert, Search, Gamepad2, Home } from 'lucide-react';
 import { CATS } from './data4.js';
-import { uid, fmt, PLAYER_COLORS, DEFAULT, load, save, sfx, setBuzz, AI_PROMPTS, normalizeAI, claudeGenerate, topicKey, markSeen, freshCandidates, KEY } from './core.js';
+import { uid, fmt, PLAYER_COLORS, DEFAULT, load, save, sfx, setBuzz, dinoDe, AI_PROMPTS, normalizeAI, claudeGenerate, topicKey, markSeen, freshCandidates, KEY } from './core.js';
 import { spaced, recentRows } from './antirep.js';
 import { useDatos } from './datos.js';
 import { Avatar, Modal, Burst, UIProvider, useUI, useClaude, Logo, shareOut, SITE } from './ui.jsx';
@@ -27,7 +27,10 @@ import SudokuGame from './Sudoku.jsx';
 import CalculoGame from './Calculo.jsx';
 import Portal from './Portal.jsx';
 import { countOpen } from './progress.js';
-import { isDino, DEFAULT_DINO } from './DinoIcon.jsx';
+import { isDino, DEFAULT_DINO, outfitOf } from './DinoIcon.jsx';
+import { guardarRopaPuesta } from './ropa.js';
+import { Reaccion } from './Reaccion.jsx';
+import { prendaDe } from './Vestuario.jsx';
 import { useSync } from './Sync.jsx';
 import { recordQ, recordEnd, newAchievements, describeQ, addMatch, addSolo, DUEL_GAMES, encodeDuel, parseDuel, syncProfile } from './profile.js';
 import { ProfilePanel, ReportButton, sendReportNow } from './Perfil.jsx';
@@ -237,6 +240,8 @@ function GameShell({ gid, st, set, onExit, claude, duel, onDuelEnd, tour, onTour
   const [answered, setAnswered] = useState(false); const [handoff, setHandoff] = useState(false);
   const players = team.map(id => st.players.find(p => p.id === id)).filter(Boolean);
   const player = players[turn % Math.max(1, players.length)] || st.players[0];
+  // por turnos, reacciona el dino de quien juega
+  useEffect(() => { dinoDe(isDino(player?.emo) ? player.emo : null); return () => dinoDe(null); }, [player?.emo, player?.id]);
   const multi = players.length > 1;
 
   const today = () => new Date().toLocaleDateString('sv-SE');
@@ -458,7 +463,7 @@ function Dashboard({ st, open, q }) {
 
 /* =================== APP =================== */
 function Shell() {
-  const [st, setSt] = useState(() => syncProfile(withSolo(load())));
+  const [st, setSt] = useState(() => guardarRopaPuesta(syncProfile(withSolo(load())), outfitOf));
   const set = useCallback((f) => setSt(s => withSolo(f(s))), []);
   const [view, setView] = useState(() => { try { return /sala=[A-Za-z]{4}/.test(location.hash + location.search) ? 'online' : 'home'; } catch (e) { return 'home'; } });
   const [modal, setModal] = useState(null);
@@ -475,10 +480,10 @@ function Shell() {
   useEffect(() => setBuzz(st.vibrate), [st.vibrate]);
   useEffect(() => { const h = e => { setProfTab(e?.detail?.tab || 'perfil'); setModal('profile'); }; window.addEventListener('sbl:profile', h); return () => window.removeEventListener('sbl:profile', h); }, []);
   // logros: se comprueban cada vez que cambia el progreso y se avisa de los nuevos
-  useEffect(() => { const n = newAchievements(st); if (!n.length) return; const d = new Date().toLocaleDateString('sv-SE'); set(s => ({ ...s, ach: { ...(s.ach || {}), ...Object.fromEntries(n.map(x => [x.id, d])) } })); n.forEach((x, i) => setTimeout(() => shellToast(`${x.ico} Logro: ${x.t}`, 'ok'), i * 1800)); }, [st.stats, st.elo, st.reports, st.opens, st.streak, st.dailyDone]);
+  useEffect(() => { const n = newAchievements(st); if (!n.length) return; const d = new Date().toLocaleDateString('sv-SE'); set(s => ({ ...s, ach: { ...(s.ach || {}), ...Object.fromEntries(n.map(x => [x.id, d])) } })); n.forEach((x, i) => setTimeout(() => shellToast(`${x.ico} Logro: ${x.t}${prendaDe(x.id) ? ` · Prenda nueva: ${prendaDe(x.id)} 🎁` : ''}`, 'ok'), i * 1800)); }, [st.stats, st.elo, st.reports, st.opens, st.streak, st.dailyDone]);
   const ajeno = useRef(null);
   useEffect(() => { if (st !== ajeno.current) save(st); }, [st]);
-  useEffect(() => { const h = e => { if (e.key !== KEY || !e.newValue) return; const n = withSolo(load()); ajeno.current = n; setSt(n); }; window.addEventListener('storage', h); return () => window.removeEventListener('storage', h); }, []);
+  useEffect(() => { const h = e => { if (e.key !== KEY || !e.newValue) return; const n = guardarRopaPuesta(withSolo(load()), outfitOf); ajeno.current = n; setSt(n); }; window.addEventListener('storage', h); return () => window.removeEventListener('storage', h); }, []);
   const [sysDark, setSysDark] = useState(() => window.matchMedia?.('(prefers-color-scheme: dark)').matches);
   useEffect(() => { const m = window.matchMedia?.('(prefers-color-scheme: dark)'); if (!m) return; const h = e => setSysDark(e.matches); m.addEventListener?.('change', h); return () => m.removeEventListener?.('change', h); }, []);
   const dark = st.theme === 'dark';
@@ -557,6 +562,7 @@ function Shell() {
       </>}
       </Stage>
     </main>
+    <Reaccion emo={yo.emo} />
     <UpdateNotice hidden={framed} />
     {!inGame && (view === 'home' || view === 'aprender') && <NavBar active={modal === 'profile' ? (profTab === 'rank' ? 'rank' : 'perfil') : view === 'aprender' ? 'aprender' : 'inicio'} go={k => { if (k === 'aprender') { setModal(null); go('aprender'); } else if (k === 'inicio') { if (view !== 'home') go('home'); setModal(null); setQuery(''); window.dispatchEvent(new Event('sbl:reset')); window.scrollTo({ top: 0, behavior: 'smooth' }); } else { setProfTab(k); setModal('profile'); } }} />}
     {!framed && <footer className="relative max-w-6xl mx-auto px-4 pb-28 text-xs text-stone-600 dark:text-slate-400 flex flex-wrap gap-x-4 gap-y-1 justify-between">

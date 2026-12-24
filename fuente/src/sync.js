@@ -52,6 +52,7 @@ export function merge3(base, local, remote) {
     history: recent(b.history, l.history, r.history), solo: recent(b.solo, l.solo, r.solo),
     reports: list(b.reports, l.reports, r.reports, x => x.g + ':' + x.id).slice(-300),
     ach: { ...O(r.ach), ...O(l.ach) },
+    ...(l.ropa || r.ropa ? { ropa: [...new Set([...A(l.ropa), ...A(r.ropa)])].sort() } : {}),
     best: each(b.best, l.best, r.best, (_, x, y) => max(x, y)),
     opens: each(b.opens, l.opens, r.opens, sum),
     arc: each(b.arc, l.arc, r.arc, arcade),
@@ -61,7 +62,7 @@ export function merge3(base, local, remote) {
   };
 }
 
-const FIELDS = ['stats', 'elo', 'dailyDone', 'seen', 'missed', 'hidden', 'history', 'solo', 'reports', 'ach', 'best', 'opens', 'arc', 'learn'];
+const FIELDS = ['stats', 'elo', 'dailyDone', 'seen', 'missed', 'hidden', 'history', 'solo', 'reports', 'ach', 'ropa', 'best', 'opens', 'arc', 'learn'];
 export function snapshot(st) {
   const out = Object.fromEntries(FIELDS.filter(k => st[k] !== undefined).map(k => [k, st[k]]));
   if (st.me) { const { nm, emo, col } = st.me; out.me = JSON.parse(JSON.stringify({ nm, emo, col })); }

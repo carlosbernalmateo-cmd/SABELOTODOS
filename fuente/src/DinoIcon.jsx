@@ -8,7 +8,7 @@ export const SLOTS = [
   ['Color', [['Amarillo', '#FFC928'], ['Verde', '#7BD96F'], ['Azul', '#6FCBF5'], ['Rosa', '#FF9CC8'], ['Morado', '#B9A0FF'], ['Naranja', '#FF9F45'], ['Rojo', '#FF7272'], ['Turquesa', '#45D9C1'], ['Gris', '#C9CFDD']]],
   ['Cabeza', [['Nada'], ['Astronauta'], ['Detective'], ['Pirata'], ['Cocinero'], ['Corona'], ['Mago'], ['Deportista'], ['De fiesta'], ['Ninja'], ['Navideño'], ['Vaquero'], ['Auriculares'], ['Flor']]],
   ['Ojos', [['Nada'], ['Gafas de sol'], ['Parche'], ['Gafas redondas'], ['Gafas de corazón'], ['Monóculo']]],
-  ['Complemento', [['Nada'], ['Lupa'], ['Pajarita'], ['Bufanda'], ['Medalla'], ['Globo'], ['Corbata']]],
+  ['Complemento', [['Nada'], ['Lupa'], ['Pajarita'], ['Bufanda'], ['Medalla'], ['Globo'], ['Corbata'], ['Capa']]],
 ];
 // los 12 iconos de la primera versión, para quien ya tenía uno guardado
 const OLD = { 'd:base': [0, 0, 0, 0], 'd:sol': [0, 0, 1, 0], 'd:astro': [0, 1, 0, 0], 'd:detec': [0, 2, 0, 1], 'd:pirata': [0, 3, 2, 0], 'd:chef': [0, 4, 0, 0],
@@ -56,20 +56,26 @@ const ITEM = [
   <g {...line}><path d="M150 330L195 372L240 330" fill="none" stroke="#2563EB" strokeWidth="22" /><circle cx="195" cy="372" r="30" fill="#FFD54A" /><path d="M195 357l5 10 11 1-8 8 2 11-10-6-10 6 2-11-8-8 11-1Z" fill="#fff" stroke="none" /></g>,
   <g {...line} strokeWidth="6"><path d="M352 130Q332 220 372 318" fill="none" /><ellipse cx="362" cy="62" rx="46" ry="62" fill="#8B5CF6" /><path d="M362 124l-12 14h24Z" fill="#8B5CF6" /><path d="M340 40Q346 22 362 18" fill="none" stroke="#fff" strokeWidth="9" /></g>,
   <g {...line} fill="#2563EB"><path d="M172 334H218L210 356L228 396L195 420L162 396L180 356Z" /></g>,
+  // capa: el vuelo se dibuja detrás del cuerpo (CAPA); aquí solo el broche
+  <g {...line}><path d="M92 340Q195 384 298 340" fill="none" stroke="#B91C1C" strokeWidth="20" /><circle cx="195" cy="366" r="22" fill="#FFD54A" /></g>,
 ];
+const CAPA = <path d="M40 200Q6 300 -28 384Q30 362 62 396Q110 362 150 398Q195 366 240 398Q280 362 328 396Q360 362 418 384Q384 300 350 200Z" fill="#E11D48" {...line} />;
 
-export function DinoIcon({ id, className = '' }) {
+export function DinoIcon({ id, className = '', mood }) {
   const [skin, hd, ey, it] = outfitOf(id) || [0, 0, 0, 0];
   return <svg viewBox="-35 -60 460 460" className={className || 'w-full h-full'} aria-hidden="true">
+    {SLOTS[3][1][it][0] === 'Capa' && CAPA}
     <g fill="#FFF1C9" {...line} strokeWidth="11">
       <path d="M92 92C66 74 60 40 72 10C102 24 128 46 138 70Z" /><path d="M298 92C324 74 330 40 318 10C288 24 262 46 252 70Z" />
       <path d="M50 150C28 146 10 130 6 108C30 106 52 112 68 124Z" /><path d="M340 150C362 146 380 130 384 108C360 106 338 112 322 124Z" /></g>
     <path d="M14 250C14 130 80 56 195 56C310 56 376 130 376 250C376 330 300 366 195 366C90 366 14 330 14 250Z" fill={SLOTS[0][1][skin][1]} stroke={K} strokeWidth="11" />
     <g fill="#fff" stroke={K} strokeWidth="14"><circle cx="124" cy="182" r="60" /><circle cx="266" cy="182" r="60" /></g>
     <path d="M184 174Q195 162 206 174M64 178L22 170M326 178L368 170" fill="none" stroke={K} strokeWidth="13" strokeLinecap="round" />
-    <g fill={K}><circle cx="130" cy="186" r="31" /><circle cx="260" cy="186" r="31" /></g>
-    <g fill="#fff"><circle cx="142" cy="173" r="11" /><circle cx="272" cy="173" r="11" /></g>
+    {mood === 'happy' ? <path d="M92 198Q124 146 156 198M234 198Q266 146 298 198" fill="none" stroke={K} strokeWidth="18" strokeLinecap="round" />
+      : <><g fill={K}><circle cx="130" cy={mood === 'sad' ? 202 : 186} r="31" /><circle cx="260" cy={mood === 'sad' ? 202 : 186} r="31" /></g>
+        <g fill="#fff"><circle cx="142" cy={mood === 'sad' ? 189 : 173} r="11" /><circle cx="272" cy={mood === 'sad' ? 189 : 173} r="11" /></g></>}
     <path d="M195 280C168 252 138 316 80 288C94 350 176 348 195 310C214 348 296 350 310 288C252 316 222 252 195 280Z" fill={K} />
     {EYES[ey]}{HEAD[hd]}{ITEM[it]}
+    {mood === 'sad' && <g {...line}><path d="M70 122L164 92M320 122L226 92" fill="none" strokeWidth="14" /><path d="M86 232Q52 288 86 296Q120 288 86 232Z" fill="#6FCBF5" strokeWidth="8" /></g>}
   </svg>;
 }
