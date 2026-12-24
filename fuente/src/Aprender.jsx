@@ -5,6 +5,8 @@ import { FAMILIAS, LISTAS, PORTADA, PUBLICADOS } from './temas.js';
 import { applyAnswers, finishLesson, dueKeys, bumpStreak, starsFor } from './aprender.js';
 import { addReport, hasReport } from './profile.js';
 import { ReportButton } from './Perfil.jsx';
+import { AvisoReto, TarjetaDuelo } from './Duelo.jsx';
+import { nuevaClave, segundos } from './duelo.js';
 import { Mascot, Flag, useUI } from './ui.jsx';
 import { sfx } from './core.js';
 
@@ -120,24 +122,26 @@ function Quiz({ items, st, set, done }) {          // items: [{key, q, o, a, x, 
   const { toast } = useUI();
   const [i, setI] = useState(0); const [sel, setSel] = useState(null); const [res, setRes] = useState([]);
   const it = items[i], rid = 'ap-' + it.key.replace(':', '-');
-  const pick = k => { if (sel !== null) return; setSel(k); const ok = k === it.a; sfx(ok ? 'ok' : 'bad', st.sound); setRes(r => [...r, { key: it.key, ok }]); };
+  const t0 = React.useRef(Date.now());
+  const pick = k => { if (sel !== null) return; setSel(k); const ok = k === it.a; sfx(ok ? 'ok' : 'bad', st.sound); setRes(r => [...r, { key: it.key, ok, ms: Date.now() - t0.current }]); };
   return <div className="space-y-3">
     <div className="h-3 rounded-full border-2 border-[#111] bg-white overflow-hidden" role="progressbar" aria-valuenow={i + 1} aria-valuemin={1} aria-valuemax={items.length}><div className="h-full bg-[#111]" style={{ width: `${100 * (i + 1) / items.length}%` }} /></div>
     <p className="font-bold text-lg">{it.q}</p>
     {it.o.map((o, k) => <button type="button" key={o} onClick={() => pick(k)} aria-disabled={sel !== null} className={`${BTN} flex items-center justify-between text-left ${sel === null ? 'bg-white' : k === it.a ? 'bg-[#9BE38A]' : k === sel ? 'bg-[#FF8F6B]' : 'bg-white'}`}>{o}{sel !== null && k === it.a && <Check className="w-5 h-5" />}{sel === k && k !== it.a && <X className="w-5 h-5" />}</button>)}
     {sel !== null && <><p className="text-sm">{it.x}</p>
       <ReportButton key={rid} st={st} gid="aprender" id={rid} q={it.q} a={it.o[it.a]} onReport={why => { set(s => addReport(s, { g: 'aprender', id: rid, why, q: it.q, a: it.o[it.a], t: Date.now() })); NET.sendReport('g99', 'ap-' + it.key, why, it.q).then(ok => toast(ok ? 'Gracias: reporte enviado.' : 'Reporte guardado en este dispositivo.', 'ok')).catch(() => toast('Reporte guardado en este dispositivo (no se pudo enviar ahora).', 'ok')); }} />
-      <button type="button" onClick={() => { if (i + 1 < items.length) { setI(i + 1); setSel(null); } else done(res); }} className={`${BTN} !bg-[#111] !text-white`}>{i + 1 < items.length ? 'Siguiente' : 'Ver resultado'}</button></>}
+      <button type="button" onClick={() => { if (i + 1 < items.length) { setI(i + 1); setSel(null); t0.current = Date.now(); } else done(res); }} className={`${BTN} !bg-[#111] !text-white`}>{i + 1 < items.length ? 'Siguiente' : 'Ver resultado'}</button></>}
   </div>;
 }
 const Sources = ({ lesson }) => <div className="text-xs space-y-1 pt-3"><p className="font-bold">Fuentes (consultadas el {lesson.checked.split('-').reverse().join('-')})</p>
   {lesson.sources.map(s => <a key={s.u} href={s.u} target="_blank" rel="noreferrer" className="block underline min-h-6">{s.t}</a>)}</div>;
 /* ---------- lección en formato periódico ---------- */
-function Article({ l, back, test }) {
+function Article({ l, back, test, reto }) {
   const a = l.article, noop = () => {};
   const lead = l.cards.findIndex(c => c.type === 'look');     // si hay «búscalo», la foto de arriba es la del juego (no se repite)
   return <article className={`${PAPER} p-4 sm:p-8 space-y-5`}>
     <Back onClick={back}>Salir</Back>
+    {reto && <AvisoReto d={reto} />}
     <header className="border-b-4 border-double border-[#111] pb-4"><Kicker>{a.kicker} · {l.minutes} min</Kicker>
       <h1 className="text-3xl sm:text-5xl font-black leading-tight my-2" style={SERIF}>{a.headline}</h1>
       <p className="text-lg sm:text-xl italic max-w-3xl" style={SERIF}>{a.standfirst}</p></header>
@@ -152,22 +156,35 @@ function Article({ l, back, test }) {
       {sec.flags && <div className="flex flex-wrap gap-2 mb-2.5">{sec.flags.map(f => <Flag key={f} iso={f} className="h-12" />)}</div>}
       {sec.card != null && sec.card !== lead && l.cards[sec.card].type !== 'text' && <div className="break-inside-avoid max-w-md"><LessonCard c={l.cards[sec.card]} lesson={l} ready={noop} /></div>}</section>)}</div>
     <button type="button" onClick={test} className={`${BTN} !bg-[#111] !text-white max-w-md mx-auto block`}>Ponte a prueba ({l.quiz.length} preguntas)</button>
+    {!reto && <p className="text-center text-sm font-semibold">Al terminar el test podrás retar a un amigo con esta lección.</p>}
     <Sources lesson={l} />
   </article>;
 }
-function Lesson({ id, st, set, back }) {
-  const [l, setL] = useState(null); const [err, setErr] = useState(false); const [i, setI] = useState(0); const [ok, setOk] = useState(false); const [result, setResult] = useState(null);
+function Lesson({ id, st, set, back, reto }) {
+  const [l, setL] = useState(null); const [err, setErr] = useState(false); const [i, setI] = useState(0); const [ok, setOk] = useState(false); const [result, setResult] = useState(null); const [mio, setMio] = useState(null);
+  const [clave] = useState(() => reto?.k || nuevaClave());
+  const [previo] = useState(() => reto && st.learn?.retos?.[reto.k]);   // ya jugado antes de abrirlo: cuenta aquella marca
   useEffect(() => { loadLesson(id).then(setL, () => setErr(true)); }, [id]);
   if (err) return <div className="space-y-3 max-w-md mx-auto"><Back onClick={back}>Volver</Back><p>No se pudo abrir la lección. Comprueba la conexión (la copia descargada de la web no incluye las lecciones).</p></div>;
   if (!l) return <p className="text-center py-10">Cargando…</p>;
   const art = l.article, n = art ? 1 : l.cards.length, testing = i >= n;
   const finish = res => { const hits = res.filter(r => r.ok).length; setResult(hits);
-    set(s => ({ ...s, learn: finishLesson(applyAnswers(s.learn, res), l.id, hits, res.length), streak: bumpStreak(s.streak) })); };
-  if (art && !testing && result === null) return <Article l={l} back={back} test={() => { setI(1); window.scrollTo({ top: 0 }); }} />;
+    const marca = { h: hits, s: segundos(res) }; setMio(marca);
+    set(s => { const learn = finishLesson(applyAnswers(s.learn, res), l.id, hits, res.length), ya = learn.retos?.[clave];
+      return { ...s, learn: ya ? learn : { ...learn, retos: { ...(learn.retos || {}), [clave]: { ...marca, q: res.length, yo: !reto } } }, streak: bumpStreak(s.streak) }; }); };
+  // respuesta a mi reto, o un reto que ya jugué: se ve el marcador sin repetir el test
+  const soyA = !!reto && (previo?.yo || !!reto.b);
+  if (reto && i === 0 && result === null && (previo || reto.b)) return <div className="space-y-4 max-w-md mx-auto"><Back onClick={back}>Salir</Back>
+    <p className="text-sm font-bold">{l.title} · Duelo</p>
+    {previo?.yo && !reto.b ? <TarjetaDuelo mio={previo} id={l.id} clave={clave} q={previo.q} titulo={l.title} st={st} set={set} />
+      : <TarjetaDuelo d={reto} mio={previo} soyA={soyA} id={l.id} clave={clave} q={previo?.q || reto.q} titulo={l.title} st={st} set={set} />}
+    <button type="button" onClick={() => setI(-1)} className={`${BTN} bg-white`}>Leer la lección</button></div>;
+  if (art && !testing && result === null) return <Article l={l} back={back} reto={reto && !previo && !reto.b ? reto : null} test={() => { setI(1); window.scrollTo({ top: 0 }); }} />;
   return <div className="space-y-4 max-w-md mx-auto"><Back onClick={back}>Salir</Back>
     <p className="text-sm font-bold">{l.title} · {result !== null ? 'Resultado' : testing ? 'Mini test' : `${i + 1} de ${n}`}</p>
     {result !== null ? <div className={`${CARD} p-5 text-center space-y-3`}><p className="font-display text-3xl font-extrabold">{result} de {l.quiz.length}</p><Stars n={starsFor(result, l.quiz.length)} />
-        <p>{result === l.quiz.length ? '¡Todo bien!' : 'Lo que has fallado volverá mañana en Repaso.'}</p><button type="button" onClick={back} className={`${BTN} bg-[#FFD23F]`}>Terminar</button></div>
+        <p>{result === l.quiz.length ? '¡Todo bien!' : 'Lo que has fallado volverá mañana en Repaso.'}</p><button type="button" onClick={back} className={`${BTN} bg-[#FFD23F]`}>Terminar</button>
+        {mio && <TarjetaDuelo d={reto && !previo && !reto.b ? reto : null} mio={mio} id={l.id} clave={clave} q={l.quiz.length} titulo={l.title} st={st} set={set} />}</div>
       : testing ? <Quiz items={l.quiz.map((q, k) => ({ ...q, key: l.id + ':' + k }))} st={st} set={set} done={finish} />
       : <><LessonCard key={i} c={l.cards[i]} lesson={l} ready={() => setOk(true)} />
         <button type="button" disabled={!ok} onClick={() => { setOk(false); setI(i + 1); window.scrollTo({ top: 0 }); }} className={`${BTN} !bg-[#111] !text-white disabled:opacity-40`}>{i + 1 < n ? 'Siguiente' : 'Ir al test'}</button></>}
@@ -185,11 +202,13 @@ function Review({ st, set, back }) {
   </div>;
 }
 
-export default function Aprender({ st, set }) {
+export default function Aprender({ st, set, reto, onReto }) {
   const [page, setPage] = useState({ k: 'home' }); const [q, setQ] = useState('');
   const go = p => { setPage(p); window.scrollTo({ top: 0 }); };
+  useEffect(() => { if (!reto) return; const name = (ALL.find(x => x[0] === reto.id) || [])[1];
+    if (name) go({ k: 'lesson', id: reto.id, name, reto }); onReto?.(); }, [reto]);
   if (page.k === 'topic') return <Topic st={st} name={page.name} back={() => go({ k: 'home' })} start={id => go({ k: 'lesson', id, name: page.name })} />;
-  if (page.k === 'lesson') return <Lesson id={page.id} st={st} set={set} back={() => go({ k: 'topic', name: page.name })} />;
+  if (page.k === 'lesson') return <Lesson key={page.id + (page.reto?.k || '')} reto={page.reto} id={page.id} st={st} set={set} back={() => go({ k: 'topic', name: page.name })} />;
   if (page.k === 'review') return <Review st={st} set={set} back={() => go({ k: 'home' })} />;
   return <Catalog st={st} q={q} setQ={setQ} due={dueKeys(st.learn).length} openLesson={(id, name) => go({ k: 'lesson', id, name })} openTopic={name => go({ k: 'topic', name })} review={() => go({ k: 'review' })} />;
 }
