@@ -1,0 +1,164 @@
+{
+ "id": "etica-deber",
+ "title": "El deber",
+ "minutes": 9,
+ "cards": [
+  {
+   "type": "truth",
+   "title": "¿Verdadero o falso?",
+   "text": "Para la deontología, un buen resultado justifica cualquier acción.",
+   "answer": false,
+   "why": "Falso: algunas acciones siguen prohibidas."
+  },
+  {
+   "type": "order",
+   "title": "En orden",
+   "text": "Ordénalos del más antiguo al más reciente.",
+   "items": [
+    "Vida de Kant",
+    "Ross escribe sobre los deberes, 1930",
+    "Foot plantea el tranvía, 1967",
+    "Thomson lo desarrolla, 1985"
+   ]
+  }
+ ],
+ "quiz": [
+  {
+   "q": "¿Qué filósofo propuso el imperativo categórico?",
+   "o": [
+    "Kant",
+    "Bentham",
+    "Mill",
+    "Aristóteles"
+   ],
+   "a": 0,
+   "x": "Kant.",
+   "n": 1
+  },
+  {
+   "q": "¿Qué significa «deon», la raíz griega de deontología?",
+   "o": [
+    "Deber",
+    "Placer",
+    "Virtud",
+    "Ciudad"
+   ],
+   "a": 0,
+   "x": "Deber.",
+   "n": 1
+  },
+  {
+   "q": "¿Cómo se llama la escuela que dice que hay acciones prohibidas aunque den buenos resultados?",
+   "o": [
+    "Hedonismo",
+    "Utilitarismo",
+    "Deontología",
+    "Egoísmo ético"
+   ],
+   "a": 2,
+   "x": "Deontología.",
+   "n": 1
+  },
+  {
+   "q": "¿Qué doctrina distingue entre querer un daño y solo preverlo?",
+   "o": [
+    "La superposición",
+    "El justo medio",
+    "El contrato social",
+    "El doble efecto"
+   ],
+   "a": 3,
+   "x": "El doble efecto.",
+   "n": 1
+  },
+  {
+   "q": "¿En qué dilema se puede desviar un vehículo para salvar a cinco personas a costa de una?",
+   "o": [
+    "El dilema del prisionero",
+    "El dilema del tranvía",
+    "La caverna",
+    "El barco de Teseo"
+   ],
+   "a": 1,
+   "x": "El dilema del tranvía.",
+   "n": 1
+  },
+  {
+   "q": "Según la deontología centrada en la persona, ¿qué no se debe hacer con alguien sin su consentimiento?",
+   "o": [
+    "Saludarlo",
+    "Usarlo como simple medio",
+    "Darle un consejo",
+    "Enseñarle filosofía"
+   ],
+   "a": 1,
+   "x": "Usarlo como simple medio.",
+   "n": 1
+  }
+ ],
+ "sources": [
+  {
+   "t": "Stanford Encyclopedia of Philosophy: Deontological Ethics",
+   "u": "https://plato.stanford.edu/entries/ethics-deontological/"
+  }
+ ],
+ "checked": "2026-12-24",
+ "article": {
+  "kicker": "Ética",
+  "headline": "Hay cosas que no se hacen",
+  "standfirst": "Para la deontología, algunas acciones están prohibidas aunque den buenos resultados.",
+  "facts": [
+   [
+    "Palabra «deontología»",
+    "del griego «deon», deber"
+   ],
+   [
+    "Kant",
+    "1724-1804"
+   ],
+   [
+    "Ross y el deber",
+    "siglo XX"
+   ],
+   [
+    "Dilema del tranvía",
+    "Foot, 1967"
+   ]
+  ],
+  "sections": [
+   {
+    "h": "Primero lo correcto",
+    "p": [
+     "La deontología juzga las acciones según cumplan o no normas morales. Las normas se obedecen; no se trata de maximizar resultados buenos."
+    ],
+    "card": 0
+   },
+   {
+    "h": "Kant",
+    "p": [
+     "Immanuel Kant propuso el imperativo categórico y dio importancia a actuar con buena voluntad."
+    ]
+   },
+   {
+    "h": "Doble efecto",
+    "p": [
+     "La doctrina del doble efecto distingue entre querer un daño como fin o medio y solo preverlo como consecuencia."
+    ]
+   },
+   {
+    "h": "El tranvía",
+    "p": [
+     "En el dilema del tranvía se puede desviarlo para que mate a una persona en lugar de cinco. La mayoría lo ve aceptable, pero condenan que un cirujano mate a un paciente para salvar a cinco con sus órganos.",
+     "Philippa Foot planteó el caso en 1967 y Judith Thomson lo desarrolló en 1985. Antes, en 1930, W. D. Ross había defendido que los deberes pueden chocar y que no se ordenan de forma simple."
+    ],
+    "card": 1
+   },
+   {
+    "h": "Persona, no herramienta",
+    "p": [
+     "Algunas teorías, centradas en la persona que sufre la acción, insisten en que nadie debe ser usado como simple medio sin su consentimiento. La crítica habitual es que a veces obedecer la norma produce peores resultados."
+    ]
+   }
+  ]
+ }
+}

@@ -1,0 +1,169 @@
+{
+ "id": "etica-correcto",
+ "title": "¿Qué es lo correcto?",
+ "minutes": 9,
+ "cards": [
+  {
+   "type": "truth",
+   "title": "¿Verdadero o falso?",
+   "text": "La ética se limita a describir lo que la gente hace.",
+   "answer": false,
+   "why": "Falso: se pregunta qué se debería hacer."
+  },
+  {
+   "type": "order",
+   "title": "En orden",
+   "text": "Ordénalos del más antiguo al más reciente.",
+   "items": [
+    "Ética antigua: Sócrates y Aristóteles",
+    "Ética medieval, marcada por la religión",
+    "Giro moderno hacia lo secular",
+    "Auge de la metaética en el siglo XX"
+   ]
+  }
+ ],
+ "quiz": [
+  {
+   "q": "¿Qué rama de la ética busca principios generales sobre cómo actuar?",
+   "o": [
+    "La ética normativa",
+    "La ética aplicada",
+    "La metaética",
+    "La ética descriptiva"
+   ],
+   "a": 0,
+   "x": "La ética normativa.",
+   "n": 1
+  },
+  {
+   "q": "¿Qué rama de la ética pregunta si existen hechos morales?",
+   "o": [
+    "La metaética",
+    "La ética aplicada",
+    "La ética normativa",
+    "La estética"
+   ],
+   "a": 0,
+   "x": "La metaética.",
+   "n": 1
+  },
+  {
+   "q": "¿De qué palabra griega viene «ética»?",
+   "o": [
+    "Êthos, carácter",
+    "Logos, razón",
+    "Polis, ciudad",
+    "Sofía, sabiduría"
+   ],
+   "a": 0,
+   "x": "Êthos, carácter.",
+   "n": 1
+  },
+  {
+   "q": "El trato a los animales o la ética de los negocios son temas de la ética…",
+   "o": [
+    "Descriptiva",
+    "Medieval",
+    "Metafísica",
+    "Aplicada"
+   ],
+   "a": 3,
+   "x": "Aplicada.",
+   "n": 1
+  },
+  {
+   "q": "¿Cuál de estas es una de las tres grandes escuelas de la ética normativa?",
+   "o": [
+    "El empirismo",
+    "El consecuencialismo",
+    "El cubismo",
+    "El positivismo lógico"
+   ],
+   "a": 1,
+   "x": "El consecuencialismo.",
+   "n": 1
+  },
+  {
+   "q": "¿Cómo se llama la situación en que dos normas morales básicas chocan?",
+   "o": [
+    "Un silogismo",
+    "Una tautología",
+    "Un dilema",
+    "Un axioma"
+   ],
+   "a": 2,
+   "x": "Un dilema.",
+   "n": 1
+  }
+ ],
+ "sources": [
+  {
+   "t": "Wikipedia: Ethics",
+   "u": "https://en.wikipedia.org/wiki/Ethics"
+  }
+ ],
+ "checked": "2026-12-24",
+ "article": {
+  "kicker": "Ética",
+  "headline": "La pregunta de fondo",
+  "standfirst": "La ética estudia lo que las personas deberían hacer, no solo lo que hacen.",
+  "facts": [
+   [
+    "Palabra «ética»",
+    "del griego «êthos», carácter"
+   ],
+   [
+    "Ramas",
+    "normativa, aplicada y metaética"
+   ],
+   [
+    "Grandes escuelas",
+    "virtud, deber y consecuencias"
+   ],
+   [
+    "Metaética destacada",
+    "siglo XX"
+   ]
+  ],
+  "sections": [
+   {
+    "h": "Qué estudia",
+    "p": [
+     "La ética, o filosofía moral, se pregunta qué conductas son correctas. No basta con describir lo que la gente hace o lo que manda la costumbre: eso lo estudian disciplinas como la antropología o la historia."
+    ],
+    "card": 0
+   },
+   {
+    "h": "Tres ramas",
+    "p": [
+     "La ética normativa busca principios generales. La aplicada se ocupa de casos concretos, como el trato a los animales o los negocios. La metaética pregunta si existen hechos morales y cómo podríamos conocerlos."
+    ]
+   },
+   {
+    "h": "Ética y moral",
+    "p": [
+     "Muchas veces se usan como sinónimos. Algunos reservan «moral» para las obligaciones y «ética» para algo más amplio: cómo vivir bien."
+    ]
+   },
+   {
+    "h": "Tres escuelas",
+    "p": [
+     "Las más influyentes son la ética de las virtudes, la deontología (el deber) y el consecuencialismo. A menudo se presentan como rivales, pero pueden solaparse."
+    ]
+   },
+   {
+    "h": "Cuando chocan",
+    "p": [
+     "A veces dos normas básicas entran en conflicto, y aparece un dilema."
+    ]
+   },
+   {
+    "h": "Un poco de historia",
+    "p": [
+     "La reflexión ética es muy antigua: en Grecia destacan Sócrates y Aristóteles. En la Edad Media la religión marcó el pensamiento moral, en la época moderna este se volvió más secular y en el siglo XX cobró protagonismo la metaética."
+    ],
+    "card": 1
+   }
+  ]
+ }
+}

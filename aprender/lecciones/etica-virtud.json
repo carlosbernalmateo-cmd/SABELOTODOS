@@ -1,0 +1,172 @@
+{
+ "id": "etica-virtud",
+ "title": "La virtud",
+ "minutes": 9,
+ "cards": [
+  {
+   "type": "truth",
+   "title": "¿Verdadero o falso?",
+   "text": "Para Aristóteles, la valentía está entre la cobardía y la temeridad.",
+   "answer": true,
+   "why": "Verdadero: es el término medio entre quedarse corto (cobardía) y pasarse (temeridad)."
+  },
+  {
+   "type": "order",
+   "title": "En orden",
+   "text": "Ordénalos del más antiguo al más reciente.",
+   "items": [
+    "Platón y Aristóteles, en la Antigüedad",
+    "Nace el estoicismo, hacia 300 a. C.",
+    "Artículo de Anscombe en 1958"
+   ]
+  }
+ ],
+ "quiz": [
+  {
+   "q": "¿Qué escuela ética pone el carácter en el centro?",
+   "o": [
+    "La deontología",
+    "La ética de las virtudes",
+    "El consecuencialismo",
+    "El contractualismo"
+   ],
+   "a": 1,
+   "x": "La ética de las virtudes.",
+   "n": 1
+  },
+  {
+   "q": "¿Cómo llamaban los griegos a la sabiduría práctica?",
+   "o": [
+    "Eudaimonía",
+    "Phronesis",
+    "Hedoné",
+    "Catarsis"
+   ],
+   "a": 1,
+   "x": "Phronesis.",
+   "n": 1
+  },
+  {
+   "q": "Según Aristóteles, ¿entre qué dos vicios está la valentía?",
+   "o": [
+    "Avaricia y derroche",
+    "Cobardía y temeridad",
+    "Envidia y orgullo",
+    "Pereza y gula"
+   ],
+   "a": 1,
+   "x": "Cobardía y temeridad.",
+   "n": 1
+  },
+  {
+   "q": "¿Qué término griego se traduce a menudo como «felicidad» o «florecimiento»?",
+   "o": [
+    "Areté",
+    "Logos",
+    "Eudaimonía",
+    "Pathos"
+   ],
+   "a": 2,
+   "x": "Eudaimonía.",
+   "n": 1
+  },
+  {
+   "q": "¿Qué filósofa impulsó en 1958 el regreso de la ética de las virtudes?",
+   "o": [
+    "Elizabeth Anscombe",
+    "Hannah Arendt",
+    "Simone Weil",
+    "Hipatia"
+   ],
+   "a": 0,
+   "x": "Elizabeth Anscombe.",
+   "n": 1
+  },
+  {
+   "q": "¿Qué dos autores chinos se citan como fundadores orientales de la ética de las virtudes?",
+   "o": [
+    "Laozi y Sun Tzu",
+    "Confucio y Mencio",
+    "Buda y Mahavira",
+    "Zhang Qian y Mao"
+   ],
+   "a": 1,
+   "x": "Confucio y Mencio.",
+   "n": 1
+  }
+ ],
+ "sources": [
+  {
+   "t": "Stanford Encyclopedia of Philosophy: Virtue Ethics",
+   "u": "https://plato.stanford.edu/entries/ethics-virtue/"
+  },
+  {
+   "t": "Wikipedia: Ethics",
+   "u": "https://en.wikipedia.org/wiki/Ethics"
+  }
+ ],
+ "checked": "2026-12-24",
+ "article": {
+  "kicker": "Ética",
+  "headline": "¿Qué clase de persona ser?",
+  "standfirst": "La ética de las virtudes mira el carácter antes que las reglas o los resultados.",
+  "facts": [
+   [
+    "Raíces en Occidente",
+    "Platón y Aristóteles"
+   ],
+   [
+    "Raíces en Oriente",
+    "Confucio y Mencio"
+   ],
+   [
+    "Escuela estoica",
+    "hacia 300 a. C."
+   ],
+   [
+    "Renacer moderno",
+    "artículo de Anscombe, 1958"
+   ]
+  ],
+  "sections": [
+   {
+    "h": "Otra pregunta",
+    "p": [
+     "Ante alguien que necesita ayuda, un utilitarista pensará en el bienestar que se produce, un deontólogo en la regla que hay que cumplir y un partidario de las virtudes dirá que ayudar es generoso y bondadoso."
+    ]
+   },
+   {
+    "h": "Qué es una virtud",
+    "p": [
+     "Es un rasgo excelente y estable del carácter: una disposición a percibir, sentir y actuar de cierta manera. Una persona honrada no miente por miedo a que la pillen, sino porque mentir sería deshonesto."
+    ]
+   },
+   {
+    "h": "Sin esfuerzo",
+    "p": [
+     "La persona plenamente virtuosa actúa bien sin luchar contra sí misma. Quien solo se contiene hace lo correcto, pero le cuesta."
+    ]
+   },
+   {
+    "h": "La prudencia",
+    "p": [
+     "La sabiduría práctica, «phronesis», enseña cuándo y cómo aplicar cada virtud. Aristóteles situaba la valentía entre la cobardía y la temeridad."
+    ],
+    "card": 0
+   },
+   {
+    "h": "Vivir bien",
+    "p": [
+     "La «eudaimonía» suele traducirse por «felicidad» o «florecimiento». Para Aristóteles la virtud es necesaria pero no basta; para Platón y los estoicos, basta."
+    ]
+   },
+   {
+    "h": "De ayer a hoy",
+    "p": [
+     "Platón y Aristóteles pusieron las bases en Occidente. Hacia 300 a. C. surgió el estoicismo, para el que la virtud basta para lograr la paz de ánimo. Y en 1958 un artículo de Elizabeth Anscombe anunció el regreso de esta ética."
+    ],
+    "card": 1
+   }
+  ]
+ }
+}

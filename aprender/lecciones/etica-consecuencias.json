@@ -1,0 +1,165 @@
+{
+ "id": "etica-consecuencias",
+ "title": "Las consecuencias",
+ "minutes": 9,
+ "cards": [
+  {
+   "type": "truth",
+   "title": "¿Verdadero o falso?",
+   "text": "Bentham fue uno de los utilitaristas clásicos.",
+   "answer": true,
+   "why": "Verdadero: junto con Mill y Sidgwick."
+  },
+  {
+   "type": "order",
+   "title": "En orden",
+   "text": "Ordénalos del más antiguo al más reciente.",
+   "items": [
+    "Obra de Bentham, 1789",
+    "Obra de Mill, 1861",
+    "Obra de Sidgwick, 1874",
+    "Nozick imagina la máquina, ya en el siglo XX"
+   ]
+  }
+ ],
+ "quiz": [
+  {
+   "q": "¿Qué teoría juzga las acciones por sus resultados?",
+   "o": [
+    "La deontología",
+    "La ética de las virtudes",
+    "El consecuencialismo",
+    "El escepticismo"
+   ],
+   "a": 2,
+   "x": "El consecuencialismo.",
+   "n": 1
+  },
+  {
+   "q": "Para el utilitarismo clásico hedonista, ¿cuál es el único bien en sí mismo?",
+   "o": [
+    "El placer",
+    "El honor",
+    "La obediencia",
+    "La riqueza"
+   ],
+   "a": 0,
+   "x": "El placer.",
+   "n": 1
+  },
+  {
+   "q": "¿Qué filósofo distinguió entre placeres superiores e inferiores?",
+   "o": [
+    "Kant",
+    "Platón",
+    "Mill",
+    "Nozick"
+   ],
+   "a": 2,
+   "x": "Mill.",
+   "n": 1
+  },
+  {
+   "q": "¿Quién imaginó la «máquina de experiencias» para criticar el hedonismo?",
+   "o": [
+    "Bentham",
+    "Nozick",
+    "Sidgwick",
+    "Sartre"
+   ],
+   "a": 1,
+   "x": "Nozick.",
+   "n": 1
+  },
+  {
+   "q": "¿Qué tipo de consecuencialismo pregunta qué normas dan mejores resultados si se siguen?",
+   "o": [
+    "El de actos",
+    "El de reglas",
+    "El de virtudes",
+    "El del deber"
+   ],
+   "a": 1,
+   "x": "El de reglas.",
+   "n": 1
+  },
+  {
+   "q": "¿Qué pensador publicó en 1789 una obra fundamental del utilitarismo?",
+   "o": [
+    "Mill",
+    "Sidgwick",
+    "Bentham",
+    "Ross"
+   ],
+   "a": 2,
+   "x": "Bentham.",
+   "n": 1
+  }
+ ],
+ "sources": [
+  {
+   "t": "Stanford Encyclopedia of Philosophy: Consequentialism",
+   "u": "https://plato.stanford.edu/entries/consequentialism/"
+  }
+ ],
+ "checked": "2026-12-24",
+ "article": {
+  "kicker": "Ética",
+  "headline": "Lo que cuenta es el resultado",
+  "standfirst": "El consecuencialismo valora las acciones por lo que provocan.",
+  "facts": [
+   [
+    "Bentham",
+    "obra de 1789"
+   ],
+   [
+    "Mill",
+    "obra de 1861"
+   ],
+   [
+    "Sidgwick",
+    "obra de 1874"
+   ],
+   [
+    "Crítica de Nozick",
+    "la máquina de experiencias"
+   ]
+  ],
+  "sections": [
+   {
+    "h": "La idea",
+    "p": [
+     "Para el consecuencialismo, lo que hace correcta una acción son sus consecuencias. Lo pasado no se puede cambiar: se trata de dejar el mundo lo mejor posible."
+    ]
+   },
+   {
+    "h": "Los utilitaristas",
+    "p": [
+     "Bentham, Mill y Sidgwick defendieron que una acción es correcta si produce el mayor bien. En su versión clásica, el bien es el placer y el mal, el dolor.",
+     "Sus obras clave son de 1789 (Bentham), 1861 (Mill) y 1874 (Sidgwick)."
+    ],
+    "card": 0
+   },
+   {
+    "h": "Placeres",
+    "p": [
+     "Mill distinguió placeres superiores e inferiores. Bentham sostenía que un juego sencillo vale tanto como la poesía si da el mismo placer."
+    ]
+   },
+   {
+    "h": "La máquina",
+    "p": [
+     "Nozick imaginó una máquina que da cualquier experiencia agradable. Si no quisiéramos conectarnos, quizá importen otras cosas además del placer, como la amistad o los logros.",
+     "La planteó ya en el siglo XX."
+    ],
+    "card": 1
+   },
+   {
+    "h": "Actos o reglas",
+    "p": [
+     "El consecuencialismo de actos juzga cada acción; el de reglas, las normas cuyo seguimiento trae mejores resultados."
+    ]
+   }
+  ]
+ }
+}
