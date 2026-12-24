@@ -30,3 +30,15 @@ import { OJIREP } from './data_rep_oji.js';
 export const g2Rep = nombres => DONDEREP.map(([t, q, a, b, c, d, x], i) => ({ id: 'g2-r' + n3(i), cat: TIPO[t], difficulty: 'Alta', q, o: [a, b, c, d].map(k => [nombres[k] || es.of(k), k]), a: 0, x: x || '', pv: true }));
 export const G4R = TRIVREP.map(([c, d, q, o1, o2, o3, o4], i) => ({ id: 'g4-r' + n3(i), cat: CAT[c], d: NIV[d] || 'Difícil', q, o: [o1, o2, o3, o4], a: 0, x: '', pv: true }));
 export const G3R = OJIREP.map(([cat, q, u, a], i) => ({ id: 'g3-r' + n3(i), cat, q, u, a: Number(a), x: '', pv: true }));
+
+import { DOST2 } from './data_t2_dos.js';
+import { TRIVT2 } from './data_t2_triv.js';
+export const G1S = DOST2.map(([country, iso, c, t1, t2, lie, x], i) => {
+  const s = [t1, t2], k = (i + 2) % 3; s.splice(k, 0, lie);
+  return { id: 'g1-s' + n3(i), country, iso, continent: CONT[c], difficulty: 'Alta', s, lie: k, x: 'La mentira: «' + lie + '» ' + x, pv: true };
+});
+export const G4S = TRIVT2.map(([c, d, q, o1, o2, o3, o4], i) => ({ id: 'g4-s' + n3(i), cat: CAT[c], d: NIV[d] || 'Difícil', q, o: [o1, o2, o3, o4], a: 0, x: '', pv: true }));
+import { DONDET2 } from './data_t2_donde.js';
+export const g2T2 = nombres => DONDET2.map(([t, q, a, b, c, d, x], i) => ({ id: 'g2-s' + n3(i), cat: TIPO[t], difficulty: 'Alta', q, o: [a, b, c, d].map(k => [nombres[k] || es.of(k), k]), a: 0, x: x || '', pv: true }));
+import { OJIT2 } from './data_t2_oji.js';
+export const G3S = OJIT2.map(([cat, q, u, a], i) => ({ id: 'g3-s' + n3(i), cat, q, u, a: Number(a), x: '', pv: true }));
