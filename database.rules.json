@@ -5,6 +5,7 @@
     "rooms": {
       "$code": {
         ".validate": "$code.matches(/^[A-Z]{4}$/)",
+        ".write": "auth != null && !newData.exists() && data.child('meta/createdAt').exists() && data.child('meta/createdAt').val() < now - 86400000",
         "meta": {
           ".read": "auth != null",
           ".write": "auth != null && !data.exists() && newData.exists()",
@@ -272,7 +273,10 @@
         ".validate": "$gid.matches(/^g[0-9]{1,2}$/)",
         "$uid": {
           ".write": "auth != null && $uid === auth.uid",
-          ".validate": "newData.hasChildren(['nm', 'r', 'n', 'wk', 'wp', 'mo', 'mp'])",
+          ".validate": "newData.hasChildren(['nm', 'r', 'n', 'wk', 'wp', 'mo', 'mp', 't']) && newData.child('t').val() === now && (!data.exists() || (newData.child('n').val() === data.child('n').val() + 1 && (!data.child('t').exists() || now - data.child('t').val() >= 30000)))",
+          "t": {
+            ".validate": "newData.isNumber()"
+          },
           "nm": {
             ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 16 && !newData.val().matches(/[<>]/)"
           },
@@ -304,7 +308,10 @@
       "$uid": {
         ".read": "auth != null",
         "$gid": {
-          ".validate": "$gid.matches(/^g[0-9]{1,2}$/) && newData.hasChildren(['r', 'n'])",
+          ".validate": "$gid.matches(/^g[0-9]{1,2}$/) && newData.hasChildren(['r', 'n', 't']) && newData.child('t').val() === now && (!data.exists() || (newData.child('n').val() === data.child('n').val() + 1 && (!data.child('t').exists() || now - data.child('t').val() >= 30000)))",
+          "t": {
+            ".validate": "newData.isNumber()"
+          },
           ".write": "auth != null && $uid === auth.uid",
           "r": {
             ".validate": "newData.isNumber() && newData.val() % 1 === 0 && newData.val() >= 100 && newData.val() <= 4000 && ((!data.exists() && newData.val() >= 936 && newData.val() <= 1064) || (data.exists() && newData.val() - data.val() <= 64 && data.val() - newData.val() <= 64))"

@@ -68,10 +68,10 @@ export default function CronologiaGame({ st, set, onExit }) {
     <div className="flex gap-2"><Stat label="Ronda" value={`${rd + 1}/${ROUNDS}`} /><Stat label="Puntos" value={score} /></div>
     <div className="flex justify-between text-xs font-bold uppercase tracking-[0.14em] text-stone-600 dark:text-slate-400 px-1"><span>↑ Más antiguo</span><span>Más reciente ↓</span></div>
     <ol className="space-y-2">
-      {items.map((it, i) => <li key={it.t} className={`flex items-center gap-2 rounded-2xl border-2 p-2 pl-3 ${chk ? (okAt(i) ? 'border-emerald-500 bg-emerald-500/10' : 'border-rose-500 bg-rose-500/10') : 'border-stone-300 dark:border-white/15 bg-white/80 dark:bg-white/[0.04]'}`}>
+      {items.map((it, i) => <li key={it.t} className={`flex items-center gap-2 rounded-2xl border-2 p-1.5 pl-3 ${chk ? (okAt(i) ? 'border-emerald-500 bg-emerald-500/10' : 'border-rose-500 bg-rose-500/10') : 'border-stone-300 dark:border-white/15 bg-white/80 dark:bg-white/[0.04]'}`}>
         <span className="font-display font-extrabold text-stone-600 dark:text-slate-400 w-5 text-center">{i + 1}</span>
         <span className="flex-1 font-semibold leading-snug">{it.t}{chk && <span className={`block text-sm font-bold tabular-nums ${okAt(i) ? 'text-emerald-700 dark:text-emerald-400' : 'text-rose-700 dark:text-rose-400'}`}>{yr(it.y)}</span>}</span>
-        {!chk && <span className="flex flex-col sm:flex-row gap-1">
+        {!chk && <span className="flex gap-1">
           <button type="button" onClick={() => move(i, -1)} disabled={i === 0} aria-label={`Subir: ${it.t}`} className="h-11 w-11 rounded-xl border border-stone-300 dark:border-white/15 grid place-items-center hover:bg-black/5 dark:hover:bg-white/10 disabled:opacity-30"><ArrowUp className="w-5 h-5" /></button>
           <button type="button" onClick={() => move(i, 1)} disabled={i === items.length - 1} aria-label={`Bajar: ${it.t}`} className="h-11 w-11 rounded-xl border border-stone-300 dark:border-white/15 grid place-items-center hover:bg-black/5 dark:hover:bg-white/10 disabled:opacity-30"><ArrowDown className="w-5 h-5" /></button></span>}
       </li>)}

@@ -292,3 +292,10 @@ main:has([data-futbol]) .dino-top{background:repeating-linear-gradient(90deg,#12
   .arcade-board{width:100%;max-width:min(36rem,54dvh)!important;margin-inline:auto}
   .arcade-board .flip3d{aspect-ratio:1}
 }
+
+/* Móvil: cabecera y marcadores compactos en los juegos de tablero, para encoger menos y que los botones queden más grandes */
+.dino-phone .arcade-frame>*+*{margin-top:.5rem}
+.dino-phone .arcade-sub{display:none}
+.dino-phone .arcade-title{font-size:1.35rem;line-height:1.7rem;margin-top:0}
+.dino-phone .arcade-stat{padding-top:.25rem;padding-bottom:.25rem}
+.dino-phone .ahorcado-dibujo svg{max-width:110px}

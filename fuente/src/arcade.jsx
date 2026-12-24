@@ -52,7 +52,7 @@ export function Frame({ gid, onExit, right, children, wide }) {
 }
 
 export function Stat({ icon: I, label, value, tone = '' }) {
-  return <div className="flex-1 min-w-0 rounded-2xl bg-stone-100 dark:bg-white/5 px-3 py-2 text-center">
+  return <div className="arcade-stat flex-1 min-w-0 rounded-2xl bg-stone-100 dark:bg-white/5 px-3 py-2 text-center">
     <div className="text-[11px] font-bold uppercase tracking-[0.12em] text-stone-600 dark:text-slate-400 flex items-center justify-center gap-1">{I && <I className="w-3.5 h-3.5" />}{label}</div>
     <div className={`font-display text-xl sm:text-2xl font-extrabold tabular-nums ${tone}`}>{value}</div>
   </div>;

@@ -19,10 +19,15 @@ const ROUND = `newData.child('e').val() === ${GS('e')} && newData.child('r').val
 const WINDOW = `newData.child('ts').val() >= ${GS('rs')} - 1500 && (${GS('tl')} === 0 || newData.child('ts').val() <= ${GS('rs')} + ${GS('tl')} * 1000 + 3000)`;
 const ONCE = "(!data.exists() || data.child('e').val() !== newData.child('e').val() || data.child('r').val() !== newData.child('r').val())";
 
+// ranking y Elo: una escritura = una partida nueva, con la hora del servidor y al menos 30 s desde la anterior
+const UNA_PARTIDA = "newData.child('t').val() === now && (!data.exists() || (newData.child('n').val() === data.child('n').val() + 1 && (!data.child('t').exists() || now - data.child('t').val() >= 30000)))";
+
 const rules = { rules: {
   '.read': false, '.write': false,
   rooms: { $code: {
     '.validate': "$code.matches(/^[A-Z]{4}$/)",
+    // una sala de más de 24 h se puede borrar entera para liberar su código
+    '.write': `auth != null && !newData.exists() && data.child('meta/createdAt').exists() && data.child('meta/createdAt').val() < now - 86400000`,
     // 1) código único: meta solo se puede crear una vez (si el código ya existe, la escritura se rechaza)
     meta: {
       '.read': 'auth != null',
@@ -103,7 +108,8 @@ const rules = { rules: {
   // 8) ranking global por juego: cada uno publica su fila (apodo, Elo, puntos de la semana y del mes); todos con sesión pueden leerlo
   ranking: { $gid: { '.read': 'auth != null', '.validate': "$gid.matches(/^g[0-9]{1,2}$/)", $uid: {
     '.write': `auth != null && $uid === ${ME}`,
-    '.validate': "newData.hasChildren(['nm', 'r', 'n', 'wk', 'wp', 'mo', 'mp'])",
+    '.validate': `newData.hasChildren(['nm', 'r', 'n', 'wk', 'wp', 'mo', 'mp', 't']) && ${UNA_PARTIDA}`,
+    t: NUM,
     nm: { '.validate': "newData.isString() && newData.val().length >= 1 && newData.val().length <= 16 && !newData.val().matches(/[<>]/)" },
     r: { '.validate': "newData.isNumber() && newData.val() % 1 === 0 && newData.val() >= 100 && newData.val() <= 4000 && ((!data.exists() && newData.val() >= 936 && newData.val() <= 1064) || (data.exists() && newData.val() - data.val() <= 64 && data.val() - newData.val() <= 64))" },
     n: { '.validate': "newData.isNumber() && newData.val() % 1 === 0 && newData.val() >= 0 && newData.val() <= 1000000 && (!data.exists() || newData.val() <= data.val() + 1)" },
@@ -116,7 +122,8 @@ const rules = { rules: {
   } } },
   // 7) puntuación Elo por juego: se lee con sesión; cada uno escribe la suya y no puede moverla más de 64 puntos de golpe
   elo: { $uid: { '.read': 'auth != null', $gid: {
-    '.validate': "$gid.matches(/^g[0-9]{1,2}$/) && newData.hasChildren(['r', 'n'])",
+    '.validate': `$gid.matches(/^g[0-9]{1,2}$/) && newData.hasChildren(['r', 'n', 't']) && ${UNA_PARTIDA}`,
+    t: NUM,
     '.write': `auth != null && $uid === ${ME}`,
     r: { '.validate': "newData.isNumber() && newData.val() % 1 === 0 && newData.val() >= 100 && newData.val() <= 4000 && ((!data.exists() && newData.val() >= 936 && newData.val() <= 1064) || (data.exists() && newData.val() - data.val() <= 64 && data.val() - newData.val() <= 64))" },
     n: { '.validate': "newData.isNumber() && newData.val() % 1 === 0 && newData.val() >= 0 && newData.val() <= 1000000 && (!data.exists() || newData.val() <= data.val() + 1)" },

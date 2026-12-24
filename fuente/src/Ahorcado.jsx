@@ -109,7 +109,7 @@ export default function AhorcadoGame({ st, set, onExit }) {
     <div className="flex gap-2"><Stat icon={Heart} label="Vidas" value={MAX - Math.min(wrong, MAX)} tone={MAX - wrong <= 2 ? 'text-rose-600' : ''} /><Stat icon={Flame} label="Racha" value={streak} /><Stat icon={Trophy} label="Mejor" value={Math.max(rec.best || 0, streak)} /></div>
     <div className={`${CARD} space-y-4 relative`}>
       {fx}<Burst k={boom} big />
-      <div className={shake}><Gallows n={Math.min(wrong, MAX)} /></div>
+      <div className={`ahorcado-dibujo ${shake}`}><Gallows n={Math.min(wrong, MAX)} /></div>
       {round.clue && <p className="text-center text-sm font-semibold text-stone-600 dark:text-slate-400">{round.clue}</p>}
       <div className="flex flex-wrap justify-center gap-x-1.5 gap-y-2" aria-label={won ? `Palabra: ${round.w}` : 'Palabra oculta'} role="img">
         {shown.map(s => s.sep ? <span key={s.i} className={s.ch === ' ' ? 'w-3' : 'self-end font-extrabold text-xl'}>{s.ch === ' ' ? '' : s.ch}</span>
