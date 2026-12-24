@@ -60,7 +60,7 @@
    "n": 1
   },
   {
-   "q": "¿Qué ciudad dio nombre y capital al reino aksumita?",
+   "q": "¿Qué ciudad era la capital del reino de Aksum?",
    "o": [
     "Meroë",
     "Napata",
@@ -141,7 +141,7 @@
    {
     "h": "Ezana",
     "p": [
-     "Hacia 325 el rey Ezana se convirtió al cristianismo, y sus monedas lo reflejan. Hacia 330 conquistó durante un tiempo Meroë."
+     "Hacia 325 el rey Ezana se convirtió al cristianismo; hacia 340 sus monedas ya lo reflejan. Hacia 330 conquistó durante un tiempo Meroë."
     ],
     "card": 0
    },
@@ -154,7 +154,7 @@
    {
     "h": "Ocaso",
     "p": [
-     "Entre 613 y 615 Aksum acogió a los primeros musulmanes que salían de La Meca. Entre los siglos VII y VIII, con el declive del comercio, Axum dejó de ser la capital."
+     "Entre 613 y 615 Aksum acogió a los primeros musulmanes que salían de La Meca. Entre los siglos VII y VIII, con las incursiones de los beja y el declive del comercio, Axum dejó de ser la capital."
     ],
     "card": 1
    }

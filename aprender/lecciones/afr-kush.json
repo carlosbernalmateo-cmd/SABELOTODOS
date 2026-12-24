@@ -15,7 +15,7 @@
    "title": "En orden",
    "text": "Ordénalos del más antiguo al más reciente.",
    "items": [
-    "Kerma domina el Nilo",
+    "Kerma domina la región",
     "Tutmosis I ocupa Kush",
     "Piye conquista el Bajo Egipto",
     "La capital pasa a Meroë"
@@ -110,7 +110,7 @@
   "facts": [
    [
     "Kerma domina la zona",
-    "2450-1450 a. C."
+    "desde c. 2450 a. C."
    ],
    [
     "Piye conquista el Bajo Egipto",
@@ -121,7 +121,7 @@
     "hacia 591 a. C."
    ],
    [
-    "Caída de Meroë ante Aksum",
+    "Aksum toma Meroë",
     "hacia 330"
    ]
   ],
@@ -129,11 +129,11 @@
    {
     "h": "Dónde estaba",
     "p": [
-     "Kush fue un reino de Nubia, a lo largo del Nilo, en el norte del actual Sudán. Antes, entre 2450 y 1450 a. C., la ciudad de Kerma dominó la región."
+     "Kush fue un reino de Nubia, a lo largo del Nilo, en el norte del actual Sudán y el sur de Egipto. Desde hacia 2450 a. C. la ciudad de Kerma dominó la región."
     ]
    },
    {
-    "h": "Bajo Egipto",
+    "h": "Bajo dominio egipcio",
     "p": [
      "Hacia 1504 a. C. el faraón Tutmosis I ocupó Kush y destruyó Kerma. Tras el hundimiento del Imperio Nuevo egipcio, hacia 1070 a. C., Kush recuperó su independencia, con centro en Napata."
     ]
@@ -148,13 +148,13 @@
    {
     "h": "Meroë",
     "p": [
-     "Hacia 591 a. C. la capital se llevó a Meroë, más al sur. Los kushitas desarrollaron su propia escritura, la meroítica."
+     "La capital se trasladó a Meroë, más al sur, quizá hacia 591 a. C. Los kushitas desarrollaron su propia escritura, la meroítica."
     ]
    },
    {
     "h": "El final",
     "p": [
-     "En 22 a. C., después de una guerra, firmaron una paz duradera con Roma. Hacia 330 los aksumitas tomaron Meroë."
+     "En 22 a. C., después de una guerra, firmaron una paz duradera con Roma. Hacia 330 los aksumitas tomaron Meroë, y poco después el reino desapareció."
     ],
     "card": 1
    }
