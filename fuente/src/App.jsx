@@ -26,6 +26,7 @@ import SudokuGame from './Sudoku.jsx';
 import CalculoGame from './Calculo.jsx';
 import Portal from './Portal.jsx';
 import { countOpen } from './progress.js';
+import { isDino, DEFAULT_DINO } from './DinoIcon.jsx';
 import { recordQ, recordEnd, newAchievements, describeQ, addMatch, addSolo, DUEL_GAMES, encodeDuel, parseDuel, syncProfile } from './profile.js';
 import { ProfilePanel, ReportButton, sendReportNow } from './Perfil.jsx';
 import Game2048 from './Game2048.jsx';
@@ -461,6 +462,8 @@ function Shell() {
   const [view, setView] = useState(() => { try { return /sala=[A-Za-z]{4}/.test(location.hash + location.search) ? 'online' : 'home'; } catch (e) { return 'home'; } });
   const [modal, setModal] = useState(null);
   const [profTab, setProfTab] = useState('perfil');
+  const solo = st.players.find(p => p.id === st.soloId);
+  const yo = { name: solo?.name || 'Tú', color: solo?.color || '#10b981', emo: isDino(solo?.emo) ? solo.emo : DEFAULT_DINO };   // mi personaje, en la cabecera
   const [query, setQuery] = useState('');
   const claude = useClaude();
   const [datos, reintentar] = useDatos();
@@ -499,30 +502,30 @@ function Shell() {
   return <div className="skin-root min-h-dvh text-stone-900 dark:text-slate-100 bg-[#f5f3ef] dark:bg-[#0B0D14] transition-colors duration-300">
     <div className="fixed inset-0 pointer-events-none mesh-bg" aria-hidden="true" />
     {!framed && <header className="sticky top-0 z-40 border-b border-stone-200 dark:border-[#252A40] bg-[#f5f3ef]/90 dark:bg-[#0B0D14]/90 backdrop-blur-md">
-      <div className="mx-auto max-w-7xl px-4 min-h-[68px] py-2 flex items-center gap-2 sm:gap-3 max-[359px]:px-2.5">
+      <div className="mx-auto max-w-7xl px-4 min-h-[68px] py-2 flex items-center gap-2 sm:gap-3 max-[499px]:px-2.5 max-[339px]:px-2 max-[339px]:gap-1">
         <button type="button" onClick={() => { setQuery(''); window.dispatchEvent(new Event('sbl:reset')); go('home'); }} className="flex items-center gap-3 max-[359px]:gap-1.5 min-h-11 shrink-0 text-left" aria-label="Sabelotodos, ir al inicio">
           <Logo size={42} />
           <span className="leading-none"><span className="block font-display text-[19px] sm:text-[22px] font-extrabold tracking-[0.02em]"><span className="text-stone-900 dark:text-white">SABELO</span><span className="text-[#3B82F6]">TODOS</span></span>
             <span className="hidden sm:block mt-1 text-[10px] font-medium tracking-[0.16em] text-stone-500 dark:text-slate-400">HUB DE JUEGOS MENTALES</span></span></button>
-        <span className="hidden lg:block h-8 w-px bg-stone-300 dark:bg-[#252A40] mx-2" aria-hidden="true" />
-        <nav className="hidden lg:flex items-center" aria-label="Principal">
+        <span className="hidden xl:block h-8 w-px bg-stone-300 dark:bg-[#252A40] mx-2" aria-hidden="true" />
+        <nav className="hidden xl:flex items-center" aria-label="Principal">
           {[['Juegos', 'juegos'], ['Categorías', 'filtros'], ['Reto Diario', 'reto']].map(([t, id]) => <button key={id} type="button" onClick={() => jump(id)} className="min-h-11 px-3 whitespace-nowrap rounded-xl text-[15px] font-medium text-stone-700 dark:text-slate-300 hover:text-stone-900 dark:hover:text-white hover:bg-black/5 dark:hover:bg-white/5 transition">{t}</button>)}
         </nav>
-        {view === 'home' && <label className="relative hidden md:block flex-1 min-w-[200px] max-w-xl ml-auto">
+        {view === 'home' && <label className="relative hidden lg:block flex-1 min-w-0 max-w-xl ml-auto">
           <span className="sr-only">Buscar juegos, categorías y retos</span>
           <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-[18px] h-[18px] text-stone-500 dark:text-slate-400 pointer-events-none" />
           <input type="search" value={query} onChange={e => setQuery(e.target.value)} placeholder="Buscar juegos, retos..." className="w-full h-11 pl-10 pr-28 rounded-xl bg-white dark:bg-[#141724] border border-stone-300 dark:border-[#252A40] text-sm placeholder:text-stone-500 dark:placeholder:text-slate-400 outline-none focus-visible:ring-2 focus-visible:ring-[#3B82F6]" />
           <button type="button" onClick={() => { const g = GAMES[Math.floor(Math.random() * GAMES.length)]; go(g.id); }} className="absolute right-1.5 top-1/2 -translate-y-1/2 h-8 px-3 rounded-lg bg-stone-100 dark:bg-[#1E2338] border border-stone-300 dark:border-[#252A40] text-xs font-semibold hover:bg-stone-200 dark:hover:bg-[#262C47] transition">Sorpréndeme</button>
         </label>}
-        <div className={`flex items-center gap-1.5 sm:gap-2 ${view === 'home' ? '' : 'ml-auto'} shrink-0`}>
-          <button type="button" onClick={() => go('online')} className="h-11 px-3 sm:px-4 rounded-xl bg-[#10B981] hover:bg-[#34D399] text-[#04231a] font-bold text-sm inline-flex items-center gap-2 shadow-lg shadow-emerald-500/20 transition active:scale-95 whitespace-nowrap"><Gamepad2 className="w-[18px] h-[18px]" /><span className="hidden min-[420px]:inline">Jugar online</span><span className="max-[379px]:sr-only min-[420px]:hidden">Online</span></button>
+        <div className={`flex items-center gap-1.5 sm:gap-2 max-[339px]:gap-1 ${view === 'home' ? 'max-lg:ml-auto' : 'ml-auto'} shrink-0`}>
+          <button type="button" onClick={() => go('online')} className="h-11 px-3 sm:px-4 max-[499px]:px-2.5 max-[359px]:h-9 max-[359px]:px-0 max-[359px]:w-9 justify-center rounded-xl bg-[#10B981] hover:bg-[#34D399] text-[#04231a] font-bold text-sm inline-flex items-center gap-2 shadow-lg shadow-emerald-500/20 transition active:scale-95 whitespace-nowrap"><Gamepad2 className="w-[18px] h-[18px]" /><span className="hidden min-[500px]:inline">Jugar online</span><span className="max-[499px]:sr-only min-[500px]:hidden">Online</span></button>
           <button type="button" onClick={() => set(s => ({ ...s, sound: !s.sound }))} className="hidden sm:grid h-11 w-11 place-items-center rounded-xl hover:bg-black/5 dark:hover:bg-white/10 transition" aria-label={st.sound ? 'Silenciar' : 'Activar sonido'} title={st.sound ? 'Silenciar' : 'Activar sonido'}>{st.sound ? <Volume2 className="w-5 h-5" /> : <VolumeX className="w-5 h-5" />}</button>
           <button type="button" onClick={() => set(s => ({ ...s, theme: dark ? 'light' : 'dark' }))} className="hidden sm:grid h-11 w-11 place-items-center rounded-xl hover:bg-black/5 dark:hover:bg-white/10 transition" aria-label="Cambiar tema" title="Cambiar tema">{dark ? <Sun className="w-5 h-5" /> : <Moon className="w-5 h-5" />}</button>
-          <button type="button" onClick={() => { setProfTab('perfil'); setModal('profile'); }} className="hidden sm:grid h-11 w-11 place-items-center rounded-xl hover:bg-black/5 dark:hover:bg-white/10 transition" aria-label="Mi perfil: logros y estadísticas" title="Mi perfil"><Trophy className="w-5 h-5" /></button>
-          <button type="button" onClick={() => setModal('settings')} className="relative h-11 w-11 grid place-items-center rounded-full border border-stone-300 dark:border-[#252A40] bg-white dark:bg-[#141724] hover:bg-stone-100 dark:hover:bg-[#1A1F33] transition" aria-label="Ajustes" title="Ajustes"><Settings className="w-5 h-5" />{claude && <span className="absolute top-1 right-1 w-2.5 h-2.5 rounded-full bg-violet-500 ring-2 ring-white dark:ring-[#0B0D14]" />}</button>
+          <button type="button" onClick={() => setModal('settings')} className="relative h-11 w-11 max-[359px]:h-9 max-[359px]:w-9 grid place-items-center rounded-full border border-stone-300 dark:border-[#252A40] bg-white dark:bg-[#141724] hover:bg-stone-100 dark:hover:bg-[#1A1F33] transition" aria-label="Ajustes" title="Ajustes"><Settings className="w-5 h-5" />{claude && <span className="absolute top-1 right-1 w-2.5 h-2.5 rounded-full bg-violet-500 ring-2 ring-white dark:ring-[#0B0D14]" />}</button>
+          <button type="button" onClick={() => { setProfTab('perfil'); setModal('profile'); }} className="grid place-items-center rounded-full transition active:scale-95 [&>div]:!h-11 [&>div]:!w-11 max-[359px]:[&>div]:!h-9 max-[359px]:[&>div]:!w-9" aria-label="Mi perfil y vestuario" title="Mi perfil y vestuario"><Avatar p={yo} size={44} /></button>
         </div>
       </div>
-      {view === 'home' && <div className="md:hidden px-4 pb-2.5"><label className="relative block"><span className="sr-only">Buscar juegos</span>
+      {view === 'home' && <div className="lg:hidden px-4 pb-2.5"><label className="relative block"><span className="sr-only">Buscar juegos</span>
         <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-[18px] h-[18px] text-stone-500 dark:text-slate-400 pointer-events-none" />
         <input type="search" value={query} onChange={e => setQuery(e.target.value)} placeholder="Buscar juegos, categorías, retos..." className="w-full h-11 pl-10 pr-3 rounded-xl bg-white dark:bg-[#141724] border border-stone-300 dark:border-[#252A40] text-base placeholder:text-stone-500 dark:placeholder:text-slate-400 outline-none focus-visible:ring-2 focus-visible:ring-[#3B82F6]" /></label></div>}
     </header>}
