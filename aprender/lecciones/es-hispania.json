@@ -73,15 +73,15 @@
    "n": 1
   },
   {
-   "q": "¿Qué pinturas famosas de hacia 15 000 a. C. hay en España?",
+   "q": "¿Qué cueva con pinturas prehistóricas famosas está en España?",
    "o": [
-    "Las de Altamira",
-    "Las de Lascaux",
-    "Las de Pompeya",
-    "Las de Tassili"
+    "Altamira",
+    "Lascaux",
+    "Chauvet",
+    "Fumane"
    ],
    "a": 0,
-   "x": "Las de Altamira.",
+   "x": "Altamira, en Cantabria.",
    "n": 1
   },
   {
