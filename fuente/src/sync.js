@@ -2,6 +2,7 @@
    Lógica pura (sin React ni red). Se mezcla «a tres bandas»: base = lo último sincronizado en este dispositivo,
    local = lo que hay ahora aquí, remote = lo que hay en la nube. No viajan ajustes, clave de IA ni partidas a medias. */
 import { applyProfile } from './profile.js';
+import { juntarSemana } from './semana.js';
 
 const O = v => v && typeof v === 'object' && !Array.isArray(v) ? v : {};
 const A = v => Array.isArray(v) ? v : [];
@@ -47,6 +48,7 @@ export function merge3(base, local, remote) {
     stats: each(b.stats, l.stats, r.stats, stat),
     elo: each(b.elo, l.elo, r.elo, (_, x, y) => !x ? y : !y ? x : (x.n || 0) > (y.n || 0) ? x : y),
     streak: !lk || !rk ? lk || rk || null : { ...(rk.last > lk.last ? rk : lk.last > rk.last ? lk : lk.n >= rk.n ? lk : rk), best: max(lk.best, rk.best) },
+    semana: juntarSemana(l.semana, r.semana),
     dailyDone: each(b.dailyDone, l.dailyDone, r.dailyDone, (_, x, y) => later(x, y)),
     seen: lists(b.seen, l.seen, r.seen), missed: lists(b.missed, l.missed, r.missed), hidden: lists(b.hidden, l.hidden, r.hidden),
     history: recent(b.history, l.history, r.history), solo: recent(b.solo, l.solo, r.solo),
@@ -61,7 +63,7 @@ export function merge3(base, local, remote) {
   };
 }
 
-const FIELDS = ['stats', 'elo', 'dailyDone', 'seen', 'missed', 'hidden', 'history', 'solo', 'reports', 'ach', 'best', 'opens', 'arc', 'learn'];
+const FIELDS = ['stats', 'elo', 'dailyDone', 'seen', 'missed', 'hidden', 'history', 'solo', 'reports', 'ach', 'best', 'opens', 'arc', 'learn', 'semana'];
 export function snapshot(st) {
   const out = Object.fromEntries(FIELDS.filter(k => st[k] !== undefined).map(k => [k, st[k]]));
   if (st.me) { const { nm, emo, col } = st.me; out.me = JSON.parse(JSON.stringify({ nm, emo, col })); }

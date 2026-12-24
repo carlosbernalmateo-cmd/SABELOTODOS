@@ -24,6 +24,7 @@ function useChoice({ r, n, correct, limit, timed, sound, onResult, score }) {
     let pts, base = isHard(r) ? 150 : 100, speed = 0;
     if (ok) { const win = limit ? limit * 0.5 : SPEED_WINDOW; if (score) base = score(); else speed = Math.max(0, Math.round(50 * (1 - secs / win))); pts = base + speed; setBurst(b => b + 1); sfx('ok', sound); buzz(25); }
     else { pts = timed ? -50 : 0; setShake(true); setTimeout(() => setShake(false), 500); sfx('bad', sound); buzz(60) }
+    if (score) { pts = base = score(ok, secs); speed = 0; }   // el reto semanal puntúa a su manera
     setAnswer(i); setGain({ ok, pts, base, speed, timeout: i === TIMEOUT });
     onResult(ok, pts);
   }
@@ -109,9 +110,9 @@ export function RoundG2({ tlim, r, timed, sound, onResult, onNext, nextLabel, cl
 
 /* =========== JUEGO 4 · Trivia — estilo «concurso de televisión» =========== */
 const optSt = (done, ok, picked) => !done ? 'idle' : ok ? 'ok' : picked ? 'bad' : 'dim';
-export function RoundG4({ tlim, r, timed, sound, onResult, onNext, nextLabel, claude }) {
+export function RoundG4({ tlim, r, timed, sound, onResult, onNext, nextLabel, claude, score }) {
   const limit = tlim !== undefined ? tlim : TRIVIA_TIME[r.d] || 20;
-  const c = useChoice({ r, n: 4, correct: r.a, limit, timed, sound, onResult });
+  const c = useChoice({ r, n: 4, correct: r.a, limit, timed, sound, onResult, score });
   const done = c.answer !== null; const left = limit ? Math.max(0, limit - c.elapsed) : 0; const frac = limit ? left / limit : 1;
   const R = 26, C = 2 * Math.PI * R;
   useEffect(() => { if (!done && left <= 5 && left > 0 && Math.abs(left - Math.round(left)) < 0.06) sfx('tick', sound); });

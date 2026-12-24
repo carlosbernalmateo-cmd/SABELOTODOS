@@ -400,3 +400,17 @@ test('Sincronizar: vincular dos dispositivos suma lo de ambos y repetirlo no lo 
   assert.equal(movil.history.length, 0); assert.equal(movil.stats.g4.q, 20);
   await assert.rejects(syncOnce({ ...pc, sync: { code, base: {} } }, { get: async () => null, put: async () => true }, { mustExist: true }), { code: 'missing' });
 });
+
+/* ---------- reto de la semana ---------- */
+import { preguntasDe, puntos, casilla, tabla, juntarSemana } from '../src/semana.js';
+import { RETOS } from '../src/data_retos.js';
+import { QBANK as BANCO_SEMANA } from '../src/banks.js';
+test('reto semanal: 10 preguntas fijas, puntos dentro del límite de las reglas y casillas alternas', () => {
+  const ids = preguntasDe('2026-W52', BANCO_SEMANA.g4).map(r => r.id);
+  assert.equal(new Set(ids).size, 10); assert.deepEqual(ids, RETOS['2026-W52']);
+  assert.equal(preguntasDe('2040-W01', BANCO_SEMANA.g4).length, 10);
+  assert.ok(puntos(true, 1) * 10 <= 64); assert.equal(puntos(false, 1), 0);
+  assert.notEqual(casilla('2026-W52'), casilla('2026-W53')); assert.notEqual(casilla('2026-W53'), casilla('2027-W01'));
+  assert.deepEqual(tabla([{ nm: 'b', wk: 'w', wp: 5, n: 1 }, { nm: 'a', wk: 'w', wp: 9, n: 1 }, { nm: 'c', wk: 'x', wp: 50, n: 1 }, { nm: 'd', wk: 'w', wp: 9, n: 1 }], 'w').map(e => [e.nm, e.pos]), [['a', 1], ['d', 1], ['b', 3]]);
+  assert.equal(juntarSemana({ wk: 'b', n: 1 }, { wk: 'a', n: 10 }).wk, 'b');
+});

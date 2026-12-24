@@ -152,6 +152,18 @@ export async function putRank(gid, e) {
   await conHora(f, ref, { nm: String(e.nm || 'Jugador').replace(/[<>]/g, '').slice(0, 16) || 'Jugador', r: e.r, n: e.n, wk: e.wk, wp: e.wp, mo: e.mo, mp: e.mp });
   return true;
 }
+/** Reto de la semana: una sola fila por semana; el primer intento es el que vale.
+    Devuelve true si se guardó, o los puntos que ya había (jugado antes en otro dispositivo). */
+export async function putSemana(gid, wk, nm, pts) {
+  if (backend() !== 'firebase') return false;
+  const { f, pid } = await signIn();
+  const ref = f.D.ref(f.db, `ranking/${kid(gid)}/${pid}`);
+  const antes = (await withTimeout(f.D.get(ref), 8000, 'offline')).val();
+  if (antes && antes.wk === wk) return antes.wp || 0;
+  const mo = new Date().toLocaleDateString('sv-SE').slice(0, 7);
+  await conHora(f, ref, { nm: String(nm || 'Jugador').replace(/[<>]/g, '').slice(0, 16) || 'Jugador', r: 1000, n: antes ? antes.n + 1 : 1, wk, wp: pts, mo, mp: pts });
+  return true;
+}
 /** Ranking de un juego: [{pid, nm, r, n, wk, wp, mo, mp}] (vacío si no hay Firebase). */
 export async function getRanking(gid) {
   if (backend() !== 'firebase') return null;
