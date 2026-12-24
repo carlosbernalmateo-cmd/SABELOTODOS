@@ -217,3 +217,14 @@ test('partidas de 20 y 30 preguntas, y resumen de vistas para no repetir', () =>
   assert.ok(!w.u(B, `/rooms/ABCD/players/${B.uid}`, { vis: '<script>' }));
   assert.ok(!w.u(C, `/rooms/ABCD/players/${B.uid}`, { vis: 'abc' }), 'nadie escribe en el nodo de otro');
 });
+
+test('reto semanal: la fila cabe en las reglas actuales (primera vez, dos semanas después) y no se puede repetir en caliente', () => {
+  const w = new World();
+  const p = `ranking/g90/${A.uid}`;
+  const fila = (n, wk, pts, mo = '2027-01') => ({ nm: 'Ana', r: 1000, n, wk, wp: pts, mo, mp: pts, t: SV });
+  assert.ok(w.w(A, p, fila(1, '2027-W01', 60)));
+  assert.equal(w.w(A, p, fila(1, '2027-W01', 60)), false);
+  assert.ok(w.at(14 * 864e5).w(A, p, fila(2, '2027-W03', 0)));
+  assert.ok(w.at(28 * 864e5).w(A, p, fila(3, '2027-W05', 60, '2027-02')));
+  assert.equal(w.at(42 * 864e5).w(B, p, fila(4, '2027-W07', 6)), false);
+});
