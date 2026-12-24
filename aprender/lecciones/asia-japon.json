@@ -1,0 +1,163 @@
+{
+ "id": "asia-japon",
+ "title": "Historia de Japón",
+ "minutes": 9,
+ "cards": [
+  {
+   "type": "truth",
+   "title": "¿Verdadero o falso?",
+   "text": "La capital japonesa se trasladó a la actual Kioto en 794.",
+   "answer": true,
+   "why": "Verdadero."
+  },
+  {
+   "type": "order",
+   "title": "En orden",
+   "text": "Ordénalos del más antiguo al más reciente.",
+   "items": [
+    "Llega el budismo",
+    "Fundación de Nara",
+    "Primer shogunato",
+    "Era Meiji"
+   ]
+  }
+ ],
+ "quiz": [
+  {
+   "q": "¿Desde qué reino coreano llegó el budismo a Japón en 538?",
+   "o": [
+    "Silla",
+    "Baekje",
+    "Goryeo",
+    "Joseon"
+   ],
+   "a": 1,
+   "x": "Baekje.",
+   "n": 1
+  },
+  {
+   "q": "¿Qué ciudad japonesa actual se llamaba Heian cuando fue capital?",
+   "o": [
+    "Tokio",
+    "Osaka",
+    "Kioto",
+    "Nara"
+   ],
+   "a": 2,
+   "x": "Kioto.",
+   "n": 1
+  },
+  {
+   "q": "¿Quién fue nombrado shogun en 1192?",
+   "o": [
+    "Oda Nobunaga",
+    "Tokugawa Ieyasu",
+    "Minamoto no Yoritomo",
+    "El príncipe Shotoku"
+   ],
+   "a": 2,
+   "x": "Minamoto no Yoritomo.",
+   "n": 1
+  },
+  {
+   "q": "¿Cómo se llamaba el periodo de la historia japonesa de 1600 a 1868?",
+   "o": [
+    "Meiji",
+    "Edo",
+    "Heian",
+    "Jomon"
+   ],
+   "a": 1,
+   "x": "Edo.",
+   "n": 1
+  },
+  {
+   "q": "¿Qué marino estadounidense llegó a Japón en 1853?",
+   "o": [
+    "El comodoro Perry",
+    "El almirante Nelson",
+    "El general MacArthur",
+    "El capitán Cook"
+   ],
+   "a": 0,
+   "x": "El comodoro Perry.",
+   "n": 1
+  },
+  {
+   "q": "¿En qué año comenzó la era Meiji?",
+   "o": [
+    "1600",
+    "1868",
+    "1945",
+    "1192"
+   ],
+   "a": 1,
+   "x": "1868.",
+   "n": 1
+  }
+ ],
+ "sources": [
+  {
+   "t": "Wikipedia: History of Japan",
+   "u": "https://en.wikipedia.org/wiki/History_of_Japan"
+  }
+ ],
+ "checked": "2026-12-24",
+ "article": {
+  "kicker": "Historia de Asia",
+  "headline": "Del periodo Jomon a hoy",
+  "standfirst": "Miles de años desde los cazadores con cerámica hasta una de las grandes economías.",
+  "facts": [
+   [
+    "Budismo desde Corea",
+    "538"
+   ],
+   [
+    "Capital en Kioto",
+    "794"
+   ],
+   [
+    "Primer shogunato de Kamakura",
+    "1192"
+   ],
+   [
+    "Rendición en la guerra mundial",
+    "1945"
+   ]
+  ],
+  "sections": [
+   {
+    "h": "Los orígenes",
+    "p": [
+     "El periodo Jomon, desde hacia 13 000 a. C., debe su nombre a su cerámica decorada con cuerdas. Después llegaron del continente gentes con agricultura y hierro, los yayoi."
+    ]
+   },
+   {
+    "h": "Yamato",
+    "p": [
+     "Desde hacia 250 d. C. se levantaron grandes túmulos, los kofun, y el poder se concentró en Yamato, cuna de la línea imperial. En 538 llegó el budismo desde el reino coreano de Baekje."
+    ]
+   },
+   {
+    "h": "Nara y Kioto",
+    "p": [
+     "En 710 se fundó la capital de Nara, inspirada en la china Chang'an, y en 794 la corte se mudó a Heian, la actual Kioto."
+    ],
+    "card": 0
+   },
+   {
+    "h": "Los shogunes",
+    "p": [
+     "Tras la guerra entre los clanes Taira y Minamoto, Minamoto no Yoritomo fue nombrado shogun en 1192. Japón rechazó las invasiones mongolas de 1274 y 1281, y entre 1600 y 1868 vivió el periodo Edo."
+    ]
+   },
+   {
+    "h": "El Japón moderno",
+    "p": [
+     "La llegada del comodoro Perry en 1853 abrió el país, y en 1868 comenzó la era Meiji. Japón atacó Pearl Harbor en 1941 y se rindió en 1945. Desde los años cincuenta creció con gran rapidez."
+    ],
+    "card": 1
+   }
+  ]
+ }
+}

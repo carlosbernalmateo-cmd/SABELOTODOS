@@ -1,0 +1,163 @@
+{
+ "id": "afr-mali",
+ "title": "El Imperio de Malí",
+ "minutes": 9,
+ "cards": [
+  {
+   "type": "truth",
+   "title": "¿Verdadero o falso?",
+   "text": "Mansa Musa peregrinó a La Meca.",
+   "answer": true,
+   "why": "Verdadero."
+  },
+  {
+   "type": "order",
+   "title": "En orden",
+   "text": "Ordénalos del más antiguo al más reciente.",
+   "items": [
+    "Batalla de Kirina",
+    "Peregrinación de Mansa Musa",
+    "Visita de Ibn Battuta",
+    "Los tuareg toman Tombuctú"
+   ]
+  }
+ ],
+ "quiz": [
+  {
+   "q": "¿Quién fundó el Imperio de Malí?",
+   "o": [
+    "Mansa Musa",
+    "Ezana",
+    "Sundiata Keita",
+    "Shaka"
+   ],
+   "a": 2,
+   "x": "Sundiata Keita.",
+   "n": 1
+  },
+  {
+   "q": "¿Qué título usaban los soberanos del Imperio de Malí?",
+   "o": [
+    "Faraón",
+    "Sultán",
+    "Mansa",
+    "Zar"
+   ],
+   "a": 2,
+   "x": "Mansa.",
+   "n": 1
+  },
+  {
+   "q": "¿Qué gobernante de Malí es famoso por su peregrinación cargada de oro?",
+   "o": [
+    "Sundiata Keita",
+    "Mansa Musa",
+    "Piye",
+    "Kaleb"
+   ],
+   "a": 1,
+   "x": "Mansa Musa.",
+   "n": 1
+  },
+  {
+   "q": "¿En qué ciudad del imperio estaba la madrasa de Sankore?",
+   "o": [
+    "Axum",
+    "Meroë",
+    "Tombuctú",
+    "Fez"
+   ],
+   "a": 2,
+   "x": "Tombuctú.",
+   "n": 1
+  },
+  {
+   "q": "¿Qué viajero visitó Malí en 1352?",
+   "o": [
+    "Marco Polo",
+    "Cristóbal Colón",
+    "Ibn Battuta",
+    "Zheng He"
+   ],
+   "a": 2,
+   "x": "Ibn Battuta.",
+   "n": 1
+  },
+  {
+   "q": "¿En qué parte de África se desarrolló el Imperio de Malí?",
+   "o": [
+    "En el oeste",
+    "En el este",
+    "En el sur",
+    "En el nordeste"
+   ],
+   "a": 0,
+   "x": "En el oeste.",
+   "n": 1
+  }
+ ],
+ "sources": [
+  {
+   "t": "Wikipedia: Mali Empire",
+   "u": "https://en.wikipedia.org/wiki/Mali_Empire"
+  }
+ ],
+ "checked": "2026-12-24",
+ "article": {
+  "kicker": "Historia de África",
+  "headline": "El oro de Mansa Musa",
+  "standfirst": "Un gran imperio de África occidental, famoso por su oro y por Tombuctú.",
+  "facts": [
+   [
+    "Batalla de Kirina",
+    "hacia 1235"
+   ],
+   [
+    "Mansa Musa sube al trono",
+    "hacia 1312"
+   ],
+   [
+    "Visita de Ibn Battuta",
+    "1352"
+   ],
+   [
+    "Desintegración",
+    "hacia 1610"
+   ]
+  ],
+  "sections": [
+   {
+    "h": "Sundiata",
+    "p": [
+     "Hacia 1235 Sundiata Keita, al frente de una coalición, derrotó a los sosso del rey Sumanguru Kanté en la batalla de Kirina. Así nació el imperio. Tras su muerte, hacia 1255, los soberanos usaron el título de mansa."
+    ]
+   },
+   {
+    "h": "Mansa Musa",
+    "p": [
+     "Subió al trono hacia 1312 y peregrinó a La Meca entre 1324 y 1326. Según los relatos, repartió tanto oro que hizo caer el precio del oro en Egipto y Arabia."
+    ]
+   },
+   {
+    "h": "Tombuctú",
+    "p": [
+     "En 1324 Musa incorporó Tombuctú, donde la madrasa de Sankore se convirtió en una universidad islámica."
+    ],
+    "card": 0
+   },
+   {
+    "h": "Viajeros",
+    "p": [
+     "El viajero Ibn Battuta visitó Malí en 1352."
+    ]
+   },
+   {
+    "h": "El declive",
+    "p": [
+     "Los tuareg tomaron Tombuctú en 1433-1434 y el Imperio songhai fue arrebatando territorios. Hacia 1610 el imperio se había deshecho."
+    ],
+    "card": 1
+   }
+  ]
+ }
+}
