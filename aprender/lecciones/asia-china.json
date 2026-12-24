@@ -65,7 +65,7 @@
     "La Han",
     "La Song",
     "La Ming",
-    "La Qin"
+    "La Tang"
    ],
    "a": 2,
    "x": "La Ming.",
@@ -74,13 +74,13 @@
   {
    "q": "¿Cuál fue la última dinastía imperial de China?",
    "o": [
-    "La Qing",
+    "La Tangg",
     "La Ming",
     "La Yuan",
     "La Tang"
    ],
    "a": 0,
-   "x": "La Qing.",
+   "x": "La Tangg.",
    "n": 1
   },
   {
@@ -129,7 +129,7 @@
    {
     "h": "El Primer Emperador",
     "p": [
-     "En 221 a. C. Qin Shi Huang unificó China y unificó también pesos, medidas, escritura y moneda. Se enlazaron murallas antiguas en lo que sería la Gran Muralla."
+     "En 221 a. C. Qin Shi Huang unificó China y además estandarizó pesos, medidas, escritura y moneda. Se enlazaron murallas antiguas en lo que sería la Gran Muralla."
     ]
    },
    {
@@ -141,7 +141,7 @@
    {
     "h": "Reunificación y esplendor",
     "p": [
-     "Tras siglos de división, los Sui reunificaron China en 581. Los Tang fueron una edad dorada de la poesía y el comercio, y los Song impulsaron la imprenta con bloques de madera y los exámenes para funcionarios."
+     "Tras siglos de división, los Sui, en el poder desde 581, reunificaron China en 589. Los Tang fueron una edad dorada de la poesía y el comercio, y los Song impulsaron la imprenta con bloques de madera y los exámenes para funcionarios."
     ],
     "card": 0
    },
