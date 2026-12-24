@@ -201,6 +201,24 @@ const scenarios = titles => {
     }
     throw new Error('el torneo no termina');
   }]);
+  // Lo que ya hay guardado y lo que se acaba de jugar tiene que seguir ahí tras recargar
+  list.push(['Recargar: estadísticas, historial y rachas siguen ahí', async (p, e) => {
+    const leer = () => p.evaluate(() => JSON.parse(localStorage.getItem('geo-logic-hub:v1')));
+    await openGame(p, 'Trivia'); await p.locator('button[aria-pressed]').filter({ hasText: 'Reto del día' }).first().click(); await launch(p);
+    await playQuiz(p, e, END.quiz);
+    await p.waitForTimeout(400);
+    const antes = await leer();
+    if (!antes.stats?.g4?.q || !antes.stats.g4.g) throw new Error('la partida no suma estadísticas');
+    if (antes.solo?.[0]?.g !== 'g4') throw new Error('la partida en solitario no se apunta en el historial');
+    if (!antes.streak?.n) throw new Error('la partida no cuenta para la racha');
+    for (let i = 0; i < 2; i++) { await p.goto(URL); await p.waitForSelector('[aria-label^="Jugar a "]', { state: 'attached' }); await p.waitForTimeout(600); }
+    const despues = await leer();
+    for (const k of ['stats', 'solo', 'history', 'streak', 'ach', 'dailyDone'])
+      if (JSON.stringify(despues[k]) !== JSON.stringify(antes[k])) throw new Error('al recargar cambia o se pierde: ' + k);
+    await p.evaluate(() => window.dispatchEvent(new CustomEvent('sbl:profile', { detail: { tab: 'hist' } }))); await p.waitForTimeout(500);
+    const t = await text(p) + await p.evaluate(() => document.body.innerText);
+    if (!/En solitario/.test(t) || !/Mismo móvil/.test(t)) throw new Error('el historial no enseña las dos clases de partida');
+  }, { state: { ...STATE, history: [{ t: 1, g: 'g4', m: 'local', p: [{ n: 'Ana', s: 3, me: true }, { n: 'Beto', s: 1 }] }] } }]);
   list.push(['Pantallas: perfil, historial, ranking, ajustes, online, aprender', async p => {
     for (const tab of ['perfil', 'hist', 'rank']) { await p.evaluate(t => window.dispatchEvent(new CustomEvent('sbl:profile', { detail: { tab: t } })), tab); await p.waitForTimeout(400); await alive(p, 'en perfil'); }
     await p.goto(URL); await p.locator('button[aria-label="Ajustes"]').click(); await p.waitForTimeout(400); await alive(p, 'en ajustes');

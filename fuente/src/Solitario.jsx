@@ -4,7 +4,7 @@ import { sfx, buzz } from './core.js';
 import { useFx, useShake } from './juice.jsx';
 import { Burst } from './ui.jsx';
 import { Frame, Stat, Chips, EndCard, BTN_MAIN, BTN_SOFT, CARD, Seguir, useRecord, useClock, fmtTime, shuffle } from './arcade.jsx';
-import { usePartida } from './partida.js';
+import { useSolo, usePartida } from './partida.js';
 
 const SUITS = ['♠', '♥', '♦', '♣']; const SN = ['picas', 'corazones', 'diamantes', 'tréboles'];
 const RK = ['', 'A', '2', '3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q', 'K']; const RN = ['', 'as', '2', '3', '4', '5', '6', '7', '8', '9', '10', 'sota', 'reina', 'rey'];
@@ -89,6 +89,7 @@ export default function SolitarioGame({ st, set, onExit }) {
   const offUp = Math.max(20, Math.round(cw * 0.36)); const offDn = Math.max(8, Math.round(cw * 0.16));
 
   usePartida('g21', win ? false : g ? { g, hist: hist.slice(-30), draw3, secs } : null);
+  useSolo(set, 'g21', win, () => `Resuelto en ${fmtTime(fin)}`);
   const resume = p => { setDraw3(p.draw3); setG(p.g); setHist(p.hist); setSel(null); setHint(null); setWin(false); setAuto(false); setIsRec(false); resetClock(p.secs); };
   const start = () => { setG(deal()); setHist([]); setSel(null); setHint(null); setWin(false); setAuto(false); setIsRec(false); combo.current = 0; setBurst(0); setPop(0); clearFx(); resetClock(); };
   const commit = ng => {

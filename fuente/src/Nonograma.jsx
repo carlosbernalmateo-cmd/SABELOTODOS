@@ -3,7 +3,7 @@ import { Eraser, PaintBucket, X as XIcon, Timer, Trophy, SearchCheck } from 'luc
 import { sfx, buzz } from './core.js';
 import { useFx } from './juice.jsx';
 import { Frame, Stat, Chips, EndCard, BTN_MAIN, BTN_SOFT, CARD, Seguir, flechas, useRecord, useClock, fmtTime, rnd } from './arcade.jsx';
-import { usePartida } from './partida.js';
+import { useSolo, usePartida } from './partida.js';
 
 const SIZES = [[5, '5 × 5'], [8, '8 × 8'], [10, '10 × 10'], [12, '12 × 12']];
 export const runs = line => { const r = []; let c = 0; for (const v of line) { if (v === 1) c++; else if (c) { r.push(c); c = 0; } } if (c) r.push(c); return r.length ? r : [0]; };
@@ -69,6 +69,7 @@ export default function NonogramaGame({ st, set, onExit }) {
   const [fx, say, clearFx] = useFx(); const seen = useRef(null);
 
   usePartida('g17', win ? false : pz ? { pz, grid, size, secs, started } : null);
+  useSolo(set, 'g17', win && fin >= 0, () => `${grid.length} × ${grid.length} resuelto en ${fmtTime(fin)}`);
   const resume = p => { setSize(p.size); setPz(p.pz); setGrid(p.grid); setStarted(p.started); setWin(false); setBad([]); setIsRec(false); resetClock(p.secs); };
   const start = () => { setBusy(true); setTimeout(() => { const p = generate(size); setPz(p); setGrid(Array.from({ length: size }, () => Array(size).fill(0))); setStarted(false); setWin(false); setBad([]); setBurst(0); clearFx(); seen.current = null; resetClock(); setBusy(false); }, 30); };
 

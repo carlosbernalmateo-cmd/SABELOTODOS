@@ -7,7 +7,7 @@ import { useFx, useShake } from './juice.jsx';
 import { COUNTRIES } from './world.js';
 import { ANSWERS } from './words.js';
 import { Frame, Stat, Chips, BTN_MAIN, BTN_SOFT, CARD, Seguir, useRecord, rnd } from './arcade.jsx';
-import { usePartida } from './partida.js';
+import { useSolo, usePartida } from './partida.js';
 
 const MAX = 8;
 const MODES = [['paises', 'Países'], ['capitales', 'Capitales'], ['palabras', 'Palabras']];
@@ -62,6 +62,7 @@ export default function AhorcadoGame({ st, set, onExit }) {
   const over = won || lost;
   const prev = useRef(null);
   usePartida('g15', !round ? null : over ? false : { round, tried, extra, streak, mode });
+  useSolo(set, 'g15', over, () => `${won ? 'Acertada' : 'Fallada'}: ${round.w}`);
   const resume = p => { setMode(p.mode); setRound(p.round); setTried(p.tried); setExtra(p.extra); setStreak(p.streak); setBoom(0); combo.current = 0; };
 
   const guess = useCallback(l => {

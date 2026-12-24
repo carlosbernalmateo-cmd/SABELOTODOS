@@ -1,6 +1,7 @@
 /* Partida a medias: cada juego guarda la suya en su propia clave, para poder seguir tras recargar.
    `foto`: objeto = guardar · false = la partida acabó, borrar · null = no tocar (menú). */
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
+import { addSolo } from './profile.js';
 
 const KEY = (gid) => 'sbl:partida:' + gid;
 export function leerPartida(gid) {
@@ -15,4 +16,10 @@ export function usePartida(gid, foto) {
     if (s === null || s === undefined) return;
     try { if (s === false) localStorage.removeItem(KEY(gid)); else localStorage.setItem(KEY(gid), s); } catch (e) { }
   }, [gid, s]);
+}
+
+/* Apunta en el historial la partida sin compañía en el momento en que termina (no si ya estaba terminada al abrir) */
+export function useSolo(set, gid, fin, detalle) {
+  const antes = useRef(!!fin);
+  useEffect(() => { if (fin && !antes.current) { const d = detalle(); set(s => addSolo(s, gid, d)); } antes.current = !!fin; }, [!!fin]);
 }

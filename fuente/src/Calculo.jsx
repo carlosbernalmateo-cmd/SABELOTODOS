@@ -3,6 +3,7 @@ import { ChevronLeft, Play, RotateCcw, Timer, Trophy, Settings2, Plus, Minus, X 
 import { sfx } from './core.js';
 import { Avatar, Burst, useUI } from './ui.jsx';
 import { WhoPlays, useTeam } from './players.jsx';
+import { useSolo } from './partida.js';
 
 /* Cálculo rápido: como Zetamac. Por defecto, 120 s;
    suma (2–100) + (2–100), resta = suma al revés,
@@ -65,6 +66,7 @@ export default function CalculoGame({ st, set, onExit }) {
   const player = st.players.find(p => p.id === (pid || T.ids[0])) || st.players.find(p => p.id === st.soloId) || st.players[0];
   const rec = st.calcRec || {}; // { [pid]: { [cfgKey]: { best, games, hist: [score...] } } }
   const mine = rec[player?.id]?.[cfgKey(cfg)] || { best: 0, games: 0, hist: [] };
+  useSolo(set, 'g12', phase === 'end', () => `${score} aciertos en ${cfg.secs} s${player && player.id !== st.soloId ? ' · ' + player.name : ''}`);
 
   const valid = useMemo(() => {
     const ops = OPS.filter(([k]) => cfg[k].on);

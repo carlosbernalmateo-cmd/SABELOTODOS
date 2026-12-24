@@ -4,7 +4,7 @@ import { sfx, buzz } from './core.js';
 import { Burst } from './ui.jsx';
 import { useFx } from './juice.jsx';
 import { Frame, Stat, EndCard, BTN_SOFT, BTN_MAIN, CARD, useRecord, rnd } from './arcade.jsx';
-import { usePartida, leerPartida } from './partida.js';
+import { useSolo, usePartida, leerPartida } from './partida.js';
 
 const SIZE = 4;
 let uidn = 1;
@@ -76,6 +76,7 @@ export default function Game2048({ st, set, onExit }) {
   const combo = useRef(0); const top0 = useRef(s0 ? Math.max(0, ...s0.tiles.map(t => t.v)) : 0); const beat = useRef(false);
   const best = Math.max(rec.best || 0, score);
   usePartida('g13', over ? false : { tiles: tiles.filter(t => !t.gone).map(({ id, r, c, v }) => ({ id, r, c, v })), score, won, keep });
+  useSolo(set, 'g13', over || won, () => `${score} puntos`);
   const ref = useRef({}); ref.current = { tiles, score, over, won, keep };
 
   const move = useCallback(dir => {
