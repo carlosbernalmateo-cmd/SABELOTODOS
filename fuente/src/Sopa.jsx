@@ -113,7 +113,7 @@ export default function SopaGame({ st, set, onExit }) {
   const selSet = new Set(sel.map(x => x.join(','))); const hintCell = hintW ? hintW.cells[0].join(',') : null;
   return <Frame gid="g19" onExit={onExit} wide right={<button type="button" onClick={() => setPz(null)} className="h-11 px-3 rounded-xl hover:bg-black/5 dark:hover:bg-white/10 font-semibold text-sm">Cambiar tema</button>}>
     <div className="flex gap-2 max-w-xl"><Stat icon={Timer} label="Tiempo" value={fmtTime(secs)} /><Stat label="Palabras" value={`${found.length}/${pz.words.length}`} /></div>
-    <div className={`arcade-board max-w-xl no-select relative ${shake}`}>{fx}
+    <div className={`movil-ancho arcade-board max-w-xl no-select relative ${shake}`}>{fx}
       <div className="grid gap-px p-1.5 rounded-2xl bg-stone-300/70 dark:bg-slate-800" style={{ gridTemplateColumns: `repeat(${L.s}, minmax(0,1fr))`, touchAction: 'none' }} onPointerDown={down} onPointerMove={move} role="group" aria-label="Sopa de letras">
         {pz.g.map((row, r) => row.map((ch, c) => { const k = `${r},${c}`; const fc = foundCell.get(k);
           return <div key={k} data-rc={k} tabIndex={r === 0 && c === 0 ? 0 : -1} role="button" aria-label={`${ch}, fila ${r + 1}, columna ${c + 1}`} onKeyDown={e => tecla(e, r, c)} style={lastCell.has(k) ? { animationDelay: `${lastCell.get(k) * 45}ms` } : undefined} className={`${lastCell.has(k) ? 'fx-wave' : ''} aspect-square grid place-items-center rounded-md font-extrabold text-base sm:text-xl cursor-pointer ${fc !== undefined ? COLORS[fc] : selSet.has(k) ? 'bg-stone-900 text-white dark:bg-white dark:text-stone-900' : 'bg-white dark:bg-slate-900'} ${hintCell === k ? 'ring-4 ring-amber-400 animate-pulse' : ''}`}>{ch}</div>; }))}
