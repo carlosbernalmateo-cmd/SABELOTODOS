@@ -84,7 +84,7 @@
    "n": 1
   },
   {
-   "q": "¿Qué marca de coches ponía limpiaparabrisas de serie en 1922?",
+   "q": "¿Qué marca de coches fue la primera en poner limpiaparabrisas de serie, en 1922?",
    "o": [
     "Ford",
     "Fiat",
@@ -162,7 +162,7 @@
    {
     "h": "Actriz e inventora",
     "p": [
-     "Hedy Lamarr, actriz nacida en Austria, diseñó con el compositor George Antheil un guiado de torpedos por radio que saltaba de frecuencia. Lo patentaron en 1942; la Armada lo rechazó."
+     "Hedy Lamarr, actriz nacida en Austria, diseñó con el compositor George Antheil un guiado de torpedos por radio con salto de frecuencia. Lo patentaron en 1942; la Armada lo rechazó."
     ],
     "card": 1
    }
