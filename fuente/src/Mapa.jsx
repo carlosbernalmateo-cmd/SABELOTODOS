@@ -32,6 +32,8 @@ function initGeo() {
   CENTER = {}; COUNTRIES.forEach(c => { CENTER[c.c] = MANUAL[c.c] || (SHAPE[c.c] ? geoCentroid(largest(SHAPE[c.c].f.geometry)) : null); });
   MARKERS = COUNTRIES.filter(c => MANUAL[c.c] || (SHAPE[c.c] && SHAPE[c.c].area < 3.5e-4)).map(c => ({ c: c.c, p: proj(CENTER[c.c]) }));
 }
+// Se llama mientras se ve el menú del Mapamundi, para que «¡A jugar!» no se quede pillado en el móvil
+export const prepararMapa = () => initGeo();
 // Para las pruebas: ningún país preguntable puede quedarse sin sitio en el mapa
 export function paisesSinSitio() { initGeo(); return COUNTRIES.filter(c => !CENTER[c.c]).map(c => c.c); }
 const VERTS = {};
