@@ -60,7 +60,7 @@
    "x": "El término medio."
   },
   {
-   "q": "¿Qué obra es suya?",
+   "q": "¿Cuál de estas obras es de Aristóteles?",
    "o": [
     "Discurso del método",
     "Fedón",
@@ -93,7 +93,7 @@
    "x": "Educación y hábitos."
   },
   {
-   "q": "¿Quién fue su poderoso alumno?",
+   "q": "¿Quién fue el poderoso alumno de Aristóteles?",
    "o": [
     "Augusto",
     "Alejandro Magno",
@@ -104,7 +104,7 @@
    "x": "Alejandro Magno."
   },
   {
-   "q": "¿Cuántos tipos de amistad distingue?",
+   "q": "¿Cuántos tipos de amistad distingue Aristóteles?",
    "o": [
     "Dos",
     "Cinco",
@@ -128,7 +128,7 @@
    "n": 1
   },
   {
-   "q": "¿Qué pintor lo retrató con un busto de Homero?",
+   "q": "¿Qué pintor retrató a Aristóteles con un busto de Homero?",
    "o": [
     "Goya",
     "Rembrandt",

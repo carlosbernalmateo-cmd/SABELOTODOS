@@ -44,7 +44,7 @@
  ],
  "quiz": [
   {
-   "q": "¿Qué forma tienen casi todas sus obras?",
+   "q": "¿Qué forma tienen casi todas las obras de Platón?",
    "o": [
     "Poemas épicos",
     "Tratados numerados",
@@ -55,7 +55,7 @@
    "x": "Diálogos."
   },
   {
-   "q": "¿Cómo llamó a aquello que es de verdad la belleza o la justicia?",
+   "q": "¿Cómo llamó Platón a aquello que es de verdad la belleza o la justicia?",
    "o": [
     "Formas",
     "Átomos",
@@ -77,7 +77,7 @@
    "x": "No están en el espacio ni en el tiempo."
   },
   {
-   "q": "¿Cuál de estas obras es suya?",
+   "q": "¿Cuál de estas obras es de Platón?",
    "o": [
     "La Odisea",
     "Meditaciones metafísicas",
@@ -111,7 +111,7 @@
    "n": 1
   },
   {
-   "q": "¿Qué alumno célebre tuvo?",
+   "q": "¿Qué alumno célebre tuvo Platón?",
    "o": [
     "Sócrates",
     "Aristóteles",
@@ -168,7 +168,7 @@
    {
     "h": "Vida",
     "p": [
-     "Era un ateniense de buena posición y tenía unos 28 años cuando murió Sócrates, que aparece en casi todos sus diálogos. Unas cartas, cuya autenticidad se discute, cuentan que intentó educar al gobernante de Siracusa."
+     "Era un ateniense de buena posición y era todavía joven cuando murió Sócrates, que aparece en casi todos sus diálogos. Unas cartas, cuya autenticidad se discute, cuentan que intentó educar al gobernante de Siracusa."
     ],
     "card": 5
    },

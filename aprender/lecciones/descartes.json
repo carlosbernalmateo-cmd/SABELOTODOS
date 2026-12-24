@@ -44,7 +44,7 @@
  ],
  "quiz": [
   {
-   "q": "¿Cuál es una obra suya?",
+   "q": "¿Cuál es una obra de Descartes?",
    "o": [
     "Meditaciones metafísicas",
     "La República",
@@ -55,7 +55,7 @@
    "x": "Las «Meditaciones»."
   },
   {
-   "q": "¿Con qué oficio comparó su método?",
+   "q": "¿Con qué oficio comparó Descartes su método?",
    "o": [
     "Panadero",
     "Marinero",
@@ -66,7 +66,7 @@
    "x": "Con el arquitecto."
   },
   {
-   "q": "¿Cuál es su herramienta para buscar certeza?",
+   "q": "¿Cuál es la herramienta de Descartes para buscar certeza?",
    "o": [
     "El término medio",
     "La duda",
@@ -77,7 +77,7 @@
    "x": "La duda metódica."
   },
   {
-   "q": "¿En qué siglo nació?",
+   "q": "¿En qué siglo nació Descartes?",
    "o": [
     "V",
     "XIX",
@@ -99,7 +99,7 @@
    "x": "Inquebrantable por razones más fuertes."
   },
   {
-   "q": "¿Con qué ejemplo explica que hay que revisar las creencias?",
+   "q": "¿Con qué ejemplo explica Descartes que hay que revisar las creencias?",
    "o": [
     "Una caja de relojes",
     "Un cesto de manzanas",
@@ -111,7 +111,7 @@
    "n": 1
   },
   {
-   "q": "¿Qué suma pone en duda con el genio maligno?",
+   "q": "¿Qué suma pone Descartes en duda con el genio maligno?",
    "o": [
     "2 y 3",
     "1 y 1",
@@ -183,7 +183,7 @@
    {
     "h": "Sueños y genios malignos",
     "p": [
-     "¿Y si estoy soñando? ¿Y si un genio maligno me engaña incluso al sumar 2 y 3? En las «Meditaciones», lo primero que resiste es el «pienso, luego existo»."
+     "¿Y si estoy soñando? ¿Y si un genio maligno me engaña incluso al sumar 2 y 3? En las «Meditaciones», lo primero que resiste es la certeza de «yo soy, yo existo», la idea que en otra obra resumió como «pienso, luego existo»."
     ]
    },
    {
@@ -201,7 +201,7 @@
    {
     "h": "Seis tandas de críticas",
     "p": [
-     "Antes de publicar, hizo circular las «Meditaciones» para que otros pensadores las atacaran. En 1641 salieron con seis series de objeciones y sus respuestas, y en 1642 con una séptima. Gassendi le reprochó que dudar de todo era excesivo; él contestó que el método necesitaba una duda fuerte."
+     "Antes de publicar, hizo circular las «Meditaciones» para que otros pensadores las criticaran. En 1641 salieron con seis series de objeciones y sus respuestas, y en 1642 con una séptima. Gassendi le reprochó que dudar de todo era excesivo; él contestó que el método necesitaba una duda fuerte."
     ]
    },
    {
