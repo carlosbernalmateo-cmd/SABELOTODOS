@@ -14,7 +14,7 @@ import { POSTER, PosterArt, HeroCollage } from './art.jsx';
 import { AddPlayer, WhoPlays, useTeam } from './players.jsx';
 import { usePartida, leerPartida, borrarPartida } from './partida.js';
 import { Scoreboard, Handoff, Results } from './Match.jsx';
-import { RoundG1, RoundG2, RoundG4, RoundG8, RoundG10, RoundG11, RoundG22, RoundG23 } from './Choice.jsx';
+import { RoundG1, RoundG2, RoundG4, RoundG4Oral, RoundG8, RoundG10, RoundG11, RoundG22, RoundG23 } from './Choice.jsx';
 import { QUIEN_CATS } from './data_quien.js';
 import { RoundG7, MAP_REGIONS, inRegion, prepararMapa } from './Mapa.jsx';
 import MurdokuGame from './Murdoku.jsx';
@@ -26,6 +26,7 @@ import { DinoFutbol } from './Futbol.jsx';
 import OnlineHub from './Online.jsx';
 import TorneoView from './Torneo.jsx';
 import { tourAdvance } from './torneo.js';
+import { pairTotal, pairSchedule, needsOptions } from './parejas.js';
 import { RoundG3 } from './Ojimetro.jsx';
 import WordleGame from './Wordle.jsx';
 import SudokuGame from './Sudoku.jsx';
@@ -102,7 +103,7 @@ function OfflineCopy() {
   return <section className="space-y-2"><h3 className="font-display text-base font-bold">Jugar sin conexión</h3>
     <button type="button" onClick={go} className="w-full min-h-11 px-4 py-2 rounded-2xl bg-stone-100 dark:bg-white/5 text-left font-semibold hover:bg-stone-200 dark:hover:bg-white/10">Descargar una copia de la página<span className="block text-xs font-normal text-stone-600 dark:text-slate-400">Todos los juegos funcionan sin internet. Las salas con amigos y la IA necesitan conexión; tus puntos se guardan en cada dispositivo.</span></button></section>;
 }
-const MODE_ICON = { normal: [Target, 'bg-violet-600'], daily: [Sparkles, 'bg-amber-600'], crono: [Timer, 'bg-sky-600'], muerte: [Skull, 'bg-rose-600'] };
+const MODE_ICON = { normal: [Target, 'bg-violet-600'], daily: [Sparkles, 'bg-amber-600'], crono: [Timer, 'bg-sky-600'], muerte: [Skull, 'bg-rose-600'], parejas: [Users, 'bg-emerald-600'] };
 function SettingsPanel({ st, set, claude }) {
   const { confirm, toast } = useUI();
   const [k, setK] = useState(st.apiKey || '');
@@ -214,7 +215,6 @@ function GameShell({ gid, st, set, onExit, claude, duel, onDuelEnd, tour, onTour
   const meta = GAMES.find(g => g.id === gid); const P = POSTER[futbol ? 'fb' : gid];
   const { toast } = useUI();
   useEffect(() => { if (gid !== 'g7') return; const t = setTimeout(prepararMapa, 350); return () => clearTimeout(t); }, [gid]);
-  const pool = poolFilter(gid, st);
   const QG = ['g1', 'g2', 'g3', 'g4', 'g8', 'g10', 'g11', 'g22', 'g23'].includes(gid);
   const tlRaw = QG ? st.tl?.[gid] : undefined;
   const timedPref = tlRaw !== undefined ? tlRaw > 0 : !!(st.timed[gid] ?? (gid === 'g4'));   // Trivia trae tiempo de serie: «Auto»
@@ -229,6 +229,10 @@ function GameShell({ gid, st, set, onExit, claude, duel, onDuelEnd, tour, onTour
   const used = useRef(new Set()); const warnedAll = useRef(false);
   const inRound = useRef([]);
   const T = useTeam(st, set);
+  const [pairs, setPairs] = useState(null);   // por parejas: [[idA, idB], …], una por pregunta
+  const parejas = sel === 'parejas' && !tour && T.mode === 'grupo';
+  const abierta = gid === 'g4' && !!st.triviaOpen && !tour && (sel === 'normal' || sel === 'parejas');   // sin opciones
+  const pool = abierta ? poolFilter(gid, st).filter(r => !needsOptions(r.q)) : poolFilter(gid, st);
   const [phase, setPhase] = useState('intro');
   useAutoFill(gid, st, set, claude, phase === 'intro' || phase === 'done');
   useEffect(() => {
@@ -253,6 +257,7 @@ function GameShell({ gid, st, set, onExit, claude, duel, onDuelEnd, tour, onTour
   // por turnos, reacciona el dino de quien juega
   useEffect(() => { dinoDe(isDino(player?.emo) ? player.emo : null); return () => dinoDe(null); }, [player?.emo, player?.id]);
   const multi = players.length > 1;
+  const pareja = pairs && pairs[n] ? pairs[n].map(id => players.find(p => p.id === id)).filter(Boolean) : null;
 
   const today = () => new Date().toLocaleDateString('sv-SE');
   const hash = (t) => { let h = 2166136261; for (let i = 0; i < t.length; i++) { h ^= t.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; };
@@ -297,7 +302,9 @@ function GameShell({ gid, st, set, onExit, claude, duel, onDuelEnd, tour, onTour
   const begin = (ids, d = false, md = null, du = false) => {
     fallos.current = [];
     used.current = new Set(); setDaily(d); setMode(md); setLeft(60); dueling.current = du; lastOk.current = true;
-    const r = draw(q, 0, (d ? 5 : roundLen) * (ids.length > 1 ? ids.length : 1), d); if (!r) { toast(du ? 'Ese reto usa preguntas que esta versión no tiene. Recarga la página.' : 'No hay preguntas con esos filtros.'); return; }
+    const pl = parejas && !d && !md && !du && ids.length > 2 ? pairSchedule(ids, pairTotal(ids.length, roundLen)) : null;
+    setPairs(pl);
+    const r = draw(q, 0, pl ? pl.length : (d ? 5 : roundLen) * (ids.length > 1 ? ids.length : 1), d); if (!r) { toast(du ? 'Ese reto usa preguntas que esta versión no tiene. Recarga la página.' : 'No hay preguntas con esos filtros.'); return; }
     roundIds.current = [r.id];
     setTeamIds(ids); setTurn(0); setN(0); setScores({}); setHits({}); setQ(r); setAnswered(false); setHandoff(ids.length > 1); setPhase('play'); window.scrollTo({ top: 0 });
   };
@@ -306,17 +313,18 @@ function GameShell({ gid, st, set, onExit, claude, duel, onDuelEnd, tour, onTour
   const solo = sel === 'crono' || sel === 'muerte';
   const twoSteps = gid !== 'g11' && sel !== 'daily';          // el reto del día es fijo: no tiene filtros
   const goStep = (x) => { if (x === 2 && !twoSteps) return; if (x === 2 && !solo && !T.ok) { toast('Elige al menos dos jugadores, o juega solo.'); return; } setStep(x); window.scrollTo({ top: 0 }); };
-  const launch = () => { if (solo) begin([st.soloId], false, sel); else if (sel === 'daily') startDaily(); else start(); };
+  const launch = () => { if (parejas && T.team.length < 3) { toast('Por parejas hacen falta 3 jugadores o más.'); return; } if (solo) begin([st.soloId], false, sel); else if (sel === 'daily') startDaily(); else start(); };
   const onResult = (ok, pts) => {
     setAnswered(true); lastOk.current = ok;
     if (!ok && q) fallos.current.push(q.id);
-    const mia = !multi || player.id === st.soloId;
+    const quien = pareja ? pareja.map(p => p.id) : [player.id];   // en parejas puntúan los dos
+    const mia = !multi || quien.includes(st.soloId);
     if (mia) set(s => recordQ(s, gid, ok, q?.cat));
     if (mia && q && gid !== 'g11') set(s => { const m = new Set(s.missed?.[gid] || []); if (ok) m.delete(q.id); else m.add(q.id); return { ...s, missed: { ...(s.missed || {}), [gid]: [...m] } }; });
-    setScores(s => ({ ...s, [player.id]: Math.max(0, (s[player.id] || 0) + pts) }));
-    if (ok) setHits(h => ({ ...h, [player.id]: (h[player.id] || 0) + 1 }));
+    setScores(s => ({ ...s, ...Object.fromEntries(quien.map(id => [id, Math.max(0, (s[id] || 0) + pts)])) }));
+    if (ok) setHits(h => ({ ...h, ...Object.fromEntries(quien.map(id => [id, (h[id] || 0) + 1])) }));
   };
-  const total = mode ? Math.max(1, pool.length) : roundLen * (multi ? players.length : 1);
+  const total = mode ? Math.max(1, pool.length) : pairs ? pairs.length : roundLen * (multi ? players.length : 1);
   useEffect(() => { if (mode !== 'crono' || phase !== 'play') return; const end = Date.now() + 60000;
     const t = setInterval(() => { const l = Math.ceil((end - Date.now()) / 1000); setLeft(Math.max(0, l)); if (l <= 0) { clearInterval(t); setPhase('done'); window.scrollTo({ top: 0 }); } }, 250);
     return () => clearInterval(t); }, [mode, phase]);
@@ -327,14 +335,15 @@ function GameShell({ gid, st, set, onExit, claude, duel, onDuelEnd, tour, onTour
   };
   // partida a medias: se guarda para seguir después de recargar (no en torneo, contrarreloj ni retos por enlace)
   usePartida(gid, phase === 'done' && !tour && !dueling.current && mode !== 'crono' ? false
-    : phase === 'play' && q && !tour && !dueling.current && mode !== 'crono' ? { team, turn, n, scores, hits, q, answered, mode, daily, dia: today(), lastOk: lastOk.current, ids: roundIds.current, cat: gid === 'g4' ? st.triviaCat : undefined, len: st.roundLen || 10 } : null);
+    : phase === 'play' && q && !tour && !dueling.current && mode !== 'crono' ? { team, pairs, turn, n, scores, hits, q, answered, mode, daily, dia: today(), lastOk: lastOk.current, ids: roundIds.current, cat: gid === 'g4' ? st.triviaCat : undefined, open: gid === 'g4' ? !!st.triviaOpen : undefined, len: st.roundLen || 10 } : null);
   const guardada = phase === 'intro' && !tour && !duel ? leerPartida(gid) : null;
   const sigue = guardada && (!guardada.daily || guardada.dia === today()) && guardada.q && guardada.team?.every(id => st.players.some(p => p.id === id)) ? guardada : null;
   const [, setDescartes] = useState(0);
   const resume = (g) => {
-    const k = g.team.length, tot = g.mode ? Math.max(1, pool.length) : (g.daily ? 5 : g.len) * (k > 1 ? k : 1);
+    const k = g.team.length, tot = g.mode ? Math.max(1, pool.length) : g.pairs ? g.pairs.length : (g.daily ? 5 : g.len) * (k > 1 ? k : 1);
+    setPairs(g.pairs || null); setSel(g.pairs ? 'parejas' : 'normal');
     used.current = new Set(g.ids); roundIds.current = [...g.ids]; dueling.current = false; lastOk.current = g.lastOk;
-    set(s => ({ ...s, roundLen: g.daily ? s.roundLen : g.len, ...(g.cat ? { triviaCat: g.cat } : {}) }));
+    set(s => ({ ...s, roundLen: g.daily ? s.roundLen : g.len, ...(g.cat ? { triviaCat: g.cat } : {}), ...(g.open !== undefined ? { triviaOpen: g.open } : {}) }));
     setDaily(g.daily); setMode(g.mode); setTeamIds(g.team); setScores(g.scores); setHits(g.hits); window.scrollTo({ top: 0 });
     if (!g.answered) { setTurn(g.turn); setN(g.n); setQ(g.q); setAnswered(false); setHandoff(k > 1); setPhase('play'); return; }
     // la pregunta guardada ya estaba contestada: se sigue por la siguiente
@@ -363,12 +372,16 @@ function GameShell({ gid, st, set, onExit, claude, duel, onDuelEnd, tour, onTour
         <div className="text-xs font-bold uppercase tracking-[0.16em] opacity-60 mb-2">Modo de juego</div>
         <div className="grid grid-cols-2 gap-2">{[['normal', 'Normal', 'Partida con tus ajustes'],
           ...(['g1', 'g2', 'g3', 'g4', 'g8', 'g10', 'g22', 'g23'].includes(gid) ? [['daily', 'Reto del día', st.dailyDone?.[gid] === today() ? '¡Hecho hoy! Puedes repetirlo' : T.mode === 'grupo' ? '5 rondas, distintas para cada jugador' : '5 rondas, las mismas para todos']] : []),
+          ...(T.mode === 'grupo' ? [['parejas', 'Por parejas', 'En cada pregunta se sortea una pareja (3 o más)']] : []),
           ...(DUEL_GAMES.includes(gid) ? [['crono', 'Contrarreloj', 'En solitario, 60 s'], ['muerte', 'Muerte súbita', 'En solitario, un fallo y fuera']] : [])].map(([m, t, d]) =>
           <button type="button" key={m} aria-pressed={sel === m} onClick={() => setSel(m)} className={`min-h-14 p-3 rounded-2xl border-2 text-left font-semibold leading-tight active:scale-[.98] transition ${sel === m ? 'border-violet-600 bg-violet-500/15' : 'border-stone-200 dark:border-white/10'}`}>{(([I, bg]) => <span className={`h-8 w-8 mb-1.5 grid place-items-center rounded-xl text-white ${bg}`}><I className="w-[18px] h-[18px]" /></span>)(MODE_ICON[m])}{t}<span className="block text-xs font-normal opacity-70">{d}{st.best?.[`${gid}:${m}`] ? ` · récord ${st.best[`${gid}:${m}`]}` : ''}</span></button>)}
         </div>
       </div>}
+      {gid === 'g4' && !tour && !duel && (sel === 'normal' || sel === 'parejas') && <Pick cols label="Cómo se responde" opts={[[false, 'Con opciones'], [true, 'Sin opciones']]} val={!!st.triviaOpen} on={v => set(s => ({ ...s, triviaOpen: v }))} />}
+      {abierta && <p className="text-xs opacity-70">Contestáis en voz alta, destapáis la respuesta y marcáis si habéis acertado. No salen las preguntas que necesitan ver las opciones.</p>}
       {!solo && <div className="space-y-4 p-4 rounded-2xl bg-stone-100 dark:bg-white/5">
-        {sel !== 'daily' && <Pick label={`Número de rondas${T.mode === 'grupo' ? ' por jugador' : ''}`} opts={[5, 10, 15, 20, 30]} val={roundLen} on={v => set(s => ({ ...s, roundLen: v }))} />}
+        {sel !== 'daily' && <Pick label={parejas ? 'Número de preguntas' : `Número de rondas${T.mode === 'grupo' ? ' por jugador' : ''}`} opts={[5, 10, 15, 20, 30]} val={roundLen} on={v => set(s => ({ ...s, roundLen: v }))} />}
+        {parejas && T.team.length > 2 && <p className="text-xs opacity-70">Serán {pairTotal(T.team.length, roundLen)} preguntas y cada jugador juega {2 * pairTotal(T.team.length, roundLen) / T.team.length}. Los dos de la pareja deciden una sola respuesta y los puntos van al marcador de cada uno.</p>}
         {QG ? <>
           <Pick cols label="Tiempo por pregunta" opts={[[0, 'Sin tiempo'], ['auto', 'Auto'], [10, '10 s'], [15, '15 s'], [20, '20 s'], [30, '30 s']]} val={tlRaw === undefined ? (timed ? 'auto' : 0) : tlRaw}
             on={v => set(s => { const tl = { ...(s.tl || {}) }; if (v === 'auto') delete tl[gid]; else tl[gid] = v; return { ...s, tl, timed: { ...s.timed, [gid]: v === 'auto' ? true : v > 0 } }; })} />
@@ -404,7 +417,7 @@ function GameShell({ gid, st, set, onExit, claude, duel, onDuelEnd, tour, onTour
 
   if (phase === 'done' && tour) return null;
   if (phase === 'done') {
-    const extra = Object.fromEntries(players.map(p => [p.id, gid === 'g3' ? (multi ? `${p.name}: ${fmt(scores[p.id] || 0)} de ${fmt(roundLen * 1000)}` : `de ${fmt(roundLen * 1000)} pts posibles`) : (multi ? `${p.name}: ${hits[p.id] || 0}/${roundLen}` : `${hits[p.id] || 0} de ${roundLen} aciertos`)]));
+    const extra = Object.fromEntries(players.map(p => [p.id, gid === 'g3' ? (multi ? `${p.name}: ${fmt(scores[p.id] || 0)} de ${fmt(roundLen * 1000)}` : `de ${fmt(roundLen * 1000)} pts posibles`) : (multi ? `${p.name}: ${hits[p.id] || 0}/${pairs ? pairs.filter(x => x.includes(p.id)).length : roundLen}` : `${hits[p.id] || 0} de ${roundLen} aciertos`)]));
     const mine = gid === 'g3' ? (scores[player?.id] || 0) : (hits[player?.id] || 0);
     const du = dueling.current && duel;
     const challenge = !multi && !mode && !du && DUEL_GAMES.includes(gid) && roundIds.current.every(id => BASE[gid].some(r => r.id === id));
@@ -419,28 +432,30 @@ function GameShell({ gid, st, set, onExit, claude, duel, onDuelEnd, tour, onTour
   if (!q) return null;
   const last = n + 1 >= total || (mode === 'muerte' && answered && !lastOk.current);
   const nextP = multi ? players[(turn + 1) % players.length] : null;
-  const nextLabel = last ? 'Ver resultados' : nextP ? `Turno de ${nextP.name}` : 'Siguiente';
-  const props = { key: q.id + '-' + n, r: q, idx: multi ? Math.floor(n / players.length) : n, total: mode ? n + 2 : roundLen, timed, tlim: mode ? 0 : tlRaw, sound: st.sound, onResult, onNext, nextLabel, claude };
-  const round = multi ? Math.floor(n / players.length) + 1 : n + 1;
+  const nextLabel = last ? 'Ver resultados' : pairs ? 'Siguiente pareja' : nextP ? `Turno de ${nextP.name}` : 'Siguiente';
+  const largo = pairs ? pairs.length : roundLen;   // preguntas que marca el contador
+  const props = { key: q.id + '-' + n, r: q, idx: pairs ? n : multi ? Math.floor(n / players.length) : n, total: mode ? n + 2 : largo, timed, tlim: mode ? 0 : tlRaw, sound: st.sound, onResult, onNext, nextLabel, claude };
+  const round = multi && !pairs ? Math.floor(n / players.length) + 1 : n + 1;
   return <div data-playing className={`${gid === 'g7' ? 'max-w-5xl' : gid === 'g3' ? 'max-w-3xl lg:max-w-4xl' : 'max-w-2xl lg:max-w-4xl'} mx-auto`}>
     <div className={multi ? 'lg:flex lg:items-center lg:gap-3' : ''}>
     <div className="flex items-center gap-2 mb-3 lg:flex-1 min-w-0">
       <button type="button" onClick={onExit} className="h-11 w-11 grid place-items-center rounded-2xl glass active:scale-95 transition" aria-label="Salir al inicio" title="Salir (puedes continuar luego)"><X className="w-5 h-5" /></button>
       <div className="flex-1 min-w-0 flex items-center gap-2.5 h-11 px-3 rounded-2xl glass">
         <span className="text-sm font-bold truncate">{q?.cat === 'Fútbol' ? 'Fútbol' : meta.title}</span>
-        <span className="ml-auto text-xs font-bold tabular-nums text-stone-600 dark:text-slate-400">{mode === 'crono' ? `⏱️ ${left} s` : mode === 'muerte' ? `💀 ${hits[player.id] || 0} seguidas` : multi ? `Ronda ${round}/${roundLen}` : `${round}/${roundLen}`}</span>
+        <span className="ml-auto text-xs font-bold tabular-nums text-stone-600 dark:text-slate-400">{mode === 'crono' ? `⏱️ ${left} s` : mode === 'muerte' ? `💀 ${hits[player.id] || 0} seguidas` : pairs ? `Pregunta ${round}/${largo}` : multi ? `Ronda ${round}/${largo}` : `${round}/${largo}`}</span>
       </div>
       {!multi && <span className="h-11 px-3 grid place-items-center rounded-2xl glass text-sm font-extrabold tabular-nums">{fmt(scores[player.id] || 0)} pts</span>}
     </div>
-    {multi && <Scoreboard players={players} scores={scores} current={player.id} gid={gid} />}
+    {multi && <Scoreboard players={players} scores={scores} current={pareja ? pareja.map(p => p.id) : player.id} gid={gid} />}
     </div>
-    {gid !== 'g3' && !handoff && !mode && <div className="flex gap-1 mb-4">{Array.from({ length: roundLen }, (_, i) => { const r0 = round - 1; return <span key={i} className={`h-1.5 flex-1 rounded-full transition ${i < r0 || (i === r0 && answered) ? `bg-gradient-to-r ${P.bg}` : i === r0 ? 'bg-stone-400/50' : 'bg-stone-300/50 dark:bg-white/10'}`} />; })}</div>}
-    {handoff ? <Handoff player={player} gid={gid} onReady={() => setHandoff(false)} label={`Ronda ${round} de ${roundLen}`} /> : <>
+    {gid !== 'g3' && !handoff && !mode && <div className="flex gap-1 mb-4">{Array.from({ length: largo }, (_, i) => { const r0 = round - 1; return <span key={i} className={`h-1.5 flex-1 rounded-full transition ${i < r0 || (i === r0 && answered) ? `bg-gradient-to-r ${P.bg}` : i === r0 ? 'bg-stone-400/50' : 'bg-stone-300/50 dark:bg-white/10'}`} />; })}</div>}
+    {pareja && !handoff && <p className="mb-3 text-center text-sm font-bold">Responden {pareja.map(p => p.name).join(' y ')}</p>}
+    {handoff ? <Handoff player={player} pair={pareja} gid={gid} onReady={() => setHandoff(false)} label={`${pairs ? 'Pregunta' : 'Ronda'} ${round} de ${largo}`} /> : <>
       <SinLeccion.Provider value={mode === 'crono'}>
       {gid === 'g1' && <RoundG1 {...props} hard={!!st.dosHard} />}
       {gid === 'g2' && <RoundG2 {...props} />}
       {gid === 'g3' && <RoundG3 {...props} />}
-      {gid === 'g4' && <RoundG4 {...props} />}
+      {gid === 'g4' && (abierta && !mode && !daily && !dueling.current ? <RoundG4Oral {...props} /> : <RoundG4 {...props} />)}
       {gid === 'g23' && <RoundG23 {...props} />}
       {gid === 'g7' && <RoundG7 {...props} region={st.mapRegion || 'Mundo'} />}
       {gid === 'g8' && (q.ai ? <RoundG4 {...props} /> : <RoundG8 {...props} hard={!!st.flagHard} />)}

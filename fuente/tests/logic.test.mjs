@@ -494,3 +494,25 @@ test('duelo de lección: el reto va y vuelve en el enlace y desempata el tiempo'
   assert.equal(dueloDeJuego(encodeLD(d)), null);
   assert.equal(segundos([{ ms: 1400 }, { ms: 2200 }, {}]), 4);
 });
+
+import { pairTotal, pairSchedule } from '../src/parejas.js';
+test('Por parejas: todos juegan lo mismo y las parejas no se repiten antes de tiempo', () => {
+  for (let n = 3; n <= 8; n++) for (const want of [5, 10, 15, 20, 30]) {
+    const ids = Array.from({ length: n }, (_, i) => 'j' + i), t = pairTotal(n, want), s = pairSchedule(ids, t);
+    assert.ok(t >= want && s.length === t);
+    for (const id of ids) assert.equal(s.filter(p => p.includes(id)).length, 2 * t / n, `${n} jugadores, ${want}`);
+    assert.ok(s.every(([a, b]) => a !== b));
+    const veces = {}; for (const p of s) { const k = [...p].sort().join(); veces[k] = (veces[k] || 0) + 1; }
+    assert.ok(Math.max(...Object.values(veces)) <= Math.ceil(t / (n * (n - 1) / 2)) + 1, `repetidas: ${n}, ${want}`);
+  }
+  const diez = pairSchedule(['a', 'b', 'c', 'd', 'e'], 10);
+  assert.equal(new Set(diez.map(p => [...p].sort().join())).size, 10);
+});
+
+import { needsOptions } from '../src/parejas.js';
+test('Sin opciones: fuera las preguntas que necesitan verlas', () => {
+  assert.ok(needsOptions('¿Cuál de estos NO formaba parte de la «Quinta del Buitre»?'));
+  assert.ok(needsOptions('¿Cuál de estas palabras viene del taíno?'));
+  assert.ok(!needsOptions('¿Cuál es la capital de Bulgaria?'));
+  assert.ok(!needsOptions('¿Quién pintó «Esto no es una pipa»?'));
+});
