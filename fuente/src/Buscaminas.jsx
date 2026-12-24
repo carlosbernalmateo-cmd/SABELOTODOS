@@ -116,7 +116,7 @@ export default function BuscaminasGame({ st, set, onExit }) {
   const boomAt = boom >= 0 ? { left: `${(boom % L.c + 0.5) / L.c * 100}%`, top: `${(Math.floor(boom / L.c) + 0.5) / L.r * 100}%` } : null;
   return <Frame gid="g18" onExit={onExit} right={<button type="button" onClick={() => setPhase('menu')} className="h-11 px-3 rounded-xl hover:bg-black/5 dark:hover:bg-white/10 font-semibold text-sm">Cambiar nivel</button>}>
     <div className="flex gap-2"><Stat icon={Bomb} label="Minas" value={left} /><Stat icon={Timer} label="Tiempo" value={fmtTime(secs)} /><Stat icon={Trophy} label="Récord" value={rec.best ? fmtTime(rec.best) : '—'} /></div>
-    <div className={`no-select relative mx-auto w-full ${lost && delays ? 'bm-shake' : ''}`} style={{ maxWidth: Math.min(L.c * 46, 460) }}>
+    <div className={`movil-ancho no-select relative mx-auto w-full ${lost && delays ? 'bm-shake' : ''}`} style={{ maxWidth: Math.min(L.c * 46, 460) }}>
       <div className="grid gap-[3px] p-1.5 rounded-2xl bg-stone-300/80 dark:bg-slate-800" style={{ gridTemplateColumns: `repeat(${L.c}, minmax(0,1fr))` }} role="group" aria-label="Campo de minas">
         {Array.from({ length: L.c * L.r }, (_, i) => {
           const sh = shown[i]; const fl = flags[i]; const nn = num ? num[i] : 0; const mine = num && nn === -1;

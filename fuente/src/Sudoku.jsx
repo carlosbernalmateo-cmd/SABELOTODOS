@@ -177,7 +177,7 @@ export default function SudokuGame({ st, set, onExit }) {
   const counts = Array(10).fill(0); game.values.forEach((v, i) => { if (v && v === game.solution[i]) counts[v]++; });
   const over = game.status !== 'play';
   return <div className="max-w-5xl mx-auto">
-    <div className="flex items-center gap-3 mb-4">
+    <div className="sudoku-cab flex items-center gap-3 mb-4">
       <button type="button" onClick={onExit} className="h-11 w-11 grid place-items-center rounded-2xl glass" aria-label="Salir al inicio" title="Salir (la partida queda guardada)"><X className="w-5 h-5" /></button>
       <button type="button" onClick={() => setPick(true)} className="h-11 px-3 hidden sm:grid place-items-center rounded-2xl glass text-sm font-semibold" aria-label="Elegir nivel">Niveles</button>
       <div className="min-w-0 flex-1"><h1 className="font-display text-xl font-extrabold tracking-tight truncate">Nivel {game.level} <span className="text-sm font-bold text-rose-600">{LEVEL_NAME(game.level)}</span></h1><p className="hidden sm:block text-xs text-stone-600 dark:text-slate-400 truncate">{TECH_NAME[game.tech ?? techForLevel(game.level)]}</p></div>
@@ -187,7 +187,7 @@ export default function SudokuGame({ st, set, onExit }) {
       </div>
     </div>
     <div className="flex flex-col lg:flex-row gap-5 items-start">
-      <div className="relative w-full lg:w-auto lg:flex-1 max-w-[620px] mx-auto">
+      <div className="movil-ancho relative w-full lg:w-auto lg:flex-1 max-w-[620px] mx-auto">
         {fx}<Burst k={burst} big />
         <div style={{ gridTemplateColumns: "repeat(9, minmax(0, 1fr))", gridTemplateRows: "repeat(9, minmax(0, 1fr))" }} className="grid aspect-square rounded-2xl overflow-clip border-[3px] border-stone-900 dark:border-slate-200 bg-[#fffdf8] dark:bg-slate-900 shadow-xl select-none">
           {game.values.map((v, i) => {
@@ -216,11 +216,11 @@ export default function SudokuGame({ st, set, onExit }) {
           </div></div>}
       </div>
       <div className="w-full lg:w-[300px] space-y-3">
-        <div className="grid grid-cols-5 gap-1.5">
+        <div className="sudoku-utiles grid grid-cols-5 gap-1.5">
           {[[Undo2, 'Deshacer', undo, false], [Eraser, 'Borrar', () => place(0), false], [Pencil, `Notas ${notesMode ? 'ON' : 'OFF'}`, () => setNotesMode(m => !m), notesMode], [Wand2, 'Auto-notas', autoNotes, false], [Lightbulb, `Pista ${game.hints}/${MAX_HINTS}`, hint, false]].map(([I, l, f, on]) =>
             <button type="button" key={l} onClick={f} disabled={over} className={`flex flex-col items-center gap-1 py-2.5 rounded-2xl text-[11px] font-semibold transition disabled:opacity-40 ${on ? 'bg-rose-600 text-white' : 'bg-white dark:bg-slate-900 border border-stone-200 dark:border-slate-800 hover:bg-stone-100 dark:hover:bg-slate-800'}`}><I className="w-5 h-5" />{l}</button>)}
         </div>
-        <div className="grid grid-cols-9 lg:grid-cols-3 gap-1.5 lg:gap-2">
+        <div className="sudoku-num grid grid-cols-9 lg:grid-cols-3 gap-1.5 lg:gap-2">
           {[1, 2, 3, 4, 5, 6, 7, 8, 9].map(n => <button type="button" key={n} onClick={() => place(n)} disabled={over || counts[n] >= 9}
             className={`relative h-14 lg:h-20 rounded-xl lg:rounded-2xl font-bold transition active:scale-95 disabled:opacity-25 ${notesMode ? 'bg-rose-50 dark:bg-rose-500/10 text-rose-700 dark:text-rose-300 border border-rose-200 dark:border-rose-500/30' : 'bg-white dark:bg-slate-900 border border-stone-200 dark:border-slate-800 hover:border-rose-400 text-indigo-700 dark:text-indigo-300'}`}>
             <span className="text-2xl lg:text-3xl">{n}</span><span className="absolute bottom-1 right-1.5 text-[10px] text-stone-600 dark:text-slate-400 font-semibold">{9 - counts[n]}</span></button>)}
