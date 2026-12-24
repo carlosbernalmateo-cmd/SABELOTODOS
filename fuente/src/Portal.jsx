@@ -1,7 +1,7 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Home, Clock, Sparkles, Users, User, Search, Globe2, Brain, Type, Puzzle, Calculator, Play, ChevronRight, ChevronLeft, Shuffle, X, Flame, Trophy, Check } from 'lucide-react';
 import { currentStreak, dailyStatus, triedCount } from './progress.js';
-import { QCOUNT, GAMES, BASE } from './shared.jsx';
+import { GAMES } from './shared.jsx';
 import { POSTER, PosterArt } from './art.jsx';
 import { DinoFutbol } from './Futbol.jsx';
 import { Mascot } from './ui.jsx';
@@ -31,7 +31,8 @@ const ROWS = [
 ];
 const fold = t => String(t || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
 const byId = id => GAMES.find(g => g.id === id);
-const infoOf = (g, st) => g.id === 'g5' ? '778 palabras' : g.id === 'g9' ? 'Casos infinitos' : g.id === 'g6' ? '15 niveles' : g.id === 'g12' ? 'Infinitas operaciones' : ['g13', 'g15', 'g18', 'g21'].includes(g.id) ? 'Infinitas partidas' : ['g14', 'g17', 'g19'].includes(g.id) ? 'Récord por nivel' : g.id === 'g16' ? '190 hechos' : g.id === 'g20' ? '155 países' : ['g7', 'g8', 'g10'].includes(g.id) ? '197 países' : g.id === 'g22' ? '149 siluetas' : `${(QCOUNT[g.id] || 0) + ((st.ai || {})[g.id] || []).length} rondas`;
+// texto bajo cada ficha: sin cuántas preguntas o palabras hay (lo pidió Carlos)
+const infoOf = g => g.id === 'g9' ? 'Casos infinitos' : g.id === 'g6' ? '15 niveles' : g.id === 'g12' ? 'Infinitas operaciones' : ['g5', 'g13', 'g15', 'g18', 'g21'].includes(g.id) ? 'Infinitas partidas' : ['g14', 'g17', 'g19'].includes(g.id) ? 'Récord por nivel' : solo(g.id) ? 'En solitario' : 'Solo o con amigos';
 
 function Tile({ g, open, className = '' }) {
   const P = POSTER[g.id]; const Icon = g.icon;
@@ -71,7 +72,7 @@ function Row({ title, desc, ids, open, onAll }) {
 
 function Grid({ ids, open, st }) {
   return <div className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-3 sm:gap-4">
-    {ids.map(id => byId(id)).filter(Boolean).map(g => <div key={g.id}><Tile g={g} open={open} /><div className="mt-1.5 px-1 text-xs text-stone-600 dark:text-slate-400 flex items-center gap-1.5">{solo(g.id) ? <User className="w-3.5 h-3.5" /> : <Users className="w-3.5 h-3.5" />}{infoOf(g, st)}</div></div>)}
+    {ids.map(id => byId(id)).filter(Boolean).map(g => <div key={g.id}><Tile g={g} open={open} /><div className="mt-1.5 px-1 text-xs text-stone-600 dark:text-slate-400 flex items-center gap-1.5">{solo(g.id) ? <User className="w-3.5 h-3.5" /> : <Users className="w-3.5 h-3.5" />}{infoOf(g)}</div></div>)}
   </div>;
 }
 
@@ -169,7 +170,6 @@ export default function Portal({ st, open, q = '' }) {
           <span className="flex-1 min-w-0 self-center">
             <span className="block font-display text-3xl sm:text-4xl font-extrabold tracking-tight leading-none">Trivia de fútbol</span>
             <span className="block mt-2 text-sm sm:text-base text-white/95 leading-snug max-w-md">Finales, goles, entrenadores y dorsales. Solo o en salas online.</span>
-            <span className="block mt-1 text-xs text-white/80">{BASE.g4.filter(r => r.cat === 'Fútbol').length} preguntas</span>
             <span className="mt-3 inline-flex h-11 px-5 items-center gap-2 rounded-full bg-[#FFC928] text-[#1B1F4B] font-extrabold border-[3px] border-[#1B1F4B] group-hover:scale-105 transition"><Play className="w-4 h-4 fill-current" />Jugar</span>
           </span>
           <DinoFutbol className="shrink-0 w-[34%] max-w-[190px] -mb-2 self-end group-hover:-translate-y-1 transition-transform" />

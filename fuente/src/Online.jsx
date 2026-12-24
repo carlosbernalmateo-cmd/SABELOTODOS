@@ -511,8 +511,6 @@ function Lobby({ st, set, claude, code, link, gs, amHost, hostP, roster, onSet, 
       <Pick cols label="Tiempo por pregunta" opts={TIMES.map(t => [t, t === 0 ? 'Sin tiempo' : `${t} s`])} val={gs.tl} on={amHost ? tl => onSet({ tl }) : null} />
       <p className="text-xs opacity-70 flex items-start gap-1.5"><Timer className="w-4 h-4 shrink-0 mt-px" />{gs.tl ? (has('g3') ? 'En el Ojímetro, al acabar el tiempo se bloquea tu marca.' : 'Agotar el tiempo no suma puntos.') : 'Sin presión: piensa lo que quieras.'}</p>
       </>}
-      {two && step === 2 && !tour && (() => { const pool = poolOf(gs.g, gs.n, st); const seen = new Set(mergeSeen(gs.g, pool.map(r => r.id), st.seen?.[gs.g], roster.filter(p => !p.me).map(p => p.vis))); const unseen = pool.filter(r => !seen.has(r.id)).length;
-        return <div className="grid grid-cols-2 gap-2 text-center">{[[pool.length, 'preguntas disponibles'], [unseen, 'sin jugar']].map(([v, l]) => <div key={l} className="p-3 rounded-2xl bg-stone-100 dark:bg-white/5"><div className="font-display text-3xl font-extrabold tabular-nums">{v}</div><div className="text-xs text-stone-600 dark:text-slate-400">{l}</div></div>)}</div>; })()}
       {two && step === 2 && !tour && (st.missed?.[gs.g] || []).length > 0 && <Pick label="Tipo de preguntas" tone="violet" opts={[[false, 'Todas'], [true, `Mis fallos (${st.missed[gs.g].length})`]]} val={!!st.review?.[gs.g]} on={v => set(x => ({ ...x, review: { ...(x.review || {}), [gs.g]: v } }))} />}
       {has('g4') && (amHost ? step === 2 && <>
         <Pick wrap label="Tema" opts={['Mixto', ...CATS].map(c => [c, c === 'Mixto' ? '🎲 Mixto' : c])} val={st.triviaCat || 'Mixto'} on={c => set(x => ({ ...x, triviaCat: c }))} />
