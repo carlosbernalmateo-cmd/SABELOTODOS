@@ -1,0 +1,163 @@
+{
+ "id": "imp-azteca",
+ "title": "Los aztecas",
+ "minutes": 9,
+ "cards": [
+  {
+   "type": "truth",
+   "title": "¿Verdadero o falso?",
+   "text": "Tenochtitlan se levantó sobre islotes de un lago.",
+   "answer": true,
+   "why": "Verdadero: el lago de Texcoco."
+  },
+  {
+   "type": "order",
+   "title": "En orden",
+   "text": "Ordénalos del más antiguo al más reciente.",
+   "items": [
+    "Fundación de Tenochtitlan",
+    "Se forma la Triple Alianza",
+    "Cortés llega a la ciudad",
+    "Cae Tenochtitlan"
+   ]
+  }
+ ],
+ "quiz": [
+  {
+   "q": "¿Sobre qué lago se fundó Tenochtitlan, la capital azteca?",
+   "o": [
+    "Titicaca",
+    "Maracaibo",
+    "Nicaragua",
+    "Texcoco"
+   ],
+   "a": 3,
+   "x": "Texcoco.",
+   "n": 1
+  },
+  {
+   "q": "¿Qué gobernante azteca recibió a Hernán Cortés en 1519?",
+   "o": [
+    "Cuauhtémoc",
+    "Atahualpa",
+    "Acamapichtli",
+    "Moctezuma II"
+   ],
+   "a": 3,
+   "x": "Moctezuma II.",
+   "n": 1
+  },
+  {
+   "q": "¿Qué dos ciudades se aliaron con Tenochtitlan en la Triple Alianza?",
+   "o": [
+    "Texcoco y Tlacopan",
+    "Tikal y Calakmul",
+    "Cuzco y Quito",
+    "Cholula y Tlaxcala"
+   ],
+   "a": 0,
+   "x": "Texcoco y Tlacopan.",
+   "n": 1
+  },
+  {
+   "q": "¿Qué ciudad moderna se fundó sobre Tenochtitlan?",
+   "o": [
+    "Guadalajara",
+    "Ciudad de México",
+    "Puebla",
+    "Veracruz"
+   ],
+   "a": 1,
+   "x": "Ciudad de México.",
+   "n": 1
+  },
+  {
+   "q": "¿En qué año cayó la capital azteca?",
+   "o": [
+    "1325",
+    "1492",
+    "1521",
+    "1810"
+   ],
+   "a": 2,
+   "x": "1521.",
+   "n": 1
+  },
+  {
+   "q": "¿Cómo se llamaban las guerras rituales que empezaron hacia 1440?",
+   "o": [
+    "Guerras púnicas",
+    "Guerras floridas",
+    "Guerras médicas",
+    "Guerras santas"
+   ],
+   "a": 1,
+   "x": "Guerras floridas.",
+   "n": 1
+  }
+ ],
+ "sources": [
+  {
+   "t": "Wikipedia: Aztecs",
+   "u": "https://en.wikipedia.org/wiki/Aztecs"
+  }
+ ],
+ "checked": "2026-12-24",
+ "article": {
+  "kicker": "Imperios",
+  "headline": "Una ciudad en un lago",
+  "standfirst": "Los mexicas levantaron Tenochtitlan sobre islotes y dominaron el centro de México hasta 1521.",
+  "facts": [
+   [
+    "Fundación de Tenochtitlan",
+    "hacia 1325"
+   ],
+   [
+    "Triple Alianza",
+    "1427"
+   ],
+   [
+    "Llegada de Cortés a la ciudad",
+    "8 de noviembre de 1519"
+   ],
+   [
+    "Caída de Tenochtitlan",
+    "13 de agosto de 1521"
+   ]
+  ],
+  "sections": [
+   {
+    "h": "La ciudad del lago",
+    "p": [
+     "Hacia 1325 los mexicas fundaron Tenochtitlan en unos islotes del lago de Texcoco. En 1376 Acamapichtli fue su primer huey tlatoani, el gran gobernante."
+    ]
+   },
+   {
+    "h": "La Triple Alianza",
+    "p": [
+     "En 1427 Tenochtitlan se unió con Texcoco y Tlacopan. Al año siguiente destruyeron la ciudad rival de Azcapotzalco."
+    ]
+   },
+   {
+    "h": "La expansión",
+    "p": [
+     "Desde 1440, con Motecuhzoma I, empezaron las guerras floridas. En los años 1450 sometieron el valle de Oaxaca, que les pagaba tributo. En 1487 se inauguró el Templo Mayor, con sacrificios masivos."
+    ],
+    "card": 0
+   },
+   {
+    "h": "Los españoles",
+    "p": [
+     "En 1517 Moctezuma II supo de unos barcos extraños en la costa del Golfo. El 8 de noviembre de 1519 recibió a Hernán Cortés en la capital."
+    ]
+   },
+   {
+    "h": "El final",
+    "p": [
+     "En 1520 estalló una revuelta y Moctezuma II murió. Cuauhtémoc fue capturado el 13 de agosto de 1521 y la ciudad cayó. Sobre ella se fundó la Ciudad de México."
+    ],
+    "card": 1
+   }
+  ]
+ }
+}
