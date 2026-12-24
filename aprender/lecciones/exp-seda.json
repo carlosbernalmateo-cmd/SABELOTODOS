@@ -36,7 +36,7 @@
    "n": 1
   },
   {
-   "q": "¿Qué material viajaba antes que la seda hacia China?",
+   "q": "Antes que la seda, ¿qué material ya se llevaba a China desde Asia Central?",
    "o": [
     "Cacao",
     "Jade",
@@ -72,7 +72,7 @@
    "n": 1
   },
   {
-   "q": "¿Qué marinos llevaron sobre todo la ruta marítima?",
+   "q": "¿Qué navegantes dominaron sobre todo la ruta marítima?",
    "o": [
     "Austronesios",
     "Vikingos",

@@ -24,7 +24,7 @@
  ],
  "quiz": [
   {
-   "q": "¿Quién mandaba la nave que regresó?",
+   "q": "¿Quién mandaba la nave que completó la primera vuelta al mundo?",
    "o": [
     "Magallanes",
     "Colón",
@@ -36,7 +36,7 @@
    "n": 1
   },
   {
-   "q": "¿Cuántas naves salieron?",
+   "q": "¿Cuántas naves salieron en la expedición de Magallanes?",
    "o": [
     "Una",
     "Cinco",
@@ -84,7 +84,7 @@
    "n": 1
   },
   {
-   "q": "¿En qué año regresaron?",
+   "q": "¿En qué año terminó la primera vuelta al mundo?",
    "o": [
     "1492",
     "1522",

@@ -48,7 +48,7 @@
    "n": 1
   },
   {
-   "q": "¿Qué nieto suyo fundó la dinastía Yuan?",
+   "q": "¿Qué nieto de Gengis Kan fundó la dinastía Yuan?",
    "o": [
     "Batu",
     "Möngke",
@@ -72,7 +72,7 @@
    "n": 1
   },
   {
-   "q": "¿Qué ciudad fue capital desde 1235?",
+   "q": "¿Qué ciudad fue capital del Imperio mongol desde 1235?",
    "o": [
     "Karakorum",
     "Samarcanda",
@@ -84,7 +84,7 @@
    "n": 1
   },
   {
-   "q": "¿A quién derrotaron junto al río Sajo?",
+   "q": "¿A quién derrotaron los mongoles junto al río Sajo?",
    "o": [
     "A los rusos",
     "A los japoneses",
