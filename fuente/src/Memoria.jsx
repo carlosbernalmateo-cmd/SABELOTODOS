@@ -75,11 +75,11 @@ export default function MemoriaGame({ st, set, onExit }) {
 
   return <Frame gid="g14" onExit={onExit} right={<button type="button" onClick={() => setCards(null)} className="h-11 px-3 rounded-xl hover:bg-black/5 dark:hover:bg-white/10 font-semibold text-sm">Cambiar modo</button>}>
     <div className="flex gap-2"><Stat icon={Hand} label="Movimientos" value={moves} /><Stat icon={Timer} label="Tiempo" value={fmtTime(secs)} /><Stat label="Parejas" value={`${done.size / 2}/${pairs}`} /></div>
-    <div className="relative">{fx}<div className="grid grid-cols-4 gap-2 sm:gap-3 no-select" role="group" aria-label="Cartas">
+    <div className="arcade-board relative">{fx}<div className="grid grid-cols-4 gap-2 sm:gap-3 no-select" role="group" aria-label="Cartas">
       {cards.map((c, i) => {
         const on = open.includes(i) || done.has(i); const ok = done.has(i);
         return <button key={c.id} type="button" onClick={() => flip(i)} aria-label={on ? (c.kind === 'flag' ? `Bandera de ${c.label}` : c.label) : `Carta ${i + 1}, boca abajo`} aria-pressed={on}
-          className={`${last.includes(i) ? 'fx-wave' : ''} ${lock && open.includes(i) ? 'fx-miss' : ''} flip3d aspect-[3/4] w-full rounded-2xl focus-visible:ring-2 focus-visible:ring-violet-500`}>
+          className={`${last.includes(i) ? 'fx-wave' : ''} ${lock && open.includes(i) ? 'fx-miss' : ''} flip3d aspect-[3/4] [@media(max-height:700px)]:aspect-square w-full rounded-2xl focus-visible:ring-2 focus-visible:ring-violet-500`}>
           <span className={`flip-in block w-full h-full ${on ? 'on' : ''}`}>
             <span className="flip-face rounded-2xl bg-gradient-to-br from-violet-600 to-fuchsia-600 shadow-md grid place-items-center text-white/80 font-display text-3xl font-extrabold">?</span>
             <span className={`flip-face flip-back rounded-2xl border-2 grid place-items-center p-1.5 text-center ${ok ? 'bg-emerald-100 border-emerald-500 dark:bg-emerald-500/20' : 'bg-white border-stone-300 dark:bg-slate-800 dark:border-white/20'}`}>
