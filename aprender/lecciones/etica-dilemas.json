@@ -48,7 +48,7 @@
    "n": 1
   },
   {
-   "q": "¿Qué filósofo francés contó el caso del joven entre la guerra y su madre?",
+   "q": "¿Qué filósofo francés planteó el caso de un joven dividido entre vengar a su hermano y cuidar a su madre?",
    "o": [
     "Sartre",
     "Descartes",
@@ -84,15 +84,15 @@
    "n": 1
   },
   {
-   "q": "¿Cuántas de las dos obligaciones puede cumplir a la vez una persona ante un dilema?",
+   "q": "¿Quién escribió la novela «La decisión de Sophie»?",
    "o": [
-    "Las dos",
-    "Solo una",
-    "Ninguna",
-    "Tres"
+    "William Styron",
+    "Ernest Hemingway",
+    "John Steinbeck",
+    "Jean-Paul Sartre"
    ],
-   "a": 1,
-   "x": "Solo una.",
+   "a": 0,
+   "x": "William Styron.",
    "n": 1
   }
  ],
@@ -130,7 +130,8 @@
     "h": "Qué es",
     "p": [
      "En un dilema, alguien está obligado a hacer dos cosas, puede hacer cada una, pero no las dos a la vez."
-    ]
+    ],
+    "card": 0
    },
    {
     "h": "El arma prestada",
@@ -142,19 +143,24 @@
     "h": "Antígona",
     "p": [
      "En la tragedia de Sófocles, Antígona debe enterrar a su hermano y también obedecer a Creonte."
-    ],
-    "card": 0
+    ]
    },
    {
     "h": "El alumno de Sartre",
     "p": [
-     "Un joven quiere vengar a su hermano, muerto en 1940, pero es el único consuelo de su madre."
+     "Un joven quiere vengar a su hermano, muerto en 1940, pero él es el único consuelo de su madre."
     ]
    },
    {
     "h": "¿Existen de verdad?",
     "p": [
-     "Hay quien sostiene que no puede haber dilemas auténticos, porque «deber» implica «poder». Otros responden que el remordimiento que queda indica que algo se perdió."
+     "Hay quien sostiene que no puede haber dilemas auténticos, porque «deber» implica «poder» y nadie puede estar obligado a hacer a la vez dos cosas incompatibles. Otros responden que el remordimiento que queda indica que el conflicto era real."
+    ]
+   },
+   {
+    "h": "La decisión de Sophie",
+    "p": [
+     "En la novela de William Styron, una madre en un campo nazi tiene que elegir cuál de sus dos hijos morirá; si no elige, morirán los dos. Es el ejemplo de dilema entre dos obligaciones del mismo tipo."
     ],
     "card": 1
    }

@@ -16,7 +16,7 @@
    "text": "Ordénalos del más antiguo al más reciente.",
    "items": [
     "Vida de Kant",
-    "Ross publica sobre deberes, 1930",
+    "Ross escribe sobre los deberes, 1930",
     "Foot plantea el tranvía, 1967",
     "Thomson lo desarrolla, 1985"
    ]
@@ -130,7 +130,8 @@
     "h": "Primero lo correcto",
     "p": [
      "La deontología juzga las acciones según cumplan o no normas morales. Las normas se obedecen; no se trata de maximizar resultados buenos."
-    ]
+    ],
+    "card": 0
    },
    {
     "h": "Kant",
@@ -142,21 +143,21 @@
     "h": "Doble efecto",
     "p": [
      "La doctrina del doble efecto distingue entre querer un daño como fin o medio y solo preverlo como consecuencia."
-    ],
-    "card": 0
+    ]
    },
    {
     "h": "El tranvía",
     "p": [
-     "En el dilema del tranvía se puede desviarlo para que mate a una persona en lugar de cinco. Muchos lo ven aceptable, pero condenan que un cirujano mate a un paciente para salvar a cinco con sus órganos."
-    ]
+     "En el dilema del tranvía se puede desviarlo para que mate a una persona en lugar de cinco. La mayoría lo ve aceptable, pero condenan que un cirujano mate a un paciente para salvar a cinco con sus órganos.",
+     "Philippa Foot planteó el caso en 1967 y Judith Thomson lo desarrolló en 1985. Antes, en 1930, W. D. Ross había defendido que los deberes pueden chocar y que no se ordenan de forma simple."
+    ],
+    "card": 1
    },
    {
     "h": "Persona, no herramienta",
     "p": [
-     "Algunas teorías insisten en que nadie debe ser usado como simple medio sin su consentimiento. La crítica habitual es que a veces obedecer la norma produce peores resultados."
-    ],
-    "card": 1
+     "Algunas teorías, centradas en la persona que sufre la acción, insisten en que nadie debe ser usado como simple medio sin su consentimiento. La crítica habitual es que a veces obedecer la norma produce peores resultados."
+    ]
    }
   ]
  }

@@ -130,7 +130,8 @@
     "h": "Qué estudia",
     "p": [
      "La ética, o filosofía moral, se pregunta qué conductas son correctas. No basta con describir lo que la gente hace o lo que manda la costumbre: eso lo estudian disciplinas como la antropología o la historia."
-    ]
+    ],
+    "card": 0
    },
    {
     "h": "Tres ramas",
@@ -142,8 +143,7 @@
     "h": "Ética y moral",
     "p": [
      "Muchas veces se usan como sinónimos. Algunos reservan «moral» para las obligaciones y «ética» para algo más amplio: cómo vivir bien."
-    ],
-    "card": 0
+    ]
    },
    {
     "h": "Tres escuelas",
@@ -155,6 +155,12 @@
     "h": "Cuando chocan",
     "p": [
      "A veces dos normas básicas entran en conflicto, y aparece un dilema."
+    ]
+   },
+   {
+    "h": "Un poco de historia",
+    "p": [
+     "La reflexión ética es muy antigua: en Grecia destacan Sócrates y Aristóteles. En la Edad Media la religión marcó el pensamiento moral, en la época moderna este se volvió más secular y en el siglo XX cobró protagonismo la metaética."
     ],
     "card": 1
    }

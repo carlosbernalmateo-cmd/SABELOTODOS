@@ -8,7 +8,7 @@
    "title": "¿Verdadero o falso?",
    "text": "Bentham fue uno de los utilitaristas clásicos.",
    "answer": true,
-   "why": "Verdadero."
+   "why": "Verdadero: junto con Mill y Sidgwick."
   },
   {
    "type": "order",
@@ -17,8 +17,8 @@
    "items": [
     "Obra de Bentham, 1789",
     "Obra de Mill, 1861",
-    "Obra de Sidgwick, 1907",
-    "Consecuencialismo debatido hoy"
+    "Obra de Sidgwick, 1874",
+    "Nozick imagina la máquina, ya en el siglo XX"
    ]
   }
  ],
@@ -118,7 +118,7 @@
    ],
    [
     "Sidgwick",
-    "obra de 1907"
+    "obra de 1874"
    ],
    [
     "Crítica de Nozick",
@@ -135,28 +135,30 @@
    {
     "h": "Los utilitaristas",
     "p": [
-     "Bentham, Mill y Sidgwick defendieron que una acción es correcta si produce el mayor bien. En su versión clásica, el bien es el placer y el mal, el dolor."
-    ]
+     "Bentham, Mill y Sidgwick defendieron que una acción es correcta si produce el mayor bien. En su versión clásica, el bien es el placer y el mal, el dolor.",
+     "Sus obras clave son de 1789 (Bentham), 1861 (Mill) y 1874 (Sidgwick)."
+    ],
+    "card": 0
    },
    {
     "h": "Placeres",
     "p": [
      "Mill distinguió placeres superiores e inferiores. Bentham sostenía que un juego sencillo vale tanto como la poesía si da el mismo placer."
-    ],
-    "card": 0
+    ]
    },
    {
     "h": "La máquina",
     "p": [
-     "Nozick imaginó una máquina que da cualquier experiencia agradable. Si no querríamos conectarnos, quizá importen otras cosas además del placer, como la amistad o los logros."
-    ]
+     "Nozick imaginó una máquina que da cualquier experiencia agradable. Si no quisiéramos conectarnos, quizá importen otras cosas además del placer, como la amistad o los logros.",
+     "La planteó ya en el siglo XX."
+    ],
+    "card": 1
    },
    {
     "h": "Actos o reglas",
     "p": [
      "El consecuencialismo de actos juzga cada acción; el de reglas, las normas cuyo seguimiento trae mejores resultados."
-    ],
-    "card": 1
+    ]
    }
   ]
  }

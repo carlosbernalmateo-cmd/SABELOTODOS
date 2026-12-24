@@ -8,14 +8,14 @@
    "title": "¿Verdadero o falso?",
    "text": "Para Aristóteles, la valentía está entre la cobardía y la temeridad.",
    "answer": true,
-   "why": "Verdadero."
+   "why": "Verdadero: es el término medio entre quedarse corto (cobardía) y pasarse (temeridad)."
   },
   {
    "type": "order",
    "title": "En orden",
    "text": "Ordénalos del más antiguo al más reciente.",
    "items": [
-    "Confucio y Aristóteles, en la Antigüedad",
+    "Platón y Aristóteles, en la Antigüedad",
     "Nace el estoicismo, hacia 300 a. C.",
     "Artículo de Anscombe en 1958"
    ]
@@ -59,7 +59,7 @@
    "n": 1
   },
   {
-   "q": "¿Qué término griego se traduce a menudo como «florecimiento» o vida lograda?",
+   "q": "¿Qué término griego se traduce a menudo como «felicidad» o «florecimiento»?",
    "o": [
     "Areté",
     "Logos",
@@ -99,6 +99,10 @@
   {
    "t": "Stanford Encyclopedia of Philosophy: Virtue Ethics",
    "u": "https://plato.stanford.edu/entries/ethics-virtue/"
+  },
+  {
+   "t": "Wikipedia: Ethics",
+   "u": "https://en.wikipedia.org/wiki/Ethics"
   }
  ],
  "checked": "2026-12-24",
@@ -141,19 +145,25 @@
     "h": "Sin esfuerzo",
     "p": [
      "La persona plenamente virtuosa actúa bien sin luchar contra sí misma. Quien solo se contiene hace lo correcto, pero le cuesta."
-    ],
-    "card": 0
+    ]
    },
    {
     "h": "La prudencia",
     "p": [
      "La sabiduría práctica, «phronesis», enseña cuándo y cómo aplicar cada virtud. Aristóteles situaba la valentía entre la cobardía y la temeridad."
-    ]
+    ],
+    "card": 0
    },
    {
     "h": "Vivir bien",
     "p": [
-     "La «eudaimonía» suele traducirse por florecimiento. Para Aristóteles la virtud es necesaria pero no basta; para Platón y los estoicos, basta."
+     "La «eudaimonía» suele traducirse por «felicidad» o «florecimiento». Para Aristóteles la virtud es necesaria pero no basta; para Platón y los estoicos, basta."
+    ]
+   },
+   {
+    "h": "De ayer a hoy",
+    "p": [
+     "Platón y Aristóteles pusieron las bases en Occidente. Hacia 300 a. C. surgió el estoicismo, para el que la virtud basta para lograr la paz de ánimo. Y en 1958 un artículo de Elizabeth Anscombe anunció el regreso de esta ética."
     ],
     "card": 1
    }
