@@ -27,6 +27,7 @@ export const POSTER = {
   g19: { bg: 'from-lime-400 via-emerald-500 to-teal-700', glow: 'shadow-emerald-500/30', ink: 'text-emerald-950', ring: 'ring-lime-200/60' },
   g20: { bg: 'from-emerald-400 via-green-600 to-sky-800', glow: 'shadow-emerald-500/30', ink: 'text-emerald-950', ring: 'ring-emerald-200/60' },
   g21: { bg: 'from-green-500 via-emerald-700 to-green-950', glow: 'shadow-green-600/30', ink: 'text-green-950', ring: 'ring-green-200/60' },
+  g25: { bg: 'from-fuchsia-500 via-rose-600 to-red-900', glow: 'shadow-rose-500/30', ink: 'text-rose-950', ring: 'ring-rose-200/60' },
   g27: { bg: 'from-red-400 via-rose-600 to-slate-900', glow: 'shadow-rose-500/30', ink: 'text-rose-950', ring: 'ring-rose-200/60' },
   g6: { bg: 'from-rose-400 via-pink-500 to-purple-700', glow: 'shadow-rose-500/30', ink: 'text-rose-950', ring: 'ring-rose-200/60' },
 };
@@ -151,6 +152,10 @@ export function PosterArt({ id, className = '' }) {
     <path d="M30 40l50-18 40 14 46-8 6 42-30 26-42-6-34 22-34-24z" fill="white" fillOpacity=".25" stroke="white" strokeWidth="3" strokeLinejoin="round"/>
     <path d="M80 22l8 44-20 36M120 36l-6 42 40 8M88 66h26" stroke="white" strokeWidth="2.5" fill="none"/>
     <path d="M36 124q40-50 80-24t60-30" stroke="#fde047" strokeWidth="4" strokeDasharray="2 8" strokeLinecap="round" fill="none"/><circle cx="36" cy="124" r="7" fill="#fde047"/><circle cx="176" cy="70" r="7" fill="#fff"/></g></svg>;
+  if (id === 'g25') return <svg viewBox="0 0 200 160" className={className} aria-hidden="true"><g className="art-float">
+    <path d="M40 24h120a16 16 0 0116 16v62a16 16 0 01-16 16H96l-30 26v-26H40a16 16 0 01-16-16V40a16 16 0 0116-16z" fill="white" fillOpacity=".92"/>
+    <g fill="#9f1239"><rect x="52" y="46" width="96" height="14" rx="7"/><rect x="62" y="70" width="76" height="9" rx="4.5" fillOpacity=".45"/><rect x="70" y="87" width="60" height="9" rx="4.5" fillOpacity=".45"/></g>
+    <circle cx="158" cy="112" r="28" fill="#fde047"/><circle cx="158" cy="112" r="15" fill="none" stroke="#7f1d1d" strokeWidth="6"/><path d="M147 101l22 22" stroke="#7f1d1d" strokeWidth="6"/></g></svg>;
   if (id === 'g21') return <svg viewBox="0 0 200 160" className={className} aria-hidden="true"><g className="art-float">
     {[[30,40,-12,'7','♠','#111'],[70,30,-2,'Q','♥','#dc2626'],[110,28,8,'A','♦','#dc2626'],[142,40,18,'K','♣','#111']].map(([x,y,r,t,s,c],i)=><g key={i} transform={`rotate(${r} ${x+22} ${y+36})`}><rect x={x} y={y} width="44" height="64" rx="7" fill="white"/><text x={x+7} y={y+20} fontSize="17" fontWeight="900" fill={c}>{t}</text><text x={x+22} y={y+54} textAnchor="middle" fontSize="26" fill={c}>{s}</text></g>)}</g></svg>;
   if (id === 'g6') return <svg viewBox="0 0 200 160" className={className} aria-hidden="true">

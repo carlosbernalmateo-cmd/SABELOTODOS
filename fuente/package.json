@@ -4,7 +4,7 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "test": "./run-tests.sh && node --test tests/rules.test.mjs",
+    "test": "./run-tests.sh && node --test tests/rules.test.mjs tests/tabu.test.mjs",
     "smoke": "node tests/smoke.cjs",
     "publicar": "node publicar.mjs"
   },
