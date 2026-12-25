@@ -44,6 +44,7 @@ import { ProfilePanel, ReportButton, sendReportNow } from './Perfil.jsx';
 import Game2048 from './Game2048.jsx';
 import MemoriaGame from './Memoria.jsx';
 import AhorcadoGame from './Ahorcado.jsx';
+import RoscoGame from './Rosco.jsx';
 import CronologiaGame from './Cronologia.jsx';
 import NonogramaGame from './Nonograma.jsx';
 import BuscaminasGame from './Buscaminas.jsx';
@@ -591,6 +592,7 @@ function Shell() {
       {view === 'g19' && <SopaGame st={st} set={set} onExit={() => go('home')} />}
       {view === 'g20' && <FronterasGame st={st} set={set} onExit={() => go('home')} />}
       {view === 'g21' && <SolitarioGame st={st} set={set} onExit={() => go('home')} />}
+      {view === 'g28' && <RoscoGame st={st} set={set} onExit={() => go('home')} />}
       {view === 'g6' && <SudokuGame st={st} set={set} onExit={() => go('home')} />}
       {view === 'g9' && <MurdokuGame st={st} set={set} onExit={() => go('home')} />}
       {view === 'torneo' && <TorneoView st={st} set={set} onPlay={playLeg} onExit={() => go('home')} />}

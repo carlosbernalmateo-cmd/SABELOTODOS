@@ -80,6 +80,7 @@ const SOLO_END = {
   'buscaminas': /Otra partida|Has pisado|¡Boom|Reintentar/i,
   'sudoku': /Tres errores|¡Resuelto!/,
   'cálculo rápido': /Otra vez/,
+  'el rosco': /Rosco terminado/,
 };
 
 const rnd = (() => { let s = 7; return n => { s = (s * 48271) % 2147483647; return s % n; }; })();
@@ -151,6 +152,12 @@ async function playSolo(page, errors, key) {
     if (!end && i % 8 === 0) await alive(page, 'durante la partida');
     if (key === 'wordle') { await page.keyboard.type(WORDS[word++ % WORDS.length]); await page.keyboard.press('Enter'); await page.waitForTimeout(1600); for (let k = 0; k < 5; k++) await page.keyboard.press('Backspace'); continue; }
     if (key === 'ahorcado') { await page.keyboard.press('abcdefghijklmnopqrstuvwxyz'[i % 26]); await page.waitForTimeout(60); continue; }
+    if (key === 'el rosco') {   // contesta mal unas letras, pasa otra y termina
+      if (i < 4) { await page.getByRole('textbox', { name: 'Tu respuesta' }).fill('zzz'); await page.keyboard.press('Enter'); }
+      else if (i === 4) await tap(btn(page, 'Pasapalabra'));
+      else await tap(btn(page, 'Terminar partida'));
+      await page.waitForTimeout(80); continue;
+    }
     if (key === '2048') { await page.keyboard.press(['ArrowLeft', 'ArrowUp', 'ArrowRight', 'ArrowDown'][rnd(4)]); await page.waitForTimeout(40); continue; }
     if (key === 'nonogramas' && await tap(btn(page, 'Rendirme'))) continue;
     if (key === 'orden cronológico' && await tap(btn(page, /^(Comprobar|Siguiente ronda|Ver resultado)/))) { await page.waitForTimeout(150); continue; }

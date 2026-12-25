@@ -14,6 +14,7 @@ import { currentStreak, dailyStatus, countOpen, triedCount, dayKey } from '../sr
 import { generate, logicSolve, solveLine, runs } from '../src/Nonograma.jsx';
 import { neighbors, plant } from '../src/Buscaminas.jsx';
 import { slide, canMove } from '../src/Game2048.jsx';
+import { LETRAS, BANCO, plano, acierta, siguiente, nuevoRosco } from '../src/rosco.js';
 import { deal, tryMove, fits } from '../src/Solitario.jsx';
 
 /* ---- Ojímetro: valores esperados calculados a mano ---- */
@@ -527,4 +528,31 @@ test('Online: la modalidad viaja en e y todos calculan la misma pareja', () => {
   assert.deepEqual(onlineFlags(9e13 + 5), { pairs: false, open: false });   // torneo
   const gs = { e: onlineE({ pairs: true }), n: 10, r: 3, sc: { b: 0, a: 0, c: 0, d: 0, e: 0 } };
   assert.deepEqual(onlinePair(gs), onlinePair({ ...gs, e: gs.e + 1, sc: { a: 1, b: 2, c: 3, d: 4, e: 5 } }));
+});
+
+/* ---- El rosco ---- */
+test('Rosco: las 27 letras, cada definición usa su letra y no dice la respuesta', () => {
+  assert.equal(LETRAS.join(''), 'ABCDEFGHIJKLMNÑOPQRSTUVWXYZ');
+  const vistas = new Set();
+  for (const L of LETRAS) {
+    assert.ok(BANCO[L].length >= 14, L + ': pocas definiciones');
+    for (const q of BANCO[L]) {
+      assert.ok(q.d && q.w, L + ': línea mal escrita');
+      assert.ok(plano(q.w).includes(plano(L)), `${q.id}: no lleva la ${L}`);
+      assert.ok(!plano(q.d).split(/[^a-zñ0-9]+/).some(p => q.formas.some(f => p === plano(f) || p === plano(f) + 's')), q.id + ': la definición dice la respuesta');
+      assert.ok(!vistas.has(q.id), q.id + ': repetida'); vistas.add(q.id);
+    }
+  }
+});
+test('Rosco: comprobar respuestas, pasar y no repetir', () => {
+  const q = { formas: ['ñandú'] };
+  assert.ok(acierta(q, ' El Ñandu '));
+  assert.ok(!acierta(q, 'nandu'), 'la ñ cuenta');
+  assert.ok(acierta({ formas: ['wifi', 'wi-fi'] }, 'Wi Fi'));
+  assert.equal(siguiente(['ok', null, 'mal', null], 1), 3);
+  assert.equal(siguiente(['ok', null, 'mal', null], 3), 1);
+  assert.equal(siguiente(['ok', 'mal'], 0), -1);
+  const a = nuevoRosco(), b = nuevoRosco(a.map(x => x.id));
+  assert.equal(a.length, 27);
+  assert.ok(b.every(x => !a.some(y => y.id === x.id)), 'no repite lo visto');
 });
