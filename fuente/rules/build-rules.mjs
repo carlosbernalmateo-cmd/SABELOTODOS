@@ -52,7 +52,7 @@ const rules = { rules: {
         col: { '.validate': "newData.isString() && newData.val().matches(/^#[0-9a-fA-F]{6}$/)" },
         v: NUM, online: BOOL, seen: NUM, host: BOOL, hs: NUM,
         // cap: la web lo escribe para saber si estas reglas están publicadas · vis: resumen de lo ya visto, para no repetir a nadie
-        cap: { '.validate': 'newData.val() === 2 || newData.val() === 3' },   // 3: estas reglas admiten «¿Quién soy?» (g23)
+        cap: { '.validate': 'newData.val() === 2 || newData.val() === 3 || newData.val() === 4' },   // 3: «¿Quién soy?» (g23) · 4: juegos de grupo
         vis: { '.validate': "newData.isString() && newData.val().length <= 30000 && newData.val().matches(/^[0-9a-z]*$/)" },
         rx: { '.validate': "newData.hasChildren(['e', 'n'])", e: STR(8, 1), n: NUM, $o: NO },
         // 3) «ya ha respondido»: público, sin la opción elegida
@@ -61,7 +61,8 @@ const rules = { rules: {
         gs: {
           '.validate': `newData.hasChildren(['e', 'g', 'n', 'tl', 'ph', 'r']) && ${HOST} === $pid`,
           e: NUM, rs: { '.validate': 'newData.isNumber() && newData.val() <= now + 10000' },
-          g: ONEOF(['g4', 'g3', 'g8', 'g1', 'g2', 'g22', 'g23']), n: ONEOF([5, 10, 15, 20, 30]), tl: ONEOF([0, 10, 15, 20, 30]), ph: ONEOF(['lobby', 'q', 'rev', 'end']),
+          pj: STR(40000),   // estado público de los juegos de grupo (lo escribe solo el anfitrión)
+          g: ONEOF(['g4', 'g3', 'g8', 'g1', 'g2', 'g22', 'g23', 'g24', 'g25', 'g26', 'g27']), n: ONEOF([5, 10, 15, 20, 30]), tl: ONEOF([0, 10, 15, 20, 30]), ph: ONEOF(['lobby', 'q', 'rev', 'end']),
           r: { '.validate': INT('newData', 0, 29) },
           q: {
             '.validate': "newData.hasChildren(['p'])",
@@ -87,6 +88,30 @@ const rules = { rules: {
         '.validate': `newData.hasChildren(['e', 'r', 'c', 't', 'ts']) && ${ROUND} && ${WINDOW} && ${ONCE}`,
         e: NUM, r: { '.validate': INT('newData', 0, 29) }, c: { '.validate': INT('newData', 0, 3) }, t: { '.validate': 'newData.isNumber() && newData.val() >= 0 && newData.val() <= 60000' },
         ts: { '.validate': 'newData.isNumber() && newData.val() === now' }, v: { '.validate': 'newData.isNumber() && newData.val() > 0 && newData.val() <= 1e15' }, $o: NO,
+      },
+    },
+    // 10) juegos de grupo (El impostor, Stop…). Son textos genéricos para que un juego nuevo no obligue a cambiar las reglas.
+    //     priv: lo que el anfitrión le cuenta a UNA persona (su palabra) · inb: lo que cada uno le manda al anfitrión · tinta: dibujo en directo
+    priv: {
+      $pid: {
+        '.read': `auth != null && ($pid === ${ME} || ${HOST} === ${ME})`,
+        '.write': `auth != null && ${HOST} === ${ME} && ${FRESH}`,
+        '.validate': "$pid.matches(/^[A-Za-z0-9]{6,36}$/) && newData.isString() && newData.val().length <= 4000",
+      },
+    },
+    inb: {
+      '.read': `auth != null && ${HOST} === ${ME}`,
+      $pid: {
+        '.read': `auth != null && $pid === ${ME}`,
+        '.write': `auth != null && $pid === ${ME} && ${FRESH}`,
+        '.validate': `root.child(${P} + '/players/' + $pid).exists() && newData.isString() && newData.val().length <= 4000`,
+      },
+    },
+    tinta: {
+      '.read': 'auth != null',
+      $pid: {
+        '.write': `auth != null && $pid === ${ME} && ${FRESH} && root.child(${P} + '/meta').exists()`,
+        $i: { '.validate': "$i.matches(/^[0-9]{1,4}$/) && newData.isString() && newData.val().length <= 6000" },
       },
     },
     $other: NO,

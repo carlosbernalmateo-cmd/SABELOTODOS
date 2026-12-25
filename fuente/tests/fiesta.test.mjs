@@ -1,0 +1,134 @@
+// Juegos de grupo online (src/fiesta.js): partidas enteras sin pantalla, y sus reglas de Firebase.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import { createRequire } from 'node:module';
+import * as F from '../src/fiesta.js';
+const require = createRequire(import.meta.url);
+const targaryen = require('targaryen');
+
+const ids = ['a', 'b', 'c', 'd'];
+const ctx = { now: 1000 };
+const msg = (H, pid, t, v, extra) => F.recibir(H, pid, { k: H.pub.k, n: Math.random(), t, v }, { ...ctx, ...extra });
+const host = (H, t, extra) => F.anfitrion(H, { t, ...extra }, ctx);
+
+test('El impostor: la palabra no sale de «priv», votos, adivinar y otra ronda', () => {
+  let H = F.iniciar('g24', ids, {}, ctx);
+  const imp = H.sec.r.imp, p = F.privados(H);
+  assert.equal(p[imp].w, '');
+  for (const id of ids) if (id !== imp) assert.equal(p[id].w, H.sec.r.w);
+  assert.ok(!JSON.stringify(H.pub).includes(JSON.stringify(H.sec.r.w)), 'la palabra no va en lo público');
+  H = msg(H, 'a', 'pista', 'rojo');
+  assert.deepEqual(H.pub.pistas.a, ['rojo']);
+  H = host(H, 'votar');
+  const otro = ids.find(x => x !== imp);
+  for (const id of ids) H = msg(H, id, 'voto', id === imp ? otro : imp);
+  assert.equal(H.pub.f, 'adivina');
+  assert.equal(msg(H, otro, 'intento', H.sec.r.w), H, 'solo adivina el impostor');
+  H = msg(H, imp, 'intento', 'nada que ver');
+  assert.equal(H.pub.f, 'fin'); assert.equal(H.pub.gana, false); assert.equal(H.pub.sc[imp], 0); assert.equal(H.pub.sc[otro], 1);
+  H = host(H, 'darPorBuena'); assert.equal(H.pub.sc[imp], 2); assert.equal(H.pub.sc[otro], 0);
+  const k = H.pub.k;
+  H = F.iniciar('g24', ids, {}, ctx, H);
+  assert.equal(H.pub.ronda, 2); assert.ok(H.pub.k > k); assert.equal(H.pub.sc[imp], 2, 'conserva el marcador');
+  H = host(H, 'votar'); H = msg(H, 'a', 'voto', 'b'); H = msg(H, 'b', 'voto', 'a'); H = host(H, 'contar');
+  assert.equal(H.pub.f, 'pistas'); assert.equal(H.pub.empate, true);
+  assert.equal(F.recibir(H, 'a', { k: 0, n: 1, t: 'pista', v: 'tarde' }, ctx), H, 'mensaje de una fase anterior');
+});
+
+test('Stop: STOP, margen, repetidas, rapidez, correcciones y rondas', () => {
+  let H = F.iniciar('g27', ['a', 'b'], { rondas: 2, cats: ['nombre', 'pais', 'animal'] }, ctx);
+  const L = H.pub.letra, todo = x => ({ nombre: L + x, pais: L + x, animal: L + x });
+  assert.equal(msg(H, 'a', 'stop', { nombre: L + 'x' }).pub.stopDe, null, 'sin completar no vale');
+  H = msg(H, 'b', 'resp', { nombre: L + 'uno', pais: L + 'otro' });
+  H = msg(H, 'a', 'stop', todo('uno'));
+  assert.equal(H.pub.stopDe, 'a'); assert.equal(H.pub.hasta, ctx.now + F.GRACIA_STOP);
+  assert.equal(F.reloj(H, ctx), H);
+  H = F.reloj(H, { now: H.pub.hasta });
+  assert.equal(H.pub.f, 'revisar');
+  let c = F.cuentaStop(H.pub);
+  assert.deepEqual(c.ronda, [5 + 10 + 10 + 5, 5 + 10]); assert.equal(c.rapido, 'a');
+  H = host(H, 'marca', { id: 'b', c: 'pais' });
+  assert.equal(F.cuentaStop(H.pub).puntos[1].pais, 5);
+  H = host(H, 'seguir'); assert.equal(H.pub.f, 'escribir'); assert.equal(H.pub.total.a, 30); assert.notEqual(H.pub.letra, L);
+  H = host(H, 'parar'); H = F.reloj(H, { now: 1e9 }); H = host(H, 'seguir');
+  assert.equal(H.pub.f, 'fin'); assert.equal(F.marcadorDe(H.pub).a, 30);
+});
+
+test('Dibuja y adivina: solo el que dibuja ve la palabra; acertar da puntos', () => {
+  let H = F.iniciar('g26', ['a', 'b'], { vueltas: 1, tiempo: 60 }, ctx);
+  assert.equal(H.pub.f, 'elige'); assert.deepEqual(Object.keys(F.privados(H)), ['a']); assert.equal(F.privados(H).a.ops.length, 3);
+  assert.equal(msg(H, 'b', 'elegir', 0), H);
+  H = msg(H, 'a', 'elegir', 0);
+  const w = H.sec.sel.w;
+  assert.equal(F.privados(H).a.w, w); assert.ok(!F.privados(H).b);
+  assert.ok(!H.pub.patron.match(/\p{L}/u));
+  H = msg(H, 'b', 'di', 'xxxx'); assert.equal(H.pub.dice.length, 1);
+  H = msg(H, 'b', 'di', w.toUpperCase());
+  assert.equal(H.pub.f, 'visto'); assert.equal(H.pub.quien, 'b'); assert.ok(H.pub.sc.b > H.pub.sc.a && H.pub.sc.a > 0);
+  H = F.reloj(H, { now: H.pub.hasta }); assert.equal(H.pub.dib, 'b');
+  H = msg(H, 'b', 'elegir', 1); H = F.reloj(H, { now: H.pub.hasta });
+  assert.equal(H.pub.quien, null); H = host(H, 'seguir'); assert.equal(H.pub.f, 'fin');
+});
+
+test('Palabra prohibida: quién ve la carta, toques y puntos por equipo', () => {
+  assert.ok(F.puedeEmpezar('g25', ['a', 'b', 'c']));
+  assert.ok(F.puedeEmpezar('g25', ids, { eq: { c: 1 } }));
+  let H = F.iniciar('g25', ids, { turnos: 1, seg: 30 }, ctx);
+  assert.deepEqual(H.pub.eq, [['a', 'c'], ['b', 'd']]); assert.equal(H.pub.da, 'a'); assert.deepEqual(F.privados(H), {});
+  H = msg(H, 'a', 'empezar');
+  assert.deepEqual(Object.keys(F.privados(H)).sort(), ['a', 'b', 'd'], 'el compañero no ve la carta');
+  const i = H.pub.i;
+  H = msg(H, 'a', 'bien', i); assert.equal(H.pub.cuenta, 1);
+  assert.equal(msg(H, 'a', 'bien', i).pub.cuenta, 1, 'toque repetido');
+  assert.equal(msg(H, 'c', 'falta', H.pub.i), H); assert.equal(msg(H, 'b', 'bien', H.pub.i), H);
+  H = msg(H, 'b', 'falta', H.pub.i); assert.equal(H.pub.cuenta, 2);
+  H = msg(H, 'a', 'bien', H.pub.i);
+  H = F.reloj(H, { now: H.pub.hasta }); assert.equal(H.pub.f, 'resumen'); assert.equal(H.pub.jugadas.length, 3);
+  H = msg(H, 'a', 'confirmar'); assert.deepEqual(H.pub.puntos, [1, 0]); assert.equal(H.pub.da, 'b');
+  H = host(H, 'saltar'); assert.equal(H.pub.f, 'fin');
+  assert.equal(F.marcadorDe(H.pub).c, 1);
+});
+
+test('relevo de anfitrión: se conservan los puntos y la ronda o el turno', () => {
+  let H = F.iniciar('g26', ['a', 'b'], { vueltas: 2 }, ctx);
+  H = msg(H, 'a', 'elegir', 0); H = msg(H, 'b', 'di', H.sec.sel.w);
+  const R = F.retomar(JSON.parse(JSON.stringify(H.pub)), ctx);
+  assert.equal(R.pub.f, 'elige'); assert.equal(R.pub.turno, 1); assert.deepEqual(R.pub.sc, H.pub.sc); assert.ok(R.pub.k > H.pub.k);
+  let S = F.iniciar('g27', ['a', 'b'], {}, ctx); S = F.retomar({ ...S.pub, total: { a: 20, b: 5 }, ronda: 2 }, ctx);
+  assert.equal(S.pub.ronda, 2); assert.equal(S.pub.total.a, 20);
+  let T = F.iniciar('g25', ids, {}, ctx); T = F.retomar({ ...T.pub, puntos: [3, 1], turno: 1 }, ctx);
+  assert.deepEqual(T.pub.puntos, [3, 1]); assert.equal(T.pub.da, 'b'); assert.equal(T.pub.f, 'pasa');
+});
+
+test('reglas: priv, inb, tinta y gs.pj', () => {
+  const rules = JSON.parse(fs.readFileSync(new URL('../database.rules.json', import.meta.url), 'utf8'));
+  const A = { uid: 'AaaaAaaaAaaaAaaaAaaaAaaaAaaa' }, B = { uid: 'BbbbBbbbBbbbBbbbBbbbBbbbBbbb' }, C = { uid: 'CcccCcccCcccCcccCcccCcccCccc' };
+  const T0 = 1_800_000_000_000, SV = { '.sv': 'timestamp' };
+  let db = targaryen.database(rules, {}, T0);
+  const w = (who, p, v) => { const r = db.as(who).write('/rooms/ABCD' + p, v, { now: T0 }); if (r.allowed) db = r.newDatabase; return r.allowed; };
+  const lee = (who, p) => db.as(who).read('/rooms/ABCD' + p, { now: T0 }).allowed;
+  const prof = uid => ({ pid: uid, v: 1, nm: 'Ana', emo: '🦊', col: '#f43f5e', online: true, seen: SV, host: false, hs: 0 });
+  assert.ok(w(A, '/meta', { createdAt: SV, owner: A.uid }));
+  for (const u of [A, B, C]) assert.ok(w(u, '/players/' + u.uid, prof(u.uid)));
+  assert.ok(w(A, '/host', A.uid));
+  assert.ok(w(B, `/players/${B.uid}/cap`, 4));
+  const gs = { e: T0, rs: T0, g: 'g24', n: 10, tl: 20, ph: 'q', r: 0, pj: '{"g":"g24"}' };
+  assert.ok(w(A, `/players/${A.uid}/gs`, gs));
+  assert.equal(w(A, `/players/${A.uid}/gs`, { ...gs, pj: 'x'.repeat(40001) }), false);
+  // lo secreto: lo escribe el anfitrión y solo lo lee su destinatario
+  assert.ok(w(A, '/priv/' + B.uid, 'palabra'));
+  assert.equal(w(B, '/priv/' + B.uid, 'trampa'), false);
+  assert.ok(lee(B, '/priv/' + B.uid)); assert.ok(!lee(C, '/priv/' + B.uid)); assert.ok(!lee(C, '/priv'));
+  // lo que manda cada uno: solo lo suyo, y lo lee el anfitrión
+  assert.ok(w(B, '/inb/' + B.uid, 'voto'));
+  assert.equal(w(C, '/inb/' + B.uid, 'suplantado'), false);
+  assert.ok(lee(A, '/inb')); assert.ok(!lee(C, '/inb')); assert.ok(!lee(C, '/inb/' + B.uid));
+  assert.equal(w({ uid: 'DdddDdddDdddDdddDdddDdddDddd' }, '/inb/DdddDdddDdddDdddDdddDdddDddd', 'de fuera'), false);
+  assert.ok(w(B, `/tinta/${B.uid}/0`, '{"c":0}'));
+  assert.equal(w(C, `/tinta/${B.uid}/1`, 'x'), false);
+  assert.equal(w(B, `/tinta/${B.uid}/mal`, 'x'), false);
+  assert.ok(lee(C, '/tinta/' + B.uid));
+  assert.ok(w(B, '/tinta/' + B.uid, null));
+  assert.equal(w(B, '/otra', 'x'), false);
+});
