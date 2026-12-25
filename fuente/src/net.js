@@ -253,9 +253,12 @@ async function joinFirebase(code, prof) {
   try { await withTimeout(announce(), 12000, 'offline'); } catch (e) { subs.forEach(stop); throw e; }
   firstDone = true;
   // ¿están publicadas las reglas nuevas? Las antiguas no admiten «cap»: entonces no hay 20/30 preguntas ni se comparte lo visto
-  let full = false, quien = false;   // quien: reglas con «¿Quién soy?» (cap 3)
-  try { await withTimeout(D.update(meRef, { cap: 3 }), 6000); full = quien = true; }
-  catch (e) { try { await withTimeout(D.update(meRef, { cap: 2 }), 6000); full = true; } catch (e2) { } }
+  let full = false, quien = false, fiesta = false;   // quien: reglas con «¿Quién soy?» (cap 3) · fiesta: con los juegos de grupo (cap 4)
+  try { await withTimeout(D.update(meRef, { cap: 4 }), 6000); full = quien = fiesta = true; }
+  catch (e) {
+    try { await withTimeout(D.update(meRef, { cap: 3 }), 6000); full = quien = true; }
+    catch (e1) { try { await withTimeout(D.update(meRef, { cap: 2 }), 6000); full = true; } catch (e2) { } }
+  }
 
   // ---- escrituras: una cola, para que «reclamar anfitrión» llegue antes que «publicar estado» ----
   let queue = Promise.resolve();
@@ -282,7 +285,14 @@ async function joinFirebase(code, prof) {
   const presence = (patch) => { if (patch.nm !== undefined || patch.emo !== undefined || patch.col !== undefined) profile = { ...profile, ...patch }; queue = queue.then(() => closed ? null : doPatch(patch)).catch(() => { }); return queue; };
 
   return {
-    presence, full, quien,
+    presence, full, quien, fiesta,
+    /* juegos de grupo: textos sueltos (ver «priv», «inb» y «tinta» en las reglas) */
+    priv: (pid, s) => W(s == null ? D.remove(R('priv/' + pid)) : D.set(R('priv/' + pid), s)).catch(() => { }),
+    onPriv: (cb) => D.onValue(R('priv/' + me), x => cb(x.val()), () => { }),
+    inbox: (s) => W(D.set(R('inb/' + me), s)).catch(() => { }),
+    onInbox: (cb) => D.onValue(R('inb'), x => cb(x.val() || {}), () => { }),
+    tinta: (i, s) => W(i == null ? D.remove(R('tinta/' + me)) : s == null ? D.remove(R('tinta/' + me + '/' + i)) : D.set(R('tinta/' + me + '/' + i), s)).catch(() => { }),
+    onTinta: (pid, cb) => D.onValue(R('tinta/' + pid), x => cb(x.val() || {}), () => { }),
     onPeers(cb, onLost) { peerCbs.push(cb); lostCb = onLost || null; emit(); return () => { const i = peerCbs.indexOf(cb); if (i >= 0) peerCbs.splice(i, 1); }; },
     onConnection(cb) { connCbs.push(cb); cb(connected); return () => { const i = connCbs.indexOf(cb); if (i >= 0) connCbs.splice(i, 1); }; },
     connected: () => connected,
@@ -290,7 +300,7 @@ async function joinFirebase(code, prof) {
       if (closed) return; closed = true;
       subs.forEach(stop); stop(secAllUnsub);
       try { await D.onDisconnect(meRef).cancel(); } catch (e) { }
-      const jobs = [D.remove(meRef), D.remove(R('sec/' + me))]; if (hostPid === me) jobs.push(D.remove(R('host')));
+      const jobs = [D.remove(meRef), D.remove(R('sec/' + me))]; if (fiesta) jobs.push(D.remove(R('inb/' + me)), D.remove(R('tinta/' + me))); if (hostPid === me) jobs.push(D.remove(R('host')));
       await Promise.allSettled(jobs.map(j => withTimeout(j, 4000)));
     },
   };

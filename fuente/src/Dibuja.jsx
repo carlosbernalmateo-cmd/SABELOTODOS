@@ -11,7 +11,7 @@ import { opciones, puntos, CATEGORIAS, NIVELES, PUNTOS } from './dibuja_palabras
 import { LADO, COLORES, GROSORES, nuevoTrazo, seguirTrazo, pintar } from './trazos.js';
 
 /* Lienzo cuadrado que ocupa todo el hueco que le dejan */
-function Lienzo({ trazos, color, grosor }) {
+export function Lienzo({ trazos, color, grosor, mirar, alCambiar }) {
   const caja = useRef(null), lienzo = useRef(null), dedo = useRef(null), [lado, setLado] = useState(0);
   const redibujar = () => { const c = lienzo.current; if (c && c.width) pintar(c.getContext('2d'), trazos.current, c.width); };
   useLayoutEffect(() => {
@@ -25,11 +25,16 @@ function Lienzo({ trazos, color, grosor }) {
   const punto = e => { const r = lienzo.current.getBoundingClientRect(); return [(e.clientX - r.left) / r.width * LADO, (e.clientY - r.top) / r.height * LADO]; };
   const abajo = e => {
     if (dedo.current !== null) return;   // un solo dedo: la palma no pinta
+    if (mirar) return;
     e.preventDefault(); dedo.current = e.pointerId;
     try { lienzo.current.setPointerCapture(e.pointerId); } catch {}
-    trazos.current.push(nuevoTrazo(color, grosor, ...punto(e))); redibujar();
+    trazos.current.push(nuevoTrazo(color, grosor, ...punto(e))); redibujar(); alCambiar?.();
   };
-  const mover = e => { if (dedo.current !== e.pointerId) return; const t = trazos.current[trazos.current.length - 1]; if (t && seguirTrazo(t, ...punto(e))) redibujar(); };
+  const mover = e => { if (dedo.current !== e.pointerId) return; const t = trazos.current[trazos.current.length - 1]; if (!t || !seguirTrazo(t, ...punto(e))) return;
+    // online: un trazo larguísimo se parte en dos para que quepa en la base de datos
+    if (alCambiar && t.p.length >= 600) trazos.current.push({ c: t.c, g: t.g, p: t.p.slice(-2) });
+    redibujar(); alCambiar?.();
+  };
   const arriba = e => { if (dedo.current === e.pointerId) dedo.current = null; };
   const dpr = Math.min(2, window.devicePixelRatio || 1);
   return <div ref={caja} className="relative flex-1 min-h-0 w-full">
