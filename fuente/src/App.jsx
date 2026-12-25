@@ -49,6 +49,7 @@ import NonogramaGame from './Nonograma.jsx';
 import BuscaminasGame from './Buscaminas.jsx';
 import SopaGame from './Sopa.jsx';
 import FronterasGame from './Fronteras.jsx';
+import ConexionesGame from './Conexiones.jsx';
 import SolitarioGame from './Solitario.jsx';
 
 /* «Tú»: el perfil para jugar solo, que siempre existe */
@@ -590,6 +591,7 @@ function Shell() {
       {view === 'g18' && <BuscaminasGame st={st} set={set} onExit={() => go('home')} />}
       {view === 'g19' && <SopaGame st={st} set={set} onExit={() => go('home')} />}
       {view === 'g20' && <FronterasGame st={st} set={set} onExit={() => go('home')} />}
+      {view === 'g29' && <ConexionesGame st={st} set={set} onExit={() => go('home')} />}
       {view === 'g21' && <SolitarioGame st={st} set={set} onExit={() => go('home')} />}
       {view === 'g6' && <SudokuGame st={st} set={set} onExit={() => go('home')} />}
       {view === 'g9' && <MurdokuGame st={st} set={set} onExit={() => go('home')} />}

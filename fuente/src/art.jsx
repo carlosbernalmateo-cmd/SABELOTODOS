@@ -10,6 +10,7 @@ export const POSTER = {
   g7: { bg: 'from-sky-400 via-blue-500 to-indigo-700', glow: 'shadow-sky-500/30', ink: 'text-sky-950', ring: 'ring-sky-200/60' },
   g8: { bg: 'from-yellow-300 via-amber-500 to-red-600', glow: 'shadow-amber-500/30', ink: 'text-amber-950', ring: 'ring-amber-200/60' },
   g10: { bg: 'from-sky-500 via-blue-700 to-slate-900', glow: 'shadow-sky-500/30', ink: 'text-sky-950', ring: 'ring-sky-200/60' },
+  g29: { bg: 'from-violet-500 via-indigo-600 to-slate-900', glow: 'shadow-violet-500/30', ink: 'text-violet-950', ring: 'ring-violet-200/60' },
   g23: { bg: 'from-pink-500 via-purple-600 to-slate-900', glow: 'shadow-purple-500/30', ink: 'text-purple-950', ring: 'ring-pink-200/60' },
   g22: { bg: 'from-teal-400 via-emerald-600 to-slate-900', glow: 'shadow-teal-500/30', ink: 'text-teal-950', ring: 'ring-teal-200/60' },
   g11: { bg: 'from-amber-400 via-orange-500 to-rose-600', glow: 'shadow-orange-500/30', ink: 'text-orange-950', ring: 'ring-amber-200/60' },
@@ -79,6 +80,9 @@ export function PosterArt({ id, className = '' }) {
   if (id === 'g11') return <svg viewBox="0 0 200 160" className={className} aria-hidden="true">
     <g className="art-float-2"><rect x="30" y="70" width="56" height="70" rx="8" fill="white" fillOpacity=".92" /><rect x="114" y="30" width="56" height="110" rx="8" fill="white" /></g>
     <path d="M58 56l10-14 10 14z" fill="#fde047" /><path d="M142 16l10 14h-20z" fill="#22c55e" />
+  </svg>;
+  if (id === 'g29') return <svg viewBox="0 0 200 160" className={className} aria-hidden="true">
+    <g className="art-float">{['#fcd34d', '#34d399', '#38bdf8', '#a78bfa'].map((c, r) => [0, 1, 2, 3].map(k => <rect key={r + '-' + k} x={44 + k * 36} y={14 + r * 34} width="31" height="29" rx="7" fill={r < 2 ? c : (r + k) % 3 ? '#fff' : c} fillOpacity=".95" />))}</g>
   </svg>;
   if (id === 'g23') return <svg viewBox="0 0 200 160" className={className} aria-hidden="true">
     <g className="art-float"><circle cx="124" cy="62" r="34" fill="white" fillOpacity=".16" {...W} strokeOpacity=".8" />

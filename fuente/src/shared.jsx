@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { Globe2, Scale, Gauge, Brain, Type, Grid3x3, Sparkles, Loader2, MessageCircle, Wand2, ArrowRight, MapPinned, Flag as FlagIcon, Fingerprint, Landmark, ArrowUpDown, Calculator, Hash, Copy, Skull, ListOrdered, Grid3x3 as GridIco, Bomb, Search as SearchIco, Route, Spade, Hexagon, UserRound } from 'lucide-react';
+import { Globe2, Scale, Gauge, Brain, Type, Grid3x3, Sparkles, Loader2, MessageCircle, Wand2, ArrowRight, MapPinned, Flag as FlagIcon, Fingerprint, Landmark, ArrowUpDown, Calculator, Hash, Copy, Skull, ListOrdered, Grid3x3 as GridIco, Bomb, Search as SearchIco, Route, Spade, Hexagon, UserRound, Boxes } from 'lucide-react';
 import { MAP_POOL } from './Mapa.jsx';
 import { FLAG_POOL } from './Choice.jsx';
 import { QBANK, QCOUNT } from './banks.js';
@@ -25,6 +25,7 @@ export const GAMES = [
   { id: 'g11', title: 'Mayor o menor', short: 'Mayor o menor', sub: 'Compara dos datos', icon: ArrowUpDown, accent: 'amber', active: true, blurb: 'Dos datos del mundo. ¿Cuál tiene el valor más alto?' },
   { id: 'g9', title: 'Murdoku', short: 'Murdoku', sub: 'Sudoku + asesinato', icon: Fingerprint, accent: 'rose', active: true, blurb: 'Coloca a los sospechosos con las pistas y descubre quién lo hizo. Reta a un amigo con el mismo código.' },
   { id: 'g5', title: 'Wordle', short: 'Wordle', sub: 'Palabras de 5 letras', icon: Type, accent: 'cyan', active: true, blurb: 'Adivina la palabra en seis intentos. Infinitas partidas.' },
+  { id: 'g29', title: 'Conexiones', short: 'Conexiones', sub: '16 palabras, 4 grupos', icon: Boxes, accent: 'violet', active: true, blurb: 'Separa 16 palabras en 4 grupos ocultos. Un tablero nuevo cada día.' },
   { id: 'g12', title: 'Cálculo rápido', short: 'Cálculo rápido', sub: 'Agilidad mental', icon: Calculator, accent: 'amber', active: true, blurb: 'Sumas, restas, multiplicaciones y divisiones contra el reloj. ¿Cuántas haces en 2 minutos?' },
   { id: 'g6', title: 'Sudoku', short: 'Sudoku', sub: '15 niveles', icon: Grid3x3, accent: 'rose', active: true, blurb: 'Del nivel 1 al 15. Notas, deshacer y solución única.' },
   { id: 'g13', title: '2048', short: '2048', sub: 'Desliza y suma', icon: Hash, accent: 'amber', active: true, blurb: 'Junta fichas iguales hasta llegar al 2048. Con deshacer y récord.' },
