@@ -25,6 +25,7 @@ export const POSTER = {
   g19: { bg: 'from-lime-400 via-emerald-500 to-teal-700', glow: 'shadow-emerald-500/30', ink: 'text-emerald-950', ring: 'ring-lime-200/60' },
   g20: { bg: 'from-emerald-400 via-green-600 to-sky-800', glow: 'shadow-emerald-500/30', ink: 'text-emerald-950', ring: 'ring-emerald-200/60' },
   g21: { bg: 'from-green-500 via-emerald-700 to-green-950', glow: 'shadow-green-600/30', ink: 'text-green-950', ring: 'ring-green-200/60' },
+  g27: { bg: 'from-red-400 via-rose-600 to-slate-900', glow: 'shadow-rose-500/30', ink: 'text-rose-950', ring: 'ring-rose-200/60' },
   g6: { bg: 'from-rose-400 via-pink-500 to-purple-700', glow: 'shadow-rose-500/30', ink: 'text-rose-950', ring: 'ring-rose-200/60' },
 };
 
@@ -130,6 +131,9 @@ export function PosterArt({ id, className = '' }) {
     {'ROSAUNEBA'.split('').map((ch,i)=><text key={i} x={14+i*20} y="80" fontSize="22" fontWeight="800" fill="white" fillOpacity=".5">{ch}</text>)}
     {'LATIMOCRE'.split('').map((ch,i)=><text key={i} x={14+i*20} y="116" fontSize="22" fontWeight="800" fill="white" fillOpacity=".5">{ch}</text>)}
     <rect x="8" y="22" width="184" height="30" rx="15" fill="none" stroke="#fde047" strokeWidth="3.5"/></g></svg>;
+  if (id === 'g27') return <svg viewBox="0 0 200 160" className={className} aria-hidden="true"><g className="art-float">
+    <path d="M78 14h56l39 39v56l-39 39H78l-39-39V53z" fill="#dc2626" stroke="white" strokeWidth="6" strokeLinejoin="round" />
+    <text x="106" y="96" textAnchor="middle" fontSize="42" fontWeight="900" fill="white">STOP</text></g></svg>;
   if (id === 'g20') return <svg viewBox="0 0 200 160" className={className} aria-hidden="true"><g className="art-float">
     <path d="M30 40l50-18 40 14 46-8 6 42-30 26-42-6-34 22-34-24z" fill="white" fillOpacity=".25" stroke="white" strokeWidth="3" strokeLinejoin="round"/>
     <path d="M80 22l8 44-20 36M120 36l-6 42 40 8M88 66h26" stroke="white" strokeWidth="2.5" fill="none"/>
