@@ -11,6 +11,7 @@ export const POSTER = {
   g8: { bg: 'from-yellow-300 via-amber-500 to-red-600', glow: 'shadow-amber-500/30', ink: 'text-amber-950', ring: 'ring-amber-200/60' },
   g10: { bg: 'from-sky-500 via-blue-700 to-slate-900', glow: 'shadow-sky-500/30', ink: 'text-sky-950', ring: 'ring-sky-200/60' },
   g29: { bg: 'from-violet-500 via-indigo-600 to-slate-900', glow: 'shadow-violet-500/30', ink: 'text-violet-950', ring: 'ring-violet-200/60' },
+  g24: { bg: 'from-rose-500 via-red-700 to-slate-900', glow: 'shadow-rose-500/30', ink: 'text-rose-950', ring: 'ring-rose-200/60' },
   g23: { bg: 'from-pink-500 via-purple-600 to-slate-900', glow: 'shadow-purple-500/30', ink: 'text-purple-950', ring: 'ring-pink-200/60' },
   g26: { bg: 'from-orange-400 via-rose-600 to-slate-900', glow: 'shadow-rose-500/30', ink: 'text-rose-950', ring: 'ring-rose-200/60' },
   g22: { bg: 'from-teal-400 via-emerald-600 to-slate-900', glow: 'shadow-teal-500/30', ink: 'text-teal-950', ring: 'ring-teal-200/60' },
@@ -86,6 +87,11 @@ export function PosterArt({ id, className = '' }) {
   </svg>;
   if (id === 'g29') return <svg viewBox="0 0 200 160" className={className} aria-hidden="true">
     <g className="art-float">{['#fcd34d', '#34d399', '#38bdf8', '#a78bfa'].map((c, r) => [0, 1, 2, 3].map(k => <rect key={r + '-' + k} x={44 + k * 36} y={14 + r * 34} width="31" height="29" rx="7" fill={r < 2 ? c : (r + k) % 3 ? '#fff' : c} fillOpacity=".95" />))}</g>
+  </svg>;
+  if (id === 'g24') return <svg viewBox="0 0 200 160" className={className} aria-hidden="true">
+    <g className="art-float" fill="white">{[[52, 88], [96, 76]].map(([x, y]) => <g key={x} fillOpacity=".85"><circle cx={x} cy={y} r="17" /><path d={`M${x - 26} ${y + 62}c4-30 14-40 26-40s22 10 26 40z`} /></g>)}</g>
+    <g className="art-float-2"><circle cx="145" cy="62" r="24" fill="#0f172a" /><path d="M110 150c5-42 18-58 35-58s30 16 35 58z" fill="#0f172a" />
+      <path d="M128 56q17-9 34 0-1 14-10 12l-7-6-7 6q-9 2-10-12z" fill="#fde047" /></g>
   </svg>;
   if (id === 'g26') return <svg viewBox="0 0 200 160" className={className} aria-hidden="true">
     <g className="art-float"><rect x="58" y="22" width="126" height="108" rx="12" fill="white" fillOpacity=".95" />

@@ -307,6 +307,20 @@ const scenarios = titles => {
     await p.goto(URL); await openGame(p, title); await p.waitForTimeout(700);
     if (await apuntadas() !== 1) throw new Error('al volver a entrar se apunta otra vez');
   }]);
+  list.push(['El impostor · partida entera', async p => {
+    await openGame(p, 'El impostor');
+    await p.getByPlaceholder('Nombre del jugador').fill('Carla'); await p.getByPlaceholder('Nombre del jugador').press('Enter');
+    await btn(p, /Beto/).first().click();   // Ana ya viene marcada
+    await btn(p, /^Jugar$/).first().click();
+    for (let i = 0; i < 3; i++) { await btn(p, /Ver mi palabra/).first().click(); await btn(p, 'Ocultar').first().click(); }
+    await p.goto(URL); await openGame(p, 'El impostor'); await btn(p, 'Continuar').first().click();
+    await btn(p, 'Ir a votar').first().click();
+    const f = await leer(p, 'sbl:partida:g24'), imp = (await leer(p, MAIN)).players.find(x => x.id === f.g.r.imp).name;
+    await btn(p, new RegExp(imp + '$')).first().click(); await btn(p, /enseñar la palabra/).first().click(); await btn(p, 'No, falló').first().click();
+    await btn(p, 'Terminar partida').first().click();
+    await btn(p, 'Jugar otra vez').first().waitFor({ timeout: 3000 });
+    if (await leer(p, 'sbl:partida:g24')) throw new Error('la partida terminada no se borra');
+  }]);
   list.push(['Pantallas: perfil, historial, ranking, ajustes, online, aprender', async p => {
     for (const tab of ['perfil', 'hist', 'rank']) { await p.evaluate(t => window.dispatchEvent(new CustomEvent('sbl:profile', { detail: { tab: t } })), tab); await p.waitForTimeout(400); await alive(p, 'en perfil'); }
     await p.goto(URL); await p.locator('button[aria-label="Ajustes"]').click(); await p.waitForTimeout(400); await alive(p, 'en ajustes');
