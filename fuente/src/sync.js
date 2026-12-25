@@ -4,6 +4,7 @@
 import { applyProfile } from './profile.js';
 import { juntarSemana } from './semana.js';
 import { juntar } from './conexiones.js';
+import { juntar as juntarCruci } from './crucigrama.js';
 
 const O = v => v && typeof v === 'object' && !Array.isArray(v) ? v : {};
 const A = v => Array.isArray(v) ? v : [];
@@ -33,6 +34,7 @@ const LOW = /^g(14|17|18|19|21)\b/;
 function arcade(b, l, r, k) {
   if (!l || !r) return l || r;
   const out = { ...r, ...l, ...counters(b, l, r, ['wins', 'losses']) };
+  if (k === 'g30') return { ...out, d: juntarCruci(l.d, r.d) };
   if (k === 'g29') return { ...out, d: juntar(l.d, r.d) };   // Conexiones: se juntan los días jugados en cada aparato
   if (LOW.test(k)) return r.best && (!l.best || r.best < l.best) ? { ...out, ...r } : out;
   if (l.best !== undefined || r.best !== undefined) out.best = max(l.best, r.best);

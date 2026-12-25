@@ -51,6 +51,7 @@ import BuscaminasGame from './Buscaminas.jsx';
 import SopaGame from './Sopa.jsx';
 import FronterasGame from './Fronteras.jsx';
 import ConexionesGame from './Conexiones.jsx';
+import CrucigramaGame from './Crucigrama.jsx';
 import SolitarioGame from './Solitario.jsx';
 import ImpostorGame from './Impostor.jsx';
 import TabuGame from './Tabu.jsx';
@@ -596,6 +597,7 @@ function Shell() {
       {view === 'g18' && <BuscaminasGame st={st} set={set} onExit={() => go('home')} />}
       {view === 'g19' && <SopaGame st={st} set={set} onExit={() => go('home')} />}
       {view === 'g20' && <FronterasGame st={st} set={set} onExit={() => go('home')} />}
+      {view === 'g30' && <CrucigramaGame st={st} set={set} onExit={() => go('home')} />}
       {view === 'g29' && <ConexionesGame st={st} set={set} onExit={() => go('home')} />}
       {view === 'g24' && <ImpostorGame st={st} set={set} onExit={() => go('home')} />}
       {view === 'g21' && <SolitarioGame st={st} set={set} onExit={() => go('home')} />}
