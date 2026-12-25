@@ -14,7 +14,7 @@ import { currentStreak, dailyStatus, countOpen, triedCount, dayKey } from '../sr
 import { generate, logicSolve, solveLine, runs } from '../src/Nonograma.jsx';
 import { neighbors, plant } from '../src/Buscaminas.jsx';
 import { slide, canMove } from '../src/Game2048.jsx';
-import { LETRAS, BANCO, plano, acierta, siguiente, nuevoRosco } from '../src/rosco.js';
+import { LETRAS as ROSCO_L, BANCO, plano, acierta, siguiente, nuevoRosco } from '../src/rosco.js';
 import { deal, tryMove, fits } from '../src/Solitario.jsx';
 
 /* ---- Ojímetro: valores esperados calculados a mano ---- */
@@ -532,9 +532,9 @@ test('Online: la modalidad viaja en e y todos calculan la misma pareja', () => {
 
 /* ---- El rosco ---- */
 test('Rosco: las 27 letras, cada definición usa su letra y no dice la respuesta', () => {
-  assert.equal(LETRAS.join(''), 'ABCDEFGHIJKLMNÑOPQRSTUVWXYZ');
+  assert.equal(ROSCO_L.join(''), 'ABCDEFGHIJKLMNÑOPQRSTUVWXYZ');
   const vistas = new Set();
-  for (const L of LETRAS) {
+  for (const L of ROSCO_L) {
     assert.ok(BANCO[L].length >= 14, L + ': pocas definiciones');
     for (const q of BANCO[L]) {
       assert.ok(q.d && q.w, L + ': línea mal escrita');
@@ -555,4 +555,39 @@ test('Rosco: comprobar respuestas, pasar y no repetir', () => {
   const a = nuevoRosco(), b = nuevoRosco(a.map(x => x.id));
   assert.equal(a.length, 27);
   assert.ok(b.every(x => !a.some(y => y.id === x.id)), 'no repite lo visto');
+});
+
+/* ---- Stop ---- */
+import { LETRAS, sortearLetra, empieza, puntuar, mejorRapido } from '../src/stop.js';
+test('Stop: la palabra debe empezar por la letra (sin tildes, con ñ distinta de n)', () => {
+  assert.ok(empieza('Ávila', 'A'));
+  assert.ok(empieza('  perro ', 'P'));
+  assert.ok(!empieza('Ñu', 'N'));
+  assert.ok(!empieza('a', 'A'), 'una sola letra no es una palabra');
+  assert.ok(!empieza('', 'A'));
+});
+test('Stop: 10 si es única, 5 si se repite, 0 vacía o con otra letra', () => {
+  const p = puntuar([{ pais: 'Perú', animal: 'pato' }, { pais: 'peru', animal: '' }, { pais: 'Italia', animal: 'Puma' }], ['pais', 'animal'], 'P');
+  assert.deepEqual(p.map(x => x.pais), [5, 5, 0]);
+  assert.deepEqual(p.map(x => x.animal), [10, 0, 10]);
+});
+test('Stop: lo que la mesa marca manda, y si se anula una repetida la otra vale 10', () => {
+  const r = [{ a: 'Peru' }, { a: 'Perú' }];
+  assert.deepEqual(puntuar(r, ['a'], 'P', { '0:a': 0 }).map(x => x.a), [0, 10]);
+  assert.deepEqual(puntuar(r, ['a'], 'P', { '0:a': 10 }).map(x => x.a), [10, 5]);
+  assert.deepEqual(puntuar([{ a: '' }], ['a'], 'P', { '0:a': 10 }).map(x => x.a), [0]);
+});
+test('Stop: el extra es del más rápido que rellena todo y le valen todas', () => {
+  const pts = [{ a: 10, b: 10 }, { a: 10, b: 0 }, { a: 5, b: 10 }];
+  assert.equal(mejorRapido([40, 10, 30], pts, ['a', 'b']), 2);
+  assert.equal(mejorRapido([null, 10, null], pts, ['a', 'b']), -1);
+  assert.equal(mejorRapido([40], [{ a: 10, b: 10 }], ['a', 'b']), -1, 'jugando solo no hay extra');
+});
+test('Stop: la letra no se repite hasta que salen todas', () => {
+  let usadas = [];
+  for (let i = 0; i < LETRAS.length; i++) usadas = sortearLetra(usadas).usadas;
+  assert.equal(new Set(usadas).size, LETRAS.length);
+  const x = sortearLetra(usadas);
+  assert.notEqual(x.letra, usadas.at(-1));
+  assert.deepEqual(x.usadas, [x.letra]);
 });
