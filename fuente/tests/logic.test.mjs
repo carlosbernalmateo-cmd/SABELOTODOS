@@ -1,4 +1,5 @@
 import { packSeen, mergeSeen } from '../src/antirep.js';
+import { BANCO, repartir, ganaImpostor, puntuar as puntuarImp, elegirPalabra } from '../src/impostor.js';
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server.browser';
 import { Results } from '../src/Match.jsx';
@@ -14,7 +15,6 @@ import { currentStreak, dailyStatus, countOpen, triedCount, dayKey } from '../sr
 import { generate, logicSolve, solveLine, runs } from '../src/Nonograma.jsx';
 import { neighbors, plant } from '../src/Buscaminas.jsx';
 import { slide, canMove } from '../src/Game2048.jsx';
-import { LETRAS as ROSCO_L, BANCO, plano, acierta, siguiente, nuevoRosco } from '../src/rosco.js';
 import { deal, tryMove, fits } from '../src/Solitario.jsx';
 
 /* ---- Ojímetro: valores esperados calculados a mano ---- */
@@ -530,31 +530,24 @@ test('Online: la modalidad viaja en e y todos calculan la misma pareja', () => {
   assert.deepEqual(onlinePair(gs), onlinePair({ ...gs, e: gs.e + 1, sc: { a: 1, b: 2, c: 3, d: 4, e: 5 } }));
 });
 
-/* ---- El rosco ---- */
-test('Rosco: las 27 letras, cada definición usa su letra y no dice la respuesta', () => {
-  assert.equal(ROSCO_L.join(''), 'ABCDEFGHIJKLMNÑOPQRSTUVWXYZ');
-  const vistas = new Set();
-  for (const L of ROSCO_L) {
-    assert.ok(BANCO[L].length >= 14, L + ': pocas definiciones');
-    for (const q of BANCO[L]) {
-      assert.ok(q.d && q.w, L + ': línea mal escrita');
-      assert.ok(plano(q.w).includes(plano(L)), `${q.id}: no lleva la ${L}`);
-      assert.ok(!plano(q.d).split(/[^a-zñ0-9]+/).some(p => q.formas.some(f => p === plano(f) || p === plano(f) + 's')), q.id + ': la definición dice la respuesta');
-      assert.ok(!vistas.has(q.id), q.id + ': repetida'); vistas.add(q.id);
-    }
-  }
-});
-test('Rosco: comprobar respuestas, pasar y no repetir', () => {
-  const q = { formas: ['ñandú'] };
-  assert.ok(acierta(q, ' El Ñandu '));
-  assert.ok(!acierta(q, 'nandu'), 'la ñ cuenta');
-  assert.ok(acierta({ formas: ['wifi', 'wi-fi'] }, 'Wi Fi'));
-  assert.equal(siguiente(['ok', null, 'mal', null], 1), 3);
-  assert.equal(siguiente(['ok', null, 'mal', null], 3), 1);
-  assert.equal(siguiente(['ok', 'mal'], 0), -1);
-  const a = nuevoRosco(), b = nuevoRosco(a.map(x => x.id));
-  assert.equal(a.length, 27);
-  assert.ok(b.every(x => !a.some(y => y.id === x.id)), 'no repite lo visto');
+test('El impostor: banco sin repetidas, reparto, resultado y puntos', () => {
+  const norm = s => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+  assert.equal(new Set(BANCO.map(p => norm(p.w))).size, BANCO.length);
+  assert.ok(BANCO.every(p => p.w.trim() === p.w && p.w));
+  const ids = ['a', 'b', 'c'];
+  const r = repartir(ids, BANCO[0], () => 0.5);
+  assert.equal(r.imp, 'b'); assert.deepEqual(r.orden, ['b', 'c', 'a']);
+  assert.throws(() => repartir(['a', 'b'], BANCO[0]));
+  assert.equal(ganaImpostor(r, 'a'), true);
+  assert.equal(ganaImpostor(r, 'b', false), false);
+  assert.equal(ganaImpostor(r, 'b', true), true);
+  assert.deepEqual(puntuarImp({}, r, true), { a: 0, b: 2, c: 0 });
+  assert.deepEqual(puntuarImp({ b: 2 }, r, false), { a: 1, b: 2, c: 1 });
+  // no repite hasta agotar la categoría
+  const vistas = [], cat = 'Animales', n = BANCO.filter(p => p.cat === cat).length;
+  for (let i = 0; i < n; i++) vistas.push(elegirPalabra(cat, vistas).id);
+  assert.equal(new Set(vistas).size, n);
+  assert.equal(elegirPalabra(cat, vistas).cat, cat);
 });
 
 /* ---- Dibuja y adivina ---- */
@@ -613,3 +606,32 @@ test('Stop: la letra no se repite hasta que salen todas', () => {
   assert.notEqual(x.letra, usadas.at(-1));
   assert.deepEqual(x.usadas, [x.letra]);
 });
+
+/* ---- El rosco ---- */
+import { LETRAS as ROSCO_L, BANCO as ROSCO_B, plano as roscoPlano, acierta as roscoAcierta, siguiente as roscoSig, nuevoRosco } from '../src/rosco.js';
+test('Rosco: las 27 letras, cada definición usa su letra y no dice la respuesta', () => {
+  assert.equal(ROSCO_L.join(''), 'ABCDEFGHIJKLMNÑOPQRSTUVWXYZ');
+  const vistas = new Set();
+  for (const L of ROSCO_L) {
+    assert.ok(ROSCO_B[L].length >= 14, L + ': pocas definiciones');
+    for (const q of ROSCO_B[L]) {
+      assert.ok(q.d && q.w, L + ': línea mal escrita');
+      assert.ok(roscoPlano(q.w).includes(roscoPlano(L)), `${q.id}: no lleva la ${L}`);
+      assert.ok(!roscoPlano(q.d).split(/[^a-zñ0-9]+/).some(p => q.formas.some(f => p === roscoPlano(f) || p === roscoPlano(f) + 's')), q.id + ': la definición dice la respuesta');
+      assert.ok(!vistas.has(q.id), q.id + ': repetida'); vistas.add(q.id);
+    }
+  }
+});
+test('Rosco: comprobar respuestas, pasar y no repetir', () => {
+  const q = { formas: ['ñandú'] };
+  assert.ok(roscoAcierta(q, ' El Ñandu '));
+  assert.ok(!roscoAcierta(q, 'nandu'), 'la ñ cuenta');
+  assert.ok(roscoAcierta({ formas: ['wifi', 'wi-fi'] }, 'Wi Fi'));
+  assert.equal(roscoSig(['ok', null, 'mal', null], 1), 3);
+  assert.equal(roscoSig(['ok', null, 'mal', null], 3), 1);
+  assert.equal(roscoSig(['ok', 'mal'], 0), -1);
+  const a = nuevoRosco(), b = nuevoRosco(a.map(x => x.id));
+  assert.equal(a.length, 27);
+  assert.ok(b.every(x => !a.some(y => y.id === x.id)), 'no repite lo visto');
+});
+
