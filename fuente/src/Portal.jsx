@@ -16,8 +16,8 @@ const CATS = [
   { id: 'puzzle', t: 'Puzzle', I: Puzzle },
   { id: 'numeros', t: 'Números', I: Calculator },
 ];
-const GCATS = { g1: ['geo', 'trivia'], g2: ['geo', 'trivia'], g3: ['numeros', 'trivia'], g4: ['trivia'], g23: ['trivia'], g5: ['palabras'], g6: ['puzzle', 'numeros'], g7: ['geo'], g8: ['geo'], g9: ['puzzle'], g10: ['geo'], g11: ['numeros', 'trivia'], g12: ['numeros'], g13: ['puzzle', 'numeros'], g14: ['puzzle', 'geo'], g15: ['palabras'], g16: ['trivia'], g17: ['puzzle'], g18: ['puzzle'], g19: ['palabras'], g20: ['geo', 'puzzle'], g22: ['geo'], g21: ['puzzle'], g27: ['palabras'], g25: ['palabras'] };
-const NEWG = ['g27', 'g25', 'g23', 'g22', 'g12', 'g13', 'g14', 'g15', 'g16', 'g17', 'g18', 'g19', 'g20', 'g21'];
+const GCATS = { g1: ['geo', 'trivia'], g2: ['geo', 'trivia'], g3: ['numeros', 'trivia'], g4: ['trivia'], g23: ['trivia'], g26: ['palabras'], g5: ['palabras'], g6: ['puzzle', 'numeros'], g7: ['geo'], g8: ['geo'], g9: ['puzzle'], g10: ['geo'], g11: ['numeros', 'trivia'], g12: ['numeros'], g13: ['puzzle', 'numeros'], g14: ['puzzle', 'geo'], g15: ['palabras'], g16: ['trivia'], g17: ['puzzle'], g18: ['puzzle'], g19: ['palabras'], g20: ['geo', 'puzzle'], g22: ['geo'], g21: ['puzzle'], g27: ['palabras'], g25: ['palabras'] };
+const NEWG = ['g27', 'g26', 'g25', 'g23', 'g22', 'g12', 'g13', 'g14', 'g15', 'g16', 'g17', 'g18', 'g19', 'g20', 'g21'];
 const SOLO = ['g6', 'g12', 'g13', 'g14', 'g15', 'g16', 'g17', 'g18', 'g19', 'g20', 'g21'];
 const solo = id => SOLO.includes(id);
 const PRIO = ['g4', 'g3', 'g2', 'g1'];
@@ -28,12 +28,12 @@ const ROWS = [
   { t: 'Entrena tu mente', d: 'Rompecabezas y agilidad mental', ids: ['g6', 'g17', 'g9', 'g19', 'g12'] },
   { t: 'Pon a prueba tu cultura', d: 'Preguntas contra el reloj', ids: ['g23', 'g4', 'g2', 'g16', 'g3', 'g11'] },
   { t: '5 minutos de diversión', d: 'Partidas rápidas, sin complicaciones', ids: ['g13', 'g14', 'g12', 'g5', 'g11', 'g8'] },
-  { t: 'Con amigos', d: 'Pasaos el móvil por turnos', ids: ['g27', 'g25', 'g4', 'g3', 'g23', 'g2', 'g1', 'g8', 'g22', 'g9'] },
+  { t: 'Con amigos', d: 'Pasaos el móvil por turnos', ids: ['g26', 'g27', 'g25', 'g4', 'g3', 'g23', 'g2', 'g1', 'g8', 'g22', 'g9'] },
 ];
 const fold = t => String(t || '').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
 const byId = id => GAMES.find(g => g.id === id);
 // texto bajo cada ficha: sin cuántas preguntas o palabras hay (lo pidió Carlos)
-const infoOf = g => g.id === 'g25' ? 'Por equipos' : g.id === 'g9' ? 'Casos infinitos' : g.id === 'g6' ? '15 niveles' : g.id === 'g12' ? 'Infinitas operaciones' : ['g5', 'g13', 'g15', 'g18', 'g21'].includes(g.id) ? 'Infinitas partidas' : ['g14', 'g17', 'g19'].includes(g.id) ? 'Récord por nivel' : solo(g.id) ? 'En solitario' : 'Solo o con amigos';
+const infoOf = g => g.id === 'g25' ? 'Por equipos' : g.id === 'g26' ? '2 o más jugadores' : g.id === 'g9' ? 'Casos infinitos' : g.id === 'g6' ? '15 niveles' : g.id === 'g12' ? 'Infinitas operaciones' : ['g5', 'g13', 'g15', 'g18', 'g21'].includes(g.id) ? 'Infinitas partidas' : ['g14', 'g17', 'g19'].includes(g.id) ? 'Récord por nivel' : solo(g.id) ? 'En solitario' : 'Solo o con amigos';
 
 function Tile({ g, open, className = '' }) {
   const P = POSTER[g.id]; const Icon = g.icon;
