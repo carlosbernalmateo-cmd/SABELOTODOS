@@ -1,4 +1,5 @@
 import { packSeen, mergeSeen } from '../src/antirep.js';
+import { BANCO, repartir, ganaImpostor, puntuar, elegirPalabra } from '../src/impostor.js';
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server.browser';
 import { Results } from '../src/Match.jsx';
@@ -527,4 +528,24 @@ test('Online: la modalidad viaja en e y todos calculan la misma pareja', () => {
   assert.deepEqual(onlineFlags(9e13 + 5), { pairs: false, open: false });   // torneo
   const gs = { e: onlineE({ pairs: true }), n: 10, r: 3, sc: { b: 0, a: 0, c: 0, d: 0, e: 0 } };
   assert.deepEqual(onlinePair(gs), onlinePair({ ...gs, e: gs.e + 1, sc: { a: 1, b: 2, c: 3, d: 4, e: 5 } }));
+});
+
+test('El impostor: banco sin repetidas, reparto, resultado y puntos', () => {
+  const norm = s => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+  assert.equal(new Set(BANCO.map(p => norm(p.w))).size, BANCO.length);
+  assert.ok(BANCO.every(p => p.w.trim() === p.w && p.w));
+  const ids = ['a', 'b', 'c'];
+  const r = repartir(ids, BANCO[0], () => 0.5);
+  assert.equal(r.imp, 'b'); assert.deepEqual(r.orden, ['b', 'c', 'a']);
+  assert.throws(() => repartir(['a', 'b'], BANCO[0]));
+  assert.equal(ganaImpostor(r, 'a'), true);
+  assert.equal(ganaImpostor(r, 'b', false), false);
+  assert.equal(ganaImpostor(r, 'b', true), true);
+  assert.deepEqual(puntuar({}, r, true), { a: 0, b: 2, c: 0 });
+  assert.deepEqual(puntuar({ b: 2 }, r, false), { a: 1, b: 2, c: 1 });
+  // no repite hasta agotar la categoría
+  const vistas = [], cat = 'Animales', n = BANCO.filter(p => p.cat === cat).length;
+  for (let i = 0; i < n; i++) vistas.push(elegirPalabra(cat, vistas).id);
+  assert.equal(new Set(vistas).size, n);
+  assert.equal(elegirPalabra(cat, vistas).cat, cat);
 });
