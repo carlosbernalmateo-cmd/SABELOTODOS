@@ -529,6 +529,28 @@ test('Online: la modalidad viaja en e y todos calculan la misma pareja', () => {
   assert.deepEqual(onlinePair(gs), onlinePair({ ...gs, e: gs.e + 1, sc: { a: 1, b: 2, c: 3, d: 4, e: 5 } }));
 });
 
+/* ---- Dibuja y adivina ---- */
+import { PALABRAS, opciones, puntos as puntosDibuja } from '../src/dibuja_palabras.js';
+import { nuevoTrazo, seguirTrazo } from '../src/trazos.js';
+test('Dibuja: sin palabras repetidas y al menos 20 por categoría y nivel', () => {
+  const todas = Object.values(PALABRAS).flat(2);
+  assert.deepEqual(todas.filter((w, i) => todas.indexOf(w) !== i), []);
+  for (const niveles of Object.values(PALABRAS)) for (const n of niveles) assert.ok(n.length >= 20);
+});
+test('Dibuja: tres opciones, una por nivel en Mezcla, sin repetir las vistas', () => {
+  assert.deepEqual(opciones('Mixto', 'Mezcla', []).map(o => o.n), [0, 1, 2]);
+  const vistas = PALABRAS.Animales[0].slice(0, -3);
+  assert.deepEqual(opciones('Animales', 'Fácil', vistas).map(o => o.w).sort(), PALABRAS.Animales[0].slice(-3).sort());
+});
+test('Dibuja: puntos y trazos', () => {
+  assert.deepEqual(puntosDibuja(0, 60, 60), { acierta: 150, dibuja: 75 });
+  assert.deepEqual(puntosDibuja(2, 0, 60), { acierta: 200, dibuja: 100 });
+  const t = nuevoTrazo(0, 1, -5, 1200);
+  assert.deepEqual(t.p, [0, 1000]);
+  assert.equal(seguirTrazo(t, 1, 999), false);
+  assert.equal(seguirTrazo(t, 50, 900), true);
+});
+
 /* ---- Stop ---- */
 import { LETRAS, sortearLetra, empieza, puntuar, mejorRapido } from '../src/stop.js';
 test('Stop: la palabra debe empezar por la letra (sin tildes, con ñ distinta de n)', () => {
