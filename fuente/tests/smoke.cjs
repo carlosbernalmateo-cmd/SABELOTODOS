@@ -284,6 +284,15 @@ const scenarios = titles => {
         await btn(p, 'Comprobar').first().click();
       }
     }],
+    'Crucigrama mini': ['g30', async p => {
+      await openGame(p, 'Crucigrama mini');
+      const destapar = btn(p, 'Destapar letra');
+      for (let i = 0; i < 25; i++) {
+        const c = p.locator(`[data-c="${i}"]`);
+        if (!await c.count() || !await destapar.count()) continue;
+        await c.click(); await destapar.first().click();
+      }
+    }],
     'Solitario': ['g21', async p => {
       await openGame(p, 'Solitario'); await jugar(p); await p.waitForTimeout(400);
       const f = await leer(p, PARTIDA + 'g21');

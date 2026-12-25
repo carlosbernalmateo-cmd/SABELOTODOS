@@ -659,3 +659,31 @@ test('Rosco: comprobar respuestas, pasar y no repetir', () => {
   assert.ok(b.every(x => !a.some(y => y.id === x.id)), 'no repite lo visto');
 });
 
+
+import { CRUCIGRAMAS } from '../src/data_crucigrama.js';
+import { PALABRAS as DEF_CRUCI } from '../src/data_crucigrama_palabras.js';
+import { casillas, vacia, palabras as huecos, poner, malas, resumen as resumenCruci, juntar as juntarCruci } from '../src/crucigrama.js';
+test('Crucigrama mini: todas las cuadrículas son válidas y cada palabra tiene definición', () => {
+  const lineas = DEF_CRUCI.trim().split('\n').map(l => l.split('|'));
+  const defs = new Map(lineas);
+  assert.equal(defs.size, lineas.length, 'palabra definida dos veces');
+  assert.ok(lineas.every(([w, d, ...resto]) => /^[A-ZÑ]{3,5}$/.test(w) && d && !resto.length));
+  assert.equal(new Set(CRUCIGRAMAS).size, CRUCIGRAMAS.length);
+  CRUCIGRAMAS.forEach((c, n) => {
+    assert.match(c, /^([A-ZÑ#]{5}\/){4}[A-ZÑ#]{5}$/, 'crucigrama ' + (n + 1));
+    const ps = huecos(casillas(c));
+    assert.ok(ps.length >= 6 && ps.every(p => p.w.length >= 3 && defs.has(p.w)), 'crucigrama ' + (n + 1) + ': ' + ps.filter(p => !defs.has(p.w)).map(p => p.w));
+    assert.equal(new Set(ps.map(p => p.w)).size, ps.length, 'palabra repetida en el ' + (n + 1));
+    const cubiertas = new Set(ps.flatMap(p => p.celdas));
+    assert.equal(cubiertas.size, casillas(c).replace(/#/g, '').length, 'casilla suelta en el ' + (n + 1));
+  });
+});
+test('Crucigrama mini: comprobar, racha, mejor tiempo y sincronización', () => {
+  const sol = casillas(CRUCIGRAMAS[0]), i = [...sol].findIndex(c => c !== '#');
+  const v = poner(vacia(sol), i, sol[i] === 'A' ? 'B' : 'A');
+  assert.deepEqual(malas(v, sol), [i]);
+  assert.deepEqual(malas(sol, sol), []);
+  const d = { '2026-12-24': { s: 90, h: '2026-12-24' }, '2026-12-25': { s: 60, a: [1], h: '2026-12-25' }, '2026-12-20': { s: 200, h: '2026-12-25' }, '2026-12-19': { s: 5 } };
+  assert.deepEqual(resumenCruci(d, '2026-12-26'), { resueltos: 3, racha: 2, mejor: 90 });
+  assert.equal(juntarCruci({ a: { v: 'AB.' } }, { a: { v: 'A..', h: 'x' } }).a.h, 'x');
+});

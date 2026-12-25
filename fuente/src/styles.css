@@ -312,6 +312,7 @@ html:not(.dark) button.tema-card.tema-card.tema-on{box-shadow:4px 4px 0 #111}
   .dino-phone .teclado>div{gap:3px}
   .dino-phone .wordle-teclado button{height:min(60px,8dvh);font-size:21px}
   .dino-phone .ahorcado-teclado button{height:58px;font-size:22px}
+  .dino-phone .crucigrama-teclado button{height:min(52px,7dvh);font-size:20px}
   .dino-phone .sudoku-num button span:first-child{font-size:1.75rem;line-height:2rem}
 }
 @media (max-width:599px) and (min-height:760px){
