@@ -186,7 +186,21 @@ const scenarios = titles => {
         await openGame(p, title); await p.getByText('Con amigos', { exact: true }).first().click();
         await btn(p, /Beto/).first().click(); await launch(p); await playQuiz(p, e, END.quiz);
       }]);
-    } else list.push([`${title} · solo`, async (p, e, note) => { await openGame(p, title); if (!await playSolo(p, e, key)) note('jugado un rato, sin llegar al final'); }, { clock: key === 'cálculo rápido' }]);
+    } else if (title === 'Dibuja y adivina') list.push([`${title} · con amigos`, async (p, e) => {
+      await openGame(p, title);
+      for (const n of [/Ana/, /Beto/]) if (!await btn(p, '¡A jugar!').count()) await btn(p, n).first().click();
+      await btn(p, '¡A jugar!').first().click();
+      for (let i = 0; i < 4; i++) {   // 2 jugadores × 2 vueltas
+        await btn(p, /ver palabras/).first().click(); await p.locator('[data-palabra]').first().click();
+        const c = await p.locator('canvas').boundingBox();
+        await p.mouse.move(c.x + 40, c.y + 40); await p.mouse.down(); await p.mouse.move(c.x + 120, c.y + 90, { steps: 5 }); await p.mouse.up();
+        await btn(p, '¡Acertada!').first().click(); await p.locator('[data-acierta]').first().click();
+        await btn(p, /^(Siguiente|Ver resultado)$/).first().click();
+        if (e.length) return;
+      }
+      if (!END.quiz.test(await alive(p, 'al terminar'))) throw new Error('la partida no termina');
+    }]);
+    else list.push([`${title} · solo`, async (p, e, note) => { await openGame(p, title); if (!await playSolo(p, e, key)) note('jugado un rato, sin llegar al final'); }, { clock: key === 'cálculo rápido' }]);
   }
   for (const [mode, label, title] of [['daily', 'Reto del día', 'Trivia'], ['muerte', 'Muerte súbita', 'Trivia'], ['crono', 'Contrarreloj', 'Trivia'], ['daily', 'Reto del día', 'Ojímetro']]) {
     list.push([`${title} · ${label}`, async (p, e) => {
