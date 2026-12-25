@@ -51,6 +51,7 @@ import SopaGame from './Sopa.jsx';
 import FronterasGame from './Fronteras.jsx';
 import ConexionesGame from './Conexiones.jsx';
 import SolitarioGame from './Solitario.jsx';
+import StopGame from './Stop.jsx';
 
 /* «Tú»: el perfil para jugar solo, que siempre existe */
 function withSolo(s) {
@@ -593,6 +594,7 @@ function Shell() {
       {view === 'g20' && <FronterasGame st={st} set={set} onExit={() => go('home')} />}
       {view === 'g29' && <ConexionesGame st={st} set={set} onExit={() => go('home')} />}
       {view === 'g21' && <SolitarioGame st={st} set={set} onExit={() => go('home')} />}
+      {view === 'g27' && <StopGame st={st} set={set} onExit={() => go('home')} />}
       {view === 'g6' && <SudokuGame st={st} set={set} onExit={() => go('home')} />}
       {view === 'g9' && <MurdokuGame st={st} set={set} onExit={() => go('home')} />}
       {view === 'torneo' && <TorneoView st={st} set={set} onPlay={playLeg} onExit={() => go('home')} />}

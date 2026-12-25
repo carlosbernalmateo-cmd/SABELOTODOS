@@ -552,3 +552,38 @@ test('Conexiones: intentos, final, racha y sincronización', () => {
   assert.deepEqual(resumen(d, '2026-12-26'), { jugados: 3, ganados: 3, racha: 2 });
   assert.deepEqual(Object.keys(juntar({ a: { g: ['0123'] } }, { b: { g: [] }, a: { g: [] } })).sort(), ['a', 'b']);
 });
+
+/* ---- Stop ---- */
+import { LETRAS, sortearLetra, empieza, puntuar, mejorRapido } from '../src/stop.js';
+test('Stop: la palabra debe empezar por la letra (sin tildes, con ñ distinta de n)', () => {
+  assert.ok(empieza('Ávila', 'A'));
+  assert.ok(empieza('  perro ', 'P'));
+  assert.ok(!empieza('Ñu', 'N'));
+  assert.ok(!empieza('a', 'A'), 'una sola letra no es una palabra');
+  assert.ok(!empieza('', 'A'));
+});
+test('Stop: 10 si es única, 5 si se repite, 0 vacía o con otra letra', () => {
+  const p = puntuar([{ pais: 'Perú', animal: 'pato' }, { pais: 'peru', animal: '' }, { pais: 'Italia', animal: 'Puma' }], ['pais', 'animal'], 'P');
+  assert.deepEqual(p.map(x => x.pais), [5, 5, 0]);
+  assert.deepEqual(p.map(x => x.animal), [10, 0, 10]);
+});
+test('Stop: lo que la mesa marca manda, y si se anula una repetida la otra vale 10', () => {
+  const r = [{ a: 'Peru' }, { a: 'Perú' }];
+  assert.deepEqual(puntuar(r, ['a'], 'P', { '0:a': 0 }).map(x => x.a), [0, 10]);
+  assert.deepEqual(puntuar(r, ['a'], 'P', { '0:a': 10 }).map(x => x.a), [10, 5]);
+  assert.deepEqual(puntuar([{ a: '' }], ['a'], 'P', { '0:a': 10 }).map(x => x.a), [0]);
+});
+test('Stop: el extra es del más rápido que rellena todo y le valen todas', () => {
+  const pts = [{ a: 10, b: 10 }, { a: 10, b: 0 }, { a: 5, b: 10 }];
+  assert.equal(mejorRapido([40, 10, 30], pts, ['a', 'b']), 2);
+  assert.equal(mejorRapido([null, 10, null], pts, ['a', 'b']), -1);
+  assert.equal(mejorRapido([40], [{ a: 10, b: 10 }], ['a', 'b']), -1, 'jugando solo no hay extra');
+});
+test('Stop: la letra no se repite hasta que salen todas', () => {
+  let usadas = [];
+  for (let i = 0; i < LETRAS.length; i++) usadas = sortearLetra(usadas).usadas;
+  assert.equal(new Set(usadas).size, LETRAS.length);
+  const x = sortearLetra(usadas);
+  assert.notEqual(x.letra, usadas.at(-1));
+  assert.deepEqual(x.usadas, [x.letra]);
+});
