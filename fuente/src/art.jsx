@@ -16,6 +16,7 @@ export const POSTER = {
   g22: { bg: 'from-teal-400 via-emerald-600 to-slate-900', glow: 'shadow-teal-500/30', ink: 'text-teal-950', ring: 'ring-teal-200/60' },
   g11: { bg: 'from-amber-400 via-orange-500 to-rose-600', glow: 'shadow-orange-500/30', ink: 'text-orange-950', ring: 'ring-amber-200/60' },
   g9: { bg: 'from-slate-800 via-rose-900 to-black', glow: 'shadow-rose-900/40', ink: 'text-rose-950', ring: 'ring-rose-200/60' },
+  g28: { bg: 'from-blue-400 via-indigo-600 to-slate-900', glow: 'shadow-blue-500/30', ink: 'text-blue-950', ring: 'ring-blue-200/60' },
   g5: { bg: 'from-sky-400 via-cyan-500 to-emerald-500', glow: 'shadow-cyan-500/30', ink: 'text-cyan-950', ring: 'ring-sky-200/60' },
   g12: { bg: 'from-orange-400 via-rose-500 to-red-700', glow: 'shadow-orange-500/30', ink: 'text-orange-950', ring: 'ring-orange-200/60' },
   g13: { bg: 'from-amber-300 via-orange-500 to-red-600', glow: 'shadow-orange-500/30', ink: 'text-orange-950', ring: 'ring-amber-200/60' },
@@ -110,6 +111,10 @@ export function PosterArt({ id, className = '' }) {
       <text x="13" y="20" fontSize="15" textAnchor="middle">💀</text><text x="39" y="72" fontSize="15" textAnchor="middle">🔪</text><text x="91" y="46" fontSize="15" textAnchor="middle">🪑</text></g></g>
     <g className="art-float-2" transform="translate(40 92)"><circle r="20" fill="white" fillOpacity=".15" stroke="white" strokeWidth="5" /><line x1="14" y1="14" x2="34" y2="34" stroke="white" strokeWidth="8" strokeLinecap="round" /></g>
   </svg>;
+  if (id === 'g28') return <svg viewBox="0 0 200 160" className={className} aria-hidden="true"><g className="art-float">
+    {[...'ABCDEFGHIJKLMN'].map((ch, i) => { const a = i / 14 * 2 * Math.PI - Math.PI / 2, x = 112 + 62 * Math.cos(a), y = 78 + 62 * Math.sin(a), c = i < 4 ? '#22c55e' : i === 4 ? '#facc15' : i === 7 ? '#f43f5e' : 'rgba(255,255,255,.22)';
+      return <g key={ch}><circle cx={x} cy={y} r="13" fill={c} stroke="white" strokeWidth="2" /><text x={x} y={y + 5} textAnchor="middle" fontSize="13" fontWeight="900" fill="white">{ch}</text></g>; })}
+  </g></svg>;
   if (id === 'g5') return <svg viewBox="0 0 200 160" className={className} aria-hidden="true">
     {['G', 'L', 'O', 'B', 'O'].map((ch, i) => { const col = ['#22c55e', '#facc15', '#94a3b8', '#22c55e', '#22c55e'][i];
       return <g key={i} className="art-flip" style={{ animationDelay: `${i * 0.15}s`, transformOrigin: `${24 + i * 34}px 70px` }}><rect x={8 + i * 34} y="54" width="30" height="32" rx="5" fill={col} stroke="white" strokeWidth="2" /><text x={23 + i * 34} y="77" textAnchor="middle" fontSize="20" fontWeight="900" fill="white">{ch}</text></g>; })}
