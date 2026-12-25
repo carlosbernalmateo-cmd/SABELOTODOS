@@ -47,7 +47,7 @@ function Dinos({ st, set, players }) {
 }
 
 /* Elegir quién juega: aparece al empezar cada partida */
-export function WhoPlays({ st, set, mode, setMode, team, setTeam, single, groupOnly }) {
+export function WhoPlays({ st, set, mode, setMode, team, setTeam, single, groupOnly, note }) {
   const others = st.players;
   const [editing, setEditing] = useState(false);
   const remove = (id) => { if (id === st.soloId) return; set(s => ({ ...s, players: s.players.filter(p => p.id !== id), lastTeam: (s.lastTeam || []).filter(i => i !== id) })); setTeam(t => t.filter(i => i !== id)); };
@@ -74,7 +74,7 @@ export function WhoPlays({ st, set, mode, setMode, team, setTeam, single, groupO
       </div>
       <AddPlayer set={set} compact onAdded={(id) => setTeam(t => single ? [id] : [...t, id])} />
       <Dinos st={st} set={set} players={team.map(id => others.find(p => p.id === id)).filter(Boolean)} />
-      <p className="text-xs text-stone-600 dark:text-slate-400">{single ? 'Elige un perfil: el sudoku y su tiempo se guardan a su nombre.' : team.length < 2 ? 'Elige al menos dos jugadores. El orden de los turnos es el orden en que los marques.' : `Jugaréis ${team.length} por turnos: ${team.map(id => st.players.find(p => p.id === id)?.name).filter(Boolean).join(' → ')}.`}</p>
+      <p className="text-xs text-stone-600 dark:text-slate-400">{note ? note : single ? 'Elige un perfil: el sudoku y su tiempo se guardan a su nombre.' : team.length < 2 ? 'Elige al menos dos jugadores. El orden de los turnos es el orden en que los marques.' : `Jugaréis ${team.length} por turnos: ${team.map(id => st.players.find(p => p.id === id)?.name).filter(Boolean).join(' → ')}.`}</p>
     </div>}
   </div>;
 }

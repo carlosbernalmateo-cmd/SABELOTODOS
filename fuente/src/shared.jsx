@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { Globe2, Scale, Gauge, Brain, Type, Grid3x3, Sparkles, Loader2, MessageCircle, Wand2, ArrowRight, MapPinned, Flag as FlagIcon, Fingerprint, Landmark, ArrowUpDown, Calculator, Hash, Copy, Skull, ListOrdered, Grid3x3 as GridIco, Bomb, Search as SearchIco, Route, Spade, Hexagon, UserRound, Brush, Hand, MessageSquareOff } from 'lucide-react';
+import { Globe2, Scale, Gauge, Brain, Type, Grid3x3, Sparkles, Loader2, MessageCircle, Wand2, ArrowRight, MapPinned, Flag as FlagIcon, Fingerprint, Landmark, ArrowUpDown, Calculator, Hash, Copy, Skull, ListOrdered, Grid3x3 as GridIco, Bomb, Search as SearchIco, Route, Spade, Hexagon, UserRound, Brush, Hand, MessageSquareOff, VenetianMask } from 'lucide-react';
 import { MAP_POOL } from './Mapa.jsx';
 import { FLAG_POOL } from './Choice.jsx';
 import { QBANK, QCOUNT } from './banks.js';
@@ -14,6 +14,7 @@ Object.defineProperty(BASE, 'g22', { enumerable: true, get: () => silPool() }); 
 export { QCOUNT };
 export const GAMES = [
   { id: 'g4', title: 'Trivia', short: 'Trivia', sub: '6 categorías · 3 dificultades', icon: Brain, accent: 'violet', active: true, blurb: 'Preguntas contra el reloj, como en un concurso de la tele.' },
+  { id: 'g24', title: 'El impostor', short: 'El impostor', sub: 'Descubre quién finge', icon: VenetianMask, accent: 'rose', active: true, blurb: 'Todos veis la misma palabra menos uno. Dad pistas y votad quién miente. De 3 a 12 con un solo móvil.' },
   { id: 'g23', title: '¿Quién soy?', short: '¿Quién soy?', sub: 'Personajes con pistas', icon: UserRound, accent: 'violet', active: true, blurb: 'Cinco pistas de un personaje, de difícil a fácil. Cuanto antes aciertes, más puntos.' },
   { id: 'g3', title: 'Ojímetro', short: 'Ojímetro', sub: 'Estimación a ojo', icon: Gauge, accent: 'amber', active: true, blurb: 'Nadie sabe el número. Tú tampoco. Acércate todo lo que puedas.' },
   { id: 'g2', title: '¿Dónde ocurre esto?', short: '¿Dónde ocurre?', sub: 'Leyes insólitas y sucesos reales', icon: Scale, accent: 'indigo', active: true, blurb: 'Leyes, tradiciones y sucesos reales. Adivina el país.' },
