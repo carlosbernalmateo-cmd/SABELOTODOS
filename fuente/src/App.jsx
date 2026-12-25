@@ -51,6 +51,7 @@ import SopaGame from './Sopa.jsx';
 import FronterasGame from './Fronteras.jsx';
 import ConexionesGame from './Conexiones.jsx';
 import SolitarioGame from './Solitario.jsx';
+import TabuGame from './Tabu.jsx';
 import DibujaGame from './Dibuja.jsx';
 import StopGame from './Stop.jsx';
 
@@ -595,6 +596,7 @@ function Shell() {
       {view === 'g20' && <FronterasGame st={st} set={set} onExit={() => go('home')} />}
       {view === 'g29' && <ConexionesGame st={st} set={set} onExit={() => go('home')} />}
       {view === 'g21' && <SolitarioGame st={st} set={set} onExit={() => go('home')} />}
+      {view === 'g25' && <TabuGame st={st} set={set} onExit={() => go('home')} />}
       {view === 'g26' && <DibujaGame st={st} set={set} onExit={() => go('home')} />}
       {view === 'g27' && <StopGame st={st} set={set} onExit={() => go('home')} />}
       {view === 'g6' && <SudokuGame st={st} set={set} onExit={() => go('home')} />}
