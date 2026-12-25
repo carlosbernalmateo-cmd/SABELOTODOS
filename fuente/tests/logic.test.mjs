@@ -530,6 +530,30 @@ test('Online: la modalidad viaja en e y todos calculan la misma pareja', () => {
   assert.deepEqual(onlinePair(gs), onlinePair({ ...gs, e: gs.e + 1, sc: { a: 1, b: 2, c: 3, d: 4, e: 5 } }));
 });
 
+import { TABLEROS } from '../src/data_conexiones.js';
+import { estado, probar, desorden, numDia, fechaDia, resumen, juntar } from '../src/conexiones.js';
+test('Conexiones: cada tablero tiene 4 grupos de 4 palabras distintas', () => {
+  TABLEROS.forEach((t, n) => {
+    assert.equal(t.length, 4, 'tablero ' + (n + 1));
+    const w = t.flatMap(g => g[1].split(','));
+    assert.ok(w.every(x => x.trim()), 'tablero ' + (n + 1));
+    assert.equal(w.length, 16, 'tablero ' + (n + 1));
+    assert.equal(new Set(w.map(x => x.toLowerCase())).size, 16, 'palabra repetida en el tablero ' + (n + 1));
+  });
+  assert.equal(new Set(TABLEROS.map(t => JSON.stringify(t))).size, TABLEROS.length);
+});
+test('Conexiones: intentos, final, racha y sincronización', () => {
+  assert.equal(probar([], [0, 1, 2, 3]), 'bien'); assert.equal(probar([], [0, 1, 2, 4]), 'casi'); assert.equal(probar(['0124'], [4, 2, 1, 0]), 'repetido');
+  assert.equal(estado(['0123', '4567', '89ab', 'cdef']).gana, true);
+  assert.equal(estado(['0124', '0125', '0126', '0127']).fin, true);
+  assert.equal(new Set(desorden(24)).size, 16);
+  assert.equal(fechaDia(numDia('2027-03-01')), '2027-03-01');
+  const g = ['0123', '4567', '89ab', 'cdef'];
+  const d = { '2026-12-24': { g, h: '2026-12-24' }, '2026-12-25': { g, h: '2026-12-25' }, '2026-12-20': { g, h: '2026-12-25' } };
+  assert.deepEqual(resumen(d, '2026-12-26'), { jugados: 3, ganados: 3, racha: 2 });
+  assert.deepEqual(Object.keys(juntar({ a: { g: ['0123'] } }, { b: { g: [] }, a: { g: [] } })).sort(), ['a', 'b']);
+});
+
 test('El impostor: banco sin repetidas, reparto, resultado y puntos', () => {
   const norm = s => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
   assert.equal(new Set(BANCO.map(p => norm(p.w))).size, BANCO.length);

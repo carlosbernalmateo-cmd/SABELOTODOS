@@ -79,6 +79,7 @@ const SOLO_END = {
   'memoria de parejas': /¡Todas las parejas!/,
   'buscaminas': /Otra partida|Has pisado|¡Boom|Reintentar/i,
   'sudoku': /Tres errores|¡Resuelto!/,
+  'conexiones': /¡Resuelto!|Sin intentos/,
   'cálculo rápido': /Otra vez/,
   'el rosco': /Rosco terminado/,
 };
@@ -275,6 +276,13 @@ const scenarios = titles => {
       await poner(p, PARTIDA + 'g19', { ...f, found: f.pz.words.slice(1).map(w => ({ w: w.w, cells: w.cells, col: 0 })) });
       await seguir(p, 'Sopa de letras');
       for (const x of [falta.cells[0], falta.cells[falta.cells.length - 1]]) await p.locator(`[data-rc="${x[0]},${x[1]}"]`).press('Enter');
+    }],
+    'Conexiones': ['g29', async p => {
+      await openGame(p, 'Conexiones');
+      for (let g = 0; g < 4; g++) {   // la palabra n es del grupo n / 4
+        for (let i = 0; i < 4; i++) await p.locator(`[data-w="${g * 4 + i}"]`).click();
+        await btn(p, 'Comprobar').first().click();
+      }
     }],
     'Solitario': ['g21', async p => {
       await openGame(p, 'Solitario'); await jugar(p); await p.waitForTimeout(400);
