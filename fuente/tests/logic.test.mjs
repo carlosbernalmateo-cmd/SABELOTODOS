@@ -1,5 +1,5 @@
 import { packSeen, mergeSeen } from '../src/antirep.js';
-import { BANCO, repartir, ganaImpostor, puntuar, elegirPalabra } from '../src/impostor.js';
+import { BANCO, repartir, ganaImpostor, puntuar as puntuarImp, elegirPalabra } from '../src/impostor.js';
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server.browser';
 import { Results } from '../src/Match.jsx';
@@ -541,11 +541,46 @@ test('El impostor: banco sin repetidas, reparto, resultado y puntos', () => {
   assert.equal(ganaImpostor(r, 'a'), true);
   assert.equal(ganaImpostor(r, 'b', false), false);
   assert.equal(ganaImpostor(r, 'b', true), true);
-  assert.deepEqual(puntuar({}, r, true), { a: 0, b: 2, c: 0 });
-  assert.deepEqual(puntuar({ b: 2 }, r, false), { a: 1, b: 2, c: 1 });
+  assert.deepEqual(puntuarImp({}, r, true), { a: 0, b: 2, c: 0 });
+  assert.deepEqual(puntuarImp({ b: 2 }, r, false), { a: 1, b: 2, c: 1 });
   // no repite hasta agotar la categoría
   const vistas = [], cat = 'Animales', n = BANCO.filter(p => p.cat === cat).length;
   for (let i = 0; i < n; i++) vistas.push(elegirPalabra(cat, vistas).id);
   assert.equal(new Set(vistas).size, n);
   assert.equal(elegirPalabra(cat, vistas).cat, cat);
+});
+
+/* ---- Stop ---- */
+import { LETRAS, sortearLetra, empieza, puntuar, mejorRapido } from '../src/stop.js';
+test('Stop: la palabra debe empezar por la letra (sin tildes, con ñ distinta de n)', () => {
+  assert.ok(empieza('Ávila', 'A'));
+  assert.ok(empieza('  perro ', 'P'));
+  assert.ok(!empieza('Ñu', 'N'));
+  assert.ok(!empieza('a', 'A'), 'una sola letra no es una palabra');
+  assert.ok(!empieza('', 'A'));
+});
+test('Stop: 10 si es única, 5 si se repite, 0 vacía o con otra letra', () => {
+  const p = puntuar([{ pais: 'Perú', animal: 'pato' }, { pais: 'peru', animal: '' }, { pais: 'Italia', animal: 'Puma' }], ['pais', 'animal'], 'P');
+  assert.deepEqual(p.map(x => x.pais), [5, 5, 0]);
+  assert.deepEqual(p.map(x => x.animal), [10, 0, 10]);
+});
+test('Stop: lo que la mesa marca manda, y si se anula una repetida la otra vale 10', () => {
+  const r = [{ a: 'Peru' }, { a: 'Perú' }];
+  assert.deepEqual(puntuar(r, ['a'], 'P', { '0:a': 0 }).map(x => x.a), [0, 10]);
+  assert.deepEqual(puntuar(r, ['a'], 'P', { '0:a': 10 }).map(x => x.a), [10, 5]);
+  assert.deepEqual(puntuar([{ a: '' }], ['a'], 'P', { '0:a': 10 }).map(x => x.a), [0]);
+});
+test('Stop: el extra es del más rápido que rellena todo y le valen todas', () => {
+  const pts = [{ a: 10, b: 10 }, { a: 10, b: 0 }, { a: 5, b: 10 }];
+  assert.equal(mejorRapido([40, 10, 30], pts, ['a', 'b']), 2);
+  assert.equal(mejorRapido([null, 10, null], pts, ['a', 'b']), -1);
+  assert.equal(mejorRapido([40], [{ a: 10, b: 10 }], ['a', 'b']), -1, 'jugando solo no hay extra');
+});
+test('Stop: la letra no se repite hasta que salen todas', () => {
+  let usadas = [];
+  for (let i = 0; i < LETRAS.length; i++) usadas = sortearLetra(usadas).usadas;
+  assert.equal(new Set(usadas).size, LETRAS.length);
+  const x = sortearLetra(usadas);
+  assert.notEqual(x.letra, usadas.at(-1));
+  assert.deepEqual(x.usadas, [x.letra]);
 });
