@@ -17,12 +17,12 @@ Hasta que rellenes la configuración, el botón online dice «no configurado» y
 
 1. [Consola de Firebase](https://console.firebase.google.com) → **Añadir proyecto** (el plan gratuito Spark basta).
 2. **Authentication → Sign-in method → Anónimo → Habilitar.**
-3. **Authentication → Configuración → Dominios autorizados:** comprueba que está `carlosbernalmateo-cmd.github.io` (y `localhost` para pruebas).
+3. **Authentication → Configuración → Dominios autorizados:** comprueba que está `cbmrm.github.io` (y `localhost` para pruebas).
 4. **Realtime Database → Crear base de datos** (elige la región; modo bloqueado).
 5. **Realtime Database → Reglas:** pega el contenido de `database.rules.json` y **Publicar**.
 6. **Configuración del proyecto → Tus apps → Web (`</>`)** → copia `apiKey`, `authDomain`, `databaseURL`, `projectId`, `appId` en `fuente/src/firebase-config.js`.
 7. `cd fuente && npm install && node build.js`, y copia `dist/geo-logic-hub.html` como `index.html` en la raíz del repo (con las líneas de manifest/service worker que ya lleva el actual). Sube los cambios a `main`.
-8. Opcional: en Google Cloud → Credenciales, restringe la API key a `https://carlosbernalmateo-cmd.github.io/*`.
+8. Opcional: en Google Cloud → Credenciales, restringe la API key a `https://cbmrm.github.io/*`.
 
 La `apiKey` de Firebase no es un secreto: la seguridad la ponen las **reglas**.
 
