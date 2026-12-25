@@ -62,7 +62,7 @@ const rules = { rules: {
           '.validate': `newData.hasChildren(['e', 'g', 'n', 'tl', 'ph', 'r']) && ${HOST} === $pid`,
           e: NUM, rs: { '.validate': 'newData.isNumber() && newData.val() <= now + 10000' },
           pj: STR(40000),   // estado público de los juegos de grupo (lo escribe solo el anfitrión)
-          g: ONEOF(['g4', 'g3', 'g8', 'g1', 'g2', 'g22', 'g23', 'g24', 'g25', 'g26', 'g27']), n: ONEOF([5, 10, 15, 20, 30]), tl: ONEOF([0, 10, 15, 20, 30]), ph: ONEOF(['lobby', 'q', 'rev', 'end']),
+          g: ONEOF(['g4', 'g3', 'g8', 'g1', 'g2', 'g22', 'g23', ...Array.from({ length: 17 }, (_, i) => 'g' + (24 + i))]), n: ONEOF([5, 10, 15, 20, 30]), tl: ONEOF([0, 10, 15, 20, 30]), ph: ONEOF(['lobby', 'q', 'rev', 'end']),
           r: { '.validate': INT('newData', 0, 29) },
           q: {
             '.validate': "newData.hasChildren(['p'])",

@@ -99,7 +99,7 @@
                 ".validate": "newData.isString() && newData.val().length >= 0 && newData.val().length <= 40000"
               },
               "g": {
-                ".validate": "newData.val() === 'g4' || newData.val() === 'g3' || newData.val() === 'g8' || newData.val() === 'g1' || newData.val() === 'g2' || newData.val() === 'g22' || newData.val() === 'g23' || newData.val() === 'g24' || newData.val() === 'g25' || newData.val() === 'g26' || newData.val() === 'g27'"
+                ".validate": "newData.val() === 'g4' || newData.val() === 'g3' || newData.val() === 'g8' || newData.val() === 'g1' || newData.val() === 'g2' || newData.val() === 'g22' || newData.val() === 'g23' || newData.val() === 'g24' || newData.val() === 'g25' || newData.val() === 'g26' || newData.val() === 'g27' || newData.val() === 'g28' || newData.val() === 'g29' || newData.val() === 'g30' || newData.val() === 'g31' || newData.val() === 'g32' || newData.val() === 'g33' || newData.val() === 'g34' || newData.val() === 'g35' || newData.val() === 'g36' || newData.val() === 'g37' || newData.val() === 'g38' || newData.val() === 'g39' || newData.val() === 'g40'"
               },
               "n": {
                 ".validate": "newData.val() === 5 || newData.val() === 10 || newData.val() === 15 || newData.val() === 20 || newData.val() === 30"
