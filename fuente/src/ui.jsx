@@ -187,7 +187,7 @@ export function Logo({ size = 40 }) {
 export const Kbd = ({ children }) => <kbd className="hidden md:inline-grid place-items-center min-w-[1.4rem] h-[1.4rem] px-1 rounded-md border border-stone-300 dark:border-slate-700 bg-stone-100 dark:bg-slate-800 text-[11px] font-mono text-stone-600 dark:text-slate-400">{children}</kbd>;
 
 /* Compartir un texto con el enlace de la web: hoja del móvil o, si no hay, WhatsApp */
-export const SITE = 'https://carlosbernalmateo-cmd.github.io/SABELOTODOS/';
+export const SITE = 'https://cbmrm.github.io/SABELOTODOS/';
 export function shareOut(text, url = SITE) {
   const t = text + '\n' + url;
   if (navigator.share) navigator.share({ text: t }).catch(() => { }); else window.open('https://wa.me/?text=' + encodeURIComponent(t), '_blank', 'noopener');
