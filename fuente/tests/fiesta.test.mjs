@@ -157,22 +157,27 @@ test('competitivo: la ruleta no va hasta que la pulsa quien tiene el turno; 15 c
   const fut = nueva31({ futbol: true });
   assert.equal(fut.pub.f, 'tablero'); assert.equal(fut.pub.cat, 'Fútbol');
 });
-test('competitivo: solo responde quien tiene el turno; la casilla queda tachada en su quesito', () => {
+test('competitivo: solo responde quien tiene el turno; la casilla queda tachada solo para quien la jugó', () => {
   let H = enTablero(nueva31());
   assert.equal(juega(H, 'b', 'elegir', 14), H);
   H = juega(H, 'a', 'elegir', 14);
   assert.equal(H.pub.f, 'pregunta'); assert.ok(!JSON.stringify(H.pub).includes('porque'));
   assert.equal(juega(H, 'b', 'resp', H.sec.a), H);
+  const primera = H.pub.q.id;
   H = juega(H, 'a', 'resp', H.sec.a);
   assert.equal(H.pub.sc.a, 1500); assert.equal(H.pub.res.ok, true);
   H = F.anfitrion(H, { t: 'seguir' }, { now: 3000 });
   assert.equal(H.pub.f, 'ruleta'); assert.equal(H.pub.quien, 'b');
   H = enTablero(H);
-  assert.deepEqual(H.pub.celdas[14].u, { ok: true }, 'sale otra vez el mismo quesito: sigue tachada');
-  assert.equal(juega(H, 'b', 'elegir', 14), H);
-  H = juega(H, 'b', 'elegir', 0);
+  assert.equal(H.pub.celdas[14].u, null, 'a otro jugador no se le tacha');
+  H = juega(H, 'b', 'elegir', 14);
+  assert.equal(H.pub.f, 'pregunta'); assert.notEqual(H.pub.q.id, primera, 'misma casilla, otra pregunta');
+  assert.equal(H.pub.celdas[14].d, 'Difícil'); assert.equal(H.pub.celdas[14].v, 1500);
   H = F.reloj(H, { now: H.pub.hasta });
   assert.equal(H.pub.res.ok, false); assert.equal(H.pub.sc.b, 0);
+  H = enTablero(F.anfitrion(H, { t: 'seguir' }, { now: 3000 }));
+  assert.equal(H.pub.quien, 'a'); assert.deepEqual(H.pub.celdas[14].u, { ok: true }, 'a quien la jugó sigue tachada');
+  assert.equal(juega(H, 'a', 'elegir', 14), H);
 });
 test('competitivo sin opciones: se destapa y el anfitrión marca', () => {
   let H = enTablero(nueva31({ abierta: true }));
@@ -191,7 +196,7 @@ test('competitivo: cada uno juega 5 y termina; otro anfitrión conserva marcador
     H = enTablero(H);
     H = juega(H, H.pub.quien, 'elegir', t);
     H = juega(H, H.pub.quien, 'resp', H.sec.a);
-    if (t === 4) { const R = F.retomar(H.pub, { now: 1, banco: BANCO_C, rnd: () => 0 }); assert.equal(R.pub.f, 'ruleta'); assert.equal(R.pub.turno, 5); assert.deepEqual(R.pub.sc, H.pub.sc); assert.equal(R.pub.tableros['Geografía'].filter(c => c.u).length, 5); H = R; continue; }
+    if (t === 4) { const R = F.retomar(H.pub, { now: 1, banco: BANCO_C, rnd: () => 0 }); assert.equal(R.pub.f, 'ruleta'); assert.equal(R.pub.turno, 5); assert.deepEqual(R.pub.sc, H.pub.sc); assert.equal(Object.values(R.pub.usadas['Geografía']).filter(x => x?.a).length, 3); assert.equal(Object.values(R.pub.usadas['Geografía']).filter(x => x?.b).length, 2); H = R; continue; }
     H = F.anfitrion(H, { t: 'seguir' }, { now: 1 });
   }
   assert.equal(H.pub.f, 'fin');

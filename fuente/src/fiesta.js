@@ -43,7 +43,7 @@ export function iniciar(g, ids, opts, { now, rnd = Math.random, vistas = [], ban
   const base = { g, pub: { g, k, ids: [...ids], opts: o, sc: ceros(ids) }, sec: {} };
   if (g === 'g31') {
     const pares = o.parejas && ids.length > 2 ? C.sorteoParejas(ids, rnd) : null;
-    const H = { ...base, pub: { ...base.pub, turno: 0, total: pares ? pares.length : ids.length * C.turnosPor(ids.length), pares, tableros: {} }, sec: { filas: {}, vistas: [], banco, previas: vistas } };
+    const H = { ...base, pub: { ...base.pub, turno: 0, total: pares ? pares.length : ids.length * C.turnosPor(ids.length), pares, usadas: {} }, sec: { filas: {}, vistas: [], banco, previas: vistas } };
     return turnoCompetitivo(H, 0, rnd);
   }
   if (g === 'g24') {
@@ -103,8 +103,8 @@ function turnoCompetitivo(H, turno, rnd) {
 /* pone el tema del turno y, la primera vez que sale, saca sus 15 preguntas */
 function conTema(H, cat, f, hasta = 0) {
   const filas = H.sec.filas[cat] || C.tablero(H.sec.banco, cat, H.sec.previas, H.pub.opts.abierta);
-  const celdas = H.pub.tableros[cat] || C.celdasDe(filas);
-  return fase(H, f, { cat, celdas, tableros: { ...H.pub.tableros, [cat]: celdas }, hasta }, { filas: { ...H.sec.filas, [cat]: filas } });
+  const celdas = C.celdasPara(filas, H.pub.usadas?.[cat], deTurno(H.pub));   // tachadas: solo las de quien juega
+  return fase(H, f, { cat, celdas, hasta }, { filas: { ...H.sec.filas, [cat]: filas } });
 }
 function preguntar(H, i, now, rnd) {
   const r = H.sec.filas[H.pub.cat][i], abierta = H.pub.opts.abierta, orden = [0, 1, 2, 3];
@@ -118,23 +118,30 @@ const destapar = H => fase(H, 'marcar', { sol: { t: H.sec.correcta, x: H.sec.x }
 function puntua(H, ok, c, now) {
   const { pub, sec } = H, i = pub.abre, pts = ok ? pub.celdas[i].v : 0;
   const celdas = pub.celdas.map((x, k) => k === i ? { ...x, u: { ok } } : x);
-  return fase(H, 'visto', { celdas, tableros: { ...pub.tableros, [pub.cat]: celdas }, sc: { ...pub.sc, ...Object.fromEntries(deTurno(pub).map(id => [id, (pub.sc[id] || 0) + pts])) },
+  const usadas = pub.usadas?.[pub.cat], suyas = { ...usadas?.[i], ...Object.fromEntries(deTurno(pub).map(id => [id, { ok }])) };
+  return fase(H, 'visto', { celdas, usadas: { ...pub.usadas, [pub.cat]: { ...usadas, [i]: suyas } }, sc: { ...pub.sc, ...Object.fromEntries(deTurno(pub).map(id => [id, (pub.sc[id] || 0) + pts])) },
     sol: { t: sec.correcta, x: sec.x }, res: { c, ok, a: pub.opts.abierta ? -1 : sec.a, p: pts }, hasta: now + VER_RESPUESTA });
 }
 const contestar = (H, c, now) => puntua(H, c === H.sec.a, c, now);
-const pasaTurno = (H, rnd) => H.pub.turno + 1 >= H.pub.total ? fase(H, 'fin', { hasta: 0, q: null, res: null, sol: null }) : turnoCompetitivo(H, H.pub.turno + 1, rnd);
+/* la pregunta que ya ha salido se cambia: quien caiga en esa casilla sin haberla jugado tendrá otra */
+function renueva(H) {
+  const { pub, sec } = H;
+  if (pub.abre == null || !sec.filas[pub.cat]) return H;
+  const filas = C.cambiar(sec.banco, sec.filas[pub.cat], pub.abre, pub.cat, sec.vistas, sec.previas, pub.opts.abierta);
+  return { ...H, sec: { ...sec, filas: { ...sec.filas, [pub.cat]: filas } } };
+}
+const pasaTurno = (H, rnd) => H.pub.turno + 1 >= H.pub.total ? fase(H, 'fin', { hasta: 0, q: null, res: null, sol: null }) : turnoCompetitivo(renueva(H), H.pub.turno + 1, rnd);
 
 /* Otro anfitrión toma el relevo sin lo secreto: se conserva el marcador y la ronda o el turno se reparten de nuevo. */
 export function retomar(pub, ctx) {
   const antes = { g: pub.g, pub, sec: {} };
   if (pub.f === 'fin' || pub.f === 'total') return antes;
-  if (pub.g === 'g31') {   // se conservan turno, marcador y casillas gastadas; las preguntas se sacan de nuevo
+  if (pub.g === 'g31') {   // se conservan turno, marcador y casillas tachadas; las preguntas se sacan de nuevo
     const rnd = ctx.rnd || Math.random;
-    const filas = Object.fromEntries(Object.keys(pub.tableros).map(c => [c, C.tablero(ctx.banco || [], c, ctx.vistas || [], pub.opts.abierta)]));
-    const h = { g: 'g31', pub, sec: { filas, vistas: [], banco: ctx.banco || [], previas: ctx.vistas || [] } };
+    const h = { g: 'g31', pub, sec: { filas: {}, vistas: [], banco: ctx.banco || [], previas: ctx.vistas || [] } };
     if (pub.f === 'visto') return pasaTurno(h, rnd);
     if (pub.f === 'ruleta') return h;
-    return fase(h, 'tablero', { q: null, res: null, sol: null, abre: null, hasta: 0 });
+    return conTema(fase(h, pub.f, { q: null, res: null, sol: null, abre: null }), pub.cat, 'tablero');
   }
   const H = iniciar(pub.g, pub.ids, pub.opts, ctx, antes);
   if (pub.g === 'g27') return conPub(H, { total: pub.total, sc: pub.total, ronda: pub.ronda });
