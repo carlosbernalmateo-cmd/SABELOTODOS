@@ -2,9 +2,14 @@
    de más fácil a más difícil; cada una vale más que la anterior y cada jugador elige la suya. Sin pantalla. */
 import { pickFresh } from './antirep.js';
 import { pairSchedule } from './parejas.js';
+import { POR_ID } from './data_quesitos.js';
 
-export const CATS_RULETA = ['Geografía', 'Historia', 'Ciencia', 'Arte y cultura', 'Curiosidades'];
-export const QUESITO = { 'Geografía': '#9BE38A', 'Historia': '#FF8F6B', 'Ciencia': '#8FD3FF', 'Arte y cultura': '#FFD23F', 'Curiosidades': '#C3A6FF', 'Fútbol': '#5FD08A' };
+/* los quesitos del Trivial clásico (sin Espectáculos: el cine va con Arte y Literatura) */
+export const CATS_RULETA = ['Geografía', 'Historia', 'Arte, Literatura y Cine', 'Ciencias y Naturaleza', 'Deportes y Pasatiempos'];
+export const QUESITO = { 'Geografía': '#4AA8FF', 'Historia': '#FFD23F', 'Arte, Literatura y Cine': '#C98A4B', 'Ciencias y Naturaleza': '#5FD36A', 'Deportes y Pasatiempos': '#FF9F45', 'Fútbol': '#5FD08A' };
+const DE_CAT = { 'Geografía': 'Geografía', 'Historia': 'Historia', 'Arte y cultura': 'Arte, Literatura y Cine', 'Ciencia': 'Ciencias y Naturaleza', 'Fútbol': 'Deportes y Pasatiempos' };
+const EN = new Map(Object.entries(POR_ID).flatMap(([q, l]) => l.split(' ').map(id => [id, q])));
+export const quesitoDe = r => EN.get(r.id) || DE_CAT[r.cat] || null;
 export const CASILLAS = 15;
 const NIVELES = ['Fácil', 'Media', 'Difícil'];
 const AUTO = { 'Fácil': 15, 'Media': 20, 'Difícil': 25 };
@@ -20,17 +25,21 @@ export const sorteoParejas = (ids, rnd = Math.random) => {
 export const segundos = (tiempo, d) => tiempo === 'auto' ? AUTO[d] || 20 : tiempo || 0;
 export const girar = (rnd = Math.random) => CATS_RULETA[Math.floor(rnd() * CATS_RULETA.length)];
 
-/* 15 preguntas del tema: 5 fáciles, 5 medias y 5 difíciles, primero las no vistas. Si de un nivel faltan, se completa con otras. */
+/* 15 preguntas del quesito: 5 fáciles, 5 medias y 5 difíciles, primero las no vistas. Si de un nivel faltan, se completa con otras.
+   En Deportes, hasta 3 de cada nivel no son de fútbol, para que el fútbol no se lo coma todo. */
 export function tablero(banco, cat, vistas = []) {
-  const todas = banco.filter(r => r.cat === cat);
+  const todas = banco.filter(r => cat === 'Fútbol' ? r.cat === 'Fútbol' : quesitoDe(r) === cat);
+  const coge = (pool, n) => pickFresh('g4', pool, vistas, Math.max(0, Math.min(n, pool.length)), banco);
   let out = [];
   for (const d of NIVELES) {
     const pool = todas.filter(r => r.d === d);
-    out = out.concat(pickFresh('g4', pool, vistas, Math.min(5, pool.length), banco));
+    const primero = cat === 'Deportes y Pasatiempos' ? coge(pool.filter(r => r.cat !== 'Fútbol'), 3) : [];
+    const ya = new Set(primero.map(r => r.id));
+    out = out.concat(primero, coge(pool.filter(r => !ya.has(r.id)), 5 - primero.length));
   }
   if (out.length < CASILLAS) {
     const ya = new Set(out.map(r => r.id));
-    out = out.concat(pickFresh('g4', todas.filter(r => !ya.has(r.id)), vistas, CASILLAS - out.length, banco));
+    out = out.concat(coge(todas.filter(r => !ya.has(r.id)), CASILLAS - out.length));
   }
   return out.slice(0, CASILLAS).sort((a, b) => NIVELES.indexOf(a.d) - NIVELES.indexOf(b.d));
 }
