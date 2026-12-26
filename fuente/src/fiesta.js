@@ -9,11 +9,13 @@ import { CATS, CATS_BASE, EXTRA_RAPIDO, sortearLetra, empieza, normal, puntuar a
 import { opciones, puntos as puntosDibujo } from './dibuja_palabras.js';
 import { TABU } from './data_tabu.js';
 import * as J from './tabu.js';
+import * as C from './competitivo.js';
 
-export const FIESTA = ['g24', 'g26', 'g27', 'g25'];
-export const MINIMO = { g24: MIN_JUGADORES, g25: 4, g26: 2, g27: 2 };
+export const FIESTA = ['g24', 'g26', 'g27', 'g25', 'g31'];   // g31: Trivia competitiva
+export const MINIMO = { g24: MIN_JUGADORES, g25: 4, g26: 2, g27: 2, g31: 2 };
+export const GIRO_ONLINE = 5000, VER_RESPUESTA = 12000;
 export const GRACIA_STOP = 1500, VER_DIBUJO = 7000;
-export const OPCIONES = { g24: { cat: 'Mixto', ayuda: true }, g25: { seg: 60, turnos: 3, cat: 'Mixto', eq: {} }, g26: { vueltas: 2, tiempo: 60, cat: 'Mixto', nivel: 'Mezcla' }, g27: { tiempo: 90, rondas: 3, cats: CATS_BASE } };
+export const OPCIONES = { g24: { cat: 'Mixto', ayuda: true }, g25: { seg: 60, turnos: 3, cat: 'Mixto', eq: {} }, g26: { vueltas: 2, tiempo: 60, cat: 'Mixto', nivel: 'Mezcla' }, g27: { tiempo: 90, rondas: 3, cats: CATS_BASE }, g31: { tiempo: 'auto', futbol: false } };
 
 const texto = (v, n) => typeof v === 'string' ? v.replace(/[\u0000-\u001f<>]/g, '').trim().slice(0, n) : '';
 const ceros = ids => Object.fromEntries(ids.map(id => [id, 0]));
@@ -33,11 +35,17 @@ export function puedeEmpezar(g, ids, opts = {}) {
 }
 
 /* ---------- empezar (o «otra ronda / otra partida»: se pasa el H anterior) ---------- */
-export function iniciar(g, ids, opts, { now, rnd = Math.random, vistas = [] }, antes = null) {
+export function iniciar(g, ids, opts, { now, rnd = Math.random, vistas = [], banco = [] }, antes = null) {
   const o = { ...OPCIONES[g], ...opts };
   const sigue = antes && antes.g === g && antes.pub;
   const k = sigue ? antes.pub.k : 0;
   const base = { g, pub: { g, k, ids: [...ids], opts: o, sc: ceros(ids) }, sec: {} };
+  if (g === 'g31') {
+    const cat = o.futbol ? 'Fútbol' : C.girar(rnd);
+    const filas = C.tablero(banco, cat, vistas);
+    return fase(base, o.futbol ? 'tablero' : 'ruleta', { cat, celdas: filas.map((r, i) => ({ v: C.valor(i), d: r.d, u: null })), turno: 0, total: ids.length * C.turnosPor(ids.length), quien: ids[0], q: null, res: null, abre: null, hasta: o.futbol ? 0 : now + GIRO_ONLINE },
+      { filas, vistas: [] });
+  }
   if (g === 'g24') {
     const usadas = sigue ? antes.sec?.vistas || vistas : vistas;
     const p = elegirPalabra(o.cat, usadas, rnd);
@@ -83,10 +91,34 @@ function pasoTabu(H, p) {
   return tabu(p.fase === H.sec.p.fase ? H : { ...H, pub: { ...H.pub, k: H.pub.k + 1 } }, p);
 }
 
+/* ---------- Trivia competitiva ---------- */
+function preguntar(H, i, now, rnd) {
+  const r = H.sec.filas[i], orden = [0, 1, 2, 3];
+  for (let k = 3; k > 0; k--) { const j = Math.floor(rnd() * (k + 1)); [orden[k], orden[j]] = [orden[j], orden[k]]; }
+  const s = C.segundos(H.pub.opts.tiempo, r.d);
+  return fase(H, 'pregunta', { abre: i, q: { t: r.q, o: orden.map(k => r.o[k]), id: r.id }, res: null, hasta: s ? now + s * 1000 : 0 },
+    { a: orden.indexOf(r.a), x: r.x || '', vistas: [...H.sec.vistas, r.id] });
+}
+function contestar(H, c, now) {
+  const { pub, sec } = H, ok = c === sec.a, i = pub.abre, pts = ok ? pub.celdas[i].v : 0;
+  return fase(H, 'visto', { celdas: pub.celdas.map((x, k) => k === i ? { ...x, u: { ok } } : x), sc: { ...pub.sc, [pub.quien]: (pub.sc[pub.quien] || 0) + pts }, res: { c, ok, a: sec.a, x: sec.x, p: pts }, hasta: now + VER_RESPUESTA });
+}
+function pasaTurno(H) {
+  const turno = H.pub.turno + 1;
+  if (turno >= H.pub.total || H.pub.celdas.every(c => c.u)) return fase(H, 'fin', { hasta: 0, q: null, res: null });
+  return fase(H, 'tablero', { turno, quien: H.pub.ids[turno % H.pub.ids.length], q: null, res: null, abre: null, hasta: 0 });
+}
+
 /* Otro anfitrión toma el relevo sin lo secreto: se conserva el marcador y la ronda o el turno se reparten de nuevo. */
 export function retomar(pub, ctx) {
   const antes = { g: pub.g, pub, sec: {} };
   if (pub.f === 'fin' || pub.f === 'total') return antes;
+  if (pub.g === 'g31') {   // se conservan tema, turno, marcador y casillas gastadas; las preguntas se sacan de nuevo
+    const filas = C.tablero(ctx.banco || [], pub.cat, ctx.vistas || []);
+    const celdas = pub.celdas.map((c, i) => ({ ...c, d: c.u ? c.d : filas[i]?.d || c.d }));
+    const h = { g: 'g31', pub: { ...pub, celdas }, sec: { filas, vistas: [] } };
+    return pub.f === 'visto' ? pasaTurno(h) : fase(h, 'tablero', { q: null, res: null, abre: null, hasta: 0 });
+  }
   const H = iniciar(pub.g, pub.ids, pub.opts, ctx, antes);
   if (pub.g === 'g27') return conPub(H, { total: pub.total, sc: pub.total, ronda: pub.ronda });
   if (pub.g === 'g26') {
@@ -149,6 +181,12 @@ const limpiaResp = (v, cats) => Object.fromEntries(cats.map(c => [c, texto(v?.[c
 export function recibir(H, pid, m, { now, vivos = null, rnd = Math.random }) {
   const { g, pub, sec } = H;
   if (!m || m.k !== pub.k || !pub.ids.includes(pid)) return H;
+  if (g === 'g31') {
+    if (pid !== pub.quien) return H;
+    if (m.t === 'elegir' && pub.f === 'tablero' && Number.isInteger(m.v) && sec.filas[m.v] && !pub.celdas[m.v].u) return preguntar(H, m.v, now, rnd);
+    if (m.t === 'resp' && pub.f === 'pregunta' && [0, 1, 2, 3].includes(m.v)) return contestar(H, m.v, now);
+    return H;
+  }
   if (g === 'g24') {
     if (m.t === 'pista' && pub.f === 'pistas') {
       const t = texto(m.v, 24), mias = pub.pistas[pid] || [];
@@ -209,6 +247,11 @@ function finDibujo(H, quien, now) {
 export function reloj(H, { now, rnd = Math.random }) {
   const { g, pub, sec } = H;
   if (!pub.hasta || now < pub.hasta) return H;
+  if (g === 'g31') {
+    if (pub.f === 'ruleta') return fase(H, 'tablero', { hasta: 0 });
+    if (pub.f === 'pregunta') return contestar(H, -1, now);
+    if (pub.f === 'visto') return pasaTurno(H);
+  }
   if (g === 'g27' && pub.f === 'escribir') return revisar(H);
   if (g === 'g26' && pub.f === 'dibuja') return finDibujo(H, null, now);
   if (g === 'g26' && pub.f === 'visto') return siguienteDibujo(H, rnd);
@@ -220,6 +263,10 @@ const siguienteDibujo = (H, rnd) => H.pub.turno + 1 >= H.pub.total ? fase(H, 'fi
 /* ---------- botones del anfitrión ---------- */
 export function anfitrion(H, a, { now, rnd = Math.random }) {
   const { g, pub, sec } = H;
+  if (g === 'g31') {
+    if (a.t === 'saltar' && (pub.f === 'tablero' || pub.f === 'pregunta')) return pasaTurno(H);
+    if (a.t === 'seguir' && pub.f === 'visto') return pasaTurno(H);
+  }
   if (g === 'g24') {
     if (a.t === 'votar' && pub.f === 'pistas') return fase(H, 'voto', { empate: false, votado: [] }, { votos: {} });
     if (a.t === 'contar' && pub.f === 'voto') return contar(H);

@@ -5,6 +5,8 @@ import { Check, SkipForward, Ban, Eye, EyeOff, Hand, Undo2, Trash2, Timer, Loade
 import { Pick } from './shared.jsx';
 import { BTN, BTN_MAIN, BTN_SOFT, CARD } from './arcade.jsx';
 import { Burst, useUI } from './ui.jsx';
+import { Ruleta, Tablero } from './Ruleta.jsx';
+import { BASE } from './shared.jsx';
 import { DinoIcon, isDino } from './DinoIcon.jsx';
 import { Lienzo } from './Dibuja.jsx';
 import { COLORES, GROSORES } from './trazos.js';
@@ -18,6 +20,7 @@ import * as F from './fiesta.js';
 import * as NET from './net.js';
 
 export const opcionesDe = (st, g) => ({ ...F.OPCIONES[g], ...st.arc?.fiesta?.[g] });
+const bancoG31 = st => { const hid = st.hidden?.g4 || []; return BASE.g4.concat(st.ai.g4 || []).filter(r => !hid.includes(r.id)); };
 const guardaOpciones = (set, g, o) => set(s => ({ ...s, arc: { ...(s.arc || {}), fiesta: { ...(s.arc?.fiesta || {}), [g]: { ...(s.arc?.fiesta?.[g] || {}), ...o } } } }));
 const conMixto = l => ['Mixto', ...l].map(c => [c, c]);
 
@@ -25,6 +28,11 @@ export function OpcionesFiesta({ g, st, set, roster }) {
   const o = opcionesDe(st, g), pon = v => guardaOpciones(set, g, v);
   const no = F.puedeEmpezar(g, roster.map(p => p.pid), o);
   return <div className="space-y-4">
+    {g === 'g31' && <>
+      <p className="text-sm opacity-70">La ruleta saca el tema y salen 15 preguntas, de 100 a 1.500 puntos. Por turnos, cada uno elige la suya (hasta 5 cada uno). Fallar no resta.</p>
+      <Pick cols label="Preguntas" opts={[[false, 'Con ruleta de temas'], [true, 'Solo fútbol']]} val={o.futbol} on={futbol => pon({ futbol })} />
+      <Pick cols label="Tiempo por pregunta" opts={[['auto', 'Auto'], [15, '15 s'], [30, '30 s'], [0, 'Sin tiempo']]} val={o.tiempo} on={tiempo => pon({ tiempo })} />
+    </>}
     {g === 'g24' && <>
       <p className="text-sm opacity-70">Todos ven la misma palabra menos uno. Pistas, votación y a ver quién miente. De 3 a 12.</p>
       <Pick wrap label="Palabras" opts={conMixto(CAT_IMP)} val={o.cat} on={cat => pon({ cat })} />
@@ -81,13 +89,14 @@ function useAnfitrion({ activo, sala, code, gs, roster, st, onPub }) {
     const s = JSON.stringify(nuevo.pub);
     if (s !== pj.current) { pj.current = s; onPub(s); }
   };
-  const vistas = (g) => g === 'g25' ? st.arc?.tabu?.vistas || [] : st.seen?.[g] || [];
+  const vistas = (g) => g === 'g25' ? st.arc?.tabu?.vistas || [] : st.seen?.[g === 'g31' ? 'g4' : g] || [];
+  const banco = () => gs.g === 'g31' ? bancoG31(st) : [];
   const ref = useRef({}); ref.current = { pon, nombres };
   const empezar = (antes) => {
     const g = gs.g, ids = vivos.current;
     const opts = antes ? opcionesDe(st, g) : leer(gs.pj)?.opts || opcionesDe(st, g);   // «otra partida»: con las opciones de ahora
     const no = F.puedeEmpezar(g, ids, opts); if (no) return no;
-    const h = F.iniciar(g, ids, opts, { now: NET.now(), vistas: vistas(g) }, antes);
+    const h = F.iniciar(g, ids, opts, { now: NET.now(), vistas: vistas(g), banco: banco() }, antes);
     ref.current.pon({ ...h, pub: { ...h.pub, nm: ref.current.nombres() } });
     return '';
   };
@@ -97,7 +106,7 @@ function useAnfitrion({ activo, sala, code, gs, roster, st, onPub }) {
     const publicado = leer(gs.pj);
     // lo guardado solo vale si nadie ha seguido la partida después (otro anfitrión mientras no estaba)
     if (guardado && guardado.e === gs.e && guardado.H && !(publicado?.k > guardado.H.pub.k)) ref.current.pon(guardado.H);
-    else if (publicado?.f) ref.current.pon(F.retomar(publicado, { now: NET.now() }));
+    else if (publicado?.f) ref.current.pon(F.retomar(publicado, { now: NET.now(), vistas: vistas(publicado.g), banco: banco() }));
     else empezar(null);
     const un = sala.onInbox(todo => {
       let h = H.current; if (!h) return;
@@ -112,7 +121,7 @@ function useAnfitrion({ activo, sala, code, gs, roster, st, onPub }) {
     const t = setInterval(() => {
       const h = H.current; if (!h) return;
       // en Stop, un margen para que llegue lo último que se ha escrito
-      const h2 = F.reloj(h, { now: NET.now() - (h.g === 'g27' && !h.pub.stopDe ? 800 : 0) });
+      const h2 = F.reloj(h, { now: NET.now() - ((h.g === 'g27' && !h.pub.stopDe) || (h.g === 'g31' && h.pub.f === 'pregunta') ? 800 : 0) });
       if (h2 !== h) ref.current.pon(h2);
     }, 200);
     return () => { un(); clearInterval(t); H.current = null; enviado.current = {}; visto.current = {}; pj.current = ''; };
@@ -381,7 +390,37 @@ function Tabu({ J }) {
   </>;
 }
 
-const PANTALLA = { g24: Impostor, g25: Tabu, g26: Dibuja, g27: Stop };
+/* ---------- Trivia competitiva ---------- */
+function Competitiva({ J }) {
+  const { pub, pid, amHost, host, nombre, enviar } = J;
+  const mia = pid === pub.quien;
+  const [elegida, setElegida] = useState(null);
+  useEffect(() => { setElegida(null); }, [pub.k]);
+  useEffect(() => { if (pub.f === 'visto' && mia) { sfx(pub.res.ok ? 'great' : 'bad', J.sonido); buzz(pub.res.ok ? 30 : [40, 60, 40]); } }, [pub.k]);
+  if (pub.f === 'fin') return <Fin J={J} titulo={ganador(J)} />;
+  if (pub.f === 'ruleta') return <div className={CARD}><Ruleta cat={pub.cat} sonido={J.sonido} /></div>;
+  const rev = pub.f === 'visto', celda = pub.abre != null ? pub.celdas[pub.abre] : null;
+  const saltar = amHost && !mia && <button type="button" onClick={() => host.accion({ t: 'saltar' })} className={`${BTN_SOFT} w-full`}>Saltar el turno de {nombre(pub.quien)}</button>;
+  const cab = <div className="flex items-center justify-between gap-2"><span className="font-bold">{mia ? 'Te toca' : `Turno de ${nombre(pub.quien)}`} · {pub.turno + 1}/{pub.total}</span><Reloj J={J} /></div>;
+  if (pub.f === 'tablero') return <>{cab}
+    <div className={`${CARD} space-y-3`}><p className="text-center font-bold">{mia ? 'Elige tu pregunta' : `${nombre(pub.quien)} está eligiendo…`}</p>
+      <Tablero cat={pub.cat} celdas={pub.celdas} puede={mia && elegida === null} onElegir={i => { setElegida(i); enviar('elegir', i); }} /></div>
+    <Marcador J={J} />{saltar}</>;
+  return <>{rev ? <p className="text-center font-bold">{pub.turno + 1}/{pub.total}</p> : cab}
+    <div className={`${CARD} space-y-3`}>
+      <p className="text-center text-sm font-bold">{pub.cat} · {celda.v} puntos · {celda.d}</p>
+      <p className="font-display text-2xl font-extrabold leading-tight">{pub.q.t}</p>
+      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">{pub.q.o.map((o, i) => <button key={i} type="button" disabled={rev || !mia || elegida !== null} onClick={() => { setElegida(i); enviar('resp', i); }}
+        className="quiz-opt" data-st={rev ? (pub.res.a === i ? 'ok' : pub.res.c === i ? 'bad' : 'dim') : elegida !== null ? (elegida === i ? 'pick' : 'dim') : 'idle'}><span className="flex-1 leading-snug">{o}</span></button>)}</div>
+      {rev && <div className={`p-4 rounded-2xl ${pub.res.ok ? 'bg-emerald-500/15' : 'bg-rose-500/10'}`} role="status">
+        <b>{pub.res.ok ? `¡${nombre(pub.quien)} acierta! +${pub.res.p}` : pub.res.c < 0 ? `${nombre(pub.quien)} se ha quedado sin tiempo` : `${nombre(pub.quien)} ha fallado`}</b>{pub.res.x && <p className="text-sm mt-1">{pub.res.x}</p>}</div>}
+      {rev && amHost && <button type="button" onClick={() => host.accion({ t: 'seguir' })} className={grande}>{pub.turno + 1 >= pub.total ? 'Ver resultado' : 'Siguiente turno'}</button>}
+    </div>
+    {rev ? <Marcador J={J} /> : saltar}
+  </>;
+}
+
+const PANTALLA = { g31: Competitiva, g24: Impostor, g25: Tabu, g26: Dibuja, g27: Stop };
 
 export default function Fiesta({ sala, st, set, code, pid, roster, amHost, hostNm, gs, onPub, onLobby }) {
   const [priv, setPriv] = useState(null);
@@ -392,7 +431,7 @@ export default function Fiesta({ sala, st, set, code, pid, roster, amHost, hostN
 
   // lo visto se apunta en el móvil del anfitrión, para no repetir en la siguiente
   const vistas = host.sec?.vistas;
-  useEffect(() => { if (!vistas?.length) return; if (gs.g === 'g25') set(s => ({ ...s, arc: { ...(s.arc || {}), tabu: { ...(s.arc?.tabu || {}), vistas } } })); else set(s => ({ ...s, seen: { ...s.seen, [gs.g]: markSeen(s.seen?.[gs.g], vistas) } })); }, [vistas?.join('|')]);
+  useEffect(() => { if (!vistas?.length) return; if (gs.g === 'g25') set(s => ({ ...s, arc: { ...(s.arc || {}), tabu: { ...(s.arc?.tabu || {}), vistas } } })); else { const g = gs.g === 'g31' ? 'g4' : gs.g; set(s => ({ ...s, seen: { ...s.seen, [g]: markSeen(s.seen?.[g], vistas) } })); } }, [vistas?.join('|')]);
 
   const final = listo && pub.f === (pub.g === 'g24' ? 'total' : 'fin') ? `${code}:${gs.e}:${pub.k}` : '';
   useEffect(() => {

@@ -28,6 +28,7 @@ import TorneoView from './Torneo.jsx';
 import { tourAdvance } from './torneo.js';
 import { pairTotal, pairSchedule, needsOptions } from './parejas.js';
 import { RoundG3 } from './Ojimetro.jsx';
+import Competitivo, { nuevaCompetitiva } from './Competitivo.jsx';
 import WordleGame from './Wordle.jsx';
 import SudokuGame from './Sudoku.jsx';
 import CalculoGame from './Calculo.jsx';
@@ -110,7 +111,7 @@ function OfflineCopy() {
   return <section className="space-y-2"><h3 className="font-display text-base font-bold">Jugar sin conexión</h3>
     <button type="button" onClick={go} className="w-full min-h-11 px-4 py-2 rounded-2xl bg-stone-100 dark:bg-white/5 text-left font-semibold hover:bg-stone-200 dark:hover:bg-white/10">Descargar una copia de la página<span className="block text-xs font-normal text-stone-600 dark:text-slate-400">Todos los juegos funcionan sin internet. Las salas con amigos y la IA necesitan conexión; tus puntos se guardan en cada dispositivo.</span></button></section>;
 }
-const MODE_ICON = { normal: [Target, 'bg-violet-600'], daily: [Sparkles, 'bg-amber-600'], crono: [Timer, 'bg-sky-600'], muerte: [Skull, 'bg-rose-600'], parejas: [Users, 'bg-emerald-600'] };
+const MODE_ICON = { normal: [Target, 'bg-violet-600'], daily: [Sparkles, 'bg-amber-600'], crono: [Timer, 'bg-sky-600'], muerte: [Skull, 'bg-rose-600'], parejas: [Users, 'bg-emerald-600'], competi: [Trophy, 'bg-fuchsia-600'] };
 function SettingsPanel({ st, set, claude }) {
   const { confirm, toast } = useUI();
   const [k, setK] = useState(st.apiKey || '');
@@ -229,6 +230,7 @@ function GameShell({ gid, st, set, onExit, claude, duel, onDuelEnd, tour, onTour
   const timed = mode ? false : timedPref;
   const [left, setLeft] = useState(60);
   const [step, setStep] = useState(1); const [sel, setSel] = useState(abrirReto ? 'daily' : 'normal');   // pantalla de ajustes y modo elegido
+  const [comp, setComp] = useState(null);   // partida competitiva de Trivia (va por su cuenta)
   const roundIds = useRef([]); const dueling = useRef(false); const lastOk = useRef(true);
   const fallos = useRef([]);        // ids falladas en esta partida (para ofrecer sus lecciones al final)
   const [daily, setDaily] = useState(false);
@@ -318,9 +320,12 @@ function GameShell({ gid, st, set, onExit, claude, duel, onDuelEnd, tour, onTour
   const start = () => { if (!T.ok) { toast('Elige al menos dos jugadores, o juega solo.'); return; } T.remember(); begin(T.ids); };
   const startDaily = () => { if (!T.ok) { toast('Elige al menos dos jugadores, o juega solo.'); return; } T.remember(); begin(T.ids, true); };
   const solo = sel === 'crono' || sel === 'muerte';
-  const twoSteps = gid !== 'g11' && sel !== 'daily';          // el reto del día es fijo: no tiene filtros
+  const competi = gid === 'g4' && !tour && sel === 'competi';
+  const twoSteps = gid !== 'g11' && sel !== 'daily' && !competi;   // el reto del día es fijo y en competitivo el tema lo saca la ruleta
   const goStep = (x) => { if (x === 2 && !twoSteps) return; if (x === 2 && !solo && !T.ok) { toast('Elige al menos dos jugadores, o juega solo.'); return; } setStep(x); window.scrollTo({ top: 0 }); };
-  const launch = () => { if (parejas && T.team.length < 3) { toast('Por parejas hacen falta 3 jugadores o más.'); return; } if (solo) begin([st.soloId], false, sel); else if (sel === 'daily') startDaily(); else start(); };
+  const abrirComp = g => { setComp(g); setSel('competi'); setPhase('competi'); window.scrollTo({ top: 0 }); };
+  const launch = () => { if (competi) { if (!T.ok || T.ids.length > 15) { toast(T.ok ? 'En competitivo, como mucho 15 jugadores.' : 'Elige al menos dos jugadores, o juega solo.'); return; } T.remember(); borrarPartida('g4c'); abrirComp(nuevaCompetitiva(st, T.ids, futbol, tlRaw === undefined ? (timed ? 'auto' : 0) : tlRaw)); return; }
+    if (parejas && T.team.length < 3) { toast('Por parejas hacen falta 3 jugadores o más.'); return; } if (solo) begin([st.soloId], false, sel); else if (sel === 'daily') startDaily(); else start(); };
   const onResult = (ok, pts) => {
     setAnswered(true); lastOk.current = ok;
     if (!ok && q) fallos.current.push(q.id);
@@ -360,6 +365,9 @@ function GameShell({ gid, st, set, onExit, claude, duel, onDuelEnd, tour, onTour
   };
   const back = <button type="button" onClick={onExit} className="mb-4 h-11 pl-2 pr-4 inline-flex items-center gap-1 rounded-2xl glass font-semibold text-sm hover:scale-[1.02] active:scale-95 transition" aria-label="Volver al inicio"><ChevronLeft className="w-5 h-5" />Inicio</button>;
 
+  if (phase === 'competi') return <Competitivo inicio={comp} st={st} set={set} claude={claude} onExit={onExit} onSetup={() => { setStep(1); setPhase('intro'); }} />;
+  const compGuardada = phase === 'intro' && gid === 'g4' && !tour && !duel ? leerPartida('g4c') : null;
+  const compSigue = compGuardada?.ids?.every(id => st.players.some(p => p.id === id)) ? compGuardada : null;
   if (phase === 'intro') return <div className="max-w-3xl mx-auto animate-rise">{back}
     <GameHero gid={gid} futbol={futbol} />
     <div className={`${card} mt-4 p-6 sm:p-8 space-y-6`}>
@@ -367,6 +375,10 @@ function GameShell({ gid, st, set, onExit, claude, duel, onDuelEnd, tour, onTour
         <p className="font-bold">Tienes una partida a medias (ibas por la pregunta {sigue.n + 1}).</p>
         <div className="flex gap-2"><button type="button" onClick={() => resume(sigue)} className="flex-1 h-12 rounded-xl bg-violet-600 text-white font-bold">Continuar</button>
           <button type="button" onClick={() => { borrarPartida(gid); setDescartes(x => x + 1); }} className="h-12 px-4 rounded-xl font-bold opacity-70">Descartar</button></div></div>}
+      {compSigue && <div className="p-4 rounded-2xl border-2 border-fuchsia-600 bg-fuchsia-500/10 space-y-2">
+        <p className="font-bold">Tienes una partida competitiva a medias ({compSigue.cat}).</p>
+        <div className="flex gap-2"><button type="button" onClick={() => abrirComp(compSigue)} className="flex-1 h-12 rounded-xl bg-fuchsia-600 text-white font-bold">Continuar</button>
+          <button type="button" onClick={() => { borrarPartida('g4c'); setDescartes(x => x + 1); }} className="h-12 px-4 rounded-xl font-bold opacity-70">Descartar</button></div></div>}
       {twoSteps && <Steps step={step} go={goStep} dos={futbol ? 'Preguntas' : undefined} />}
       {step === 1 || !twoSteps ? <>
       <p className="text-sm text-stone-600 dark:text-slate-300 flex gap-2"><Target className="w-4 h-4 mt-0.5 shrink-0" />{RULES[gid][1]}</p>
@@ -378,6 +390,7 @@ function GameShell({ gid, st, set, onExit, claude, duel, onDuelEnd, tour, onTour
       {!tour && (DUEL_GAMES.includes(gid) || ['g1', 'g2', 'g3', 'g4', 'g8', 'g10', 'g22', 'g23'].includes(gid)) && <div>
         <div className="text-xs font-bold uppercase tracking-[0.16em] opacity-60 mb-2">Modo de juego</div>
         <div className="grid grid-cols-2 gap-2">{[['normal', 'Normal', 'Partida con tus ajustes'],
+          ...(gid === 'g4' ? [['competi', 'Modo competitivo', 'Ruleta de quesitos y eliges cuántos puntos te juegas']] : []),
           ...(['g1', 'g2', 'g3', 'g4', 'g8', 'g10', 'g22', 'g23'].includes(gid) ? [['daily', 'Reto del día', st.dailyDone?.[gid] === today() ? '¡Hecho hoy! Puedes repetirlo' : T.mode === 'grupo' ? '5 rondas, distintas para cada jugador' : '5 rondas, las mismas para todos']] : []),
           ...(T.mode === 'grupo' ? [['parejas', 'Por parejas', 'En cada pregunta se sortea una pareja (3 o más)']] : []),
           ...(DUEL_GAMES.includes(gid) ? [['crono', 'Contrarreloj', 'En solitario, 60 s'], ['muerte', 'Muerte súbita', 'En solitario, un fallo y fuera']] : [])].map(([m, t, d]) =>
@@ -387,12 +400,13 @@ function GameShell({ gid, st, set, onExit, claude, duel, onDuelEnd, tour, onTour
       {gid === 'g4' && !tour && !duel && (sel === 'normal' || sel === 'parejas') && <Pick cols label="Cómo se responde" opts={[[false, 'Con opciones'], [true, 'Sin opciones']]} val={!!st.triviaOpen} on={v => set(s => ({ ...s, triviaOpen: v }))} />}
       {abierta && <p className="text-xs opacity-70">Contestáis en voz alta, destapáis la respuesta y marcáis si habéis acertado. No salen las preguntas que necesitan ver las opciones.</p>}
       {!solo && <div className="space-y-4 p-4 rounded-2xl bg-stone-100 dark:bg-white/5">
-        {sel !== 'daily' && <Pick label={parejas ? 'Número de preguntas' : `Número de rondas${T.mode === 'grupo' ? ' por jugador' : ''}`} opts={[5, 10, 15, 20, 30]} val={roundLen} on={v => set(s => ({ ...s, roundLen: v }))} />}
+        {competi && <p className="text-sm">La ruleta saca el tema y salen 15 preguntas, de 100 a 1.500 puntos. {T.mode === 'grupo' ? 'Por turnos, cada jugador elige la suya (hasta 5 cada uno).' : 'Eliges 5 de las 15.'} Fallar no resta.</p>}
+        {sel !== 'daily' && !competi && <Pick label={parejas ? 'Número de preguntas' : `Número de rondas${T.mode === 'grupo' ? ' por jugador' : ''}`} opts={[5, 10, 15, 20, 30]} val={roundLen} on={v => set(s => ({ ...s, roundLen: v }))} />}
         {parejas && T.team.length > 2 && <p className="text-xs opacity-70">Serán {pairTotal(T.team.length, roundLen)} preguntas y cada jugador juega {2 * pairTotal(T.team.length, roundLen) / T.team.length}. Los dos de la pareja deciden una sola respuesta y los puntos van al marcador de cada uno.</p>}
         {QG ? <>
           <Pick cols label="Tiempo por pregunta" opts={[[0, 'Sin tiempo'], ['auto', 'Auto'], [10, '10 s'], [15, '15 s'], [20, '20 s'], [30, '30 s']]} val={tlRaw === undefined ? (timed ? 'auto' : 0) : tlRaw}
             on={v => set(s => { const tl = { ...(s.tl || {}) }; if (v === 'auto') delete tl[gid]; else tl[gid] = v; return { ...s, tl, timed: { ...s.timed, [gid]: v === 'auto' ? true : v > 0 } }; })} />
-          <p className="text-xs opacity-70 flex items-start gap-1.5"><Timer className="w-4 h-4 shrink-0 mt-px" />{timed ? (gid === 'g3' ? 'Al acabar el tiempo se bloquea tu marca.' : 'Fallar o agotar el tiempo resta 50 pts.') + (tlRaw === undefined ? ' «Auto» usa el tiempo habitual del juego.' : '') : 'Sin presión: piensa lo que quieras. Los puntos por rapidez se mantienen.'}</p>
+          <p className="text-xs opacity-70 flex items-start gap-1.5"><Timer className="w-4 h-4 shrink-0 mt-px" />{timed ? (gid === 'g3' ? 'Al acabar el tiempo se bloquea tu marca.' : competi ? 'Agotar el tiempo cuenta como fallo.' : 'Fallar o agotar el tiempo resta 50 pts.') + (tlRaw === undefined ? ' «Auto» usa el tiempo habitual del juego.' : '') : 'Sin presión: piensa lo que quieras. Los puntos por rapidez se mantienen.'}</p>
         </> : <div>
           <div className="text-sm font-semibold flex items-center gap-1.5 mb-2"><Timer className="w-4 h-4" />Tiempo</div>
           <div className="grid grid-cols-2 gap-1 p-1 rounded-2xl bg-stone-200/70 dark:bg-white/10">{[[false, 'Sin tiempo'], [true, 'Con tiempo']].map(([v, l]) => <button type="button" key={l} onClick={() => set(s => ({ ...s, timed: { ...s.timed, [gid]: v } }))} className={`h-11 rounded-xl font-bold text-sm transition ${timed === v ? 'bg-white dark:bg-white/15 shadow-sm' : 'text-stone-600 dark:text-slate-400'}`}>{l}</button>)}</div>
