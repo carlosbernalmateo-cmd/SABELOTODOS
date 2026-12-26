@@ -26,6 +26,7 @@ export const G4F10 = FUT10.map(([t, d, q, o1, o2, o3, o4], i) => ({ id: 'g4-q' +
 
 import { DONDEREP } from './data_rep_donde.js';
 import { TRIVREP } from './data_rep_triv.js';
+import { DEPORTES } from './data_deportes.js';
 import { OJIREP } from './data_rep_oji.js';
 export const g2Rep = nombres => DONDEREP.map(([t, q, a, b, c, d, x], i) => ({ id: 'g2-r' + n3(i), cat: TIPO[t], difficulty: 'Alta', q, o: [a, b, c, d].map(k => [nombres[k] || es.of(k), k]), a: 0, x: x || '', pv: true }));
 export const G4R = TRIVREP.map(([c, d, q, o1, o2, o3, o4], i) => ({ id: 'g4-r' + n3(i), cat: CAT[c], d: NIV[d] || 'Difícil', q, o: [o1, o2, o3, o4], a: 0, x: '', pv: true }));
@@ -42,3 +43,5 @@ import { DONDET2 } from './data_t2_donde.js';
 export const g2T2 = nombres => DONDET2.map(([t, q, a, b, c, d, x], i) => ({ id: 'g2-s' + n3(i), cat: TIPO[t], difficulty: 'Alta', q, o: [a, b, c, d].map(k => [nombres[k] || es.of(k), k]), a: 0, x: x || '', pv: true }));
 import { OJIT2 } from './data_t2_oji.js';
 export const G3S = OJIT2.map(([cat, q, u, a], i) => ({ id: 'g3-s' + n3(i), cat, q, u, a: Number(a), x: '', pv: true }));
+
+export const G4DP = DEPORTES.map(([d, q, o1, o2, o3, o4], i) => ({ id: 'g4-dp' + n3(i), cat: 'Curiosidades', d: NIV[d] || 'Difícil', q, o: [o1, o2, o3, o4], a: 0, x: '', pv: true }));
