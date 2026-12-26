@@ -132,3 +132,45 @@ test('reglas: priv, inb, tinta y gs.pj', () => {
   assert.ok(w(B, '/tinta/' + B.uid, null));
   assert.equal(w(B, '/otra', 'x'), false);
 });
+
+/* ---- Trivia competitiva (g31) ---- */
+const BANCO_C = ['Geografía', 'Historia', 'Ciencia', 'Arte y cultura', 'Curiosidades', 'Fútbol'].flatMap(cat => ['Fácil', 'Media', 'Difícil'].flatMap(d =>
+  Array.from({ length: 8 }, (_, i) => ({ id: `${cat}-${d}-${i}`, cat, d, q: `¿${cat} ${d} ${'abcdefgh'[i].repeat(9)}?`, o: [`ok-${cat}-${d}-${i}`, 'b', 'c', 'd'], a: 0, x: 'porque sí' }))));
+const nueva31 = (opts = {}) => F.iniciar('g31', ['a', 'b'], opts, { now: 1000, rnd: () => 0, banco: BANCO_C });
+
+test('competitivo: ruleta, 15 casillas de fácil a difícil y puntos crecientes', () => {
+  const H = nueva31();
+  assert.equal(H.pub.f, 'ruleta'); assert.equal(H.pub.cat, 'Geografía');
+  assert.deepEqual(H.pub.celdas.map(c => c.v), Array.from({ length: 15 }, (_, i) => (i + 1) * 100));
+  assert.deepEqual(H.pub.celdas.map(c => c.d), [...Array(5).fill('Fácil'), ...Array(5).fill('Media'), ...Array(5).fill('Difícil')]);
+  assert.ok(H.sec.filas.every(r => r.cat === 'Geografía'));
+  assert.equal(H.pub.total, 10);
+  assert.equal(F.reloj(H, { now: 1000 + F.GIRO_ONLINE }).pub.f, 'tablero');
+  assert.equal(nueva31({ futbol: true }).pub.cat, 'Fútbol');
+});
+test('competitivo: solo elige y responde quien tiene el turno; la casilla se gasta y no viaja la solución', () => {
+  let H = F.reloj(nueva31(), { now: 99999 });
+  const di = (pid, t, v) => F.recibir(H, pid, { k: H.pub.k, t, v }, { now: 2000, rnd: () => 0 });
+  assert.equal(di('b', 'elegir', 14), H);
+  H = di('a', 'elegir', 14);
+  assert.equal(H.pub.f, 'pregunta'); assert.ok(!JSON.stringify(H.pub).includes('porque'));
+  assert.equal(di('b', 'resp', H.sec.a), H);
+  H = di('a', 'resp', H.sec.a);
+  assert.equal(H.pub.sc.a, 1500); assert.equal(H.pub.res.ok, true); assert.deepEqual(H.pub.celdas[14].u, { ok: true });
+  H = F.anfitrion(H, { t: 'seguir' }, { now: 3000 });
+  assert.equal(H.pub.quien, 'b');
+  assert.equal(di('b', 'elegir', 14), H, 'la casilla gastada no se puede repetir');
+  H = di('b', 'elegir', 0);
+  H = F.reloj(H, { now: H.pub.hasta });
+  assert.equal(H.pub.res.ok, false); assert.equal(H.pub.sc.b, 0);
+});
+test('competitivo: cada uno juega 5 y termina; otro anfitrión conserva marcador y casillas', () => {
+  let H = F.reloj(nueva31(), { now: 99999 });
+  for (let t = 0; t < 10; t++) {
+    H = F.recibir(H, H.pub.quien, { k: H.pub.k, t: 'elegir', v: t }, { now: 1 });
+    H = F.recibir(H, H.pub.quien, { k: H.pub.k, t: 'resp', v: H.sec.a }, { now: 1 });
+    if (t === 4) { const R = F.retomar(H.pub, { now: 1, banco: BANCO_C }); assert.equal(R.pub.f, 'tablero'); assert.equal(R.pub.turno, 5); assert.deepEqual(R.pub.sc, H.pub.sc); assert.equal(R.pub.celdas.filter(c => c.u).length, 5); H = R; continue; }
+    H = F.anfitrion(H, { t: 'seguir' }, { now: 1 });
+  }
+  assert.equal(H.pub.f, 'fin');
+});

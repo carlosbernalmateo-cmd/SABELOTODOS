@@ -36,6 +36,8 @@ export const ONLINE_GAMES = ['g4', 'g23', 'g3', 'g8', 'g22', 'g1', 'g2'];
 // los juegos de grupo van aparte: no son de preguntas ni entran en el torneo
 const TODOS = ONLINE_GAMES.concat(FIESTA);
 const esFiesta = gs => !!gs && FIESTA.includes(gs.g);
+// la Trivia competitiva (g31) no es un juego del catálogo: se elige en «Tipo de partida»
+const metaDe = id => id === 'g31' ? { ...GAMES.find(g => g.id === 'g4'), title: 'Trivia competitiva', short: 'Competitivo' } : GAMES.find(g => g.id === id);
 const EMOJIS = ['🦊', '🐼', '🐸', '🦁', '🐙', '🦄', '🐧', '🐯', '🐨', '🦉', '🐳', '🌵'];
 // los emojis ya no se ofrecen, pero quien tuviera uno guardado lo conserva
 const okIcon = e => isDino(e) || EMOJIS.includes(e);
@@ -490,7 +492,7 @@ function Room({ st, set, claude, code, pid, R, players, me, hostP, amHost, gs: r
   const link = NET.shareLink(code, ART_URL);
   const exit = async () => { if (gs && (gs.ph === 'q' || gs.ph === 'rev') && !(await confirm({ title: '¿Salir de la sala?', msg: amHost ? 'Eres el anfitrión: otro jugador tomará el control.' : 'Si vuelves con el mismo código recuperas tus puntos.', ok: 'Salir' }))) return; R.say({ host: false, gs: null }); onLeave(); };
 
-  const meta = GAMES.find(g => g.id === (gs?.g || 'g4'));
+  const meta = metaDe(gs?.g || 'g4');
   const tour = gs ? tourGames(gs.e) : null;
   const where = tour && (gs.ph === 'q' || gs.ph === 'rev') ? `Torneo ${legOf(gs.r, gs.n, tour.length) + 1}/${tour.length} · ${meta.title}` : tour ? 'Torneo' : meta.title;
   return <div data-playing className="max-w-3xl lg:max-w-4xl mx-auto relative">
@@ -531,6 +533,7 @@ function Lobby({ st, set, claude, code, link, gs, amHost, hostP, roster, onSet, 
   const aiId = aiGames.includes(aiGame) ? aiGame : aiGames[0];
   const hasStep2 = !!tour || ['g1', 'g2', 'g3', 'g4', 'g8', 'g23'].includes(gs.g);
   const grupo = !tour && FIESTA.includes(gs.g);
+  const competi = !tour && gs.g === 'g31';
   const setTour = games => onSet({ e: tourE(games), g: games[0] });
   const toggle = id => { if (!tour) return onSet({ g: id }); const games = has(id) ? tour.filter(x => x !== id) : tour.concat(id).slice(0, TOUR_MAX); if (games.length) setTour(games); };
   const short = id => GAMES.find(x => x.id === id).short;
@@ -559,14 +562,15 @@ function Lobby({ st, set, claude, code, link, gs, amHost, hostP, roster, onSet, 
       <div className="flex items-center justify-between"><div className="font-bold">Partida</div>{!amHost && <span className="text-xs opacity-60">La elige {hostP?.nm || 'el anfitrión'}</span>}</div>
       {two && <Steps step={step} go={go} />}
       {first && !tour && !grupo && <p className="text-sm text-stone-600 dark:text-slate-300 flex gap-2"><Target className="w-4 h-4 mt-0.5 shrink-0" />{gs.g === 'g3' ? 'Arrastra la regla hasta donde te diga el ojo. Es logarítmica: cuenta cuántas VECES fallas. Clavarla da 200 pts; fallar ×10, cero.' : 'Cada acierto vale de 100 a 200 pts: cuanto antes respondas, más.'}</p>}
-      {first && <><Pick label="Tipo de partida" opts={[[false, 'Un juego'], [true, '🏆 Torneo']]} val={!!tour} on={amHost ? v => { if (v && !tour) { const g = grupo ? 'g4' : gs.g; onSet({ e: tourE([g]), g, n: gs.n < 10 ? 10 : gs.n }); } else if (!v && tour) onSet({ e: 0 }); } : null} />
-      <div className="text-xs font-bold uppercase tracking-[0.16em] opacity-60">{tour ? `Juegos del torneo, en orden (${TOUR_MIN} a ${TOUR_MAX})` : 'Modo de juego'}</div>
-      <div className="grid grid-cols-2 gap-2">{(tour ? ONLINE_GAMES : TODOS).map(id => { const g = GAMES.find(x => x.id === id); const Icon = g.icon; const fb = id === 'g4' && amHost && st.triviaCat === 'Fútbol'; const on = has(id); const k = tour ? tour.indexOf(id) : -1;
+      {first && <><Pick label="Tipo de partida" opts={[['uno', 'Un juego'], ['torneo', '🏆 Torneo'], ['competi', '⚡ Competitivo']]} val={tour ? 'torneo' : competi ? 'competi' : 'uno'} on={amHost ? v => { if (v === 'torneo' && !tour) { const g = grupo ? 'g4' : gs.g; onSet({ e: tourE([g]), g, n: gs.n < 10 ? 10 : gs.n }); } else if (v === 'competi' && fiesta) onSet({ e: 0, g: 'g31' }); else if (v === 'uno' && (tour || competi)) onSet({ e: 0, g: competi ? 'g4' : gs.g }); } : null} />
+      {amHost && !fiesta && <p className="text-xs opacity-60">El modo competitivo aún no está activado en esta sala.</p>}
+      {competi ? <p className="text-sm font-bold">Trivia competitiva</p> : <><div className="text-xs font-bold uppercase tracking-[0.16em] opacity-60">{tour ? `Juegos del torneo, en orden (${TOUR_MIN} a ${TOUR_MAX})` : 'Modo de juego'}</div>
+      <div className="grid grid-cols-2 gap-2">{(tour ? ONLINE_GAMES : TODOS.filter(x => x !== 'g31')).map(id => { const g = GAMES.find(x => x.id === id); const Icon = g.icon; const fb = id === 'g4' && amHost && st.triviaCat === 'Fútbol'; const on = has(id); const k = tour ? tour.indexOf(id) : -1;
         const off = (id === 'g23' && !quien) || (FIESTA.includes(id) && !fiesta);
         return <button type="button" key={id} disabled={!amHost || off} onClick={() => toggle(id)} className={`relative overflow-clip min-h-[72px] p-3 rounded-2xl text-left text-white bg-gradient-to-br ${POSTER[fb ? 'fb' : id].bg} transition ${on ? 'ring-4 ring-offset-2 ring-emerald-400 ring-offset-white dark:ring-offset-slate-900' : 'opacity-60'} ${amHost ? 'hover:opacity-100' : ''}`}>
           <Icon className="w-5 h-5" /><div className="font-display font-extrabold text-lg leading-tight mt-1">{fb ? 'Trivia de fútbol' : g.title}</div>
           {off && <span className="block text-[11px] font-semibold">Aún sin activar</span>}
-          {k >= 0 && <span className="absolute right-2 top-2 h-7 w-7 grid place-items-center rounded-full bg-white text-slate-900 font-black text-sm">{k + 1}</span>}</button>; })}</div>
+          {k >= 0 && <span className="absolute right-2 top-2 h-7 w-7 grid place-items-center rounded-full bg-white text-slate-900 font-black text-sm">{k + 1}</span>}</button>; })}</div></>}
       {grupo ? (amHost ? <OpcionesFiesta g={gs.g} st={st} set={set} roster={roster} /> : <p className="text-sm font-semibold">Las opciones las elige {hostP?.nm || 'el anfitrión'}.</p>) : <>
       <Pick label={tour ? 'Preguntas en total (se reparten entre los juegos)' : 'Número de rondas'} opts={(full ? ALL_ROUNDS : ROUNDS).filter(n => !tour || n >= 10)} val={gs.n} on={amHost ? n => onSet({ n }) : null} />
       {!tour && (amHost ? <>
