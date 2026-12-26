@@ -1,5 +1,6 @@
 /* Modo competitivo de Trivia: en cada turno se pulsa la ruleta, sale un quesito (tema) y se elige una de sus
-   15 preguntas, de más fácil a más difícil y cada una vale más; la elegida queda tachada en su quesito. Sin pantalla. */
+   15 preguntas, de más fácil a más difícil y cada una vale más. La casilla elegida queda tachada solo para quien la ha jugado;
+   para los demás sigue ahí, con los mismos puntos y otra pregunta. Sin pantalla. */
 import { pickFresh } from './antirep.js';
 import { pairSchedule, needsOptions } from './parejas.js';
 import { POR_ID } from './data_quesitos.js';
@@ -43,4 +44,21 @@ export function tablero(banco, cat, vistas = [], sinOpciones = false) {
     out = out.concat(coge(todas.filter(r => !ya.has(r.id)), CASILLAS - out.length));
   }
   return out.slice(0, CASILLAS).sort((a, b) => NIVELES.indexOf(a.d) - NIVELES.indexOf(b.d));
+}
+
+/* lo que ve quien tiene el turno en la casilla i: tachada si él (en parejas, cualquiera de los dos) ya la jugó.
+   usadas = {casilla: {jugador: {ok}}} de un quesito. */
+export const jugada = (usadas, i, ids) => ids.map(id => usadas?.[i]?.[id]).find(Boolean) || null;
+export const celdasPara = (filas, usadas, ids) => celdasDe(filas).map((c, i) => ({ ...c, u: jugada(usadas, i, ids) }));
+
+/* cambia la pregunta ya hecha de la casilla i por otra del mismo quesito y nivel que no haya salido en la partida */
+export function cambiar(banco, filas, i, cat, preguntadas = [], vistas = [], sinOpciones = false) {
+  const r = filas[i], fuera = new Set([...preguntadas, ...filas.map(x => x.id)]);
+  const libres = banco.filter(x => !fuera.has(x.id) && (cat === 'Fútbol' ? x.cat === 'Fútbol' : quesitoDe(x) === cat) && !(sinOpciones && needsOptions(x.q)));
+  const nivel = libres.filter(x => x.d === r.d);
+  const igual = nivel.filter(x => (x.cat === 'Fútbol') === (r.cat === 'Fútbol'));   // en Deportes, fútbol por fútbol y otro por otro
+  const pool = igual.length ? igual : nivel.length ? nivel : libres;
+  if (!pool.length) return filas;
+  const [nueva] = pickFresh('g4', pool, vistas, 1, banco);
+  return filas.map((x, k) => k === i ? nueva : x);
 }

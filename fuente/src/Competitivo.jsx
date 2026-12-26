@@ -2,7 +2,7 @@
 import React, { useEffect, useState } from 'react';
 import { ChevronLeft } from 'lucide-react';
 import { Ruleta, Tablero } from './Ruleta.jsx';
-import { tablero, girar, valor, turnosPor, segundos, sorteoParejas, celdasDe } from './competitivo.js';
+import { tablero, girar, valor, turnosPor, segundos, sorteoParejas, celdasPara, jugada, cambiar } from './competitivo.js';
 import { RoundG4, RoundG4Oral } from './Choice.jsx';
 import { Scoreboard, Handoff, Results } from './Match.jsx';
 import { BASE, card } from './shared.jsx';
@@ -14,15 +14,15 @@ import { isDino } from './DinoIcon.jsx';
 import { useUI } from './ui.jsx';
 
 export function nuevaCompetitiva(st, ids, futbol, tiempo, parejas = false, abierta = false) {
-  const G = { ids, pares: parejas && ids.length > 2 ? sorteoParejas(ids) : null, futbol, tiempo, abierta, filas: {}, usadas: {}, cat: null, sel: null, turno: 0, sc: {}, hits: {}, f: 'ruleta' };
+  const G = { ids, pares: parejas && ids.length > 2 ? sorteoParejas(ids) : null, futbol, tiempo, abierta, filas: {}, usadas: {}, preguntadas: [], cat: null, sel: null, turno: 0, sc: {}, hits: {}, f: 'ruleta' };
   if (ids.length > 1) G.f = 'pasar';
   return futbol ? conTema(st, G, 'Fútbol') : G;
 }
+const bancoDe = st => { const hid = st.hidden?.g4 || []; return BASE.g4.concat(st.ai.g4 || []).filter(r => !hid.includes(r.id)); };
 /* pone el tema del turno y, la primera vez que sale, saca sus 15 preguntas */
 function conTema(st, G, cat) {
   if (G.filas[cat]) return { ...G, cat };
-  const hid = st.hidden?.g4 || [];
-  const banco = BASE.g4.concat(st.ai.g4 || []).filter(r => !hid.includes(r.id));
+  const banco = bancoDe(st);
   return { ...G, cat, filas: { ...G.filas, [cat]: tablero(banco, cat, st.seen?.g4, G.abierta) } };
 }
 
@@ -41,8 +41,8 @@ export default function Competitivo({ inicio, st, set, claude, onExit, onSetup }
   usePartida('g4t', G.f === 'fin' ? false : G);
   useEffect(() => { window.scrollTo({ top: 0 }); }, [G.f, G.turno]);
 
-  const filas = G.cat ? G.filas[G.cat] : [], usadas = G.usadas[G.cat] || {};
-  const celdas = celdasDe(filas).map((c, i) => ({ ...c, u: usadas[i] || null }));
+  const filas = G.cat ? G.filas[G.cat] : [], usadas = G.usadas[G.cat] || {}, ids = juegan.map(p => p.id);
+  const celdas = celdasPara(filas, usadas, ids);
   // la ruleta solo se mueve al pulsarla; el quesito que se sortea queda guardado
   const tirar = () => { setGirada(false); setG(conTema(st, G, girar())); };
   const elegir = i => {
@@ -53,7 +53,7 @@ export default function Competitivo({ inicio, st, set, claude, onExit, onSetup }
     const i = G.sel, r = filas[i], quien = juegan.map(p => p.id), pts = ok ? valor(i) : 0;   // en parejas puntúan los dos
     if (!multi || quien.includes(st.soloId)) set(s => { const m = new Set(s.missed?.g4 || []); if (ok) m.delete(r.id); else m.add(r.id); return { ...recordQ(s, 'g4', ok, r.cat), missed: { ...(s.missed || {}), g4: [...m] } }; });
     const suma = (o, n) => ({ ...o, ...Object.fromEntries(quien.map(id => [id, (o[id] || 0) + n])) });
-    setG(g => ({ ...g, usadas: { ...g.usadas, [g.cat]: { ...g.usadas[g.cat], [i]: { ok } } }, sc: suma(g.sc, pts), hits: suma(g.hits, ok ? 1 : 0) }));
+    setG(g => ({ ...g, usadas: { ...g.usadas, [g.cat]: { ...g.usadas[g.cat], [i]: { ...g.usadas[g.cat]?.[i], ...Object.fromEntries(quien.map(id => [id, { ok }])) } } }, sc: suma(g.sc, pts), hits: suma(g.hits, ok ? 1 : 0) }));
   };
   const fin = g => {
     const t = new Date().toLocaleDateString('sv-SE'), y = new Date(Date.now() - 864e5).toLocaleDateString('sv-SE');
@@ -68,11 +68,14 @@ export default function Competitivo({ inicio, st, set, claude, onExit, onSetup }
   const seguir = () => {
     if (G.turno + 1 >= total) { setG({ ...G, f: 'fin' }); fin(G); return; }
     setGirada(false);
-    const sig = { ...G, turno: G.turno + 1, sel: null, cat: G.futbol ? 'Fútbol' : null, f: multi ? 'pasar' : G.futbol ? 'tablero' : 'ruleta' };
+    // la pregunta ya ha salido: quien caiga en esa casilla y no la haya jugado tendrá otra
+    const hechas = [...(G.preguntadas || []), filas[G.sel].id];
+    const nuevas = cambiar(bancoDe(st), filas, G.sel, G.cat, hechas, st.seen?.g4, G.abierta);
+    const sig = { ...G, filas: { ...G.filas, [G.cat]: nuevas }, preguntadas: hechas, turno: G.turno + 1, sel: null, cat: G.futbol ? 'Fútbol' : null, f: multi ? 'pasar' : G.futbol ? 'tablero' : 'ruleta' };
     setG(sig);
   };
   // partida recuperada con la pregunta ya contestada: se pasa a la siguiente
-  useEffect(() => { if (inicio.f === 'pregunta' && inicio.usadas[inicio.cat]?.[inicio.sel]) seguir(); }, []);
+  useEffect(() => { if (inicio.f === 'pregunta' && jugada(inicio.usadas[inicio.cat], inicio.sel, ids)) seguir(); }, []);
 
   const back = <button type="button" onClick={onExit} className="mb-4 h-11 pl-2 pr-4 inline-flex items-center gap-1 rounded-2xl glass font-semibold text-sm active:scale-95 transition"><ChevronLeft className="w-5 h-5" />Inicio</button>;
   if (G.f === 'fin') {
@@ -83,7 +86,7 @@ export default function Competitivo({ inicio, st, set, claude, onExit, onSetup }
         onAgain={() => { setGirada(false); setG(nuevaCompetitiva(st, G.ids, G.futbol, G.tiempo, !!G.pares, G.abierta)); }} onChange={onSetup} onExit={onExit} /></div>;
   }
   const r = G.sel != null ? filas[G.sel] : null;
-  const contestada = G.sel != null && !!usadas[G.sel];
+  const contestada = G.sel != null && !!jugada(usadas, G.sel, ids);
   const d = r && describeQ('g4', r);
   const Ronda = G.abierta ? RoundG4Oral : RoundG4;
   return <div data-playing className="max-w-2xl lg:max-w-4xl mx-auto">
