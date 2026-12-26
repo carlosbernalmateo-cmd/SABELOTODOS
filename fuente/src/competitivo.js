@@ -62,7 +62,9 @@ export const celdasPara = (filas, usadas, ids) => celdasDe(filas).map((c, i) => 
 export function cambiar(banco, filas, i, cat, preguntadas = [], vistas = [], sinOpciones = false) {
   const r = filas[i], fuera = new Set([...preguntadas, ...filas.map(x => x.id)]);
   const libres = banco.filter(x => !fuera.has(x.id) && (cat === 'Fútbol' ? x.cat === 'Fútbol' : quesitoDe(x) === cat) && !(sinOpciones && needsOptions(x.q)));
-  const nivel = libres.filter(x => x.d === r.d);
+  const casilla = libres.filter(x => x.n === i + 1);   // primero, otra de la misma puntuación
+  if (casilla.length) { const [otra] = pickFresh('g4', casilla, vistas, 1, banco); return filas.map((x, k) => k === i ? otra : x); }
+  const nivel = libres.filter(x => x.d === r.d && !x.n);
   const igual = nivel.filter(x => (x.cat === 'Fútbol') === (r.cat === 'Fútbol'));   // en Deportes, fútbol por fútbol y otro por otro
   const pool = igual.length ? igual : nivel.length ? nivel : libres;
   if (!pool.length) return filas;
