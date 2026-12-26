@@ -9,6 +9,7 @@ const dino = (head = 'Nada', eyes = 'Nada') => emoOf([0, slot(1, head), slot(2, 
 
 // objetos que el dino lleva abajo a la derecha
 const P = {
+  claqueta: <g {...l}><rect x="232" y="290" width="164" height="104" rx="12" fill="#fff" /><path d="M232 290L224 254L382 224L390 260Z" fill="#111" /><path d="M262 247L292 276M308 238L338 267M352 230L380 258" fill="none" stroke="#fff" /><path d="M254 326H374M254 358H338" fill="none" /></g>,
   dado: <g {...l}><rect x="262" y="268" width="128" height="128" rx="24" fill="#fff" transform="rotate(10 326 332)" /><g fill={K} stroke="none">{[[296, 300], [358, 312], [327, 332], [294, 352], [356, 364]].map(([x, y]) => <circle key={x + '-' + y} cx={x} cy={y} r="11" />)}</g></g>,
   mapa: <g {...l}><path d="M198 262L262 240L330 262L396 240V368L330 392L262 368L198 392Z" fill="#FFF1C9" /><path d="M262 240V368M330 262V392" fill="none" strokeWidth="6" /><path d="M218 340Q250 280 290 318T360 300" fill="none" stroke="#E11D48" strokeDasharray="2 20" /><path d="M350 286l22 22M372 286l-22 22" stroke="#E11D48" /><path d="M214 290Q232 272 250 292Q234 312 214 290Z" fill="#7BD96F" strokeWidth="6" /></g>,
   columna: <g {...l} fill="#fff"><path d="M270 266H394V292H270ZM286 292H378V370H286ZM262 370H402V398H262Z" /><path d="M310 298V364M332 298V364M354 298V364" fill="none" strokeWidth="6" /></g>,
@@ -30,6 +31,9 @@ const P = {
 
 // nombre del tema → color de la tarjeta, dino y objeto
 const T = {
+  'Arte, Literatura y Cine': ['#C98A4B', dino('Boina de pintor'), 'claqueta'],
+  'Ciencias y Naturaleza': ['#5FD36A', dino('Nada', 'Gafas redondas'), 'matraz'],
+  'Deportes y Pasatiempos': ['#FF9F45', dino('Deportista'), 'balon'],
   'Mixto': ['#FFB4C9', dino('De fiesta'), 'dado'],
   'Geografía': ['#9BE38A', dino('Vaquero'), 'mapa'],
   'Historia': ['#FF8F6B', dino('Corona'), 'columna'],
@@ -66,4 +70,10 @@ export function DinoTemas({ label = 'Tema', opts, val, on }) {
         {sel && <span aria-hidden="true" className="absolute -top-1.5 -right-1.5 h-6 w-6 grid place-items-center rounded-full bg-[#111] text-white text-sm font-black">✓</span>}
       </button>;
     })}</div></div>;
+}
+
+/* El dino disfrazado de un tema, solo (para la ruleta del modo competitivo) */
+export function DinoTema({ name, className = '' }) {
+  const [, emo, prop] = T[name] || T.Mixto;
+  return <span aria-hidden="true" className={`relative block aspect-square ${className}`}><DinoIcon id={emo} /><svg viewBox="-35 -60 460 460" className="absolute inset-0 w-full h-full">{P[prop]}</svg></span>;
 }
