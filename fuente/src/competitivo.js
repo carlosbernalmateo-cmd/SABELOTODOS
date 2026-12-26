@@ -1,7 +1,7 @@
-/* Modo competitivo de Trivia: la ruleta elige el quesito (tema) y salen 15 preguntas de ese tema,
-   de más fácil a más difícil; cada una vale más que la anterior y cada jugador elige la suya. Sin pantalla. */
+/* Modo competitivo de Trivia: en cada turno se pulsa la ruleta, sale un quesito (tema) y se elige una de sus
+   15 preguntas, de más fácil a más difícil y cada una vale más; la elegida queda tachada en su quesito. Sin pantalla. */
 import { pickFresh } from './antirep.js';
-import { pairSchedule } from './parejas.js';
+import { pairSchedule, needsOptions } from './parejas.js';
 import { POR_ID } from './data_quesitos.js';
 
 /* los quesitos del Trivial clásico (el cine va con Arte y Literatura y, en vez de Espectáculos, está Curiosidades) */
@@ -23,12 +23,13 @@ export const sorteoParejas = (ids, rnd = Math.random) => {
   return pairSchedule(ids, t, rnd);
 };
 export const segundos = (tiempo, d) => tiempo === 'auto' ? AUTO[d] || 20 : tiempo || 0;
+export const celdasDe = filas => filas.map((r, i) => ({ v: valor(i), d: r.d, u: null }));
 export const girar = (rnd = Math.random) => CATS_RULETA[Math.floor(rnd() * CATS_RULETA.length)];
 
 /* 15 preguntas del quesito: 5 fáciles, 5 medias y 5 difíciles, primero las no vistas. Si de un nivel faltan, se completa con otras.
    En Deportes, hasta 3 de cada nivel no son de fútbol, para que el fútbol no se lo coma todo. */
-export function tablero(banco, cat, vistas = []) {
-  const todas = banco.filter(r => cat === 'Fútbol' ? r.cat === 'Fútbol' : quesitoDe(r) === cat);
+export function tablero(banco, cat, vistas = [], sinOpciones = false) {
+  const todas = banco.filter(r => (cat === 'Fútbol' ? r.cat === 'Fútbol' : quesitoDe(r) === cat) && !(sinOpciones && needsOptions(r.q)));
   const coge = (pool, n) => pickFresh('g4', pool, vistas, Math.max(0, Math.min(n, pool.length)), banco);
   let out = [];
   for (const d of NIVELES) {
