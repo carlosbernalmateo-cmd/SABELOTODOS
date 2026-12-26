@@ -14,26 +14,26 @@ export const GEO3 = `
 ¿En qué país está la ciudad de Múnich?|Alemania|Austria|Suiza|Polonia
 #5
 ¿En qué país está el fiordo de Geiranger?|Noruega|Suecia|Islandia|Finlandia
-¿Qué río pasa por Roma?|Tíber|Arno|Po|Adigio
 ¿En qué país está la ciudad de Brujas?|Bélgica|Países Bajos|Francia|Luxemburgo
+#6
+¿Qué río pasa por Niamey?|Níger|Senegal|Volta|Gambia
 #7
-¿En qué país está el monte Olimpo más famoso?|Grecia|Turquía|Chipre|Italia
 ¿En qué país está la ciudad de Gdansk?|Polonia|Lituania|Letonia|Alemania
+#9
+¿Qué río pasa por Vientián?|Mekong|Irawadi|Menam Chao Phraya|Salween
+#10
+¿En qué país está el cañón del río Fish?|Namibia|Botsuana|Sudáfrica|Angola
 #11
 ¿En qué país está el lago Ohrid junto con Macedonia del Norte?|Albania|Grecia|Montenegro|Serbia
 ¿Qué río pasa por Podgorica?|Morača|Drina|Neretva|Vardar
 ¿En qué país está la ciudad de Bujará?|Uzbekistán|Turkmenistán|Tayikistán|Kazajistán
 ¿En qué país está el lago Turkana en su mayor parte?|Kenia|Etiopía|Uganda|Sudán del Sur
-¿Qué río pasa por Niamey?|Níger|Senegal|Volta|Gambia
 #13
-¿Qué río pasa por Vientián?|Mekong|Irawadi|Menam Chao Phraya|Salween
 ¿En qué país está el lago Issyk-Kul?|Kirguistán|Kazajistán|Tayikistán|Uzbekistán
-¿Qué río pasa por Banjul en su desembocadura?|Gambia|Senegal|Casamance|Volta
 #15
 ¿Qué río pasa por Timbu, capital de Bután?|Wang Chhu|Manas|Punatsang Chhu|Amo Chhu
 ¿Qué río pasa por Ulán Bator?|Tuul|Selenga|Orjón|Kerulen
 ¿Qué río pasa por Dusambé?|Varzob|Vajsh|Zeravshan|Panj
-¿En qué país está el cañón del río Fish?|Namibia|Botsuana|Sudáfrica|Angola
 `;
 export const HIS3 = `
 #2
@@ -41,8 +41,6 @@ export const HIS3 = `
 ¿Qué rey legendario de Camelot tenía la espada Excalibur?|Arturo|Ricardo|Lancelot|Uther
 ¿Qué pueblo antiguo celebró los primeros Juegos de Olimpia?|Griego|Romano|Egipcio|Persa
 ¿En qué país gobernaban los faraones?|Egipto|Grecia|Persia|India
-#3
-¿Qué navegante portugués inició la primera vuelta al mundo y murió en Filipinas?|Magallanes|Vasco de Gama|Bartolomé Díaz|Cabral
 #4
 ¿Qué presidente de Estados Unidos fue asesinado en Dallas en 1963?|Kennedy|Lincoln|Nixon|Johnson
 ¿Qué emperatriz rusa del siglo XVIII fue llamada «la Grande»?|Catalina II|Isabel I|Ana I|Alejandra
@@ -51,12 +49,14 @@ export const HIS3 = `
 ¿En qué año fue el levantamiento del 2 de mayo en Madrid?|1808|1812|1805|1814
 ¿Qué regente gobernó durante la minoría de Alfonso XIII?|María Cristina de Habsburgo|María Cristina de Borbón|Isabel II|Victoria Eugenia
 ¿En qué batalla de 216 a. C. aplastó Aníbal a los romanos?|Cannas|Trebia|Trasimeno|Zama
-#14
+#9
+¿En qué año fue la batalla de Aljubarrota?|1385|1369|1367|1415
+#10
 ¿En qué año conquistó Fernando III la ciudad de Sevilla?|1248|1236|1252|1266
+#14
 ¿En qué año fue conquistada Córdoba por Fernando III?|1236|1248|1212|1224
 ¿En qué año tomó Jaime I la ciudad de Valencia?|1238|1229|1244|1265
 ¿En qué año tomó Jaime I la ciudad de Mallorca?|1229|1238|1235|1220
-¿En qué año fue la batalla de Aljubarrota?|1385|1369|1367|1415
 ¿En qué año fue la batalla de Nájera entre Pedro I y Enrique?|1367|1369|1360|1385
 `;
 export const ART3 = `
@@ -71,9 +71,6 @@ export const ART3 = `
 #4
 ¿Quién creó a Tintín?|Hergé|Uderzo|Goscinny|Peyo
 ¿Quién dirigió «Tiburón»?|Steven Spielberg|John Carpenter|Ridley Scott|Brian De Palma
-#5
-¿Quién esculpió el «David» de mármol de Florencia?|Miguel Ángel|Donatello|Bernini|Verrocchio
-#6
 #7
 ¿Quién escribió «Ensayo sobre la ceguera»?|José Saramago|Lobo Antunes|Eça de Queirós|Pessoa
 ¿Quién escribió «La ciudad de los prodigios»?|Eduardo Mendoza|Juan Marsé|Vázquez Montalbán|Antonio Muñoz Molina
@@ -103,7 +100,6 @@ export const CIE3 = `
 ¿Qué órgano filtra la sangre y produce la orina?|El riñón|El hígado|El bazo|La vejiga
 #7
 ¿Cuál es el símbolo químico del cobre?|Cu|Co|Cb|Cr
-¿Cuál es la unidad de presión del Sistema Internacional?|Pascal|Bar|Atmósfera|Newton
 #12
 ¿Qué elemento tiene número atómico 36?|Criptón|Xenón|Bromo|Rubidio
 ¿Qué elemento tiene número atómico 56?|Bario|Cesio|Lantano|Estroncio
@@ -130,16 +126,14 @@ export const DEP3 = `
 ¿En qué deporte se usan guantes y un ring?|Boxeo|Judo|Esgrima|Sumo
 #2
 ¿En qué deporte se usa una tabla sobre las olas?|Surf|Vela|Remo|Piragüismo
-¿Qué deporte practica Pau Gasol?|Baloncesto|Balonmano|Voleibol|Tenis
+¿En qué deporte hizo carrera Pau Gasol?|Baloncesto|Balonmano|Voleibol|Tenis
 ¿De qué color es la tarjeta de expulsión en fútbol?|Roja|Amarilla|Azul|Negra
 ¿En qué deporte se usa un palo para meter la bola en un hoyo?|Golf|Polo|Hockey|Croquet
-¿Qué juego de mesa usa dados, casillas y ocas?|La oca|El parchís|El dominó|Las damas
 #3
 ¿Qué deporte se juega en Wimbledon?|Tenis|Críquet|Rugby|Golf
 ¿Cuántos jugadores tiene un equipo de fútbol sala en pista?|5|6|7|4
 ¿En qué deporte se salta con una pértiga?|Atletismo|Gimnasia|Esquí|Natación
 #5
-¿En qué deporte se compite por la Copa Stanley?|Hockey sobre hielo|Béisbol|Fútbol americano|Baloncesto
 ¿En qué deporte destacó Indurain?|Ciclismo|Motociclismo|Atletismo|Remo
 #7
 ¿En qué deporte se disputa la Super Bowl?|Fútbol americano|Béisbol|Baloncesto|Hockey
@@ -148,20 +142,19 @@ export const DEP3 = `
 ¿En qué ciudad se celebraron los Juegos Olímpicos de 1960?|Roma|Tokio|Melbourne|Múnich
 ¿En qué ciudad se celebraron los Juegos Olímpicos de 1976?|Montreal|Múnich|Moscú|Toronto
 ¿En qué ciudad se celebraron los Juegos Olímpicos de 1948?|Londres|Helsinki|Roma|Estocolmo
+¿Quién ganó el Tour de Francia de 1973?|Luis Ocaña|Eddy Merckx|Joop Zoetemelk|Raymond Poulidor
 #10
 ¿En qué ciudad se celebraron los Juegos de 1912?|Estocolmo|Amberes|Londres|Berlín
 ¿En qué ciudad se celebraron los Juegos de 1900?|París|Londres|San Luis|Atenas
 ¿En qué ciudad se celebraron los Juegos de 1904?|San Luis|Chicago|Londres|Roma
 ¿En qué ciudad se celebraron los Juegos de invierno de 1968?|Grenoble|Innsbruck|Sapporo|Chamonix
+¿Quién ganó el Tour de Francia de 1987?|Stephen Roche|Pedro Delgado|Bernard Hinault|Jean-François Bernard
 #12
 ¿En qué ciudad se celebraron los Juegos de invierno de 1960?|Squaw Valley|Cortina d'Ampezzo|Lake Placid|Innsbruck
 ¿En qué ciudad se celebraron los Juegos de invierno de 1952?|Oslo|Helsinki|St. Moritz|Cortina d'Ampezzo
 ¿En qué ciudad se celebraron los Juegos de invierno de 1956?|Cortina d'Ampezzo|Squaw Valley|Oslo|Innsbruck
-¿Qué país ganó el primer Europeo de fútbol en 1960?|Unión Soviética|Yugoslavia|España|Francia
 #13
-¿Qué boxeador español fue campeón del mundo del peso wélter júnior en 1974 y conocido como «Perico»?|Perico Fernández|Pedro Carrasco|José Legrá|José Durán
-¿Quién ganó el Tour de Francia de 1973?|Luis Ocaña|Eddy Merckx|Joop Zoetemelk|Raymond Poulidor
-¿Quién ganó el Tour de Francia de 1987?|Stephen Roche|Pedro Delgado|Bernard Hinault|Jean-François Bernard
+¿Qué boxeador español fue campeón del mundo del peso superligero en 1974?|Perico Fernández|Pedro Carrasco|José Legrá|José Durán
 ¿Quién ganó el Tour de 1968?|Jan Janssen|Herman Van Springel|Roger Pingeon|Lucien Aimar
 #14
 ¿Quién ganó el Tour de 1967?|Roger Pingeon|Jan Janssen|Julio Jiménez|Felice Gimondi
