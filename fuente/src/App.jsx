@@ -230,6 +230,7 @@ function GameShell({ gid, st, set, onExit, claude, duel, onDuelEnd, tour, onTour
   const timed = mode ? false : timedPref;
   const [left, setLeft] = useState(60);
   const [step, setStep] = useState(1); const [sel, setSel] = useState(abrirReto ? 'daily' : 'normal');   // pantalla de ajustes y modo elegido
+  const [compPar, setCompPar] = useState(false);   // competitivo por parejas
   const [comp, setComp] = useState(null);   // partida competitiva de Trivia (va por su cuenta)
   const roundIds = useRef([]); const dueling = useRef(false); const lastOk = useRef(true);
   const fallos = useRef([]);        // ids falladas en esta partida (para ofrecer sus lecciones al final)
@@ -324,7 +325,7 @@ function GameShell({ gid, st, set, onExit, claude, duel, onDuelEnd, tour, onTour
   const twoSteps = gid !== 'g11' && sel !== 'daily' && !competi;   // el reto del día es fijo y en competitivo el tema lo saca la ruleta
   const goStep = (x) => { if (x === 2 && !twoSteps) return; if (x === 2 && !solo && !T.ok) { toast('Elige al menos dos jugadores, o juega solo.'); return; } setStep(x); window.scrollTo({ top: 0 }); };
   const abrirComp = g => { setComp(g); setSel('competi'); setPhase('competi'); window.scrollTo({ top: 0 }); };
-  const launch = () => { if (competi) { if (!T.ok || T.ids.length > 15) { toast(T.ok ? 'En competitivo, como mucho 15 jugadores.' : 'Elige al menos dos jugadores, o juega solo.'); return; } T.remember(); borrarPartida('g4c'); abrirComp(nuevaCompetitiva(st, T.ids, futbol, tlRaw === undefined ? (timed ? 'auto' : 0) : tlRaw)); return; }
+  const launch = () => { if (competi) { if (compPar && T.mode === 'grupo' && T.team.length < 3) { toast('Por parejas hacen falta 3 jugadores o más.'); return; } if (!T.ok || T.ids.length > 15) { toast(T.ok ? 'En competitivo, como mucho 15 jugadores.' : 'Elige al menos dos jugadores, o juega solo.'); return; } T.remember(); borrarPartida('g4c'); abrirComp(nuevaCompetitiva(st, T.ids, futbol, tlRaw === undefined ? (timed ? 'auto' : 0) : tlRaw, compPar && T.mode === 'grupo')); return; }
     if (parejas && T.team.length < 3) { toast('Por parejas hacen falta 3 jugadores o más.'); return; } if (solo) begin([st.soloId], false, sel); else if (sel === 'daily') startDaily(); else start(); };
   const onResult = (ok, pts) => {
     setAnswered(true); lastOk.current = ok;
@@ -400,7 +401,9 @@ function GameShell({ gid, st, set, onExit, claude, duel, onDuelEnd, tour, onTour
       {gid === 'g4' && !tour && !duel && (sel === 'normal' || sel === 'parejas') && <Pick cols label="Cómo se responde" opts={[[false, 'Con opciones'], [true, 'Sin opciones']]} val={!!st.triviaOpen} on={v => set(s => ({ ...s, triviaOpen: v }))} />}
       {abierta && <p className="text-xs opacity-70">Contestáis en voz alta, destapáis la respuesta y marcáis si habéis acertado. No salen las preguntas que necesitan ver las opciones.</p>}
       {!solo && <div className="space-y-4 p-4 rounded-2xl bg-stone-100 dark:bg-white/5">
-        {competi && <p className="text-sm">La ruleta saca el tema y salen 15 preguntas, de 100 a 1.500 puntos. {T.mode === 'grupo' ? 'Por turnos, cada jugador elige la suya (hasta 5 cada uno).' : 'Eliges 5 de las 15.'} Fallar no resta.</p>}
+        {competi && T.mode === 'grupo' && <Pick cols label="Cómo competís" opts={[[false, 'Individual'], [true, 'En parejas']]} val={compPar} on={setCompPar} />}
+        {competi && compPar && T.mode === 'grupo' && <p className="text-xs opacity-70">En cada turno se sortea una pareja (3 o más): eligen y contestan juntos, y puntúan los dos.</p>}
+        {competi && <p className="text-sm">La ruleta saca el tema y salen 15 preguntas, de 100 a 1.500 puntos. {T.mode !== 'grupo' ? 'Eliges 5 de las 15.' : compPar ? 'Todos juegan los mismos turnos (hasta 5 cada uno).' : 'Por turnos, cada jugador elige la suya (hasta 5 cada uno).'} Fallar no resta.</p>}
         {sel !== 'daily' && !competi && <Pick label={parejas ? 'Número de preguntas' : `Número de rondas${T.mode === 'grupo' ? ' por jugador' : ''}`} opts={[5, 10, 15, 20, 30]} val={roundLen} on={v => set(s => ({ ...s, roundLen: v }))} />}
         {parejas && T.team.length > 2 && <p className="text-xs opacity-70">Serán {pairTotal(T.team.length, roundLen)} preguntas y cada jugador juega {2 * pairTotal(T.team.length, roundLen) / T.team.length}. Los dos de la pareja deciden una sola respuesta y los puntos van al marcador de cada uno.</p>}
         {QG ? <>

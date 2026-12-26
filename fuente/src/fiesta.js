@@ -15,7 +15,7 @@ export const FIESTA = ['g24', 'g26', 'g27', 'g25', 'g31'];   // g31: Trivia comp
 export const MINIMO = { g24: MIN_JUGADORES, g25: 4, g26: 2, g27: 2, g31: 2 };
 export const GIRO_ONLINE = 5000, VER_RESPUESTA = 12000;
 export const GRACIA_STOP = 1500, VER_DIBUJO = 7000;
-export const OPCIONES = { g24: { cat: 'Mixto', ayuda: true }, g25: { seg: 60, turnos: 3, cat: 'Mixto', eq: {} }, g26: { vueltas: 2, tiempo: 60, cat: 'Mixto', nivel: 'Mezcla' }, g27: { tiempo: 90, rondas: 3, cats: CATS_BASE }, g31: { tiempo: 'auto', futbol: false } };
+export const OPCIONES = { g24: { cat: 'Mixto', ayuda: true }, g25: { seg: 60, turnos: 3, cat: 'Mixto', eq: {} }, g26: { vueltas: 2, tiempo: 60, cat: 'Mixto', nivel: 'Mezcla' }, g27: { tiempo: 90, rondas: 3, cats: CATS_BASE }, g31: { tiempo: 'auto', futbol: false, parejas: false } };
 
 const texto = (v, n) => typeof v === 'string' ? v.replace(/[\u0000-\u001f<>]/g, '').trim().slice(0, n) : '';
 const ceros = ids => Object.fromEntries(ids.map(id => [id, 0]));
@@ -30,6 +30,7 @@ export function equipos(ids, eq = {}) {
 }
 export function puedeEmpezar(g, ids, opts = {}) {
   if (ids.length < MINIMO[g]) return `Hacen falta ${MINIMO[g]} jugadores o más.`;
+  if (g === 'g31' && opts.parejas && ids.length < 3) return 'Por parejas hacen falta 3 jugadores o más.';
   if (g === 'g25' && equipos(ids, opts.eq).some(e => e.length < 2)) return 'Cada equipo necesita al menos 2 jugadores.';
   return '';
 }
@@ -43,7 +44,8 @@ export function iniciar(g, ids, opts, { now, rnd = Math.random, vistas = [], ban
   if (g === 'g31') {
     const cat = o.futbol ? 'Fútbol' : C.girar(rnd);
     const filas = C.tablero(banco, cat, vistas);
-    return fase(base, o.futbol ? 'tablero' : 'ruleta', { cat, celdas: filas.map((r, i) => ({ v: C.valor(i), d: r.d, u: null })), turno: 0, total: ids.length * C.turnosPor(ids.length), quien: ids[0], q: null, res: null, abre: null, hasta: o.futbol ? 0 : now + GIRO_ONLINE },
+    const pares = o.parejas && ids.length > 2 ? C.sorteoParejas(ids, rnd) : null;
+    return fase(base, o.futbol ? 'tablero' : 'ruleta', { cat, celdas: filas.map((r, i) => ({ v: C.valor(i), d: r.d, u: null })), turno: 0, total: pares ? pares.length : ids.length * C.turnosPor(ids.length), pares, quien: pares ? pares[0][0] : ids[0], q: null, res: null, abre: null, hasta: o.futbol ? 0 : now + GIRO_ONLINE },
       { filas, vistas: [] });
   }
   if (g === 'g24') {
@@ -92,6 +94,8 @@ function pasoTabu(H, p) {
 }
 
 /* ---------- Trivia competitiva ---------- */
+/* quién juega el turno: una persona o, por parejas, dos (vale lo primero que toque cualquiera y puntúan ambos) */
+export const deTurno = pub => pub.pares?.[pub.turno] || [pub.quien];
 function preguntar(H, i, now, rnd) {
   const r = H.sec.filas[i], orden = [0, 1, 2, 3];
   for (let k = 3; k > 0; k--) { const j = Math.floor(rnd() * (k + 1)); [orden[k], orden[j]] = [orden[j], orden[k]]; }
@@ -101,12 +105,12 @@ function preguntar(H, i, now, rnd) {
 }
 function contestar(H, c, now) {
   const { pub, sec } = H, ok = c === sec.a, i = pub.abre, pts = ok ? pub.celdas[i].v : 0;
-  return fase(H, 'visto', { celdas: pub.celdas.map((x, k) => k === i ? { ...x, u: { ok } } : x), sc: { ...pub.sc, [pub.quien]: (pub.sc[pub.quien] || 0) + pts }, res: { c, ok, a: sec.a, x: sec.x, p: pts }, hasta: now + VER_RESPUESTA });
+  return fase(H, 'visto', { celdas: pub.celdas.map((x, k) => k === i ? { ...x, u: { ok } } : x), sc: { ...pub.sc, ...Object.fromEntries(deTurno(pub).map(id => [id, (pub.sc[id] || 0) + pts])) }, res: { c, ok, a: sec.a, x: sec.x, p: pts }, hasta: now + VER_RESPUESTA });
 }
 function pasaTurno(H) {
   const turno = H.pub.turno + 1;
   if (turno >= H.pub.total || H.pub.celdas.every(c => c.u)) return fase(H, 'fin', { hasta: 0, q: null, res: null });
-  return fase(H, 'tablero', { turno, quien: H.pub.ids[turno % H.pub.ids.length], q: null, res: null, abre: null, hasta: 0 });
+  return fase(H, 'tablero', { turno, quien: H.pub.pares ? H.pub.pares[turno][0] : H.pub.ids[turno % H.pub.ids.length], q: null, res: null, abre: null, hasta: 0 });
 }
 
 /* Otro anfitrión toma el relevo sin lo secreto: se conserva el marcador y la ronda o el turno se reparten de nuevo. */
@@ -182,7 +186,7 @@ export function recibir(H, pid, m, { now, vivos = null, rnd = Math.random }) {
   const { g, pub, sec } = H;
   if (!m || m.k !== pub.k || !pub.ids.includes(pid)) return H;
   if (g === 'g31') {
-    if (pid !== pub.quien) return H;
+    if (!deTurno(pub).includes(pid)) return H;
     if (m.t === 'elegir' && pub.f === 'tablero' && Number.isInteger(m.v) && sec.filas[m.v] && !pub.celdas[m.v].u) return preguntar(H, m.v, now, rnd);
     if (m.t === 'resp' && pub.f === 'pregunta' && [0, 1, 2, 3].includes(m.v)) return contestar(H, m.v, now);
     return H;

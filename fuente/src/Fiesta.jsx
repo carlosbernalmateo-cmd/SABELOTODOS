@@ -30,6 +30,8 @@ export function OpcionesFiesta({ g, st, set, roster }) {
   return <div className="space-y-4">
     {g === 'g31' && <>
       <p className="text-sm opacity-70">La ruleta saca el tema y salen 15 preguntas, de 100 a 1.500 puntos. Por turnos, cada uno elige la suya (hasta 5 cada uno). Fallar no resta.</p>
+      <Pick cols label="Cómo competís" opts={[[false, 'Individual'], [true, 'En parejas']]} val={o.parejas} on={parejas => pon({ parejas })} />
+      {o.parejas && <p className="text-xs opacity-70">En cada turno se sortea una pareja (3 o más): vale lo primero que toque cualquiera de los dos y puntúan ambos.</p>}
       <Pick cols label="Preguntas" opts={[[false, 'Con ruleta de temas'], [true, 'Solo fútbol']]} val={o.futbol} on={futbol => pon({ futbol })} />
       <Pick cols label="Tiempo por pregunta" opts={[['auto', 'Auto'], [15, '15 s'], [30, '30 s'], [0, 'Sin tiempo']]} val={o.tiempo} on={tiempo => pon({ tiempo })} />
     </>}
@@ -393,17 +395,18 @@ function Tabu({ J }) {
 /* ---------- Trivia competitiva ---------- */
 function Competitiva({ J }) {
   const { pub, pid, amHost, host, nombre, enviar } = J;
-  const mia = pid === pub.quien;
+  const juegan = F.deTurno(pub), mia = juegan.includes(pid), dos = juegan.length > 1;
+  const ellos = juegan.map(nombre).join(' y ');
   const [elegida, setElegida] = useState(null);
   useEffect(() => { setElegida(null); }, [pub.k]);
   useEffect(() => { if (pub.f === 'visto' && mia) { sfx(pub.res.ok ? 'great' : 'bad', J.sonido); buzz(pub.res.ok ? 30 : [40, 60, 40]); } }, [pub.k]);
   if (pub.f === 'fin') return <Fin J={J} titulo={ganador(J)} />;
   if (pub.f === 'ruleta') return <div className={CARD}><Ruleta cat={pub.cat} sonido={J.sonido} /></div>;
   const rev = pub.f === 'visto', celda = pub.abre != null ? pub.celdas[pub.abre] : null;
-  const saltar = amHost && !mia && <button type="button" onClick={() => host.accion({ t: 'saltar' })} className={`${BTN_SOFT} w-full`}>Saltar el turno de {nombre(pub.quien)}</button>;
-  const cab = <div className="flex items-center justify-between gap-2"><span className="font-bold">{mia ? 'Te toca' : `Turno de ${nombre(pub.quien)}`} · {pub.turno + 1}/{pub.total}</span><Reloj J={J} /></div>;
+  const saltar = amHost && !mia && <button type="button" onClick={() => host.accion({ t: 'saltar' })} className={`${BTN_SOFT} w-full`}>Saltar el turno de {ellos}</button>;
+  const cab = <div className="flex items-center justify-between gap-2"><span className="font-bold">{mia ? (dos ? `Os toca: ${ellos}` : 'Te toca') : `Turno de ${ellos}`} · {pub.turno + 1}/{pub.total}</span><Reloj J={J} /></div>;
   if (pub.f === 'tablero') return <>{cab}
-    <div className={`${CARD} space-y-3`}><p className="text-center font-bold">{mia ? 'Elige tu pregunta' : `${nombre(pub.quien)} está eligiendo…`}</p>
+    <div className={`${CARD} space-y-3`}><p className="text-center font-bold">{mia ? (dos ? 'Elegid pregunta' : 'Elige tu pregunta') : `${ellos} ${dos ? 'están' : 'está'} eligiendo…`}</p>
       <Tablero cat={pub.cat} celdas={pub.celdas} puede={mia && elegida === null} onElegir={i => { setElegida(i); enviar('elegir', i); }} /></div>
     <Marcador J={J} />{saltar}</>;
   return <>{rev ? <p className="text-center font-bold">{pub.turno + 1}/{pub.total}</p> : cab}
@@ -413,7 +416,7 @@ function Competitiva({ J }) {
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">{pub.q.o.map((o, i) => <button key={i} type="button" disabled={rev || !mia || elegida !== null} onClick={() => { setElegida(i); enviar('resp', i); }}
         className="quiz-opt" data-st={rev ? (pub.res.a === i ? 'ok' : pub.res.c === i ? 'bad' : 'dim') : elegida !== null ? (elegida === i ? 'pick' : 'dim') : 'idle'}><span className="flex-1 leading-snug">{o}</span></button>)}</div>
       {rev && <div className={`p-4 rounded-2xl ${pub.res.ok ? 'bg-emerald-500/15' : 'bg-rose-500/10'}`} role="status">
-        <b>{pub.res.ok ? `¡${nombre(pub.quien)} acierta! +${pub.res.p}` : pub.res.c < 0 ? `${nombre(pub.quien)} se ha quedado sin tiempo` : `${nombre(pub.quien)} ha fallado`}</b>{pub.res.x && <p className="text-sm mt-1">{pub.res.x}</p>}</div>}
+        <b>{pub.res.ok ? `¡${ellos} ${dos ? 'aciertan' : 'acierta'}! +${pub.res.p}${dos ? ' cada uno' : ''}` : pub.res.c < 0 ? `${ellos} ${dos ? 'se han' : 'se ha'} quedado sin tiempo` : `${ellos} ${dos ? 'han' : 'ha'} fallado`}</b>{pub.res.x && <p className="text-sm mt-1">{pub.res.x}</p>}</div>}
       {rev && amHost && <button type="button" onClick={() => host.accion({ t: 'seguir' })} className={grande}>{pub.turno + 1 >= pub.total ? 'Ver resultado' : 'Siguiente turno'}</button>}
     </div>
     {rev ? <Marcador J={J} /> : saltar}
