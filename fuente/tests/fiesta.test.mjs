@@ -174,3 +174,20 @@ test('competitivo: cada uno juega 5 y termina; otro anfitrión conserva marcador
   }
   assert.equal(H.pub.f, 'fin');
 });
+
+test('competitivo por parejas: juega una pareja, puntúan los dos y todos los mismos turnos', () => {
+  assert.equal(F.puedeEmpezar('g31', ['a', 'b'], { parejas: true }), 'Por parejas hacen falta 3 jugadores o más.');
+  for (let n = 3; n <= 12; n++) {
+    const ids = Array.from({ length: n }, (_, i) => 'j' + i);
+    const H = F.iniciar('g31', ids, { parejas: true }, { now: 1, banco: BANCO_C });
+    assert.equal(H.pub.total, H.pub.pares.length); assert.ok(H.pub.total <= 15);
+    const veces = ids.map(id => H.pub.pares.filter(p => p.includes(id)).length);
+    assert.equal(new Set(veces).size, 1); assert.ok(veces[0] >= 1 && veces[0] <= 5);
+  }
+  let H = F.reloj(F.iniciar('g31', ['a', 'b', 'c'], { parejas: true }, { now: 1, banco: BANCO_C }), { now: 99999 });
+  const par = F.deTurno(H.pub), fuera = ['a', 'b', 'c'].find(id => !par.includes(id));
+  const di = (pid, t, v) => F.recibir(H, pid, { k: H.pub.k, t, v }, { now: 1 });
+  assert.equal(di(fuera, 'elegir', 0), H);
+  H = di(par[1], 'elegir', 0); H = di(par[0], 'resp', H.sec.a);
+  assert.deepEqual([H.pub.sc[par[0]], H.pub.sc[par[1]], H.pub.sc[fuera]], [100, 100, 0]);
+});
