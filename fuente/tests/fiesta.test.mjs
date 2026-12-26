@@ -144,7 +144,7 @@ test('competitivo: ruleta, 15 casillas de fácil a difícil y puntos crecientes'
   assert.deepEqual(H.pub.celdas.map(c => c.v), Array.from({ length: 15 }, (_, i) => (i + 1) * 100));
   assert.deepEqual(H.pub.celdas.map(c => c.d), [...Array(5).fill('Fácil'), ...Array(5).fill('Media'), ...Array(5).fill('Difícil')]);
   assert.ok(H.sec.filas.every(r => r.cat === 'Geografía'));
-  const Cq = F.iniciar('g31', ['a', 'b'], {}, { now: 1, rnd: () => 0.99, banco: BANCO_C });
+  const Cq = F.iniciar('g31', ['a', 'b'], {}, { now: 1, rnd: () => 0.7, banco: BANCO_C });
   assert.equal(Cq.pub.cat, 'Deportes y Pasatiempos'); assert.equal(Cq.sec.filas.length, 15);
   assert.equal(H.pub.total, 10);
   assert.equal(F.reloj(H, { now: 1000 + F.GIRO_ONLINE }).pub.f, 'tablero');

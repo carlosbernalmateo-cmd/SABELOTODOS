@@ -4,10 +4,10 @@ import { pickFresh } from './antirep.js';
 import { pairSchedule } from './parejas.js';
 import { POR_ID } from './data_quesitos.js';
 
-/* los quesitos del Trivial clásico (sin Espectáculos: el cine va con Arte y Literatura) */
-export const CATS_RULETA = ['Geografía', 'Historia', 'Arte, Literatura y Cine', 'Ciencias y Naturaleza', 'Deportes y Pasatiempos'];
-export const QUESITO = { 'Geografía': '#4AA8FF', 'Historia': '#FFD23F', 'Arte, Literatura y Cine': '#C98A4B', 'Ciencias y Naturaleza': '#5FD36A', 'Deportes y Pasatiempos': '#FF9F45', 'Fútbol': '#5FD08A' };
-const DE_CAT = { 'Geografía': 'Geografía', 'Historia': 'Historia', 'Arte y cultura': 'Arte, Literatura y Cine', 'Ciencia': 'Ciencias y Naturaleza', 'Fútbol': 'Deportes y Pasatiempos' };
+/* los quesitos del Trivial clásico (el cine va con Arte y Literatura y, en vez de Espectáculos, está Curiosidades) */
+export const CATS_RULETA = ['Geografía', 'Historia', 'Arte, Literatura y Cine', 'Ciencias y Naturaleza', 'Deportes y Pasatiempos', 'Curiosidades'];
+export const QUESITO = { 'Geografía': '#4AA8FF', 'Historia': '#FFD23F', 'Arte, Literatura y Cine': '#C98A4B', 'Ciencias y Naturaleza': '#5FD36A', 'Deportes y Pasatiempos': '#FF9F45', 'Curiosidades': '#C3A6FF', 'Fútbol': '#5FD08A' };
+const DE_CAT = { 'Geografía': 'Geografía', 'Historia': 'Historia', 'Arte y cultura': 'Arte, Literatura y Cine', 'Ciencia': 'Ciencias y Naturaleza', 'Fútbol': 'Deportes y Pasatiempos', 'Curiosidades': 'Curiosidades' };
 const EN = new Map(Object.entries(POR_ID).flatMap(([q, l]) => l.split(' ').map(id => [id, q])));
 export const quesitoDe = r => EN.get(r.id) || DE_CAT[r.cat] || null;
 export const CASILLAS = 15;
