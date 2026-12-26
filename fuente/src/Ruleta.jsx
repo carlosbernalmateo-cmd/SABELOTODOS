@@ -1,4 +1,4 @@
-/* La ruleta de quesitos: gira sola, se para en el tema que ya se ha sorteado y avisa. */
+/* La ruleta de quesitos: no se mueve hasta que se pulsa; entonces llega el tema sorteado (cat), gira hasta él y avisa. */
 import React, { useEffect, useState } from 'react';
 import { CATS_RULETA, QUESITO } from './competitivo.js';
 import { sfx, buzz } from './core.js';
@@ -9,16 +9,18 @@ const cuna = (a, b, r = 96) => { const [x1, y1] = punto(a, r), [x2, y2] = punto(
 const PASO = 360 / CATS_RULETA.length;
 export const GIRO_MS = 3200;
 
-export function Ruleta({ cat, sonido, onFin }) {
+export function Ruleta({ cat, sonido, onFin, onGirar, quien }) {
   const quieto = typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
   const [g, setG] = useState(0);
   const [fin, setFin] = useState(false);
+  const [pulsada, setPulsada] = useState(false);
   const k = Math.max(0, CATS_RULETA.indexOf(cat));
   useEffect(() => {
+    if (!cat) return;
     const a = setTimeout(() => setG(360 * 5 - (k * PASO + PASO / 2)), 60);
     const b = setTimeout(() => { setFin(true); sfx('great', sonido); buzz(40); onFin?.(); }, quieto ? 200 : GIRO_MS + 100);
     return () => { clearTimeout(a); clearTimeout(b); };
-  }, []);
+  }, [cat]);
   return <div className="text-center space-y-4" role="status">
     <div className="relative mx-auto w-[min(78vw,320px)] aspect-square">
       <div className="absolute inset-0" style={{ transform: `rotate(${g}deg)`, transition: quieto ? 'none' : `transform ${GIRO_MS}ms cubic-bezier(.15,.7,.1,1)` }}>
@@ -34,7 +36,9 @@ export function Ruleta({ cat, sonido, onFin }) {
     <div className="min-h-[9rem] grid place-items-center">{fin ? <div>
       <DinoTema name={cat} className="w-24 mx-auto animate-pop" />
       <p className="font-display text-2xl font-extrabold">Quesito de <span className="inline-block px-3 py-0.5 rounded-xl text-[#111]" style={{ background: QUESITO[cat] }}>{cat}</span></p>
-    </div> : <p className="font-display text-2xl font-extrabold">Girando la ruleta…</p>}</div>
+    </div> : cat ? <p className="font-display text-2xl font-extrabold">Girando la ruleta…</p>
+      : onGirar ? <button type="button" disabled={pulsada} onClick={() => { setPulsada(true); sfx('tick', sonido); onGirar(); }} className="w-full h-16 px-8 rounded-2xl bg-violet-600 text-white font-display font-extrabold text-2xl shadow-lg disabled:opacity-50 active:scale-95 transition">¡Girar la ruleta!</button>
+      : <p className="font-display text-xl font-extrabold">{quien} tiene que girar la ruleta</p>}</div>
   </div>;
 }
 

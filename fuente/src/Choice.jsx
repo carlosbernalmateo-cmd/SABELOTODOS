@@ -147,12 +147,12 @@ export function RoundG4({ tlim, r, timed, sound, onResult, onNext, nextLabel, cl
 
 /* Trivia sin opciones: se contesta en voz alta, se destapa la respuesta y se marca si se ha acertado.
    Si se acaba el tiempo, la respuesta se destapa sola. */
-export function RoundG4Oral({ tlim, r, timed, sound, onResult, onNext, nextLabel, claude }) {
+export function RoundG4Oral({ tlim, r, timed, sound, onResult, onNext, nextLabel, claude, puntos }) {
   const limit = tlim !== undefined ? tlim : TRIVIA_TIME[r.d] || 20;
   const [seen, setSeen] = useState(false); const [gain, setGain] = useState(null); const [burst, setBurst] = useState(0);
   const clock = useClock(!seen, timed ? limit : 0, () => { setSeen(true); sfx('tick', sound); });
   const left = Math.max(0, limit - clock.elapsed);
-  const mark = ok => { if (gain) return; const base = isHard(r) ? 150 : 100, pts = ok ? base : 0;
+  const mark = ok => { if (gain) return; const base = puntos ?? (isHard(r) ? 150 : 100), pts = ok ? base : 0;
     if (ok) setBurst(b => b + 1); sfx(ok ? 'ok' : 'bad', sound); buzz(ok ? 25 : 60); setGain({ ok, pts, base, speed: 0 }); onResult(ok, pts); };
   return <div className="relative">
     <Burst k={burst} />

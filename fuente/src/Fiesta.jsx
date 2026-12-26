@@ -29,9 +29,11 @@ export function OpcionesFiesta({ g, st, set, roster }) {
   const no = F.puedeEmpezar(g, roster.map(p => p.pid), o);
   return <div className="space-y-4">
     {g === 'g31' && <>
-      <p className="text-sm opacity-70">La ruleta saca el tema y salen 15 preguntas, de 100 a 1.500 puntos. Por turnos, cada uno elige la suya (hasta 5 cada uno). Fallar no resta.</p>
+      <p className="text-sm opacity-70">Por turnos (hasta 5 cada uno): se gira la ruleta y se elige una de las 15 preguntas del quesito que salga, de 100 a 1.500 puntos. Fallar no resta.</p>
       <Pick cols label="Cómo competís" opts={[[false, 'Individual'], [true, 'En parejas']]} val={o.parejas} on={parejas => pon({ parejas })} />
       {o.parejas && <p className="text-xs opacity-70">En cada turno se sortea una pareja (3 o más): vale lo primero que toque cualquiera de los dos y puntúan ambos.</p>}
+      <Pick cols label="Cómo se responde" opts={[[false, 'Con opciones'], [true, 'Sin opciones']]} val={o.abierta} on={abierta => pon({ abierta })} />
+      {o.abierta && <p className="text-xs opacity-70">Se contesta en voz alta (juntos o en llamada). Se destapa la respuesta y el anfitrión marca si se ha acertado.</p>}
       <Pick cols label="Preguntas" opts={[[false, 'Con ruleta de temas'], [true, 'Solo fútbol']]} val={o.futbol} on={futbol => pon({ futbol })} />
       <Pick cols label="Tiempo por pregunta" opts={[['auto', 'Auto'], [15, '15 s'], [30, '30 s'], [0, 'Sin tiempo']]} val={o.tiempo} on={tiempo => pon({ tiempo })} />
     </>}
@@ -401,22 +403,32 @@ function Competitiva({ J }) {
   useEffect(() => { setElegida(null); }, [pub.k]);
   useEffect(() => { if (pub.f === 'visto' && mia) { sfx(pub.res.ok ? 'great' : 'bad', J.sonido); buzz(pub.res.ok ? 30 : [40, 60, 40]); } }, [pub.k]);
   if (pub.f === 'fin') return <Fin J={J} titulo={ganador(J)} />;
-  if (pub.f === 'ruleta') return <div className={CARD}><Ruleta cat={pub.cat} sonido={J.sonido} /></div>;
   const rev = pub.f === 'visto', celda = pub.abre != null ? pub.celdas[pub.abre] : null;
   const saltar = amHost && !mia && <button type="button" onClick={() => host.accion({ t: 'saltar' })} className={`${BTN_SOFT} w-full`}>Saltar el turno de {ellos}</button>;
   const cab = <div className="flex items-center justify-between gap-2"><span className="font-bold">{mia ? (dos ? `Os toca: ${ellos}` : 'Te toca') : `Turno de ${ellos}`} · {pub.turno + 1}/{pub.total}</span><Reloj J={J} /></div>;
+  if (pub.f === 'ruleta' || pub.f === 'girando') return <>{cab}
+    <div className={CARD}><Ruleta key={pub.turno} cat={pub.cat} sonido={J.sonido} quien={ellos} onGirar={mia ? () => enviar('girar') : null} /></div>
+    <Marcador J={J} />{saltar}</>;
   if (pub.f === 'tablero') return <>{cab}
     <div className={`${CARD} space-y-3`}><p className="text-center font-bold">{mia ? (dos ? 'Elegid pregunta' : 'Elige tu pregunta') : `${ellos} ${dos ? 'están' : 'está'} eligiendo…`}</p>
       <Tablero cat={pub.cat} celdas={pub.celdas} puede={mia && elegida === null} onElegir={i => { setElegida(i); enviar('elegir', i); }} /></div>
     <Marcador J={J} />{saltar}</>;
+  const abierta = pub.opts.abierta;
   return <>{rev ? <p className="text-center font-bold">{pub.turno + 1}/{pub.total}</p> : cab}
     <div className={`${CARD} space-y-3`}>
       <p className="text-center text-sm font-bold">{pub.cat} · {celda.v} puntos · {celda.d}</p>
       <p className="font-display text-2xl font-extrabold leading-tight">{pub.q.t}</p>
-      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">{pub.q.o.map((o, i) => <button key={i} type="button" disabled={rev || !mia || elegida !== null} onClick={() => { setElegida(i); enviar('resp', i); }}
-        className="quiz-opt" data-st={rev ? (pub.res.a === i ? 'ok' : pub.res.c === i ? 'bad' : 'dim') : elegida !== null ? (elegida === i ? 'pick' : 'dim') : 'idle'}><span className="flex-1 leading-snug">{o}</span></button>)}</div>
+      {!abierta && <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">{pub.q.o.map((o, i) => <button key={i} type="button" disabled={rev || !mia || elegida !== null} onClick={() => { setElegida(i); enviar('resp', i); }}
+        className="quiz-opt" data-st={rev ? (pub.res.a === i ? 'ok' : pub.res.c === i ? 'bad' : 'dim') : elegida !== null ? (elegida === i ? 'pick' : 'dim') : 'idle'}><span className="flex-1 leading-snug">{o}</span></button>)}</div>}
+      {abierta && pub.f === 'pregunta' && <div className="text-center space-y-3"><p className="font-bold">{mia ? 'Decid la respuesta en voz alta.' : 'Contestan en voz alta.'}</p>
+        {(mia || amHost) && <button type="button" onClick={() => mia ? enviar('destapar') : host.accion({ t: 'destapar' })} className={grande}>Ver respuesta</button>}</div>}
+      {abierta && pub.sol && <div className="text-center"><p className="text-xs font-bold uppercase tracking-[0.2em] opacity-60">La respuesta es</p><p className="text-2xl font-extrabold break-words">{pub.sol.t}</p></div>}
+      {pub.f === 'marcar' && (amHost ? <div className="grid grid-cols-2 gap-2">
+        <button type="button" onClick={() => host.accion({ t: 'marca', ok: false })} className={`${BTN} h-14 bg-rose-700 text-white`}>Fallada</button>
+        <button type="button" onClick={() => host.accion({ t: 'marca', ok: true })} className={`${BTN} h-14 bg-emerald-700 text-white`}>Acertada</button></div>
+        : <p className="text-center text-sm opacity-60">El anfitrión marca si se ha acertado.</p>)}
       {rev && <div className={`p-4 rounded-2xl ${pub.res.ok ? 'bg-emerald-500/15' : 'bg-rose-500/10'}`} role="status">
-        <b>{pub.res.ok ? `¡${ellos} ${dos ? 'aciertan' : 'acierta'}! +${pub.res.p}${dos ? ' cada uno' : ''}` : pub.res.c < 0 ? `${ellos} ${dos ? 'se han' : 'se ha'} quedado sin tiempo` : `${ellos} ${dos ? 'han' : 'ha'} fallado`}</b>{pub.res.x && <p className="text-sm mt-1">{pub.res.x}</p>}</div>}
+        <b>{pub.res.ok ? `¡${ellos} ${dos ? 'aciertan' : 'acierta'}! +${pub.res.p}${dos ? ' cada uno' : ''}` : pub.res.c < 0 && !abierta ? `${ellos} ${dos ? 'se han' : 'se ha'} quedado sin tiempo` : `${ellos} ${dos ? 'han' : 'ha'} fallado`}</b>{pub.sol.x && <p className="text-sm mt-1">{pub.sol.x}</p>}</div>}
       {rev && amHost && <button type="button" onClick={() => host.accion({ t: 'seguir' })} className={grande}>{pub.turno + 1 >= pub.total ? 'Ver resultado' : 'Siguiente turno'}</button>}
     </div>
     {rev ? <Marcador J={J} /> : saltar}

@@ -138,45 +138,64 @@ const BANCO_C = ['Geografía', 'Historia', 'Ciencia', 'Arte y cultura', 'Curiosi
   Array.from({ length: 8 }, (_, i) => ({ id: `${cat}-${d}-${i}`, cat, d, q: `¿${cat} ${d} ${'abcdefgh'[i].repeat(9)}?`, o: [`ok-${cat}-${d}-${i}`, 'b', 'c', 'd'], a: 0, x: 'porque sí' }))));
 const nueva31 = (opts = {}) => F.iniciar('g31', ['a', 'b'], opts, { now: 1000, rnd: () => 0, banco: BANCO_C });
 
-test('competitivo: ruleta, 15 casillas de fácil a difícil y puntos crecientes', () => {
-  const H = nueva31();
-  assert.equal(H.pub.f, 'ruleta'); assert.equal(H.pub.cat, 'Geografía');
+const juega = (H, pid, t, v, rnd = () => 0) => F.recibir(H, pid, { k: H.pub.k, t, v }, { now: 2000, rnd });
+const enTablero = (H, rnd) => F.reloj(juega(H, H.pub.quien, 'girar', undefined, rnd), { now: 99999 });
+
+test('competitivo: la ruleta no va hasta que la pulsa quien tiene el turno; 15 casillas de fácil a difícil', () => {
+  let H = nueva31();
+  assert.equal(H.pub.f, 'ruleta'); assert.equal(H.pub.cat, null);
+  assert.equal(F.reloj(H, { now: 1e12 }), H, 'sin pulsar no pasa nada');
+  assert.equal(juega(H, 'b', 'girar'), H);
+  H = juega(H, 'a', 'girar');
+  assert.equal(H.pub.f, 'girando'); assert.equal(H.pub.cat, 'Geografía');
+  H = F.reloj(H, { now: H.pub.hasta });
+  assert.equal(H.pub.f, 'tablero');
   assert.deepEqual(H.pub.celdas.map(c => c.v), Array.from({ length: 15 }, (_, i) => (i + 1) * 100));
   assert.deepEqual(H.pub.celdas.map(c => c.d), [...Array(5).fill('Fácil'), ...Array(5).fill('Media'), ...Array(5).fill('Difícil')]);
-  assert.ok(H.sec.filas.every(r => r.cat === 'Geografía'));
-  const Cq = F.iniciar('g31', ['a', 'b'], {}, { now: 1, rnd: () => 0.7, banco: BANCO_C });
-  assert.equal(Cq.pub.cat, 'Deportes y Pasatiempos'); assert.equal(Cq.sec.filas.length, 15);
   assert.equal(H.pub.total, 10);
-  assert.equal(F.reloj(H, { now: 1000 + F.GIRO_ONLINE }).pub.f, 'tablero');
-  assert.equal(nueva31({ futbol: true }).pub.cat, 'Fútbol');
+  assert.equal(enTablero(nueva31(), () => 0.7).pub.cat, 'Deportes y Pasatiempos');
+  const fut = nueva31({ futbol: true });
+  assert.equal(fut.pub.f, 'tablero'); assert.equal(fut.pub.cat, 'Fútbol');
 });
-test('competitivo: solo elige y responde quien tiene el turno; la casilla se gasta y no viaja la solución', () => {
-  let H = F.reloj(nueva31(), { now: 99999 });
-  const di = (pid, t, v) => F.recibir(H, pid, { k: H.pub.k, t, v }, { now: 2000, rnd: () => 0 });
-  assert.equal(di('b', 'elegir', 14), H);
-  H = di('a', 'elegir', 14);
+test('competitivo: solo responde quien tiene el turno; la casilla queda tachada en su quesito', () => {
+  let H = enTablero(nueva31());
+  assert.equal(juega(H, 'b', 'elegir', 14), H);
+  H = juega(H, 'a', 'elegir', 14);
   assert.equal(H.pub.f, 'pregunta'); assert.ok(!JSON.stringify(H.pub).includes('porque'));
-  assert.equal(di('b', 'resp', H.sec.a), H);
-  H = di('a', 'resp', H.sec.a);
-  assert.equal(H.pub.sc.a, 1500); assert.equal(H.pub.res.ok, true); assert.deepEqual(H.pub.celdas[14].u, { ok: true });
+  assert.equal(juega(H, 'b', 'resp', H.sec.a), H);
+  H = juega(H, 'a', 'resp', H.sec.a);
+  assert.equal(H.pub.sc.a, 1500); assert.equal(H.pub.res.ok, true);
   H = F.anfitrion(H, { t: 'seguir' }, { now: 3000 });
-  assert.equal(H.pub.quien, 'b');
-  assert.equal(di('b', 'elegir', 14), H, 'la casilla gastada no se puede repetir');
-  H = di('b', 'elegir', 0);
+  assert.equal(H.pub.f, 'ruleta'); assert.equal(H.pub.quien, 'b');
+  H = enTablero(H);
+  assert.deepEqual(H.pub.celdas[14].u, { ok: true }, 'sale otra vez el mismo quesito: sigue tachada');
+  assert.equal(juega(H, 'b', 'elegir', 14), H);
+  H = juega(H, 'b', 'elegir', 0);
   H = F.reloj(H, { now: H.pub.hasta });
   assert.equal(H.pub.res.ok, false); assert.equal(H.pub.sc.b, 0);
 });
+test('competitivo sin opciones: se destapa y el anfitrión marca', () => {
+  let H = enTablero(nueva31({ abierta: true }));
+  H = juega(H, 'a', 'elegir', 2);
+  assert.deepEqual(H.pub.q.o, []); assert.ok(!JSON.stringify(H.pub).includes('ok-'));
+  assert.equal(juega(H, 'a', 'resp', 0), H);
+  assert.equal(F.reloj(H, { now: H.pub.hasta }).pub.f, 'marcar');
+  H = juega(H, 'a', 'destapar');
+  assert.equal(H.pub.f, 'marcar'); assert.ok(H.pub.sol.t.startsWith('ok-'));
+  H = F.anfitrion(H, { t: 'marca', ok: true }, { now: 1 });
+  assert.equal(H.pub.sc.a, 300); assert.deepEqual(H.pub.celdas[2].u, { ok: true });
+});
 test('competitivo: cada uno juega 5 y termina; otro anfitrión conserva marcador y casillas', () => {
-  let H = F.reloj(nueva31(), { now: 99999 });
+  let H = nueva31();
   for (let t = 0; t < 10; t++) {
-    H = F.recibir(H, H.pub.quien, { k: H.pub.k, t: 'elegir', v: t }, { now: 1 });
-    H = F.recibir(H, H.pub.quien, { k: H.pub.k, t: 'resp', v: H.sec.a }, { now: 1 });
-    if (t === 4) { const R = F.retomar(H.pub, { now: 1, banco: BANCO_C }); assert.equal(R.pub.f, 'tablero'); assert.equal(R.pub.turno, 5); assert.deepEqual(R.pub.sc, H.pub.sc); assert.equal(R.pub.celdas.filter(c => c.u).length, 5); H = R; continue; }
+    H = enTablero(H);
+    H = juega(H, H.pub.quien, 'elegir', t);
+    H = juega(H, H.pub.quien, 'resp', H.sec.a);
+    if (t === 4) { const R = F.retomar(H.pub, { now: 1, banco: BANCO_C, rnd: () => 0 }); assert.equal(R.pub.f, 'ruleta'); assert.equal(R.pub.turno, 5); assert.deepEqual(R.pub.sc, H.pub.sc); assert.equal(R.pub.tableros['Geografía'].filter(c => c.u).length, 5); H = R; continue; }
     H = F.anfitrion(H, { t: 'seguir' }, { now: 1 });
   }
   assert.equal(H.pub.f, 'fin');
 });
-
 test('competitivo por parejas: juega una pareja, puntúan los dos y todos los mismos turnos', () => {
   assert.equal(F.puedeEmpezar('g31', ['a', 'b'], { parejas: true }), 'Por parejas hacen falta 3 jugadores o más.');
   for (let n = 3; n <= 12; n++) {
@@ -186,10 +205,10 @@ test('competitivo por parejas: juega una pareja, puntúan los dos y todos los mi
     const veces = ids.map(id => H.pub.pares.filter(p => p.includes(id)).length);
     assert.equal(new Set(veces).size, 1); assert.ok(veces[0] >= 1 && veces[0] <= 5);
   }
-  let H = F.reloj(F.iniciar('g31', ['a', 'b', 'c'], { parejas: true }, { now: 1, banco: BANCO_C }), { now: 99999 });
+  let H = F.iniciar('g31', ['a', 'b', 'c'], { parejas: true }, { now: 1, banco: BANCO_C });
   const par = F.deTurno(H.pub), fuera = ['a', 'b', 'c'].find(id => !par.includes(id));
-  const di = (pid, t, v) => F.recibir(H, pid, { k: H.pub.k, t, v }, { now: 1 });
-  assert.equal(di(fuera, 'elegir', 0), H);
-  H = di(par[1], 'elegir', 0); H = di(par[0], 'resp', H.sec.a);
+  assert.equal(juega(H, fuera, 'girar'), H);
+  H = F.reloj(juega(H, par[1], 'girar'), { now: 99999 });
+  H = juega(H, par[0], 'elegir', 0); H = juega(H, par[1], 'resp', H.sec.a);
   assert.deepEqual([H.pub.sc[par[0]], H.pub.sc[par[1]], H.pub.sc[fuera]], [100, 100, 0]);
 });
