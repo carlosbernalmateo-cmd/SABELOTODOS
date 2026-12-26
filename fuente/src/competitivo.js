@@ -9,7 +9,7 @@ export const CATS_RULETA = ['Geografía', 'Historia', 'Arte, Literatura y Cine',
 export const QUESITO = { 'Geografía': '#4AA8FF', 'Historia': '#FFD23F', 'Arte, Literatura y Cine': '#C98A4B', 'Ciencias y Naturaleza': '#5FD36A', 'Deportes y Pasatiempos': '#FF9F45', 'Curiosidades': '#C3A6FF', 'Fútbol': '#5FD08A' };
 const DE_CAT = { 'Geografía': 'Geografía', 'Historia': 'Historia', 'Arte y cultura': 'Arte, Literatura y Cine', 'Ciencia': 'Ciencias y Naturaleza', 'Fútbol': 'Deportes y Pasatiempos', 'Curiosidades': 'Curiosidades' };
 const EN = new Map(Object.entries(POR_ID).flatMap(([q, l]) => l.split(' ').map(id => [id, q])));
-export const quesitoDe = r => (r.id?.startsWith('g4-dp') ? 'Deportes y Pasatiempos' : EN.get(r.id) || DE_CAT[r.cat] || null);
+export const quesitoDe = r => (r.id?.startsWith('g4-dp') || r.id?.startsWith('g4-ptd') ? 'Deportes y Pasatiempos' : EN.get(r.id) || DE_CAT[r.cat] || null);
 export const CASILLAS = 15;
 const NIVELES = ['Fácil', 'Media', 'Difícil'];
 const AUTO = { 'Fácil': 15, 'Media': 20, 'Difícil': 25 };
@@ -26,14 +26,14 @@ export const segundos = (tiempo, d) => tiempo === 'auto' ? AUTO[d] || 20 : tiemp
 export const celdasDe = filas => filas.map((r, i) => ({ v: valor(i), d: r.d, u: null }));
 export const girar = (rnd = Math.random) => CATS_RULETA[Math.floor(rnd() * CATS_RULETA.length)];
 
-/* 15 preguntas del quesito: 5 fáciles, 5 medias y 5 difíciles, primero las no vistas. Si de un nivel faltan, se completa con otras.
+/* 15 preguntas del quesito, una por casilla y cada vez más difíciles (5 fáciles, 5 medias y 5 difíciles), primero las no vistas. Si de un nivel faltan, se completa con otras.
    En Deportes, hasta 3 de cada nivel no son de fútbol, para que el fútbol no se lo coma todo. */
 export function tablero(banco, cat, vistas = [], sinOpciones = false) {
   const todas = banco.filter(r => (cat === 'Fútbol' ? r.cat === 'Fútbol' : quesitoDe(r) === cat) && !(sinOpciones && needsOptions(r.q)));
   const coge = (pool, n) => pickFresh('g4', pool, vistas, Math.max(0, Math.min(n, pool.length)), banco);
   let out = [];
   for (const d of NIVELES) {
-    const pool = todas.filter(r => r.d === d);
+    const pool = todas.filter(r => r.d === d && !r.n);
     const primero = cat === 'Deportes y Pasatiempos' ? coge(pool.filter(r => r.cat !== 'Fútbol'), 3) : [];
     const ya = new Set(primero.map(r => r.id));
     out = out.concat(primero, coge(pool.filter(r => !ya.has(r.id)), 5 - primero.length));
@@ -42,5 +42,12 @@ export function tablero(banco, cat, vistas = [], sinOpciones = false) {
     const ya = new Set(out.map(r => r.id));
     out = out.concat(coge(todas.filter(r => !ya.has(r.id)), CASILLAS - out.length));
   }
-  return out.slice(0, CASILLAS).sort((a, b) => NIVELES.indexOf(a.d) - NIVELES.indexOf(b.d));
+  const base = out.slice(0, CASILLAS).sort((a, b) => NIVELES.indexOf(a.d) - NIVELES.indexOf(b.d));
+  /* cada casilla tiene sus propias preguntas (campo n = casilla). En las 5 de arriba se usan solo esas, porque
+     las «Difícil» de siempre no son lo bastante difíciles; en las demás, cuando ya se han visto, vuelven las de siempre */
+  const vistos = new Set(vistas);
+  return base.map((r, i) => {
+    const pool = todas.filter(x => x.n === i + 1 && (i >= 10 || !vistos.has(x.id)));
+    return pool.length ? coge(pool, 1)[0] : r;
+  });
 }
