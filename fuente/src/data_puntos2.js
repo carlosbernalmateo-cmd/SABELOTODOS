@@ -25,23 +25,21 @@ export const GEO2 = `
 ¿En qué país está el lago Jövsgöl?|Mongolia|Kazajistán|China|Rusia
 ¿Qué río pasa por Liubliana?|Ljubljanica|Sava|Drava|Soča
 #14
-¿Qué río pasa por Yerevan?|Hrazdan|Aras|Kurá|Debed
+¿Qué río pasa por Ereván?|Hrazdan|Aras|Kurá|Debed
 ¿Qué río pasa por Tirana?|Lana|Drin|Vjosa|Shkumbin
-¿Qué río pasa por Chisináu?|Bîc|Prut|Dniéster|Răut
+¿Qué río pasa por Chisinau?|Bîc|Prut|Dniéster|Răut
 `;
 export const HIS2 = `
 #3
 ¿Qué civilización inventó la escritura cuneiforme en Mesopotamia?|Sumeria|Fenicia|Egipcia|Persa
 #4
 ¿Qué faraón niño tiene una famosa máscara de oro?|Tutankamón|Ramsés II|Keops|Akenatón
-¿Qué líder sudafricano pasó 27 años en prisión?|Nelson Mandela|Desmond Tutu|Steve Biko|Thabo Mbeki
 #7
 ¿En qué año se produjo la toma de la Bastilla?|1789|1792|1793|1799
 #9
 ¿Qué rey godo fue derrotado en Guadalete?|Rodrigo|Witiza|Égica|Wamba
 ¿En qué año se proclamó el Imperio alemán en Versalles?|1871|1866|1864|1888
 #10
-¿Qué emperador romano dividió definitivamente el Imperio entre sus hijos en 395?|Teodosio I|Constantino|Diocleciano|Valentiniano I
 ¿En qué año fue la batalla de Lützen en la que murió Gustavo II Adolfo?|1632|1634|1620|1643
 #12
 ¿En qué año se firmó la Paz de Cateau-Cambrésis?|1559|1556|1563|1529
@@ -57,9 +55,8 @@ export const ART2 = `
 #2
 ¿Quién escribió «Charlie y la fábrica de chocolate»?|Roald Dahl|Michael Ende|Enid Blyton|C. S. Lewis
 ¿Qué cantante es conocida como «la reina del pop»?|Madonna|Whitney Houston|Cher|Britney Spears
-¿Quién escribió «El diario» escondida en una casa de Ámsterdam?|Ana Frank|Irène Némirovsky|Etty Hillesum|Simone Weil
+¿Quién escribió un famoso diario mientras se escondía en una casa de Ámsterdam?|Ana Frank|Irène Némirovsky|Etty Hillesum|Simone Weil
 #3
-¿Qué pintor valenciano es famoso por sus escenas de playa llenas de luz?|Sorolla|Zuloaga|Fortuny|Pinazo
 ¿Quién escribió «La historia interminable»?|Michael Ende|Tolkien|C. S. Lewis|Roald Dahl
 #4
 ¿Quién compuso el «Bolero» estrenado en 1928?|Ravel|Debussy|Satie|Bizet
@@ -96,13 +93,10 @@ export const CIE2 = `
 ¿Qué instrumento registra los terremotos?|Sismógrafo|Barógrafo|Anemómetro|Teodolito
 #6
 ¿Qué instrumento mide la humedad del aire?|Higrómetro|Hidrómetro|Barómetro|Pluviómetro
-¿Cómo se llama el estudio de los hongos?|Micología|Entomología|Ficología|Briología
 ¿Cuál es la unidad de carga eléctrica?|Culombio|Faradio|Henrio|Tesla
 #7
-¿Cómo se llama el estudio de los insectos?|Entomología|Etimología|Ornitología|Herpetología
 ¿Qué elemento tiene el símbolo Mg?|Magnesio|Manganeso|Molibdeno|Mercurio
 #8
-¿Cómo se llama el estudio de las aves?|Ornitología|Ictiología|Mastozoología|Entomología
 ¿Qué elemento tiene el símbolo Mn?|Manganeso|Magnesio|Molibdeno|Meitnerio
 ¿Cuál es la unidad de capacidad eléctrica?|Faradio|Henrio|Siemens|Culombio
 #9
@@ -119,7 +113,6 @@ export const CIE2 = `
 ¿Cómo se llama el estudio de los reptiles y anfibios?|Herpetología|Helmintología|Aracnología|Ictiología
 #12
 ¿Qué elemento tiene número atómico 42?|Molibdeno|Niobio|Rutenio|Rodio
-¿Cuál es la unidad de actividad radiactiva del Sistema Internacional?|Becquerel|Gray|Sievert|Roentgen
 ¿Cuál es la unidad de actividad catalítica del Sistema Internacional?|Katal|Mol|Candela|Lumen
 `;
 export const DEP2 = `
@@ -127,8 +120,8 @@ export const DEP2 = `
 ¿En qué deporte se usa un bate?|Béisbol|Golf|Hockey|Polo
 #4
 ¿En qué deporte se disputan «asaltos» en un cuadrilátero?|Boxeo|Esgrima|Judo|Lucha canaria
-¿Qué as de la baraja española tiene un gran sol o moneda?|Oros|Copas|Espadas|Bastos
-¿En qué deporte existe el «mate»?|Baloncesto|Voleibol playa|Balonmano|Rugby
+¿En qué palo de la baraja española el as es una gran moneda?|Oros|Copas|Espadas|Bastos
+¿En qué deporte existe el «mate»?|Baloncesto|Fútbol|Béisbol|Rugby
 #6
 ¿Cuánto mide en metros la altura de la canasta de baloncesto?|3,05|2,75|3,25|2,95
 ¿En qué deporte se hace un «eagle»?|Golf|Tenis|Críquet|Béisbol
@@ -153,8 +146,6 @@ export const CUR2 = `
 #6
 ¿Cómo se llama el miedo a la oscuridad?|Nictofobia|Fotofobia|Hidrofobia|Tanatofobia
 ¿Cuál es la moneda de Suecia?|Corona sueca|Euro|Marco|Florín
-¿De qué país es típico el ceviche como plato nacional?|Perú|Cuba|Argentina|Uruguay
 #7
-¿Cuántos años son las bodas de platino en la tradición española más citada?|65|70|55|75
 ¿Qué letra griega es la cuarta del alfabeto?|Delta|Gamma|Épsilon|Zeta
 `;
